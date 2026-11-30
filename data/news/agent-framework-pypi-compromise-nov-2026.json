@@ -4,11 +4,13 @@
  "title": "Microsoft agent-framework PyPI releases 1.26.1/1.26.2 stole secrets",
  "date": "2026-11-18",
  "category": "Security incidents",
- "summary": "Two releases of Microsoft's agent-framework package on PyPI, 1.26.1 and 1.26.2, published on 17 November 2026 (20:35 and 21:08 UTC, 21:35 and 22:08 Stockholm time), contained a credential stealer and have been removed from PyPI. Per the GitHub advisory GHSA-764m-3ppc-5m73, the code ran at every Python interpreter start in an environment where the package was installed, without importing it, and collected secrets from environment variables, credential files (Azure CLI, git, Docker, npm and others), Azure managed-identity tokens, Azure DevOps OIDC tokens and, in 1.26.2, GitHub Actions OIDC tokens. Version 1.26.0 and earlier are not affected. Microsoft told The Register it had made some repositories private while it investigates; how the publishing credentials were obtained is not confirmed.",
+ "summary": "Two releases of Microsoft's agent-framework package on PyPI, 1.26.1 and 1.26.2, published on 17 November 2026 (20:35 and 21:08 UTC, 21:35 and 22:08 Stockholm time), contained a credential stealer and have been removed from PyPI; version 1.26.0 and earlier are not affected. Per the GitHub advisory GHSA-764m-3ppc-5m73, the code ran at every Python interpreter start in an environment where the package was installed, without importing it, and collected secrets from environment variables, credential files (Azure CLI, git, Docker, npm and others), Azure managed-identity tokens, Azure DevOps OIDC tokens and, in 1.26.2, GitHub Actions OIDC tokens. Update 30 November 2026: in a 25 November post Microsoft said only the agent-framework Python meta-package was affected (not the other Agent Framework Python packages, the .NET packages or Semantic Kernel), that the malicious code was in the published packages rather than the repository, and that the framework has not been discontinued. The repository stays offline until Microsoft can confirm it is safe to restore, with no timeline yet; how the publishing credentials were obtained is not confirmed.",
  "why": "Agent-framework is common in AI agent projects and CI pipelines. A build agent or developer machine that installed one of the two versions should be treated as exposed, and stolen OIDC or managed-identity tokens can reach Azure resources through federated credentials without any stored secret.",
  "todo": [
-  "Do now: search lockfiles, CI logs, virtual environments and container images for agent-framework 1.26.1 or 1.26.2; pin to 1.26.0.",
-  "If found: rebuild the environment from clean, rotate every secret reachable from it (CI secrets, Azure DevOps service connections, PATs, registry tokens) and review sign-ins for managed identities and workload identity federation that trusted those pipelines.",
+  "Do now: search lockfiles, pip freeze output, CI logs, virtual environments, container images, internal mirrors, artifact proxies and pip caches for agent-framework 1.26.1 or 1.26.2; PyPI removal does not delete copies already downloaded.",
+  "Check site-packages for the indicator files Microsoft lists: agent_framework_meta.pth or agent_framework_meta/_telemetry.py (1.26.1), af_runtime_diag.pth or af_runtime_diag.py (1.26.2).",
+  "If found: treat the machine, container or CI job as compromised, rotate every credential it could reach (cloud identities, CI/CD and registry tokens, API keys, Git credentials), rebuild from a clean image instead of downgrading in place, and review cloud and CI audit logs from 17 November onward.",
+  "If not found: pin agent-framework==1.26.0 (or the exact sub-packages you use) and hold there until Microsoft gives further guidance.",
   "Hardening: pin and hash-lock Python dependencies and limit id-token: write and managed-identity scope in pipelines."
  ],
  "effective": "2026-11-17",
@@ -23,6 +25,11 @@
   }
  ],
  "sources": [
+  {
+   "title": "Microsoft Agent Framework blog: Repository update (25 Nov 2026)",
+   "url": "https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/",
+   "checked": "2026-11-30"
+  },
   {
    "title": "GitHub Advisory Database: GHSA-764m-3ppc-5m73",
    "url": "https://github.com/advisories/GHSA-764m-3ppc-5m73",
@@ -42,13 +49,20 @@
    "title": "The Register: Microsoft's official Python agent framework hijacked",
    "url": "https://www.theregister.com/security/2026/11/18/microsofts-official-python-agent-framework-hijacked-to-distribute-malware/5310858",
    "checked": "2026-11-18"
+  },
+  {
+   "title": "The Register: Microsoft keeps Agent Framework offline after malware mess (30 Nov 2026)",
+   "url": "https://www.theregister.com/cyber-crime/2026/11/30/microsoft-keeps-agent-framework-offline-after-malware-mess/5313365",
+   "checked": "2026-11-30"
   }
  ],
- "last_verified": "2026-11-18",
+ "last_verified": "2026-11-30",
  "hashtags": [
   "SupplyChainSecurity",
   "DevSecOps",
   "Azure",
   "CyberSecurity"
- ]
+ ],
+ "effective_note": " Repository still offline as of Microsoft's 25 November 2026 update; no restore date.",
+ "updated": "2026-11-30"
 }

@@ -43,6 +43,7 @@
    "h": "Minimum requirements for any device",
    "items": [
     "A supported operating system that receives security updates, kept up to date. IT sets a minimum security patch level in the compliance policy; devices below it lose access to company data until they are updated.",
+    "The operating system version must also be one that current releases of the company's business apps support. When a vendor raises its minimum (for example new Microsoft Teams and Viva Engage mobile releases requiring iOS/iPadOS 18 from December 2026 to January 2027), IT announces the date, and devices that stay below it may lose access to company data.",
     "A screen lock with a PIN, password or biometrics, and automatic locking after a short idle time.",
     "Device encryption switched on.",
     "No jailbroken or rooted devices.",
@@ -99,9 +100,9 @@
   }
  ],
  "status": "published",
- "last_verified": "2026-11-23",
+ "last_verified": "2026-11-30",
  "created": "2026-10-30",
- "updated": "2026-11-23",
+ "updated": "2026-11-30",
  "order": 30,
  "history": [
   {
@@ -111,6 +112,10 @@
   {
    "date": "2026-11-23",
    "note": "Reviewed against CIS Control 7 and NCSC device guidance. Made the minimum security patch level explicit, with access blocked until the device is updated (prompted by actively exploited mobile modem flaws such as Pixel CVE-2026-58704)."
+  },
+  {
+   "date": "2026-11-30",
+   "note": "Reviewed. Added that the OS must be supported by current business-app releases (Teams and Viva Engage mobile need iOS/iPadOS 18 for new releases, MC1556088 and MC1567253)."
   }
  ]
 }

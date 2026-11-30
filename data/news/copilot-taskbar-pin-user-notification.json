@@ -1,0 +1,27 @@
+{
+ "id": "copilot-taskbar-pin-user-notification",
+ "status": "published",
+ "title": "Copilot taskbar pin can now notify users (late Nov–Dec)",
+ "date": "2026-11-30",
+ "category": "Copilot/AI",
+ "summary": "MC1567263 (24 November 2026) adds an optional notification to the 'Pin Microsoft Copilot to the Windows taskbar' setting in the Microsoft 365 admin center: when admins use Pin for selected groups, they can schedule a one-time message telling eligible users that the organization pinned Copilot, with an Open Copilot action that launches the Microsoft Copilot desktop app. The notification is delivered and managed through Organizational Messages and is off unless the admin chooses it. It only reaches Intune-managed Windows 11 users in the targeted groups who have the Copilot app installed (without the app neither pin nor notification appears), and the tenant needs at least one active Intune license. Rollout runs from late November to late December 2026.",
+ "why": "Unannounced taskbar changes generate helpdesk tickets and 'is this malware?' questions. Pairing the pin with a message from the organization is cleaner, but it is one more Organizational Messages campaign that comms and security teams should know about.",
+ "todo": [
+  "Do now: if you pin Copilot for selected groups, decide whether to schedule the notification and tell the helpdesk and the comms owner of Organizational Messages.",
+  "Check prerequisites: Copilot desktop app deployed to the target users, at least one active Intune license, and the Intune Administrator or Global Administrator role for whoever configures it.",
+  "Wait: tenants that pin Copilot with an XML configuration file (no Intune) cannot use the notification; Microsoft says other pinning options get support later."
+ ],
+ "effective_note": "GA rollout from late November to late December 2026 per MC1567263. Microsoft says a Learn article follows at release.",
+ "primary": {
+  "title": "MC1567263: Microsoft 365 Copilot: New notification option when pinning Copilot to the Windows taskbar (Message Center archive)",
+  "url": "https://mc.merill.net/message/MC1567263"
+ },
+ "sources": [
+  {
+   "title": "MC1567263 (Message Center archive, published 24 Nov 2026)",
+   "url": "https://mc.merill.net/message/MC1567263",
+   "checked": "2026-11-30"
+  }
+ ],
+ "last_verified": "2026-11-30"
+}

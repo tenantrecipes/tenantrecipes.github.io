@@ -1,0 +1,38 @@
+{
+ "id": "teams-viva-engage-ios-18-minimum",
+ "status": "published",
+ "title": "Teams and Viva Engage mobile need iOS 18 for new releases",
+ "date": "2026-11-30",
+ "category": "M365",
+ "summary": "Two Message Center posts set iOS/iPadOS 18 as the floor for new mobile app releases. MC1556088: new Microsoft Teams releases require iOS 18 or iPadOS 18, rolling out from mid-December 2026 to early January 2027; Teams versions already installed on iOS/iPadOS 17 keep working without official support, and Microsoft says there is no block on opening or signing in to them. MC1567253 (24 November 2026): from early January 2027, new releases of the standalone Viva Engage app also require iOS or iPadOS 18; older devices keep their current version but get no updates or features. Viva Engage inside Teams follows the Teams requirements.",
+ "why": "Devices stuck on iOS 17 slowly drift onto unsupported app builds. That matters for app protection policies with minimum app versions, and for the separate April 2027 change where outdated Teams mobile versions lose file access.",
+ "todo": [
+  "Do now: report Intune-managed and app-protected devices still on iOS/iPadOS 17 and tell their users before mid-December.",
+  "Check MDM and update policies that pin or defer iOS versions so they do not block the move to iOS 18.",
+  "If you set a minimum app version in app protection policies, align it with what iOS 17 devices can still install so you do not lock users out by accident."
+ ],
+ "effective_note": "Teams: mid-December 2026 to early January 2027 (MC1556088, act by 2 Jan 2027). Viva Engage: early January 2027 (MC1567253, act by 3 Jan 2027).",
+ "primary": {
+  "title": "MC1556088: Microsoft Teams: End of support for iOS 17 and iPadOS 17 (Message Center archive)",
+  "url": "https://mc.merill.net/message/MC1556088"
+ },
+ "related": [
+  {
+   "title": "Teams mobile: update to keep file access from 1 April 2027",
+   "url": "news/teams-mobile-tempauth-file-access-april-2027.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "MC1556088 (Message Center archive, updated 18 Nov 2026)",
+   "url": "https://mc.merill.net/message/MC1556088",
+   "checked": "2026-11-30"
+  },
+  {
+   "title": "MC1567253 (Message Center archive, published 24 Nov 2026)",
+   "url": "https://mc.merill.net/message/MC1567253",
+   "checked": "2026-11-30"
+  }
+ ],
+ "last_verified": "2026-11-30"
+}

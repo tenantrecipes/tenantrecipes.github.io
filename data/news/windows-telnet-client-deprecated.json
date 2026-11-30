@@ -1,0 +1,54 @@
+{
+ "id": "windows-telnet-client-deprecated",
+ "status": "published",
+ "title": "Windows deprecates Telnet Client, removal date not set",
+ "date": "2026-11-30",
+ "category": "Windows",
+ "summary": "Microsoft's list of deprecated Windows client features gained two November 2026 entries: Telnet Client (telnet.exe) 'is deprecated and will be removed from Windows in a future release', and the Microsoft Family Safety app for Windows is deprecated and planned for removal in a future OS release (Family Safety stays available through the mobile app and the web portal). Microsoft gives no removal date or version for either. Telnet Client is an optional feature that has to be installed before use, so the change mainly affects machines and scripts where someone turned it on.",
+ "why": "Telnet sends everything, including credentials, in clear text. Where it is still enabled it is usually there for quick port checks or for managing old network gear and appliances. Both habits break when the client disappears, and the second one is a credential-exposure risk today.",
+ "todo": [
+  "Do now: inventory Windows devices with the Telnet Client optional feature enabled (Intune remediation or your RMM) and find scripts and runbooks that call telnet.exe.",
+  "Replace port checks with Test-NetConnection -ComputerName <host> -Port <port>, and move device management to SSH or HTTPS where the device supports it.",
+  "For network gear that only speaks Telnet, record it as a risk with an owner and a replacement date instead of keeping the client on every admin workstation.",
+  "Wait: there is no removal date yet; no need to rush an uninstall where nothing uses it, but do not enable it in new images."
+ ],
+ "effective_note": "Listed as deprecated in November 2026. Microsoft has not announced which Windows release removes it.",
+ "primary": {
+  "title": "Microsoft Learn: Deprecated features in the Windows client",
+  "url": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features"
+ },
+ "related": [
+  {
+   "title": "Method: Telnet Client inventory and replacement",
+   "url": "tools/windows-telnet-client-inventory.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Microsoft Learn: Deprecated features in the Windows client (November 2026 entries)",
+   "url": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features",
+   "checked": "2026-11-30"
+  },
+  {
+   "title": "Microsoft Learn: telnet command reference",
+   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet",
+   "checked": "2026-11-30"
+  },
+  {
+   "title": "Microsoft Learn: Test-NetConnection",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection",
+   "checked": "2026-11-30"
+  },
+  {
+   "title": "The Register: Microsoft binning Telnet client in future Windows release (30 Nov 2026)",
+   "url": "https://www.theregister.com/os-platforms/2026/11/30/microsoft-binning-telnet-client-in-future-windows-release/5313254",
+   "checked": "2026-11-30"
+  }
+ ],
+ "last_verified": "2026-11-30",
+ "hashtags": [
+  "Windows",
+  "CyberSecurity",
+  "SysAdmin"
+ ]
+}

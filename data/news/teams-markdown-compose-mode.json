@@ -1,0 +1,26 @@
+{
+ "id": "teams-markdown-compose-mode",
+ "status": "published",
+ "title": "Teams gets a Markdown compose mode (preview mid-Dec)",
+ "date": "2026-11-30",
+ "category": "M365",
+ "summary": "MC1562278 (updated 25 November 2026, roadmap 576199) introduces a Markdown compose mode in Microsoft Teams for Windows, Mac and web: users choose Format in Markdown from the compose box's Actions and apps (+) menu, syntax stays visible while typing instead of rendering live, a toolbar inserts syntax, and Preview message shows the rendered result before sending. Teams remembers the chosen mode across chats and channels. Public preview runs mid- to late December 2026, and general availability (Worldwide, GCC, GCC High, DoD) moved to mid-January to late February 2027 (previously early to mid-December 2026); no admin action is required.",
+ "why": "Admins and engineers paste code, KQL and runbook snippets into Teams all day, and live formatting has a habit of mangling them. A real Markdown mode with preview makes shared commands and queries less error-prone.",
+ "todo": [
+  "Wait: nothing to configure. Tell engineering and support teams it is coming, and try it in the public preview if you run Teams preview.",
+  "Update internal 'how to share code in Teams' guidance once it reaches GA in your tenant."
+ ],
+ "effective_note": "Public preview mid- to late December 2026; GA mid-January to late February 2027 per MC1562278 (GA slipped from December).",
+ "primary": {
+  "title": "MC1562278: Microsoft Teams: Expanded Markdown support in the compose box (Message Center archive)",
+  "url": "https://mc.merill.net/message/MC1562278"
+ },
+ "sources": [
+  {
+   "title": "MC1562278 (Message Center archive, updated 25 Nov 2026)",
+   "url": "https://mc.merill.net/message/MC1562278",
+   "checked": "2026-11-30"
+  }
+ ],
+ "last_verified": "2026-11-30"
+}

@@ -1,0 +1,66 @@
+{
+ "id": "windows-telnet-client-inventory",
+ "status": "published",
+ "kind": "method",
+ "name": "Telnet Client inventory and replacement",
+ "category": "Methods",
+ "what": "A read-first method to find Windows devices where the deprecated Telnet Client optional feature is enabled, find scripts and runbooks that still call telnet.exe, and replace each use: TCP port checks with Test-NetConnection, device management with SSH or HTTPS.",
+ "when": "Now that Microsoft lists Telnet Client as deprecated (November 2026) and planned for removal in a future Windows release, and whenever you build a new admin workstation image. Documentation-verified method; not lab-tested.",
+ "cost": "free",
+ "cost_note": "Uses built-in Windows PowerShell cmdlets and the inventory or remediation tooling you already run (Intune, Configuration Manager or an RMM).",
+ "url": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features",
+ "example": [
+  "Get scope approval for the devices and repositories you will inventory. Everything below is read-only until the change step.",
+  "On one device, find the exact optional-feature name and state rather than assuming it: `Get-WindowsOptionalFeature -Online | Where-Object FeatureName -like '*Telnet*'` (elevated PowerShell).",
+  "Collect the same result fleet-wide with a detection-only Intune remediation script or your RMM, and export device name, feature state and last user.",
+  "Search scripts, scheduled tasks, runbooks and documentation for `telnet` (for example `Select-String -Path .\\scripts\\* -Pattern 'telnet' -Recurse` on a checked-out repo) and record what each use is for.",
+  "Replace port checks: `Test-NetConnection -ComputerName <host> -Port <port>` and read `TcpTestSucceeded`; use `-InformationLevel Detailed` when troubleshooting.",
+  "For network devices or appliances that are managed over Telnet, record owner, location and whether SSH or HTTPS management is available; plan the switch and treat remaining Telnet management as a documented risk with a review date.",
+  "With change approval, disable the optional feature on devices that no longer need it (`Disable-WindowsOptionalFeature -Online -FeatureName <name from step 2>`) and keep it out of new images."
+ ],
+ "pitfalls": [
+  "Telnet sends credentials in clear text. Using it to log in to devices across untrusted networks is the real risk, not the presence of the client itself.",
+  "Microsoft has given no removal date or Windows version; do not tell users a date.",
+  "Test-NetConnection only shows whether a TCP connection opens. It does not prove that the service behind the port works.",
+  "Third-party terminal clients (for example PuTTY) can still speak Telnet after Windows removes telnet.exe; check them in your software inventory too.",
+  "Only inventory and change systems you own or administer, or have written permission to assess."
+ ],
+ "sources": [
+  {
+   "title": "Microsoft Learn: Deprecated features in the Windows client (Telnet Client, November 2026)",
+   "url": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features",
+   "checked": "2026-11-30"
+  },
+  {
+   "title": "Microsoft Learn: telnet command reference",
+   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet",
+   "checked": "2026-11-30"
+  },
+  {
+   "title": "Microsoft Learn: Get-WindowsOptionalFeature",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/dism/get-windowsoptionalfeature",
+   "checked": "2026-11-30"
+  },
+  {
+   "title": "Microsoft Learn: Test-NetConnection",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection",
+   "checked": "2026-11-30"
+  }
+ ],
+ "related": [
+  {
+   "title": "Windows deprecates Telnet Client, removal date not set",
+   "url": "news/windows-telnet-client-deprecated.html"
+  }
+ ],
+ "last_verified": "2026-11-30",
+ "created": "2026-11-30",
+ "updated": "2026-11-30",
+ "order": 397,
+ "hashtags": [
+  "Windows",
+  "PowerShell",
+  "SysAdmin",
+  "CyberSecurity"
+ ]
+}

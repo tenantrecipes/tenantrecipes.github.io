@@ -44,6 +44,7 @@
     "At least one copy is immutable or offline, so ransomware and stolen admin accounts cannot change or delete it.",
     "Backups are encrypted in transit and at rest, and the keys are stored separately from the backups.",
     "Backups are kept for at least {{RETENTION_DAYS}} days, longer where law or contracts require.",
+    "Where Microsoft 365 Backup is used, the recovery window of each backup policy is set on purpose and documented. SharePoint and OneDrive policies can keep up to 10 years and Exchange up to 2 years, and the default is one year. A longer window does not create older restore points, and it does not replace retention policies or archiving.",
     "Removable backup media use a file system that the operating system vendor supports on removable media, and restore procedures are re-tested after operating system hardening changes (for example, Windows blocks ReFS on removable media by default from January 2027)."
    ]
   },
@@ -91,9 +92,9 @@
   }
  ],
  "status": "published",
- "last_verified": "2026-11-24",
+ "last_verified": "2026-11-30",
  "created": "2026-10-30",
- "updated": "2026-11-24",
+ "updated": "2026-11-30",
  "order": 70,
  "history": [
   {
@@ -103,6 +104,10 @@
   {
    "date": "2026-11-24",
    "note": "Reviewed. Extended the two-person rule to cloud features that permanently delete content under retention or hold, such as Purview priority cleanup (GA from December 2026, MC1261587)."
+  },
+  {
+   "date": "2026-11-30",
+   "note": "Reviewed. Microsoft 365 Backup recovery windows must be chosen and documented per policy (SharePoint/OneDrive up to 10 years, Exchange up to 2 years, default 1 year; MC1567262)."
   }
  ]
 }

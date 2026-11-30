@@ -23,6 +23,7 @@ It covers company-owned devices and personal devices (BYOD) used to access compa
 ## 3. Minimum requirements for any device
 
 - A supported operating system that receives security updates, kept up to date. IT sets a minimum security patch level in the compliance policy; devices below it lose access to company data until they are updated.
+- The operating system version must also be one that current releases of the company's business apps support. When a vendor raises its minimum (for example new Microsoft Teams and Viva Engage mobile releases requiring iOS/iPadOS 18 from December 2026 to January 2027), IT announces the date, and devices that stay below it may lose access to company data.
 - A screen lock with a PIN, password or biometrics, and automatic locking after a short idle time.
 - Device encryption switched on.
 - No jailbroken or rooted devices.

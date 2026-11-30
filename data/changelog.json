@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-11-30",
+  "kind": "site",
+  "type": "News",
+  "title": "Telnet Client deprecated, iOS 18 floor for Teams, Copilot pin notice",
+  "blurb": "Windows deprecates Telnet Client (and the Family Safety app) with no removal date; Teams and Viva Engage mobile need iOS/iPadOS 18 for new releases from December–January; optional user notification when admins pin Copilot to the taskbar; Communication Compliance per-policy alert settings slip to GA mid-2027; Teams Markdown compose mode in preview mid-December; Agent Framework repository still offline (update).",
+  "url": "news/index.html",
+  "text": "Telnet telnet.exe deprecated-features MC1556088 MC1567253 MC1567263 MC920304 MC1562278 agent-framework 1.26.1 1.26.2"
+ },
+ {
+  "date": "2026-11-30",
+  "kind": "site",
+  "type": "Security",
+  "title": "KEV backlog: Plex Media Server chain, Siemens Software Center",
+  "blurb": "Plex Media Server CVE-2026-96652/96654/96655/96656 chain to unauthenticated RCE, widely exploited (fixed in 1.43.3.10861); Siemens Software Center DLL sideloading CVE-2026-110936 (SSA-580366, fixed in V4.0.9.8).",
+  "url": "security/index.html",
+  "text": "CVE-2026-96652 CVE-2026-96654 CVE-2026-96655 CVE-2026-96656 Plex CVE-2026-110936 SSA-580366 KEV 20 Oct"
+ },
+ {
+  "date": "2026-11-30",
+  "kind": "site",
+  "type": "Tool",
+  "title": "New method: Telnet Client inventory and replacement",
+  "blurb": "Read-first method to find Windows devices with the deprecated Telnet Client enabled, find scripts that call telnet.exe, and replace port checks with Test-NetConnection.",
+  "url": "tools/windows-telnet-client-inventory.html",
+  "text": "Telnet Get-WindowsOptionalFeature Test-NetConnection Disable-WindowsOptionalFeature"
+ },
+ {
+  "date": "2026-11-30",
+  "kind": "site",
+  "type": "Policy",
+  "title": "BYOD and backup policies reviewed",
+  "blurb": "BYOD: OS must be supported by current business-app releases (iOS/iPadOS 18 for Teams and Viva Engage). Backup: Microsoft 365 Backup recovery windows chosen and documented per policy.",
+  "url": "policies/index.html",
+  "text": "MC1556088 MC1567253 MC1567262 Microsoft 365 Backup recovery window"
+ },
+ {
   "date": "2026-11-27",
   "kind": "site",
   "type": "News",

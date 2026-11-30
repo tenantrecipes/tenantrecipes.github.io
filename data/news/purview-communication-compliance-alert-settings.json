@@ -1,0 +1,32 @@
+{
+ "id": "purview-communication-compliance-alert-settings",
+ "status": "published",
+ "title": "Communication Compliance: per-policy alerts (GA 2027)",
+ "date": "2026-11-30",
+ "category": "Purview",
+ "summary": "Microsoft updated MC920304 on 25 November 2026 with a new timeline for improved policy alerts in Microsoft Purview Communication Compliance (roadmap 181825). Admins will be able to set alert frequency per policy and adjust email alert frequency and recipients on a new alerts page in the policy creation wizard. Public preview was rescheduled to October 2026 (previously late July 2025); general availability is now planned from late May 2027 to mid-August 2027. Microsoft says the feature is on by default.",
+ "why": "Alert noise is the most common reason Communication Compliance reviewers stop looking. Per-policy frequency and recipients let you route high-risk policies (for example regulatory or harassment policies) to the right investigators without flooding everyone, but GA is more than six months away.",
+ "todo": [
+  "Do now: list your Communication Compliance policies with their current reviewers and who actually needs email alerts for each.",
+  "In the preview, test per-policy frequency on one noisy policy before touching regulatory ones.",
+  "Wait: do not plan production changes or procedures around GA before late May 2027; this message has slipped several times."
+ ],
+ "effective_note": "Public preview October 2026; GA late May to mid-August 2027 per MC920304 (updated 25 Nov 2026). Earlier dates in this message slipped.",
+ "primary": {
+  "title": "MC920304: Microsoft Purview | Communication Compliance: Policy alerts improvements (Message Center archive)",
+  "url": "https://mc.merill.net/message/MC920304"
+ },
+ "sources": [
+  {
+   "title": "MC920304 (Message Center archive, updated 25 Nov 2026)",
+   "url": "https://mc.merill.net/message/MC920304",
+   "checked": "2026-11-30"
+  },
+  {
+   "title": "Microsoft Learn: Create and manage communication compliance policies",
+   "url": "https://learn.microsoft.com/en-us/purview/communication-compliance-policies",
+   "checked": "2026-11-30"
+  }
+ ],
+ "last_verified": "2026-11-30"
+}
