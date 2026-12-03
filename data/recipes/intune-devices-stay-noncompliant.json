@@ -1,10 +1,10 @@
 {
  "status": "published",
  "tier": "recipe",
- "last_verified": "2026-10-31",
+ "last_verified": "2026-12-03",
  "verified_by": "Tenant Recipes editor",
  "created": "2026-10-31",
- "updated": "2026-10-31",
+ "updated": "2026-12-03",
  "screenshots": [],
  "id": "intune-devices-stay-noncompliant",
  "order": 135,
@@ -26,7 +26,8 @@
   "Reports show the compliance state for the last user who checked in. On shared devices that can be a previous user's state, and device-targeted policies show System account when no user was signed in.",
   "Summary tiles and detailed device lists don't update at the same moment, so the counts can disagree for a while.",
   "If a compliance policy and a configuration profile set the same setting, the compliance policy wins, even when the configuration profile is stricter.",
-  "Don't flip Mark devices with no compliance policy assigned as back to Compliant to make a problem go away. It turns off a security control for every unassigned device."
+  "Don't flip Mark devices with no compliance policy assigned as back to Compliant to make a problem go away. It turns off a security control for every unassigned device.",
+  "A maximum OS version ending in .9999 is no longer a safe 'any revision' value: Windows 11 revisions now reach five digits. Use .65535 or no maximum."
  ],
  "done_when": [
   "Mark devices with no compliance policy assigned as is Not compliant, and the Devices without compliance policy report is empty or explained.",
@@ -53,6 +54,11 @@
    "title": "managedDevice resource type (Microsoft Graph v1.0)",
    "url": "https://learn.microsoft.com/en-us/graph/api/resources/intune-devices-manageddevice?view=graph-rest-1.0",
    "checked": "2026-10-31"
+  },
+  {
+   "title": "Message Center MC1575953: Review max OS version limits as Windows 11 build revision numbers move to five digits",
+   "url": "https://mc.merill.net/message/MC1575953",
+   "checked": "2026-12-03"
   }
  ],
  "markers": {
@@ -76,6 +82,11 @@
    "symptom": "The policy report says Compliant, but Conditional Access blocks the device.",
    "cause": "Another compliance policy, or one of the default checks such as the user's license, makes the overall state non-compliant.",
    "fix": "Open the device in Intune and check its overall compliance and every policy on it, not only the policy report you started from."
+  },
+  {
+   "symptom": "Fully patched Windows 11 devices turn noncompliant on OS version right after a cumulative update, while older devices stay compliant.",
+   "cause": "The compliance policy's maximum OS version (or an enrollment restriction or filter) ends in .9999, and Windows 11 build revisions now have five digits (MC1575953, December 2026).",
+   "fix": "Change the maximum to .65535 (Intune accepts revisions up to 65535) or remove it if feature-update policies already control the version, sync the device and confirm complianceState. The read-only scan in Code finds every .9999 limit."
   }
  ],
  "rollback": [

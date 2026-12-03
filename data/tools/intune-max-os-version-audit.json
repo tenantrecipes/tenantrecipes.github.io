@@ -1,0 +1,42 @@
+{
+ "id": "intune-max-os-version-audit",
+ "status": "published",
+ "kind": "method",
+ "name": "Intune OS version limits vs five-digit Windows revisions",
+ "category": "Methods",
+ "what": "A read-only Microsoft Graph method to find every Intune object that caps or compares the Windows OS version with a four-digit revision (for example 10.0.26200.9999): Windows compliance policies, enrollment restrictions, assignment filters and dynamic device groups. Windows 11 revisions now reach five digits (MC1575953), so these limits can mark fully patched devices noncompliant or drop them out of scope.",
+ "when": "Before the next cumulative update reaches your rings, and whenever you set a maximum OS version or write a version-based filter. Documentation-verified method against Microsoft Graph and MC1575953; not lab-tested.",
+ "cost": "free",
+ "cost_note": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication) and read permissions you already have as an Intune admin.",
+ "url": "https://mc.merill.net/message/MC1575953",
+ "example": [
+  "Connect read-only: `Connect-MgGraph -Scopes DeviceManagementConfiguration.Read.All,DeviceManagementServiceConfig.Read.All,Group.Read.All`.",
+  "Compliance policies: `GET /deviceManagement/deviceCompliancePolicies` and read `osMaximumVersion` on `#microsoft.graph.windows10CompliancePolicy` objects.",
+  "Enrollment restrictions: `GET /deviceManagement/deviceEnrollmentConfigurations` and read `osMaximumVersion` inside the Windows platform restriction.",
+  "Assignment filters: `GET /beta/deviceManagement/assignmentFilters` and read the `rule` string for OS version comparisons.",
+  "Dynamic device groups: list groups with `groupTypes` containing `DynamicMembership` and read `membershipRule` for `deviceOSVersion` comparisons.",
+  "Flag any value ending in `.9999` (the Code snippet linked below does steps 2–5 and writes a CSV), then change limits to `.65535`, which Intune accepts per MC1575953, or remove the cap if it only pins a feature update.",
+  "Search your own scripts and reports for four-digit version assumptions and string comparisons of OS versions; compare `[version]` objects instead."
+ ],
+ "pitfalls": [
+  "String comparison is the hidden failure: '10.0.26200.10075' sorts before '10.0.26200.9999' as text. Cast to [version] in PowerShell or compare numerically in KQL and reports.",
+  "A maximum OS version is often left over from pinning a feature update. Remove it rather than just widening the revision if feature-update policies already control the version.",
+  "Assignment filters are on the Graph beta endpoint; property names there can change.",
+  "Settings changed in compliance policies take effect at the next device check-in; sync a test device and check the policy report before declaring done.",
+  "Only query tenants you administer or have written permission to assess."
+ ],
+ "sources": [
+  {"title": "Message Center MC1575953: Review max OS version limits as Windows 11 build revision numbers move to five digits", "url": "https://mc.merill.net/message/MC1575953", "checked": "2026-12-03"},
+  {"title": "Microsoft Graph: windows10CompliancePolicy resource (osMaximumVersion)", "url": "https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-windows10compliancepolicy?view=graph-rest-1.0", "checked": "2026-12-03"},
+  {"title": "Microsoft Graph: deviceEnrollmentPlatformRestriction resource (osMaximumVersion)", "url": "https://learn.microsoft.com/en-us/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestriction?view=graph-rest-1.0", "checked": "2026-12-03"},
+  {"title": "Microsoft Graph (beta): deviceAndAppManagementAssignmentFilter resource (rule)", "url": "https://learn.microsoft.com/en-us/graph/api/resources/intune-policyset-deviceandappmanagementassignmentfilter?view=graph-rest-beta", "checked": "2026-12-03"}
+ ],
+ "related": [
+  {"title": "Windows 11 five-digit revisions break .9999 OS limits", "url": "news/intune-windows-11-five-digit-revision-max-os.html"},
+  {"title": "Recipe: Intune devices stay noncompliant", "url": "recipes/intune-devices-stay-noncompliant.html"}
+ ],
+ "last_verified": "2026-12-03",
+ "created": "2026-12-03",
+ "updated": "2026-12-03",
+ "order": 398
+}

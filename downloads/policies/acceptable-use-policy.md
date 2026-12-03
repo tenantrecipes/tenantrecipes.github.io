@@ -34,6 +34,7 @@ It covers every device, account, application and network that {{COMPANY}} owns, 
 - Trying to get around security controls, test systems for weaknesses, or access information you are not authorised to see.
 - Forwarding company email automatically to personal accounts, or copying customer or personal data to private devices or services.
 - Using company IT for private business, cryptocurrency mining or anything that could damage {{COMPANY}}'s reputation.
+- Running file-sharing, media or web servers on company devices or networks (for example portable HTTP file servers or home media servers) without IT approval; several of these have been exploited to take over the host.
 
 ## 5. Email, messaging and the internet
 

@@ -1,0 +1,43 @@
+{
+ "id": "entra-passkey-account-recovery-high-assurance-preview",
+ "status": "published",
+ "title": "Entra: passkey during account recovery in preview",
+ "date": "2026-12-03",
+ "category": "Entra",
+ "summary": "Microsoft's 'What's new in Microsoft Entra: December 2026' post lists two public previews aimed at the moments around a passkey: first, account recovery can now let users register a passkey in the same recovery session once their identity has been verified, without a Temporary Access Pass on supported devices, and the recovery flow can be protected with Conditional Access. Second, high assurance credentials pair passkeys with identity verification at onboarding (first passkey), before access to a sensitive resource or meeting, and at recovery; Microsoft names verification partners AU10TIX, IDEMIA, CLEAR, 1Kosmos, Entrust, Persona and TrueCredential. A Microsoft Mechanics post (2 December) shows the flow with Verified ID and Face Check and says setup needs an Azure subscription; further licensing is not stated in these posts (not verified).",
+ "why": "Help desk resets and first-credential issuance are where social engineering beats phishing-resistant MFA. A recovery flow that ends with a passkey, behind identity verification and Conditional Access, removes the TAP handover from the help desk path.",
+ "todo": [
+  "Do now: document how a user without any working method gets back in today, who issues the TAP, and how the caller is verified.",
+  "Pilot account recovery with passkey registration for a test group, and put a Conditional Access policy on the recovery flow before widening it.",
+  "Involve HR, privacy and legal before using ID-document and face verification partners; this is personal and biometric data.",
+  "Wait: both features are public preview; keep the existing help desk process as fallback."
+ ],
+ "effective_note": "Public preview, listed in Microsoft's December 2026 Entra roundup (3 December 2026). No GA date given.",
+ "primary": {
+  "title": "Microsoft Entra blog: What's new in Microsoft Entra, December 2026",
+  "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-december-2026/4556459"
+ },
+ "sources": [
+  {
+   "title": "Microsoft Entra blog: What's new in Microsoft Entra, December 2026 (3 Dec 2026)",
+   "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-december-2026/4556459",
+   "checked": "2026-12-03"
+  },
+  {
+   "title": "Microsoft Learn: Enable account recovery",
+   "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-account-recovery-enable",
+   "checked": "2026-12-03"
+  },
+  {
+   "title": "Microsoft Learn: Onboard users with identity verification",
+   "url": "https://learn.microsoft.com/entra/id-governance/how-to-onboard-users-with-identity-verification",
+   "checked": "2026-12-03"
+  },
+  {
+   "title": "Microsoft Mechanics: New High Assurance Account Lifecycle in Microsoft Entra (2 Dec 2026)",
+   "url": "https://techcommunity.microsoft.com/blog/microsoftmechanicsblog/new-high-assurance-account-lifecycle-in-microsoft-entra/4578460",
+   "checked": "2026-12-03"
+  }
+ ],
+ "last_verified": "2026-12-03"
+}

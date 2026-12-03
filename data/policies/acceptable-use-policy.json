@@ -53,7 +53,8 @@
     "Installing software, browser extensions or apps that IT has not approved, or turning off security tools such as antivirus, firewall or disk encryption.",
     "Trying to get around security controls, test systems for weaknesses, or access information you are not authorised to see.",
     "Forwarding company email automatically to personal accounts, or copying customer or personal data to private devices or services.",
-    "Using company IT for private business, cryptocurrency mining or anything that could damage {{COMPANY}}'s reputation."
+    "Using company IT for private business, cryptocurrency mining or anything that could damage {{COMPANY}}'s reputation.",
+    "Running file-sharing, media or web servers on company devices or networks (for example portable HTTP file servers or home media servers) without IT approval; several of these have been exploited to take over the host."
    ]
   },
   {
@@ -98,14 +99,18 @@
   }
  ],
  "status": "published",
- "last_verified": "2026-11-20",
+ "last_verified": "2026-12-03",
  "created": "2026-10-30",
- "updated": "2026-11-20",
+ "updated": "2026-12-03",
  "order": 10,
  "history": [
   {
    "date": "2026-11-20",
    "note": "Added rules for third-party AI meeting notetakers and for verifying external 'IT support' callers in Teams (prompted by Microsoft 365 Roadmap 580451 and 580443)."
+  },
+  {
+   "date": "2026-12-03",
+   "note": "Reviewed. Added a rule against unapproved file-sharing and media servers on company devices and networks (after CISA KEV listings for Rejetto HFS, 30 Nov 2026, and Plex Media Server, Oct 2026)."
   }
  ]
 }

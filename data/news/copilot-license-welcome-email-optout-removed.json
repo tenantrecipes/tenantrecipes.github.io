@@ -1,0 +1,29 @@
+{
+ "id": "copilot-license-welcome-email-optout-removed",
+ "status": "published",
+ "title": "Copilot license welcome email opt-out goes (Jan 2027)",
+ "date": "2026-12-03",
+ "category": "Copilot/AI",
+ "summary": "MC1575964 (2 December 2026) says Microsoft is removing the welcome email option from Copilot license assignment in the Microsoft 365 admin center, rolling out in early January 2027; according to Microsoft, admins have used that option to send welcome emails that bypassed the organization's promotional email controls. After the change, admins assigning Microsoft 365 Copilot licenses in the admin center can no longer opt out of welcome emails during assignment, and users will receive up to two welcome emails introducing their Copilot features (users licensed outside the admin center already get them). Microsoft says later emails still respect organization- and user-level promotional email preferences and are only sent when both have opted in.",
+ "why": "Licence waves now always trigger Microsoft-sent mail to users. In organizations that phase Copilot rollouts with their own comms and training, that can arrive before your message, and unexpected 'welcome' mail is also a lure pattern users should be able to recognise.",
+ "todo": [
+  "Do now: tell the helpdesk and the Copilot rollout owner that licence assignment in the admin center will send up to two welcome emails from January 2027.",
+  "Time your own announcement and training invites so they reach users before or together with the licence assignment.",
+  "Check your mail-flow and phishing-awareness material: users should know what a legitimate Microsoft welcome email looks like and report anything that asks for credentials.",
+  "Wait: other licence assignment experiences and promotional email preferences are unchanged, per Microsoft."
+ ],
+ "effective": "2027-01-01",
+ "effective_note": "Rollout begins early January 2027 and is expected to complete in early January 2027 (worldwide).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1575964",
+  "url": "https://mc.merill.net/message/MC1575964"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1575964: Welcome email option will be removed from Copilot license assignment (2 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1575964",
+   "checked": "2026-12-03"
+  }
+ ],
+ "last_verified": "2026-12-03"
+}

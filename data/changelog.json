@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-03",
+  "kind": "site",
+  "type": "News",
+  "title": "Five-digit Windows revisions, Autopatch Client Broker, Copilot welcome mail",
+  "blurb": "Windows 11 five-digit build revisions break Intune OS limits ending in .9999; Windows Autopatch retires Client Broker (Intune removal option until 1 Feb 2027); Copilot licence welcome email opt-out removed from January 2027; legacy Connector Analytics retires 25–31 December; Entra passkey registration during account recovery and high assurance credentials in preview.",
+  "url": "news/index.html",
+  "text": "MC1575953 MC1577060 MC1575964 MC1575960 65535 9999 Client Broker account recovery passkey high assurance Verified ID"
+ },
+ {
+  "date": "2026-12-03",
+  "kind": "site",
+  "type": "Security",
+  "title": "KEV: Acronis Backup for cPanel/Plesk, Rejetto HFS, TYPO3, AhsayCBS",
+  "blurb": "Acronis Backup plugin for cPanel & WHM / Plesk CVE-2026-87887 (SEC-12645, exploited, KEV 3 Dec); Rejetto HFS 3.0.0–3.2.0 admin session forgery CVE-2026-61500 (KEV 30 Nov); TYPO3 form upload path disclosure CVE-2026-125160 (TYPO3-CORE-SA-2026-029, KEV 30 Nov); KEV backlog AhsayCBS CVE-2026-105133/105134 (incomplete first patch).",
+  "url": "security/index.html",
+  "text": "CVE-2026-87887 SEC-12645 CVE-2026-61500 HFS CVE-2026-125160 TYPO3-CORE-SA-2026-029 CVE-2026-105133 CVE-2026-105134 AhsayCBS"
+ },
+ {
+  "date": "2026-12-03",
+  "kind": "site",
+  "type": "Tool",
+  "title": "New method: Intune OS version limits vs five-digit revisions",
+  "blurb": "Read-only Graph method (and PowerShell snippet in Code) to find compliance policies, enrollment restrictions, assignment filters and dynamic groups with OS version caps ending in .9999.",
+  "url": "tools/intune-max-os-version-audit.html",
+  "text": "osMaximumVersion assignmentFilters deviceOSVersion MC1575953 65535"
+ },
+ {
+  "date": "2026-12-03",
+  "kind": "site",
+  "type": "Policy",
+  "title": "Acceptable use and password/MFA policies reviewed",
+  "blurb": "Acceptable use: no unapproved file-sharing or media servers on company devices and networks. Password and MFA: self-service account recovery verifies identity first and ends with a phishing-resistant method.",
+  "url": "policies/index.html",
+  "text": "HFS Plex account recovery passkey"
+ },
+ {
   "date": "2026-11-30",
   "kind": "site",
   "type": "News",

@@ -55,7 +55,7 @@ It applies to every account that can access {{COMPANY}} systems, including user,
 
 ## 7. Lost devices and resets
 
-Report a lost phone or security key the same day. Identity checks for password and MFA resets are done through a verified channel, never only on the caller's word.
+Report a lost phone or security key the same day. Identity checks for password and MFA resets are done through a verified channel, never only on the caller's word. Where self-service account recovery is offered, it requires identity verification before any new sign-in method is issued, the user leaves recovery with a phishing-resistant method where the platform supports it, the recovery flow is covered by access policies, and every recovery is logged and reviewed.
 
 ## 8. Exceptions
 

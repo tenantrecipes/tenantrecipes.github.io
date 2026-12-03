@@ -1,0 +1,49 @@
+{
+ "id": "intune-os-version-limits-9999-scan",
+ "status": "published",
+ "title": "Find Intune OS version limits that end in .9999",
+ "lang": "powershell",
+ "tags": [
+  "Intune",
+  "Microsoft Graph",
+  "Windows 11",
+  "MC1575953"
+ ],
+ "summary": "Read-only Microsoft Graph PowerShell that lists Windows compliance policies, enrollment restrictions, assignment filters and dynamic device groups that cap or compare the OS version, and flags values with a .9999 revision that five-digit Windows 11 revisions will exceed.",
+ "code": "# Read-only. Finds Intune/Entra objects that cap or compare the Windows OS version with a .9999 revision.\n# Requires: Microsoft.Graph.Authentication module.\nConnect-MgGraph -Scopes 'DeviceManagementConfiguration.Read.All','DeviceManagementServiceConfig.Read.All','Group.Read.All' -NoWelcome\n\nfunction Get-All([string]$uri) {\n  $out = @()\n  while ($uri) { $r = Invoke-MgGraphRequest -Method GET -Uri $uri; $out += $r.value; $uri = $r.'@odata.nextLink' }\n  $out\n}\n$hit = '\\d+\\.\\d+\\.\\d+\\.9999\\b'\n$rows = @()\n\nforeach ($p in Get-All 'https://graph.microsoft.com/v1.0/deviceManagement/deviceCompliancePolicies') {\n  if ($p.'@odata.type' -eq '#microsoft.graph.windows10CompliancePolicy' -and $p.osMaximumVersion) {\n    $rows += [pscustomobject]@{ Type='Compliance policy'; Name=$p.displayName; Value=$p.osMaximumVersion; Flag=($p.osMaximumVersion -match $hit) } }\n}\nforeach ($c in Get-All 'https://graph.microsoft.com/v1.0/deviceManagement/deviceEnrollmentConfigurations') {\n  foreach ($r in @($c.windowsRestriction, $c.platformRestriction)) {\n    if ($r -and $r.osMaximumVersion) {\n      $rows += [pscustomobject]@{ Type='Enrollment restriction'; Name=$c.displayName; Value=$r.osMaximumVersion; Flag=($r.osMaximumVersion -match $hit) } }\n  }\n}\nforeach ($f in Get-All 'https://graph.microsoft.com/beta/deviceManagement/assignmentFilters') {\n  if ($f.rule -match 'osVersion') {\n    $rows += [pscustomobject]@{ Type='Assignment filter'; Name=$f.displayName; Value=$f.rule; Flag=($f.rule -match $hit) } }\n}\n$g = Get-All \"https://graph.microsoft.com/v1.0/groups?`$filter=groupTypes/any(c:c eq 'DynamicMembership')&`$select=displayName,membershipRule\"\nforeach ($x in $g) {\n  if ($x.membershipRule -match 'deviceOSVersion') {\n    $rows += [pscustomobject]@{ Type='Dynamic group'; Name=$x.displayName; Value=$x.membershipRule; Flag=($x.membershipRule -match $hit) } }\n}\n\n$rows | Sort-Object Flag -Descending | Export-Csv .\\os-version-limits.csv -NoTypeInformation\n\"{0} OS version limits found, {1} end in .9999 -> os-version-limits.csv\" -f $rows.Count, @($rows | Where-Object Flag).Count",
+ "notes": [
+  "Read-only; changes nothing. Uses delegated read scopes; consent may need an admin the first time.",
+  "Assignment filters are read from the Graph beta endpoint.",
+  "Rows with Flag = False still compare OS versions; check them for other four-digit assumptions.",
+  "Fix flagged limits in the Intune admin center (for example .9999 to .65535, which Intune accepts per MC1575953), then sync a test device and check its compliance report."
+ ],
+ "source": {
+  "kind": "recipe",
+  "id": "intune-devices-stay-noncompliant",
+  "label": "Intune devices stay noncompliant"
+ },
+ "refs": [
+  {
+   "title": "Message Center MC1575953: Windows 11 build revision numbers move to five digits",
+   "url": "https://mc.merill.net/message/MC1575953"
+  },
+  {
+   "title": "Microsoft Graph: windows10CompliancePolicy resource",
+   "url": "https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-windows10compliancepolicy?view=graph-rest-1.0"
+  },
+  {
+   "title": "Microsoft Graph: deviceEnrollmentPlatformRestrictionsConfiguration resource",
+   "url": "https://learn.microsoft.com/en-us/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestrictionsconfiguration?view=graph-rest-1.0"
+  },
+  {
+   "title": "Microsoft Graph (beta): assignmentFilter resource",
+   "url": "https://learn.microsoft.com/en-us/graph/api/resources/intune-policyset-deviceandappmanagementassignmentfilter?view=graph-rest-beta"
+  },
+  {
+   "title": "Microsoft Learn: Dynamic membership rules for groups (deviceOSVersion)",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership"
+  }
+ ],
+ "created": "2026-12-03",
+ "last_verified": "2026-12-03"
+}

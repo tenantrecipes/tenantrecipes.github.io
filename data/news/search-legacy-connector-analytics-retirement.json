@@ -1,0 +1,34 @@
+{
+ "id": "search-legacy-connector-analytics-retirement",
+ "status": "published",
+ "title": "Legacy Connector Analytics retires 25–31 December",
+ "date": "2026-12-03",
+ "category": "Retirements",
+ "summary": "MC1575960 (2 December 2026) retires the legacy Connector Analytics page in the Search & Intelligence section of the Microsoft 365 admin center. It starts retiring on 25 December 2026 and is expected to be fully unavailable by 31 December 2026, in Worldwide, GCC, GCC High and DoD. Microsoft says the retirement only affects the legacy analytics page, not the operation, configuration or ingestion of Microsoft Graph connectors, and that connector analytics move to the newer analytics experience for Search and Microsoft 365 Copilot where applicable.",
+ "why": "The retirement lands in the holiday freeze. If any runbook, monthly report or audit evidence uses screenshots or exports from this page, the data has to be saved before 31 December.",
+ "todo": [
+  "Do now: ask the Search/Copilot connector owners whether any report or runbook uses the legacy Connector Analytics page.",
+  "Export or screenshot anything you must keep before 25 December 2026; the page is gone by 31 December.",
+  "Update runbooks to the newer Search and Microsoft 365 Copilot analytics experience.",
+  "Wait: if you do not use the legacy page, nothing changes for connectors themselves."
+ ],
+ "effective": "2026-12-31",
+ "effective_note": "Begins retiring 25 December 2026, fully unavailable by 31 December 2026 (all clouds listed).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1575960",
+  "url": "https://mc.merill.net/message/MC1575960"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1575960: We're retiring the legacy Connector Analytics experience in the Search (2 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1575960",
+   "checked": "2026-12-03"
+  }
+ ],
+ "last_verified": "2026-12-03",
+ "hashtags": [
+  "Microsoft365",
+  "Copilot",
+  "SysAdmin"
+ ]
+}

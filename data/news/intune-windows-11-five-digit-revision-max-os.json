@@ -1,0 +1,43 @@
+{
+ "id": "intune-windows-11-five-digit-revision-max-os",
+ "status": "published",
+ "title": "Windows 11 five-digit revisions break .9999 OS limits",
+ "date": "2026-12-03",
+ "category": "Intune",
+ "summary": "MC1575953 (2 December 2026) warns that Windows 11 build revision numbers, the last part of the OS version, have passed 9999 and now have five digits on some versions (Microsoft's example: 10.0.26300.10075); it has started with Windows 11 version 25H2 and 26H2 preview updates, and Microsoft expects upcoming security updates to bring five-digit revisions to more supported Windows 11 versions. Any upper OS version limit that ends in .9999, such as 10.0.26200.9999, can then put up-to-date devices outside the allowed range; Microsoft lists compliance policies with a maximum OS version, enrollment restrictions with a maximum OS version, and device filters, dynamic groups, scripts and reports that compare against a four-digit value. Intune accepts revision values up to 65535.",
+ "why": "This is a self-inflicted outage pattern: the devices that patch first become noncompliant, and with compliance-based Conditional Access they lose access to Microsoft 365 after the grace period. Version comparisons in scripts and reports can also silently drop the newest devices from scope.",
+ "todo": [
+  "Do now: list every Windows compliance policy and enrollment restriction with a maximum OS version and every assignment filter or dynamic group rule that compares OS versions (read-only Graph scan on our Tools page).",
+  "Change upper limits that end in .9999 to .65535 (for example 10.0.26200.65535), or remove the maximum if you only use it to pin a feature update.",
+  "Check scripts and reports that compare versions as strings or with four-digit assumptions; compare [version] objects instead.",
+  "Watch the compliance report after the next cumulative update for devices failing on OS version."
+ ],
+ "effective_note": "Already happening on 25H2 and 26H2 preview updates; Microsoft expects more supported Windows 11 versions to get five-digit revisions with upcoming security updates.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1575953",
+  "url": "https://mc.merill.net/message/MC1575953"
+ },
+ "related": [
+  {
+   "title": "Method: find Intune OS version limits that block five-digit revisions",
+   "url": "tools/intune-max-os-version-audit.html"
+  },
+  {
+   "title": "Recipe: Intune devices stay noncompliant",
+   "url": "recipes/intune-devices-stay-noncompliant.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1575953: Review max OS version limits as Windows 11 build revision numbers move to five digits (2 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1575953",
+   "checked": "2026-12-03"
+  },
+  {
+   "title": "Microsoft Graph: windows10CompliancePolicy resource (osMaximumVersion)",
+   "url": "https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-windows10compliancepolicy?view=graph-rest-1.0",
+   "checked": "2026-12-03"
+  }
+ ],
+ "last_verified": "2026-12-03"
+}

@@ -1,5 +1,5 @@
 {
- "acceptable-use-policy": "04a5c88b63a47ff9",
+ "acceptable-use-policy": "1ea86393d0bbae02",
  "access-management-policy": "c95d27284206c061",
  "ai-copilot-use-policy": "fbc767b8a78c359a",
  "backup-recovery-policy": "945b5a5d947622c5",
@@ -8,7 +8,7 @@
  "information-classification-policy": "43409611cb0f01a2",
  "offboarding-checklist": "53bf96b36d03c2e3",
  "onboarding-checklist": "55762c1a6e512edc",
- "password-mfa-policy": "4f87bdf7fea6a438",
+ "password-mfa-policy": "cf219fab3cee1a98",
  "patch-management-policy": "368467d3fa7d6112",
  "role-change-checklist": "1acbd3a3b4d4cddb",
  "third-party-security-policy": "bb61b00bf9a9c28e"

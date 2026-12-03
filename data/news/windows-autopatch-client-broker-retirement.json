@@ -1,0 +1,29 @@
+{
+ "id": "windows-autopatch-client-broker-retirement",
+ "status": "published",
+ "title": "Windows Autopatch retires Client Broker; removal by Feb 2027",
+ "date": "2026-12-03",
+ "category": "Windows",
+ "summary": "MC1577060 (2 December 2026) says Windows Autopatch no longer needs the Client Broker app and that it is retiring. Nothing has to be done to keep Autopatch working; from 1 December 2026 a temporary option is rolling out gradually under Tenant administration > Tenant management > Actions in the Intune admin center; Remove deletes the Client Broker Win32 app from Intune, not from devices, and that option disappears on 1 February 2027. Shortly after, Microsoft will gradually remove Client Broker from devices through an app auto-update mechanism, not on every device at once; admins can also delete the app themselves under Apps > Windows > Windows apps, or leave it in Intune with no impact on Autopatch.",
+ "why": "An app that Microsoft is retiring will keep showing up in app inventory, install-status reports and vulnerability scans until it is gone. Knowing it is expected avoids a ticket hunt, and removing the Intune object keeps the app list honest.",
+ "todo": [
+  "Do now: confirm whether the Client Broker app exists in your tenant (Apps > Windows > Windows apps) and note its assignments.",
+  "Decide whether to use the Remove action before 1 February 2027 or delete the app yourself; either way it only removes the Intune app object.",
+  "Do not build your own uninstall for devices; Microsoft says a later update removes it from devices.",
+  "Wait: if you change nothing, Autopatch keeps working and the app is removed from devices after February 2027."
+ ],
+ "effective": "2027-02-01",
+ "effective_note": "Removal option in Intune rolling out from 1 December 2026 and available until 1 February 2027; device removal starts gradually shortly after that.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1577060",
+  "url": "https://mc.merill.net/message/MC1577060"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1577060: Windows Autopatch: Client Broker retirement and optional removal (2 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1577060",
+   "checked": "2026-12-03"
+  }
+ ],
+ "last_verified": "2026-12-03"
+}
