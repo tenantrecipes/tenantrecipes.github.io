@@ -47,14 +47,23 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add data/status-history.json
           if git diff --cached --quiet; then
             echo "No history changes to commit"
             exit 0
           fi
           git commit -m "Status history update"
-          if ! git pull --rebase origin main || ! git push origin HEAD:main; then
+          pushed=0
+          for attempt in 1 2 3; do
+            git rebase --abort 2>/dev/null || true
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            echo "Push of status history failed (attempt ${attempt}/3); retrying..."
+            sleep 5
+          done
+          if [ "$pushed" != "1" ]; then
             echo "::warning::Could not push status history (will retry on a later run). Deploy continues."
           fi
       - name: Build
