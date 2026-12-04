@@ -13,3 +13,11 @@ backup*/
 data/status.json
 # Build cache (list of pages for tools/make_page_og.py)
 .cache/
+# Secrets and local Worker state must never be committed (public repo)
+.dev.vars
+.env
+.env.*
+*.pem
+*.key
+.wrangler/
+node_modules/

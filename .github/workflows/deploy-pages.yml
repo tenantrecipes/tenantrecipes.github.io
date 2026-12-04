@@ -12,9 +12,7 @@ on:
   schedule:
     - cron: "*/15 * * * *"
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read   # least privilege by default; each job asks for what it needs
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -22,13 +20,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write   # only to push data/status-history.json
     outputs:
       deploy: ${{ steps.gate.outputs.deploy }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0   # full history: the What's new page lists published changes from git log
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.11"
       - name: Fetch public Microsoft status sources
@@ -69,7 +69,7 @@ jobs:
       - name: Build
         if: steps.gate.outputs.deploy == 'true'
         run: python3 build.py   # validates content + checks links; fails = no deploy
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: steps.gate.outputs.deploy == 'true'
         with:
           path: dist
@@ -78,9 +78,12 @@ jobs:
     needs: build
     if: needs.build.outputs.deploy == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
