@@ -24,7 +24,7 @@ SECURITY_EMAIL = ""
 # For local previews: TR_CONTACT_ENDPOINT / TR_CONTACT_SITEKEY override these (Cloudflare's test key is 1x00000000000000000000AA).
 import os as _os
 CONTACT_ENDPOINT = _os.environ.get("TR_CONTACT_ENDPOINT", "https://tr-contact.tenantrecipes.workers.dev")
-CONTACT_SITEKEY = _os.environ.get("TR_CONTACT_SITEKEY", "")
+CONTACT_SITEKEY = _os.environ.get("TR_CONTACT_SITEKEY", "0x4AAAAAAGhaC7M7R_3EtZQ-")
 
 # Name of the person responsible for the site (shown in the privacy policy as data controller).
 OWNER_NAME = "Tenant Recipes"
