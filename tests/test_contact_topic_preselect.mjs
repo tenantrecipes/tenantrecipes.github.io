@@ -276,6 +276,28 @@ async function main() {
     got = await topicOf();
     check("plain /contact/ leaves the topic unset", got === "", `got ${JSON.stringify(got)}`);
 
+    const page = "https://tenantrecipes.com/recipes/copilot-readiness-checklist.html";
+    const title = "Copilot readiness checklist";
+    const prefill = `${base}?topic=error&page=${encodeURIComponent(page)}&title=${encodeURIComponent(title)}#contact-form`;
+    await navigate(browser, sessionId, prefill);
+    const pref = await evaluate(browser, sessionId, `({
+      topic: document.getElementById("cf-category")?.value ?? null,
+      subject: document.getElementById("cf-subject")?.value ?? null,
+      aboutHidden: document.getElementById("cf-about")?.hidden ?? true,
+      about: document.getElementById("cf-about")?.textContent ?? "",
+    })`);
+    check("?topic=error&page=&title= selects error", pref.topic === "error", `got ${JSON.stringify(pref)}`);
+    check("prefill shows the page title in the about box", !pref.aboutHidden && pref.about.includes(title), JSON.stringify(pref.about));
+    check("prefill shows the page URL in the about box", pref.about.includes(page), JSON.stringify(pref.about));
+    check("subject is prefilled from the page title", pref.subject === title, `got ${JSON.stringify(pref.subject)}`);
+
+    await navigate(browser, sessionId, `${base}?topic=error&page=${encodeURIComponent("https://evil.example/phish")}&title=${encodeURIComponent(title)}#contact-form`);
+    const evil = await evaluate(browser, sessionId, `({
+      aboutHidden: document.getElementById("cf-about")?.hidden ?? true,
+      about: document.getElementById("cf-about")?.textContent ?? "",
+    })`);
+    check("off-site ?page= is ignored", evil.aboutHidden || !evil.about.includes("evil.example"), JSON.stringify(evil));
+
     if (SHOT_DIR) {
       await fsp.mkdir(SHOT_DIR, { recursive: true });
       await navigate(browser, sessionId, base);
@@ -290,6 +312,16 @@ async function main() {
       await fsp.writeFile(path.join(SHOT_DIR, "contact-preselect-outdated-desktop.png"), await screenshotClip(browser, sessionId, "#contact-form", 20));
       await setViewport(browser, sessionId, 390, 2000, true);
       await fsp.writeFile(path.join(SHOT_DIR, "contact-preselect-outdated-mobile.png"), await screenshotClip(browser, sessionId, "#contact-form", 16));
+      const recipe = `${origin}/recipes/copilot-readiness-checklist.html`;
+      await navigate(browser, sessionId, recipe);
+      await setViewport(browser, sessionId, 1280, 2000, false);
+      await fsp.writeFile(path.join(SHOT_DIR, "recipe-report-links-desktop.png"), await screenshotClip(browser, sessionId, ".sf-pg", 24));
+      await fsp.writeFile(path.join(SHOT_DIR, "footer-trust-desktop.png"), await screenshotClip(browser, sessionId, "footer.sf", 16));
+      await navigate(browser, sessionId, prefill);
+      await setViewport(browser, sessionId, 1280, 1600, false);
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-prefilled-page-desktop.png"), await screenshotClip(browser, sessionId, "#contact-form", 20));
+      await setViewport(browser, sessionId, 390, 2000, true);
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-prefilled-page-mobile.png"), await screenshotClip(browser, sessionId, "#contact-form", 16));
       console.log(`screenshots written to ${SHOT_DIR}`);
     }
 
@@ -297,10 +329,25 @@ async function main() {
   } finally {
     if (child) {
       child.kill("SIGTERM");
-      setTimeout(() => { try { child.kill("SIGKILL"); } catch {} }, 2000);
+      await new Promise((resolve) => {
+        const t = setTimeout(() => {
+          try { child.kill("SIGKILL"); } catch {}
+          resolve();
+        }, 2000);
+        child.once("exit", () => { clearTimeout(t); resolve(); });
+      });
     }
     server.close();
-    await fsp.rm(profile, { recursive: true, force: true });
+    // Chrome can leave lock files; never fail the run over leftover tmp.
+    for (let i = 0; i < 5; i++) {
+      try {
+        await fsp.rm(profile, { recursive: true, force: true });
+        break;
+      } catch (err) {
+        if (i === 4) break;
+        await new Promise((r) => setTimeout(r, 200));
+      }
+    }
   }
 
   console.log(`\n${ok} passed, ${fail} failed`);

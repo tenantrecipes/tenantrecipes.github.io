@@ -8,9 +8,10 @@
   const $ = id => document.getElementById(id);
   const form = $("cf-form"), send = $("cf-send"), status = $("cf-status"), ts = $("cf-ts"), msg = $("cf-message"), count = $("cf-count");
 
-  // Cards link to ?topic=outdated#contact-form (hash also accepted as #topic=outdated).
-  // The hash scrolls to the form without JS; this sets the matching <select> value when JS runs.
+  // Cards and per-page links use ?topic=error&page=<url>&title=<title>#contact-form
+  // (hash also accepted as #topic=outdated). The hash scrolls to the form without JS.
   const TOPICS = new Set(["error", "outdated", "broken-link", "topic", "sponsorship", "security", "other"]);
+  const ALLOWED_HOSTS = new Set(["tenantrecipes.com", "www.tenantrecipes.com", "localhost", "127.0.0.1"]);
   function topicFromPage() {
     const fromQuery = new URLSearchParams(location.search).get("topic") || "";
     const h = (location.hash || "").replace(/^#/, "");
@@ -21,15 +22,50 @@
     const raw = fromQuery || fromHash;
     return TOPICS.has(raw) ? raw : "";
   }
-  (function applyTopic() {
+  function oneLine(s, max) {
+    return String(s || "").replace(/[\u0000-\u001f\u007f-\u009f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+  }
+  function pageFromQuery() {
+    const raw = new URLSearchParams(location.search).get("page") || "";
+    if (!raw) return "";
+    try {
+      const u = new URL(raw);
+      if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+      if (u.username || u.password) return "";
+      const host = u.hostname.toLowerCase();
+      if (!ALLOWED_HOSTS.has(host) && host !== location.hostname.toLowerCase()) return "";
+      u.hash = "";
+      return u.toString();
+    } catch { return ""; }
+  }
+  const pageUrl = pageFromQuery();
+  const pageTitle = oneLine(new URLSearchParams(location.search).get("title") || "", 200);
+  (function applyPrefill() {
     const cat = $("cf-category");
     const topic = topicFromPage();
-    if (!cat || !topic) return;
-    if (![...cat.options].some(o => o.value === topic)) return;
-    cat.value = topic;
+    if (cat && topic && [...cat.options].some(o => o.value === topic)) cat.value = topic;
+    const about = $("cf-about");
+    if (about && (pageUrl || pageTitle)) {
+      about.hidden = false;
+      about.replaceChildren();
+      about.append("This report is about");
+      if (pageTitle) { about.append(": "); about.append(pageTitle); }
+      if (pageUrl) {
+        about.append(pageTitle ? " (" : ": ");
+        const a = document.createElement("a");
+        a.href = pageUrl;
+        a.textContent = pageUrl;
+        about.append(a);
+        if (pageTitle) about.append(")");
+        about.append(".");
+      } else about.append(".");
+    }
+    const sub = $("cf-subject");
+    if (sub && pageTitle && !sub.value) sub.value = oneLine(pageTitle, 100);
     const section = $("contact-form") || form;
-    if (section && section.scrollIntoView) section.scrollIntoView({ block: "start" });
-    try { cat.focus({ preventScroll: true }); } catch { cat.focus(); }
+    if ((topic || pageUrl || pageTitle) && section && section.scrollIntoView) section.scrollIntoView({ block: "start" });
+    const focusEl = (pageUrl || pageTitle) ? $("cf-message") : (topic ? cat : null);
+    try { focusEl?.focus({ preventScroll: true }); } catch { focusEl?.focus(); }
   })();
 
   if (!form || !API || !SITEKEY) return;
@@ -37,13 +73,13 @@
   const input = n => $("cf-" + n);
   const NOTES = {
     "slow-down": "Too many attempts in a short time. Please wait a minute and try again.",
-    "limit": "You have reached today's limit for messages from this connection. Please try again tomorrow, or use a GitHub issue.",
-    "paused-today": "The form has reached its daily limit. Please try again tomorrow, or use a GitHub issue.",
-    "paused": "The contact form is paused right now. Please use a GitHub issue instead.",
-    "not-configured": "The contact form is not available right now. Please use a GitHub issue instead.",
+    "limit": "You have reached today's limit for messages from this connection. Please try again tomorrow, or use a GitHub issue (account needed).",
+    "paused-today": "The form has reached its daily limit. Please try again tomorrow, or use a GitHub issue (account needed).",
+    "paused": "The contact form is paused right now. Please use a GitHub issue instead (account needed).",
+    "not-configured": "The contact form is not available right now. Please use a GitHub issue instead (account needed).",
     "turnstile-failed": "The human check failed or expired. Please try again.",
     "too-large": "The message is too large. Please shorten it.",
-    "mail-failed": "The message could not be delivered right now. Please try again later, or use a GitHub issue.",
+    "mail-failed": "The message could not be delivered right now. Please try again later, or use a GitHub issue (account needed).",
   };
   let widgetId = null, token = "", tsLoading = null, busy = false, started = false;
 
@@ -114,13 +150,23 @@
       if (!t) { show("err", "The human check has not finished. Please wait a moment and press Send again."); return; }
       const body = { turnstile: t, website: $("cf-website").value };
       for (const n of FIELDS) body[n] = input(n).value;
+      if (pageUrl) body.page = pageUrl;
+      if (pageTitle) body.pageTitle = pageTitle;
+      // Fallback if the Worker has not yet been updated: identify the page without using a URL (keeps the 2-link limit).
+      if (pageUrl || pageTitle) {
+        let path = "";
+        try { path = new URL(pageUrl).pathname + new URL(pageUrl).search; } catch {}
+        const pre = [pageTitle && ("About: " + pageTitle), path && ("Path: " + path)].filter(Boolean).join("\n");
+        if (pre) body.message = pre + "\n\n" + body.message;
+      }
       let r, j = {};
       try {
         r = await fetch(`${API}/api/contact`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
         try { j = await r.json(); } catch {}
-      } catch { show("err", "Could not reach the contact service. Please check your connection and try again, or use a GitHub issue."); return; }
+      } catch { show("err", "Could not reach the contact service. Please check your connection and try again, or use a GitHub issue (account needed)."); return; }
       if (r.ok && j.ok) {
         form.reset(); count.textContent = "0/2000";
+        const about = $("cf-about"); if (about) about.hidden = true;
         for (const el of form.querySelectorAll(".cf-f, .cf-actions, .cf-ts")) el.hidden = true;
         show("ok", "Thank you, your message was sent. If you gave an email address, you may get a reply from the editors there. Please do not send the same message twice.");
         status.focus();
@@ -131,9 +177,9 @@
         show("err", "Please fix the highlighted fields."); const first = j.fields.map(n => n === "links" ? "message" : n).find(n => input(n)); if (first) input(first).focus();
         return;
       }
-      show("err", NOTES[j.error] || "Something went wrong. Please try again, or use a GitHub issue.");
+      show("err", NOTES[j.error] || "Something went wrong. Please try again, or use a GitHub issue (account needed).");
     } catch {
-      show("err", "The human check could not be loaded. Disable any blocker for this page and try again, or use a GitHub issue.");
+      show("err", "The human check could not be loaded. Disable any blocker for this page and try again, or use a GitHub issue (account needed).");
     } finally {
       // tokens are single-use: always get a fresh one for the next attempt
       token = ""; try { if (widgetId !== null) window.turnstile.reset(widgetId); } catch {}

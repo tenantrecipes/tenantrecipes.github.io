@@ -134,11 +134,11 @@ def footer_cta(rel):
 
 def footer(rel, guide_slug, path="", title="", updated=None):
     col = lambda h, links: (f'<div><h4>{h}</h4><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in links) + '</ul></div>')
-    rep = report_url(path, title or C.SITE_NAME) if path else f"{REPO}/issues/new/choose"
+    rep = report_url(path, title or C.SITE_NAME, rel) if path else form_url(rel, topic="error")
     bar = (f'<div class="sf-pg"><span>{icon("clock")}Last updated <time datetime="{updated}">{fmt(updated)}</time></span>'
            f'<a href="{rel}methodology.html">{icon("shield")}Methodology: how we verify</a>'
-           f'<a href="{rep}" rel="nofollow">{icon("alert")}Report an error on this page</a>'
-           f'<a href="{edit_url(path, title or C.SITE_NAME) if path else REPO + "/issues/new/choose"}" rel="nofollow">Suggest an edit</a>'
+           f'<a href="{rep}">{icon("alert")}Report an error on this page</a>'
+           f'<a href="{edit_url(path, title or C.SITE_NAME, rel) if path else form_url(rel, topic="outdated")}">Suggest an edit</a>'
            f'<a href="{rel}contact/index.html">Contact</a></div>') if updated else ""
     return ('<footer class="sf">' + bar + '<div class="sf-in">'
             f'<div class="sf-brand"><img src="{rel}assets/logo-dark.svg" alt="Tenant Recipes" width="140" height="32" loading="lazy" decoding="async">'
@@ -149,9 +149,9 @@ def footer(rel, guide_slug, path="", title="", updated=None):
                               ("Entra Private Access: replace VPN", f"{rel}guides/entra-private-access-vpn-replacement.html"), ("AD CS hardening (Tier 0)", f"{rel}guides/adcs-hardening-tier0.html"), ("Admin By Request: Intune Win32 packaging", f"{rel}guides/admin-by-request-intune-win32-packaging.html"), ("News &amp; retirements", f"{rel}news/index.html"), ("Microsoft cloud status", f"{rel}status/index.html"), ("Security &amp; vulnerability watch", f"{rel}security/index.html"), ("Security tools &amp; testing", f"{rel}tools/index.html"), ("Policy templates", f"{rel}policies/index.html"), ("Quick guide: 5 Copilot license checks", f"{rel}guides/copilot-license-checks.html"),
                               ("Code Library", f"{rel}code/index.html"), ("Enterprise AI hub", f"{rel}ai/index.html"), ("IT link hub", f"{rel}links/index.html"), ("AI link department", f"{rel}links/ai/index.html"), ("Search", f"{rel}search/index.html")])
             + col("Trust", [("About", f"{rel}about.html"), ("Methodology", f"{rel}methodology.html"), ("Editor", f"{rel}author/index.html"), ("What's new (changelog)", f"{rel}changelog/index.html"),
-                            ("Contact &amp; corrections", f"{rel}contact/index.html"), ("Report an issue", f"{REPO}/issues/new/choose")])
+                            ("Contact &amp; corrections", f"{rel}contact/index.html"), ("Report an issue", form_url(rel, topic="error"))])
             + col("Stay updated", [("Newsletter", f"{rel}newsletter.html"), ("Sample issue", f"{rel}newsletter-sample.html"), (f"X (@{C.X_HANDLE})", f"https://x.com/{C.X_HANDLE}"), ("Atom / RSS feed", f"{rel}feed.xml"),
-                                   ("Suggest a recipe", f"{REPO}/issues/new?template=suggest-recipe.yml")])
+                                   ("Suggest a recipe", form_url(rel, topic="topic"))])
             + col("Legal", [("Privacy policy", f"{rel}privacy.html"), ("Disclaimer", f"{rel}about.html#disclaimer"), ("Terms of use", f"{rel}about.html#terms")])
             + '</div>' + footer_cta(rel)
             + f'<p class="sf-ind">{icon("shield")}<strong>Independent, not affiliated with Microsoft.</strong> Sponsors are clearly labelled. No affiliate links. Every claim links to its source.</p>'
@@ -186,21 +186,35 @@ def _abs(path, href):
     return "/".join(parts) + (("#" + href.split("#")[1]) if "#" in href else "")
 
 
-def report_url(path, title):
-    url = f"{SITE}/{path}"
-    return (f"{REPO}/issues/new?template=report-error.yml&amp;title={quote('[Error] ' + title)}"
-            f"&amp;page_url={quote(url, safe='')}")
+def form_url(rel, topic=None, path=None, title=None):
+    """Link to the contact form, optionally with a topic and the page already chosen.
+    The hash scrolls to the form without JavaScript; preselect and page prefills need the script."""
+    q = []
+    if topic:
+        q.append("topic=" + quote(str(topic), safe=""))
+    if path:
+        q.append("page=" + quote(f"{SITE}/{path}", safe=""))
+    if title:
+        q.append("title=" + quote(str(title), safe=""))
+    qs = ("?" + "&amp;".join(q)) if q else ""
+    return f"{rel}contact/index.html{qs}#contact-form"
 
 
-def edit_url(path, title):
-    """Pre-filled 'outdated information / suggest an edit' issue for one page (title + URL in the form)."""
-    url = f"{SITE}/{path}"
-    return (f"{REPO}/issues/new?template=outdated-info.yml&amp;title={quote('[Edit] ' + title)}"
-            f"&amp;page_url={quote(url, safe='')}")
+def github_issue_url(template=None):
+    return f"{REPO}/issues/new?template={template}" if template else f"{REPO}/issues/new/choose"
 
 
-def report_link(path, title, cls="rp"):
-    return (f'<a class="{cls}" href="{report_url(path, title)}" rel="nofollow">'
+def report_url(path, title, rel=""):
+    return form_url(rel, topic="error", path=path, title=title)
+
+
+def edit_url(path, title, rel=""):
+    """Contact form pre-filled for outdated information / a suggested edit on one page."""
+    return form_url(rel, topic="outdated", path=path, title=title)
+
+
+def report_link(path, title, cls="rp", rel=""):
+    return (f'<a class="{cls}" href="{report_url(path, title, rel)}">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V3m0 1h9l-1.5 3L13 10H4"/></svg>Report an error on this page</a>')
 
 
@@ -239,7 +253,7 @@ def trust_bottom(rel, path, title, item, heading):
             + (f' · last updated {fmt(item["updated"])}' if item.get("updated") else "") + '.</p>'
             f'<ul class="vs-l">{rows}</ul>'
             f'<div class="vs-f"><p>Spotted something wrong or outdated? Corrections are public and logged in the <a href="{rel}changelog/index.html">changelog</a>.</p>'
-            f'{report_link(path, title, "rp btn")}</div></section>')
+            f'{report_link(path, title, "rp btn", rel)}</div></section>')
 
 
 # ---------------------------------------------------------------- content pages
@@ -280,9 +294,10 @@ def about_body(rel, stats):
         '<h2>What "last verified" means</h2><p>The date a page\'s steps were last compared with its linked sources. It is not a guarantee that '
         'Microsoft hasn\'t changed something since. Pages are re-checked when a change that affects them is announced, and at least every '
         f'{C.REVERIFY_DAYS} days; pages past that age show a "due for re-verification" notice.</p>'
-        '<h2>Corrections</h2><p>Found an error? Every recipe, guide and security page has a <em>Report an error on this page</em> link that opens a '
-        f'pre-filled <a href="{REPO}/issues">GitHub issue</a>. Confirmed errors are fixed, the page\'s "last updated" date changes, and the fix is '
-        f'listed in the <a href="{rel}changelog/index.html">changelog</a>. You can also <a href="{REPO}/issues/new?template=suggest-recipe.yml">suggest a recipe</a>.</p>'
+        '<h2>Corrections</h2><p>Found an error? Every recipe, guide and security page has a <em>Report an error on this page</em> link that opens the '
+        f'<a href="{form_url(rel, topic="error")}">contact form</a> with that page already filled in. Confirmed errors are fixed, the page\'s "last updated" date changes, and the fix is '
+        f'listed in the <a href="{rel}changelog/index.html">changelog</a>. You can also <a href="{form_url(rel, topic="topic")}">suggest a topic</a> on the contact form. '
+        f'A <a href="{github_issue_url()}" rel="nofollow">GitHub issue (account needed)</a> remains available as a secondary option on the contact page.</p>'
         '<h2>Contact</h2><p>' + contact_html(rel) + f' All contact routes, including how to report a security problem, are on the <a href="{rel}contact/index.html">contact page</a>.</p>'
         '<h2 id="disclaimer">Disclaimer</h2><p class="fine">Recipes are provided as-is for information. Settings, licensing and portal labels change; '
         'always confirm against the linked official documentation and test in a non-production tenant or pilot group first. '
@@ -340,19 +355,22 @@ def author_body(rel):
         'the content should stand on its sources, not on a person or a company. That is also why corrections happen in public, '
         f'in the <a href="{rel}changelog/index.html">changelog</a>.</p>'
         '<h2>Get in touch</h2><ul>'
-        f'<li><a href="{REPO}/issues/new/choose">Report an error</a> (public GitHub issue, please leave out confidential details).</li>'
-        f'<li><a href="{REPO}/issues/new?template=suggest-recipe.yml">Suggest a recipe</a>.</li>'
-        f'<li>All contact routes and responsible disclosure: <a href="{rel}contact/index.html">contact page</a>.</li>'
+        f'<li><a href="{form_url(rel, topic="error")}">Report an error</a> (contact form; no account needed).</li>'
+        f'<li><a href="{form_url(rel, topic="topic")}">Suggest a recipe</a>.</li>'
+        f'<li>All contact routes and responsible disclosure: <a href="{rel}contact/index.html">contact page</a>. '
+        f'A <a href="{github_issue_url()}" rel="nofollow">GitHub issue (account needed)</a> is a secondary option there.</li>'
         f'<li>Read more <a href="{rel}about.html">about Tenant Recipes</a>.</li></ul>'
         '</article></main>')
 
 
 def contact_html(rel=""):
+    form = f'<a href="{form_url(rel)}">contact form</a>'
+    gh = f'<a href="{github_issue_url()}" rel="nofollow">GitHub issue (account needed)</a>'
     if C.CONTACT_EMAIL:
-        return (f'Email <a href="mailto:{E(C.CONTACT_EMAIL)}">{E(C.CONTACT_EMAIL)}</a>, or open a '
-                f'<a href="{REPO}/issues/new/choose">GitHub issue</a> for corrections and suggestions.')
-    return (f'Use the <a href="{rel}contact/index.html#contact-form">contact form</a> (no email address needed; add one only if you want a reply), '
-            f'or open a <a href="{REPO}/issues/new/choose">GitHub issue</a> for corrections and suggestions (public: please leave out confidential details).')
+        return (f'Email <a href="mailto:{E(C.CONTACT_EMAIL)}">{E(C.CONTACT_EMAIL)}</a>, or use the {form} '
+                f'for corrections and suggestions. A {gh} is a secondary option (public: please leave out confidential details).')
+    return (f'Use the {form} (no email address needed; add one only if you want a reply). '
+            f'A {gh} is a secondary option for corrections and suggestions (public: please leave out confidential details).')
 
 
 def contact_form(rel):
@@ -363,13 +381,14 @@ def contact_form(rel):
             ("topic", "Topic suggestion"), ("sponsorship", "Sponsorship or partnership"), ("security", "Security report (private)"), ("other", "Something else")]
     opts = "".join(f'<option value="{v}"{" disabled selected" if not v else ""}>{esc(t)}</option>' for v, t in cats)
     dis = "" if live else " disabled"
-    note = ('<p class="cf-note cf-note-js" id="cf-nojs">The form needs JavaScript. Without it, please use a GitHub issue below (or GitHub private vulnerability reporting for security problems).</p>' if live else
-            '<p class="cf-note cf-note-warn" role="note">The contact form is not live yet. Until it is, please use a GitHub issue (public, so leave out confidential details) or GitHub private vulnerability reporting for security problems.</p>')
+    note = ('<p class="cf-note cf-note-js" id="cf-nojs">The form needs JavaScript. Without it, please use a GitHub issue below (account needed), or GitHub private vulnerability reporting for security problems.</p>' if live else
+            '<p class="cf-note cf-note-warn" role="note">The contact form is not live yet. Until it is, please use a GitHub issue (account needed; public, so leave out confidential details) or GitHub private vulnerability reporting for security problems.</p>')
     return (
         '<section class="cf" id="contact-form" aria-labelledby="cf-h"><h2 id="cf-h">Contact the editors</h2>'
         '<p class="cf-lead">No account and no email address needed. If you would like a reply, add an address below; otherwise your message is read but cannot be answered. '
         'It goes straight to the editors by email and is not published.</p>' + note +
         f'<form class="cf-form" id="cf-form" novalidate data-live="{"1" if live else "0"}">'
+        '<p class="cf-about" id="cf-about" hidden></p>'
         '<div class="cf-row"><div class="cf-f"><label for="cf-name">Name <span class="cf-opt">(optional)</span></label>'
         f'<input id="cf-name" name="name" type="text" maxlength="80" autocomplete="name" aria-describedby="cf-name-e"{dis}><p class="cf-e" id="cf-name-e" hidden></p></div>'
         '<div class="cf-f"><label for="cf-email">Email for a reply <span class="cf-opt">(optional)</span></label>'
@@ -397,7 +416,7 @@ def contact_form(rel):
 
 
 def contact_body(rel):
-    """/contact/: every way to reach the editors. No personal identity; GitHub issues are the primary channel until CONTACT_EMAIL is set."""
+    """/contact/: every way to reach the editors. No personal identity; the contact form is the primary channel."""
     new = f"{REPO}/issues/new"
     def card(title, blurb, topic, primary, gh_template):
         # Primary control opens the form on this page with the topic already chosen.
@@ -424,7 +443,7 @@ def contact_body(rel):
         'logs, passwords, keys or other confidential details. Describe the problem in general terms instead.</p></aside>'
         '<h2>Report a problem with a page</h2>'
         '<p>Every recipe, guide, security entry, tool page and policy template has links at the bottom: <em>Report an error on this page</em> and '
-        '<em>Suggest an edit</em>. They open a GitHub issue with the page title and URL already filled in. From this page, the buttons below open the form with the topic already chosen:</p>'
+        '<em>Suggest an edit</em>. They open this form with the topic and page already filled in. You can also start with the buttons below:</p>'
         '<div class="ct-g">'
         + card("Content error", "A step, setting name, licence requirement or statement is wrong.", "error", "Report an error", "report-error.yml")
         + card("Outdated information", "A portal path, feature name, default or date has changed since the page was verified.", "outdated", "Report outdated info", "outdated-info.yml")
@@ -432,11 +451,11 @@ def contact_body(rel):
         + card("Suggest a topic", "A task, problem or tool you would like a recipe or guide for.", "topic", "Suggest a topic", "suggest-recipe.yml")
         + '</div>'
         '<h2>What happens next</h2><ol>'
-        '<li>The editors read every issue and check the claim against the primary source (see the <a href="' + rel + 'methodology.html">methodology</a>).</li>'
+        '<li>The editors read every message and check the claim against the primary source (see the <a href="' + rel + 'methodology.html">methodology</a>).</li>'
         '<li>Confirmed errors are fixed, the page\'s "last updated" date changes and the correction is listed in the '
         f'<a href="{rel}changelog/index.html">changelog</a>.</li>'
-        '<li>The issue is closed with a short note on what changed, or why nothing changed.</li></ol>'
-        f'<h2>Prefer GitHub?</h2><p><a href="{new}/choose" rel="nofollow">Open an issue</a> and choose the closest template. Sponsorship and partnership enquiries are '
+        '<li>A short note is added on what changed, or why nothing changed.</li></ol>'
+        f'<h2>Prefer GitHub?</h2><p><a href="{new}/choose" rel="nofollow">Open a GitHub issue (account needed)</a> and choose the closest template. Public issues can be read by anyone, so leave out confidential details. Sponsorship and partnership enquiries are '
         'welcome the same way; the site currently has no sponsors and no affiliate links (see <a href="' + rel + 'about.html">About</a>).</p>'
         '<h2 id="security">Report a security problem (responsible disclosure)</h2>'
         '<p>If you find a security problem with this website or its repository, for example a script or link that could be abused, please report it '
@@ -512,7 +531,8 @@ def methodology_body(rel):
         f'<p>Pages are re-verified when a change that affects them is announced, and at least every {C.REVERIFY_DAYS} days. '
         'Pages past that age automatically show a "due for re-verification" notice until they are checked again.</p>'
         '<h2>Corrections policy</h2><p>Anyone can report an error with the <em>Report an error on this page</em> link at the bottom of every page, '
-        f'which opens a pre-filled <a href="{REPO}/issues">public GitHub issue</a>. Please include the source that shows the correct information. '
+        f'which opens the <a href="{form_url(rel, topic="error")}">contact form</a> with that page already filled in. Please include the source that shows the correct information. '
+        f'A <a href="{github_issue_url()}" rel="nofollow">GitHub issue (account needed)</a> is a secondary option on the contact page. '
         'Confirmed errors are corrected on the page, the "last updated" date changes, and significant corrections are listed in the '
         f'<a href="{rel}changelog/index.html">changelog</a>. We do not silently rewrite history: if a recipe turns out to be wrong in a way that could have caused harm, '
         'we say so on the page.</p>'

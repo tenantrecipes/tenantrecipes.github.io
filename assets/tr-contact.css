@@ -2,6 +2,7 @@
 .cf{background:linear-gradient(135deg,#f7f9ff 60%,#f3efff);border:1px solid var(--line,#e2e6ef);border-radius:var(--r-l,16px);padding:clamp(18px,3vw,28px);margin:0 0 32px}
 article.doc .cf>h2,.prose .cf>h2{margin-top:0}
 .cf-lead{color:var(--ink-2,#3b4357)}
+.cf-about{margin:0 0 16px;padding:10px 14px;border-radius:var(--r-m,12px);font-size:.95rem;background:var(--info-bg,#eef4ff);color:var(--ink,#0e1424);border:1px solid #cfdcf7}.cf-about a{color:var(--brand,#1f6feb);overflow-wrap:anywhere}
 .cf-note{margin:0 0 16px;padding:10px 14px;border-radius:var(--r-m,12px);font-size:.95rem;background:var(--info-bg,#eef4ff);color:var(--info,#1b4fb8);border:1px solid #cfdcf7}
 .cf-note-warn{background:var(--warn-bg,#fff6e6);color:var(--warn,#8a5200);border-color:var(--warn-line,#f3c56b)}
 .cf-form{display:flex;flex-direction:column;gap:18px}

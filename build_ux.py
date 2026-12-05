@@ -491,7 +491,7 @@ def quick_body(rel, Q, RID, page_signup):
             f'<section class="vs" id="verified"><h2>Verification &amp; corrections</h2><p class="fine">Every item was checked against these Microsoft Learn pages on '
             f'<strong>{T.fmt(Q.VERIFIED)}</strong>. The wording is ours: always confirm against the source before you act.</p>'
             f'<ul class="vs-l">{srcs(allsrc)}</ul><div class="vs-f"><p>Spotted something wrong or outdated?</p>'
-            f'{T.report_link(f"guides/{Q.SLUG}.html", Q.TITLE, "rp btn")}</div></section>'
+            f'{T.report_link(f"guides/{Q.SLUG}.html", Q.TITLE, "rp btn", rel)}</div></section>'
             f'<p>Want the full picture? Read <a href="{rel}guides/secure-copilot-rollout.html">the secure Copilot rollout guide</a>.</p>'
             f'</article></main>' + page_signup)
 

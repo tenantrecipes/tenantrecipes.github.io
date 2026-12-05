@@ -65,7 +65,7 @@ CATEGORY_ORDER = [
     "Admin prompt templates",
 ]
 
-# Public GitHub repo used for "Report an error" / "Suggest a recipe" (GitHub Issues). Brand account only.
+# Public GitHub repo (secondary contact option, and security advisories). Brand account only. Primary contact is the form on /contact/.
 GITHUB_REPO = "tenantrecipes/tenantrecipes.github.io"
 
 # Pages whose last verification is older than this many days show a "due for re-check" notice.

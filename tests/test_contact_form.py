@@ -80,5 +80,54 @@ check("script reads ?topic= (or #topic=) and sets the category select",
       "URLSearchParams" in js and 'get("topic")' in js and "cf-category" in js and "location.hash" in js)
 check("script only accepts known topic values", all(t in js for t in ["error", "outdated", "broken-link", "topic"]))
 
+
+# 6. Site-wide correction links go to the form; GitHub is a labelled secondary option
+check("script reads ?page= and ?title= and only allows this site's hosts",
+      'get("page")' in js and 'get("title")' in js and "tenantrecipes.com" in js and "pageTitle" in js)
+check("form has a #cf-about placeholder for the prefilled page", 'id="cf-about"' in contact)
+index = (DIST / "index.html").read_text()
+check("footer 'Report an issue' opens the contact form",
+      bool(re.search(r'href="[^"]*contact/index.html\?topic=error#contact-form">Report an issue</a>', index)))
+check("footer 'Suggest a recipe' opens the contact form",
+      bool(re.search(r'href="[^"]*contact/index.html\?topic=topic#contact-form">Suggest a recipe</a>', index)))
+recipe = next((DIST / "recipes").glob("*.html"), None)
+check("found a recipe page to check per-page links", recipe is not None, "no recipes/*.html")
+if recipe:
+    rec = recipe.read_text()
+    enc_page = "page=" + re.escape("https://tenantrecipes.com/recipes/" + recipe.name).replace(r"\:", ":")
+    # quote() will encode : / as well? quote(url, safe='') encodes everything except nothing - so : / become %3A %2F
+    check("recipe 'Report an error on this page' opens the form with topic=error and a page= param",
+          "contact/index.html?topic=error&amp;page=" in rec and "Report an error on this page" in rec)
+    check("recipe 'Suggest an edit' opens the form with topic=outdated and a page= param",
+          "contact/index.html?topic=outdated&amp;page=" in rec and "Suggest an edit" in rec)
+    check("recipe page report/edit links are not GitHub issue URLs",
+          "issues/new?template=report-error.yml" not in rec and "issues/new?template=outdated-info.yml" not in rec)
+
+privacy = (DIST / "privacy.html").read_text()
+check("privacy policy points rights requests at the contact form", "contact/index.html#contact-form" in privacy or "contact/index.html?" in privacy or 'contact/index.html#contact-form' in privacy)
+# form_url() without topic is contact/index.html#contact-form
+check("privacy policy labels GitHub as a secondary option that needs an account",
+      "GitHub issue (account needed)" in privacy)
+about = (DIST / "about.html").read_text()
+check("about page 'GitHub issue ... for corrections and suggestions' is no longer the primary wording",
+      "GitHub issue</a> for corrections and suggestions" not in about)
+check("about page still offers a labelled GitHub fallback", "GitHub issue (account needed)" in about)
+check("Prefer GitHub? on the contact page is labelled as needing an account",
+      "Open a GitHub issue (account needed)" in contact)
+
+# Primary correction controls in footers across the built site should not point at issues/new
+primary_gh = []
+for html in DIST.rglob("*.html"):
+    txt = html.read_text(errors="ignore")
+    if re.search(r'href="https://github.com/[^"]+/issues/new[^"]*">Report an issue</a>', txt):
+        primary_gh.append(str(html.relative_to(DIST)))
+    if re.search(r'href="https://github.com/[^"]+/issues/new[^"]*">Report an error on this page</a>', txt):
+        primary_gh.append(str(html.relative_to(DIST)))
+    if re.search(r'href="https://github.com/[^"]+/issues/new[^"]*">Suggest an edit</a>', txt):
+        primary_gh.append(str(html.relative_to(DIST)))
+    if re.search(r'href="https://github.com/[^"]+/issues/new[^"]*">Suggest a recipe</a>', txt):
+        primary_gh.append(str(html.relative_to(DIST)))
+check("no page uses GitHub as the primary Report/Suggest/Edit control", not primary_gh, str(primary_gh[:8]))
+
 print(f"\n{ok} passed, {fail} failed")
 sys.exit(1 if fail else 0)
