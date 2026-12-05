@@ -1,0 +1,4 @@
+worker/src/index.json
+node_modules/
+.wrangler/
+.dev.vars
