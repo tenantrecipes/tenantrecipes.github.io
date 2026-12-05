@@ -1,0 +1,36 @@
+/* Tenant Recipes contact form (contact page only). Uses the site's design tokens from style.css. */
+.cf{background:linear-gradient(135deg,#f7f9ff 60%,#f3efff);border:1px solid var(--line,#e2e6ef);border-radius:var(--r-l,16px);padding:clamp(18px,3vw,28px);margin:0 0 32px}
+article.doc .cf>h2,.prose .cf>h2{margin-top:0}
+.cf-lead{color:var(--ink-2,#3b4357)}
+.cf-note{margin:0 0 16px;padding:10px 14px;border-radius:var(--r-m,12px);font-size:.95rem;background:var(--info-bg,#eef4ff);color:var(--info,#1b4fb8);border:1px solid #cfdcf7}
+.cf-note-warn{background:var(--warn-bg,#fff6e6);color:var(--warn,#8a5200);border-color:var(--warn-line,#f3c56b)}
+.cf-form{display:flex;flex-direction:column;gap:18px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cf-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cf label{font-weight:650;font-size:.95rem;color:var(--ink,#0e1424)}
+.cf-opt,.cf-req{font-weight:500;color:var(--ink-3,#5d667c);font-size:.84rem}
+.cf input[type=text],.cf input[type=email],.cf select,.cf textarea{width:100%;max-width:none;box-sizing:border-box;padding:12px 14px;border:1px solid #cdd4e3;border-radius:10px;font:inherit;color:var(--ink,#0e1424);background:#fff;transition:border-color .12s,box-shadow .12s}
+.cf textarea{resize:vertical;min-height:150px;line-height:1.5}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--brand,#1f6feb);box-shadow:0 0 0 3px #1f6feb33}
+.cf input:disabled,.cf select:disabled,.cf textarea:disabled{background:#f1f3f8;color:#7c869b;cursor:not-allowed}
+.cf [aria-invalid=true]{border-color:var(--danger,#b3261e);box-shadow:0 0 0 3px #b3261e22}
+.cf-h{margin:0;font-size:.84rem;color:var(--ink-3,#5d667c)}
+.cf-e{margin:0;font-size:.88rem;font-weight:600;color:var(--danger,#b3261e)}
+.cf-e[hidden],.cf-status[hidden],.cf-f[hidden],.cf-actions[hidden],.cf-ts[hidden]{display:none}
+/* honeypot: off-screen, not display:none (some bots skip display:none fields) */
+.cf-hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.cf-ts{min-height:0}
+.cf-actions{display:flex;align-items:center;gap:12px}
+.cf-send{border:0;cursor:pointer;padding:13px 26px;font-size:1rem}
+.cf-send:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.cf-status{padding:14px 16px;border-radius:var(--r-m,12px);font-weight:600;border:1px solid transparent}
+.cf-status:focus{outline:3px solid #1f6feb55;outline-offset:2px}
+.cf-ok{background:var(--ok-bg,#e8f7ef);color:var(--ok,#0f7a4f);border-color:#b8e3cc}
+.cf-err{background:#fdecea;color:var(--danger,#b3261e);border-color:#f3c0bb}
+.cf-priv{margin-top:26px;padding-top:18px;border-top:1px solid var(--line-2,#eef1f6);font-size:.92rem;color:var(--ink-2,#3b4357)}
+.cf-priv h3{margin:0 0 8px;font-size:1rem}
+.cf-priv ul{margin:0;padding-left:1.2em}
+.cf-priv li+li{margin-top:6px}
+@media (max-width:620px){.cf-row{grid-template-columns:1fr}.cf{padding:18px 16px;border-radius:14px}.cf-send{width:100%}.cf input[type=text],.cf input[type=email],.cf select,.cf textarea{font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.cf input,.cf select,.cf textarea{transition:none}}
+@media print{.cf{display:none}}

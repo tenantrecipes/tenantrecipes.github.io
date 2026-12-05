@@ -12,14 +12,19 @@ BUTTONDOWN_USERNAME = "tenantrecipes"
 # Needed for absolute share-image URLs (LinkedIn/X previews), canonical links, sitemap and newsletter links.
 SITE_URL = "https://tenantrecipes.com"
 
-# Contact address shown on /contact/, About/Privacy and in security.txt. Leave "" to tell readers to use GitHub issues
-# or reply to any newsletter email. Only a brand address on the site's own domain, never a personal one.
-# Alias confirmed receiving mail on 2026-10-31.
-CONTACT_EMAIL = "contact@tenantrecipes.com"
+# No e-mail address is shown anywhere on the site. Visitors use the contact form on /contact/ (see CONTACT_ENDPOINT below),
+# which is delivered by a Cloudflare Worker to a private mailbox that only the Worker knows. Keep both addresses "" so that
+# no address appears on pages, in the privacy policy or in security.txt. (A non-empty value is shown as a mailto: link again.)
+CONTACT_EMAIL = ""
+SECURITY_EMAIL = ""
 
-# Security contact for /.well-known/security.txt and the security section on /contact/ (falls back to CONTACT_EMAIL).
-# Alias confirmed receiving mail on 2026-10-31 (also listed in SECURITY.md).
-SECURITY_EMAIL = "security@tenantrecipes.com"
+# Contact form (Cloudflare Worker "tr-contact", source in its own folder, see DEPLOY.md "Contact form").
+# CONTACT_ENDPOINT: public URL of the Worker. CONTACT_SITEKEY: public Turnstile site key (the secret stays in the Worker).
+# While CONTACT_SITEKEY is "" the form is shown but marked as not live and cannot be submitted.
+# For local previews: TR_CONTACT_ENDPOINT / TR_CONTACT_SITEKEY override these (Cloudflare's test key is 1x00000000000000000000AA).
+import os as _os
+CONTACT_ENDPOINT = _os.environ.get("TR_CONTACT_ENDPOINT", "https://tr-contact.tenantrecipes.workers.dev")
+CONTACT_SITEKEY = _os.environ.get("TR_CONTACT_SITEKEY", "")
 
 # Name of the person responsible for the site (shown in the privacy policy as data controller).
 OWNER_NAME = "Tenant Recipes"

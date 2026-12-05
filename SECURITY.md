@@ -2,7 +2,7 @@
 
 Tenant Recipes is a static website (GitHub Pages). If you find a security problem with the website or this repository,
 please report it **privately** via [GitHub private vulnerability reporting](https://github.com/tenantrecipes/tenantrecipes.github.io/security/advisories/new)
-or by email to [security@tenantrecipes.com](mailto:security@tenantrecipes.com) with "Security" in the subject.
+or through the [contact form](https://tenantrecipes.com/contact/#contact-form) (choose "Security report"; no email address is needed, add one only if you want a reply).
 Do not open a public issue.
 
 - Include the affected URL, what you observed and how to reproduce it.

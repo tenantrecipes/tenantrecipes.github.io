@@ -29,18 +29,21 @@ def h(s):
     return "'sha256-" + base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode() + "'"
 
 
-def policy(scripts, styles, connect=""):
+def policy(scripts, styles, connect="", contact_page=False):
     gc_conn = f" https://{GC}.goatcounter.com" if GC else ""
     chat = (getattr(C, "CHAT_ENDPOINT", "") or "").strip().rstrip("/")
     chat_conn = f" {chat}" if chat else ""
     # Turnstile is loaded only if the visitor opens the site chat (see assets/tr-chat.js).
-    turnstile = " https://challenges.cloudflare.com" if chat else ""
+    contact = (getattr(C, "CONTACT_ENDPOINT", "") or "").strip().rstrip("/") if getattr(C, "CONTACT_SITEKEY", "") else ""
+    # The contact form (only on /contact/) posts to its own Worker and lazy-loads Turnstile when the visitor starts typing.
+    contact_conn = f" {contact}" if (contact and contact_page) else ""
+    turnstile = " https://challenges.cloudflare.com" if (chat or (contact and contact_page)) else ""
     return "; ".join([
         "default-src 'self'",
         "script-src 'self'" + turnstile + "".join(" " + x for x in scripts),  # GoatCounter count.js is self-hosted (assets/goatcounter.js)
         "style-src 'self'" + "".join(" " + x for x in styles),
         "img-src 'self' data:" + gc_conn,
-        "connect-src 'self'" + ((" " + connect) if connect else "") + gc_conn + chat_conn,
+        "connect-src 'self'" + ((" " + connect) if connect else "") + gc_conn + chat_conn + contact_conn,
         "font-src 'self'",
         "manifest-src 'self'",
         "object-src 'none'",
@@ -87,7 +90,7 @@ def main():
                      if not re.search(r"\ssrc\s*=", m.group(1) or "") and not NONEXEC.search(m.group(1) or "")})
         st = sorted({h(m.group(2)) for m in STYLE.finditer(t)})
         rel = p.relative_to(DIST).as_posix()
-        meta = (f'<meta {MARK} content="{policy(sc, st, EXTRA_CONNECT.get(rel, ""))}">'
+        meta = (f'<meta {MARK} content="{policy(sc, st, EXTRA_CONNECT.get(rel, ""), rel == "contact/index.html")}">'
                 '<meta name="referrer" content="strict-origin-when-cross-origin">')
         new, k = re.subn(r'(<meta charset="utf-8">)', r"\1" + meta.replace("\\", "\\\\"), t, count=1, flags=re.I)
         if not k:

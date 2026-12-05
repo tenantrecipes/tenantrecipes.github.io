@@ -192,8 +192,7 @@ the Defender portal. Do not type them from memory: Microsoft assigns parts of th
 - [ ] Optional hardening: MTA-STS (`_mta-sts` TXT + policy file on `https://mta-sts.tenantrecipes.com`) and TLS-RPT
       (`_smtp._tls` TXT `v=TLSRPTv1; rua=mailto:tlsrpt@tenantrecipes.com`).
 - [x] Aliases `contact@tenantrecipes.com` and `security@tenantrecipes.com` created and test mail received (2026-10-31).
-      `CONTACT_EMAIL` / `SECURITY_EMAIL` are set in `site_config.py` and the security address is in `SECURITY.md`.
-      Replies should be sent *from* the alias (Send-from-alias enabled) so the mailbox address is never exposed.
+      Superseded by the contact form (see "Contact form" below): `CONTACT_EMAIL` / `SECURITY_EMAIL` are now `""` so no address is shown.
 - [ ] Optional: `dmarc@` / `tlsrpt@` aliases for reports (see DMARC / TLS-RPT above).
 
 ### GitHub account `tenantrecipes`
@@ -230,3 +229,16 @@ Do this only after MX/SPF/DKIM/DMARC for M365 are in place and verified, so the 
       `Referrer-Policy`, `Permissions-Policy` (target set above).
 - [ ] Re-check CAA: Cloudflare edge certificates need its CAs (letsencrypt.org, pki.goog, ssl.com) allowed.
 - [ ] Verify afterwards: `curl -sI https://tenantrecipes.com/` shows the headers; GitHub Pages settings still green.
+
+### Contact form (replaces the published e-mail addresses)
+No e-mail address is shown on the site. `/contact/` has a form that posts to the Cloudflare Worker `tr-contact`
+(source kept outside this repo, next to the chat Worker; it is not part of the GitHub Pages build).
+- Site side: `site_config.py` `CONTACT_ENDPOINT` + `CONTACT_SITEKEY` (public Turnstile site key). With an empty `CONTACT_SITEKEY` the form is
+  shown disabled with a "not live yet" notice. `CONTACT_EMAIL` / `SECURITY_EMAIL` stay `""`. Preview locally with
+  `TR_CONTACT_ENDPOINT=http://localhost:8789 TR_CONTACT_SITEKEY=1x00000000000000000000AA` (Cloudflare's official test key) and `TR_DIST=...`.
+- Worker side: Turnstile (server-side siteverify, action `contact`, hostname check), honeypot, per-IP burst limit and strict daily caps,
+  length and link limits, plain-text mail through the Email Sending `send_email` binding to a recipient held in the secret `CONTACT_TO`.
+  Nothing is stored or logged beyond anonymous counters.
+- CSP: the Worker endpoint and Turnstile are allowed on `/contact/` only (`tools/security_meta.py`).
+- Tests: `python3 tests/test_contact_form.py <built-folder>` (site) and `npm test` in the Worker folder.
+- The "What's new" page lists commit subjects; `build_trust.git_history()` replaces any e-mail address in a subject with `[address]`.

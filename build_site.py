@@ -198,6 +198,11 @@ def head(title, desc, rel, path, og_type="website", og_auto=True):
     if getattr(C, "CHAT_ENDPOINT", "") and getattr(C, "CHAT_SITEKEY", ""):
         tags.append(f'<link rel="stylesheet" href="{rel}assets/tr-chat.css">')
         tags.append(f'<script src="{rel}assets/tr-chat.js" data-endpoint="{esc(C.CHAT_ENDPOINT)}" data-sitekey="{esc(C.CHAT_SITEKEY)}" defer></script>')
+    if path == "contact/index.html" and getattr(C, "CONTACT_ENDPOINT", "") and getattr(C, "CONTACT_SITEKEY", ""):
+        tags.append(f'<link rel="stylesheet" href="{rel}assets/tr-contact.css">')
+        tags.append(f'<script src="{rel}assets/tr-contact.js" data-endpoint="{esc(C.CONTACT_ENDPOINT)}" data-sitekey="{esc(C.CONTACT_SITEKEY)}" defer></script>')
+    elif path == "contact/index.html":
+        tags.append(f'<link rel="stylesheet" href="{rel}assets/tr-contact.css">')
     if GC:
         tags.append(f'<script data-goatcounter="https://{GC}.goatcounter.com/count" async src="{rel}assets/goatcounter.js"></script>')
     return "".join(tags)
@@ -300,8 +305,8 @@ def page(path, title, desc, body, og_type="website"):
     return path
 
 
-def contact_html():
-    return T.contact_html()
+def contact_html(rel=""):
+    return T.contact_html(rel)
 
 
 SECURITY_TRACK = [  # (category, headline, blurb, preferred first recipe id) — counts and links are computed from data
@@ -624,9 +629,18 @@ def build():
         'until the end of the UTC day, so usage limits can be enforced. Cloudflare, Inc. processes this data on our '
         'behalf as a processor. See Cloudflare’s <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>. '
         'The chat is optional; if you do not use it, this processing does not take place. You can always use the site search instead.</p>'
+        '<h2 id="contact-form-privacy">Contact form</h2><p>If you use the contact form, what you type (topic, message and, only if you choose to give them, name, subject and an email address) '
+        'is sent to a Cloudflare Worker, which checks it and forwards it as a single email to the editors’ private mailbox through Cloudflare’s email service. '
+        'It is not published, not stored in a database on the website, not shared with sponsors and not used for marketing; you are not added to the newsletter. '
+        'The address you give is used only to reply to you. Cloudflare Turnstile checks that the request comes from a person (it loads only when you start filling in the form), '
+        'and a daily-rotating technical identifier derived from your IP address is kept in an anonymous counter until the end of the UTC day to limit abuse. '
+        'The Worker does not log your message, name, email address or IP address. Emails are kept only as long as needed to answer you or handle the report. '
+        'The legal basis is our legitimate interest in answering messages and keeping the site secure (GDPR Art. 6(1)(f)); for a reply you asked for it is also taking steps at your request. '
+        'Cloudflare, Inc. and the email provider of the receiving mailbox process the data on our behalf. See Cloudflare’s '
+        '<a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>. The form is optional; you can use a GitHub issue instead.</p>'
         '<h2>Sponsors</h2><p>Sponsors never receive subscriber lists or personal data.</p>'
         '<h2>Your rights</h2><p>Under the GDPR you can ask for access to, correction of, or deletion of your personal data, and you can '
-        f'withdraw consent at any time. To do so, ' + (f'email <a href="mailto:{E(C.CONTACT_EMAIL)}">{E(C.CONTACT_EMAIL)}</a>, ' if C.CONTACT_EMAIL else '') + f'reply to any newsletter email (replies reach the editor privately), or open a <a href="{T.REPO}/issues/new/choose">GitHub issue</a> asking us to get in touch — please do not post personal data in the issue itself. You can also complain to the Swedish Authority for Privacy Protection '
+        f'withdraw consent at any time. To do so, ' + (f'email <a href="mailto:{E(C.CONTACT_EMAIL)}">{E(C.CONTACT_EMAIL)}</a>, ' if C.CONTACT_EMAIL else f'use the <a href="{rel}contact/index.html#contact-form">contact form</a>, ') + f'reply to any newsletter email (replies reach the editor privately), or open a <a href="{T.REPO}/issues/new/choose">GitHub issue</a> asking us to get in touch — please do not post personal data in the issue itself. You can also complain to the Swedish Authority for Privacy Protection '
         '(<a href="https://www.imy.se/en/">IMY</a>).</p>'
         '<h2>External links</h2><p>Recipes link to Microsoft Learn and other sites, which have their own privacy policies.</p>'
         '<h2>Changes</h2><p>If this policy changes, the date above is updated.</p></article></main>')))

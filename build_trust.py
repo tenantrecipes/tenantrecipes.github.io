@@ -283,7 +283,7 @@ def about_body(rel, stats):
         '<h2>Corrections</h2><p>Found an error? Every recipe, guide and security page has a <em>Report an error on this page</em> link that opens a '
         f'pre-filled <a href="{REPO}/issues">GitHub issue</a>. Confirmed errors are fixed, the page\'s "last updated" date changes, and the fix is '
         f'listed in the <a href="{rel}changelog/index.html">changelog</a>. You can also <a href="{REPO}/issues/new?template=suggest-recipe.yml">suggest a recipe</a>.</p>'
-        '<h2>Contact</h2><p>' + contact_html() + f' All contact routes, including how to report a security problem, are on the <a href="{rel}contact/index.html">contact page</a>.</p>'
+        '<h2>Contact</h2><p>' + contact_html(rel) + f' All contact routes, including how to report a security problem, are on the <a href="{rel}contact/index.html">contact page</a>.</p>'
         '<h2 id="disclaimer">Disclaimer</h2><p class="fine">Recipes are provided as-is for information. Settings, licensing and portal labels change; '
         'always confirm against the linked official documentation and test in a non-production tenant or pilot group first. '
         'You are responsible for changes you make in your environment. Product names are trademarks of their owners.</p>'
@@ -347,13 +347,53 @@ def author_body(rel):
         '</article></main>')
 
 
-def contact_html():
+def contact_html(rel=""):
     if C.CONTACT_EMAIL:
         return (f'Email <a href="mailto:{E(C.CONTACT_EMAIL)}">{E(C.CONTACT_EMAIL)}</a>, or open a '
                 f'<a href="{REPO}/issues/new/choose">GitHub issue</a> for corrections and suggestions.')
-    return (f'The fastest way to reach the editor is a <a href="{REPO}/issues/new/choose">GitHub issue</a> (public — please leave out confidential details). '
-            'Newsletter subscribers can also simply reply to any newsletter email; replies reach the editor privately. '
-            'Sponsorship enquiries: open an issue and we will get back to you.')
+    return (f'Use the <a href="{rel}contact/index.html#contact-form">contact form</a> (no email address needed; add one only if you want a reply), '
+            f'or open a <a href="{REPO}/issues/new/choose">GitHub issue</a> for corrections and suggestions (public: please leave out confidential details).')
+
+
+def contact_form(rel):
+    """The contact form. Rendered server-side; assets/tr-contact.js adds Turnstile and the submit handling.
+    Live only when CONTACT_ENDPOINT and CONTACT_SITEKEY are set; otherwise it is shown disabled with a notice."""
+    live = bool(getattr(C, "CONTACT_ENDPOINT", "") and getattr(C, "CONTACT_SITEKEY", ""))
+    cats = [("", "Choose a topic…"), ("error", "Error on a page"), ("outdated", "Outdated information"), ("broken-link", "Broken link"),
+            ("topic", "Topic suggestion"), ("sponsorship", "Sponsorship or partnership"), ("security", "Security report (private)"), ("other", "Something else")]
+    opts = "".join(f'<option value="{v}"{" disabled selected" if not v else ""}>{esc(t)}</option>' for v, t in cats)
+    dis = "" if live else " disabled"
+    note = ('<p class="cf-note cf-note-js" id="cf-nojs">The form needs JavaScript. Without it, please use a GitHub issue below (or GitHub private vulnerability reporting for security problems).</p>' if live else
+            '<p class="cf-note cf-note-warn" role="note">The contact form is not live yet. Until it is, please use a GitHub issue (public, so leave out confidential details) or GitHub private vulnerability reporting for security problems.</p>')
+    return (
+        '<section class="cf" id="contact-form" aria-labelledby="cf-h"><h2 id="cf-h">Contact the editors</h2>'
+        '<p class="cf-lead">No account and no email address needed. If you would like a reply, add an address below; otherwise your message is read but cannot be answered. '
+        'It goes straight to the editors by email and is not published.</p>' + note +
+        f'<form class="cf-form" id="cf-form" novalidate data-live="{"1" if live else "0"}">'
+        '<div class="cf-row"><div class="cf-f"><label for="cf-name">Name <span class="cf-opt">(optional)</span></label>'
+        f'<input id="cf-name" name="name" type="text" maxlength="80" autocomplete="name" aria-describedby="cf-name-e"{dis}><p class="cf-e" id="cf-name-e" hidden></p></div>'
+        '<div class="cf-f"><label for="cf-email">Email for a reply <span class="cf-opt">(optional)</span></label>'
+        f'<input id="cf-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="cf-email-h cf-email-e"{dis}>'
+        '<p class="cf-h" id="cf-email-h">Used only to answer you.</p><p class="cf-e" id="cf-email-e" hidden></p></div></div>'
+        '<div class="cf-f"><label for="cf-category">Topic <span class="cf-req">(required)</span></label>'
+        f'<select id="cf-category" name="category" required aria-describedby="cf-category-e"{dis}>{opts}</select><p class="cf-e" id="cf-category-e" hidden></p></div>'
+        '<div class="cf-f"><label for="cf-subject">Subject <span class="cf-opt">(optional)</span></label>'
+        f'<input id="cf-subject" name="subject" type="text" maxlength="100" aria-describedby="cf-subject-e"{dis}><p class="cf-e" id="cf-subject-e" hidden></p></div>'
+        '<div class="cf-f"><label for="cf-message">Message <span class="cf-req">(required, 10 to 2000 characters)</span></label>'
+        f'<textarea id="cf-message" name="message" rows="7" maxlength="2000" required aria-describedby="cf-message-h cf-message-e"{dis}></textarea>'
+        '<p class="cf-h" id="cf-message-h"><span id="cf-count">0/2000</span> · Up to 2 links. Please leave out passwords, keys, tenant names and other confidential details.</p>'
+        '<p class="cf-e" id="cf-message-e" hidden></p></div>'
+        '<div class="cf-hp" aria-hidden="true"><label for="cf-website">Leave this field empty</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>'
+        '<div class="cf-ts" id="cf-ts"></div>'
+        f'<div class="cf-actions"><button class="btn p cf-send" id="cf-send" type="submit"{dis}>Send message</button></div>'
+        '<div class="cf-status" id="cf-status" role="status" aria-live="polite" tabindex="-1" hidden></div>'
+        '</form>'
+        '<div class="cf-priv"><h3>What happens to your message</h3><ul>'
+        '<li>It is sent as one email to the editors’ private mailbox and is <strong>not stored on the website or in a database</strong>.</li>'
+        '<li>Your address and name are used only to answer you. Nothing is shared or used for marketing, and you are not added to the newsletter.</li>'
+        '<li>Cloudflare Turnstile checks that you are a person, and a short-lived anonymous counter (a daily-changing code derived from your IP address, deleted at the end of the day) limits abuse. '
+        'The Turnstile check loads only when you start filling in the form.</li>'
+        f'<li>Details: <a href="{rel}privacy.html#contact-form-privacy">privacy policy</a>.</li></ul></div></section>')
 
 
 def contact_body(rel):
@@ -361,17 +401,17 @@ def contact_body(rel):
     new = f"{REPO}/issues/new"
     card = lambda h, d, links: (f'<div class="ct-c"><h3>{h}</h3><p>{d}</p><p>' + " · ".join(f'<a href="{u}" rel="nofollow">{t}</a>' for t, u in links) + '</p></div>')
     mail = (f'<p>Email: <a href="mailto:{esc(C.CONTACT_EMAIL)}">{esc(C.CONTACT_EMAIL)}</a> (read by the editors; we aim to reply within a few working days).</p>'
-            if C.CONTACT_EMAIL else
-            '<p>There is no public email address yet. Until there is, GitHub issues are the primary channel, and newsletter subscribers can simply '
-            'reply to any newsletter email; replies reach the editors privately.</p>')
+            if C.CONTACT_EMAIL else '')
     _sec = getattr(C, "SECURITY_EMAIL", "") or C.CONTACT_EMAIL
-    sec_mail = (f' or email <a href="mailto:{esc(_sec)}">{esc(_sec)}</a> with "Security" in the subject' if _sec else "")
+    sec_mail = (f' or email <a href="mailto:{esc(_sec)}">{esc(_sec)}</a> with "Security" in the subject' if _sec else
+                f', or use the <a href="#contact-form">contact form</a> and choose “Security report” (no address is needed; add one if you want a reply)')
     return (
         page_hero(rel, crumbs_dark(rel, "contact/index.html", [("Home", rel + "index.html"), ("About", rel + "about.html"), ("Contact", None)]),
                   "Contact &amp; corrections", "Contact Tenant Recipes",
                   'Found a mistake, a setting that moved, a broken link, or a topic we should cover? This page lists every way to reach the editors '
                   'and what happens next.', kind="page")
         + '<main class="wrap pg"><article class="prose doc">'
+        + mail + contact_form(rel)
         + '<aside class="co co-warn" role="note"><p class="co-h">' + icon("alert") + 'Issues are public</p>'
         '<p>GitHub issues can be read by anyone. Never include tenant names, domain names, user names, object IDs, screenshots with personal data, '
         'logs, passwords, keys or other confidential details. Describe the problem in general terms instead.</p></aside>'
@@ -389,8 +429,7 @@ def contact_body(rel):
         '<li>Confirmed errors are fixed, the page\'s "last updated" date changes and the correction is listed in the '
         f'<a href="{rel}changelog/index.html">changelog</a>.</li>'
         '<li>The issue is closed with a short note on what changed, or why nothing changed.</li></ol>'
-        '<h2>Contact the editors</h2>' + mail +
-        f'<p>Prefer GitHub? <a href="{new}/choose" rel="nofollow">Open an issue</a> and choose the closest template. Sponsorship and partnership enquiries are '
+        f'<h2>Prefer GitHub?</h2><p><a href="{new}/choose" rel="nofollow">Open an issue</a> and choose the closest template. Sponsorship and partnership enquiries are '
         'welcome the same way; the site currently has no sponsors and no affiliate links (see <a href="' + rel + 'about.html">About</a>).</p>'
         '<h2 id="security">Report a security problem (responsible disclosure)</h2>'
         '<p>If you find a security problem with this website or its repository, for example a script or link that could be abused, please report it '
@@ -403,8 +442,8 @@ def contact_body(rel):
         '<p class="fine">Vulnerabilities in Microsoft or other vendors\' products are not ours to fix: report those to the vendor, for Microsoft via the '
         '<a href="https://msrc.microsoft.com/report/vulnerability">Microsoft Security Response Center</a>. Our machine-readable contact file is at '
         f'<a href="{rel}.well-known/security.txt">/.well-known/security.txt</a>.</p>'
-        '<h2>Privacy</h2><p>' + ('Email you send us is used only to answer you and is not shared. ' if C.CONTACT_EMAIL else '') + 'Contacting us through GitHub is subject to GitHub\'s own terms and privacy statement. We do not use contact forms, '
-        f'cookies or tracking for any of this. See the <a href="{rel}privacy.html">privacy policy</a>.</p>'
+        '<h2>Privacy</h2><p>' + ('Email you send us is used only to answer you and is not shared. ' if C.CONTACT_EMAIL else 'What you enter in the contact form is sent as one email to the editors and used only to answer you. ') + 'Contacting us through GitHub is subject to GitHub\'s own terms and privacy statement. We do not use cookies or tracking for any of this. '
+        f'See the <a href="{rel}privacy.html">privacy policy</a>.</p>'
         '</article></main>')
 
 
@@ -488,6 +527,8 @@ def git_history():
     for line in out.splitlines():
         d, _, subj = line.partition("\t")
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) and subj:
+            # No e-mail address may appear on the site, not even in an old commit subject ("contact@ and security@ ...").
+            subj = re.sub(r"[\w.+-]+@(?:[\w-]+(?:\.[\w-]+)*)?", "[address]", subj)
             days.setdefault(d, []).append(subj)
     return days
 
