@@ -9,7 +9,7 @@ subdomain (`*.netlify.app`) or a GitHub Pages sub-path (`https://<user>.github.i
 1. Create a free Buttondown account and note your username (`https://buttondown.com/<username>`).
 2. Open `site_config.py` (the only file to edit) and set `BUTTONDOWN_USERNAME`.
    Optional: `CONTACT_EMAIL`, `OWNER_NAME`, `HOSTING_PROVIDER`.
-3. Build: `python3 build.py`. It validates all recipes, regenerates the PDF checklists and link-preview images when their inputs changed (needs Chrome/Chromium; otherwise the committed files in `downloads/` and `assets/og/` are used), builds `dist/`, and checks links and page titles/descriptions.
+3. Build: `python3 build.py`. It starts with a pre-build check of news and cyber items (required fields, dates, unique ids and links), validates all recipes, regenerates the PDF checklists and link-preview images when their inputs changed (needs Chrome/Chromium; otherwise the committed files in `downloads/` and `assets/og/` are used), builds `dist/`, and checks internal links and page titles/descriptions.
    A non-zero exit code means: do not deploy.
 
 ## Option A: Netlify Drop (fastest, no Git)
@@ -50,7 +50,8 @@ See `README.md` ("Ad slots"). `ADS_ENABLED = False` in `site_config.py` (default
 
 ## Automation hooks (for the future weekly pipeline)
 - New recipe = new file `data/recipes/<id>.json` (schema in `RECIPES.md`), then `python3 build.py`.
-- `build.py` exits non-zero on invalid recipes or broken links, so CI never deploys a broken site.
+- New news or cyber item: `python3 tools/news.py --date YYYY-MM-DD --items items.py` or `python3 tools/cyber.py --date YYYY-MM-DD --items items.py`. Both validate first (required fields, dates, unique ids, links) and write nothing on hard errors. `python3 tools/check_news.py` can also be run on its own.
+- `build.py` runs that news/cyber check first, then exits non-zero on invalid recipes or broken links, so CI never deploys a broken site. Timeouts and HTTP 403 on external sources are warnings, not failures.
 - Use `"status": "needs-review"` for recipes that failed fact-checking; only `published` ones are built.
 - Newsletter drafts ("The Tenant Recipes Weekly Brief": 3 changes, 2 security updates, 1 tip, 1 thing to review):
   `python3 tools/newsletter_draft.py --issue 2 --changes id,id,id --security id,id --tip id --review id` writes

@@ -6,15 +6,17 @@ Live at https://tenantrecipes.com/. An independent project, not affiliated with 
 ## Build
 
 ```
-python3 build.py      # validates data, builds dist/, then runs tools/check_links.py and tools/check_meta.py
+python3 build.py      # pre-build news/cyber check, validates data, builds dist/, then runs tools/check_links.py and tools/check_meta.py
 ```
 
 Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy-pages.yml`). The workflow
 checks out the full git history because the What's new page (`/changelog/`) lists published changes from `git log`.
 
 - Settings: `site_config.py` (the only file most changes need).
-- Content: `data/recipes/`, `data/guides/`, `data/cyber/` (schemas in `RECIPES.md`), curated changelog notes in `data/changelog.json`.
+- Content: `data/recipes/`, `data/guides/`, `data/news/`, `data/cyber/` (schemas in `RECIPES.md`), curated changelog notes in `data/changelog.json`.
 - Deployment and domain notes: `DEPLOY.md`.
+- Evening news/cyber pipeline: `python3 tools/news.py --date YYYY-MM-DD --items items.py` and `python3 tools/cyber.py --date YYYY-MM-DD --items items.py`. Both run `tools/check_news.py` first and write nothing on hard errors.
+- Tests: `python3 tests/test_check_news.py`, `node tests/test_apps.js`, `node tests/test_ai_readiness.js`, and after a build `python3 tests/test_contact_form.py`.
 
 ## Ad slots
 

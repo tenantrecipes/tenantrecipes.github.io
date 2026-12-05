@@ -131,7 +131,7 @@ the countdown widget then links to the newest one during the 24 hours after rele
 
 ## News items (`data/news/<id>.json`)
 
-Shown at `/news/` (newest first, category filter), on the homepage "Latest news" strip, in search (group "News") and in the Atom feed `/news/feed.xml`. Built by `build_news.py`; the build stops on invalid data.
+Shown at `/news/` (newest first, category filter), on the homepage "Latest news" strip, in search (group "News") and in the Atom feed `/news/feed.xml`. Built by `build_news.py`. `tools/check_news.py` runs before the rest of the build (and from `tools/news.py` / `tools/cyber.py` in the evening pipeline): it checks required fields, calendar dates, unique ids and links, and stops on hard errors so a bad item is never published. Timeouts and HTTP 403 on external sources are warnings only.
 
 | Field | Required | Notes |
 |---|---|---|
