@@ -66,7 +66,26 @@
     if ((topic || pageUrl || pageTitle) && section && section.scrollIntoView) section.scrollIntoView({ block: "start" });
     const focusEl = (pageUrl || pageTitle) ? $("cf-message") : (topic ? cat : null);
     try { focusEl?.focus({ preventScroll: true }); } catch { focusEl?.focus(); }
+    syncChips();
   })();
+
+  function syncChips() {
+    const val = $("cf-category")?.value || "";
+    for (const el of document.querySelectorAll(".cf-chip")) {
+      const on = el.getAttribute("data-topic") === val;
+      el.classList.toggle("on", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  document.querySelector(".cf-chips")?.addEventListener("click", ev => {
+    const btn = ev.target.closest?.(".cf-chip");
+    if (!btn || btn.disabled) return;
+    const topic = btn.getAttribute("data-topic") || "";
+    const cat = $("cf-category");
+    if (cat && TOPICS.has(topic) && [...cat.options].some(o => o.value === topic)) cat.value = topic;
+    syncChips();
+  });
+  $("cf-category")?.addEventListener("change", syncChips);
 
   if (!form || !API || !SITEKEY) return;
   const FIELDS = ["name", "email", "category", "subject", "message"];
@@ -166,6 +185,7 @@
       } catch { show("err", "Could not reach the contact service. Please check your connection and try again, or use a GitHub issue (account needed)."); return; }
       if (r.ok && j.ok) {
         form.reset(); count.textContent = "0/2000";
+        syncChips();
         const about = $("cf-about"); if (about) about.hidden = true;
         for (const el of form.querySelectorAll(".cf-f, .cf-actions, .cf-ts")) el.hidden = true;
         show("ok", "Thank you, your message was sent. If you gave an email address, you may get a reply from the editors there. Please do not send the same message twice.");

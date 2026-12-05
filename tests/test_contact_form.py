@@ -63,22 +63,25 @@ check("script uses textContent for server messages", "textContent" in js)
 check("script resets the Turnstile widget after each attempt (single-use tokens)", "turnstile.reset" in js)
 check("Turnstile loads lazily (only on first focus/input)", "focusin" in js and 'addEventListener("input", start)' in js)
 
-# 5. Contact cards open the form with a topic preselected; GitHub is a secondary link
-topics = [
-    ("error", "Report an error", "report-error.yml"),
-    ("outdated", "Report outdated info", "outdated-info.yml"),
-    ("broken-link", "Report a broken link", "broken-link.yml"),
-    ("topic", "Suggest a topic", "suggest-recipe.yml"),
+# 5. Topic chips replace the four cards; they set the category and stay in sync with ?topic=
+chips = [
+    ("error", "Content error"),
+    ("outdated", "Outdated info"),
+    ("broken-link", "Broken link"),
+    ("topic", "Suggest a topic"),
+    ("sponsorship", "Sponsorship or partnership"),
+    ("security", "Security report"),
 ]
-for slug, label, tmpl in topics:
-    primary = re.search(rf'href="(\?topic={re.escape(slug)}#contact-form)"[^>]*>{re.escape(label)}</a>', contact)
-    check(f"card primary button '{label}' opens the form with topic={slug}", bool(primary))
-    check(f"card '{label}' still has a GitHub issue fallback ({tmpl})", tmpl in contact and "issues/new?template=" + tmpl in contact)
-check("four GitHub fallbacks are labelled as needing an account", contact.count("Or open a GitHub issue (account needed)") == 4)
+for slug, label in chips:
+    pat = rf'<button[^>]*class="[^"]*cf-chip[^"]*"[^>]*data-topic="{re.escape(slug)}"[^>]*>{re.escape(label)}</button>'
+    check(f"topic chip '{label}' is present with data-topic={slug}", re.search(pat, contact))
+check("the four large topic cards are gone", "class=\"ct-g\"" not in contact and "class=\"ct-c\"" not in contact)
+check("GitHub issue templates are no longer listed under cards", "issues/new?template=" not in contact)
 check("form section has id=contact-form for the no-JS anchor", 'id="contact-form"' in contact)
 check("script reads ?topic= (or #topic=) and sets the category select",
       "URLSearchParams" in js and 'get("topic")' in js and "cf-category" in js and "location.hash" in js)
-check("script only accepts known topic values", all(t in js for t in ["error", "outdated", "broken-link", "topic"]))
+check("script only accepts known topic values", all(s in js for s in ["error", "outdated", "broken-link", "topic", "sponsorship", "security", "other"]))
+check("script syncs the chips with the topic select", "syncChips" in js and "cf-chip" in js)
 
 
 # 6. Site-wide correction links go to the form; GitHub is a labelled secondary option
@@ -112,8 +115,49 @@ about = (DIST / "about.html").read_text()
 check("about page 'GitHub issue ... for corrections and suggestions' is no longer the primary wording",
       "GitHub issue</a> for corrections and suggestions" not in about)
 check("about page still offers a labelled GitHub fallback", "GitHub issue (account needed)" in about)
-check("Prefer GitHub? on the contact page is labelled as needing an account",
-      "Open a GitHub issue (account needed)" in contact)
+check("Prefer GitHub? on the contact page is a single labelled secondary line",
+      contact.count("Prefer GitHub?") == 1 and "Open an issue (GitHub account needed)" in contact)
+check("security reports section keeps id=security and points at the form",
+      'id="security"' in contact and "?topic=security#contact-form" in contact
+      and "security/advisories/new" in contact)
+check("security.txt still points at /contact/#security",
+      "https://tenantrecipes.com/contact/#security" in sec)
+check("sponsorship section points at the form and keeps the no-sponsors note",
+      'id="sponsorship"' in contact and "?topic=sponsorship#contact-form" in contact
+      and "currently has no sponsors and no affiliate links" in contact)
+check("intro does not invent a reply-time promise",
+      "working days" not in contact and "Found an error, something outdated, or have an idea?" in contact)
+check("What happens next is three short steps",
+      "What happens next" in contact and len(re.findall(r"<li>", contact[contact.find("What happens next"):contact.find("Security reports")])) == 3)
+check("about page has a Contact heading and a link to the contact page",
+      "<h2>Contact</h2>" in about and "contact/index.html" in about)
+
+def _link_texts(block):
+    from html import unescape
+    return [unescape(x) for x in re.findall(r"<a\b[^>]*>([^<]+)</a>", block)]
+
+def _after(html, start_re):
+    m = re.search(start_re, html)
+    if not m:
+        return ""
+    i = m.end()
+    j = html.find("</div>", i)
+    return html[i:j] if j != -1 else html[i:]
+
+nav_pages = [("home", index), ("about", about), ("contact", contact)]
+if recipe:
+    nav_pages.append(("recipe", rec))
+for label, html in nav_pages:
+    bar = _link_texts(_after(html, r'<div class="nv-l">'))
+    menu = _link_texts(_after(html, r'<div class="nv-md" id="nv-menu"[^>]*>'))
+    check(f"{label} desktop nav ends with About then Contact",
+          len(bar) >= 2 and bar[-2:] == ["About", "Contact"], str(bar))
+    check(f"{label} desktop nav does not include Links, What's new or Status",
+          not any(x in bar for x in ("Links", "What's new", "Status")), str(bar))
+    check(f"{label} mobile menu ends with About then Contact",
+          len(menu) >= 2 and menu[-2:] == ["About", "Contact"], str(menu))
+    check(f"{label} mobile menu still includes Links, What's new, Status and Newsletter",
+          all(x in menu for x in ("Links", "What's new", "Status", "Newsletter")), str(menu))
 
 # Primary correction controls in footers across the built site should not point at issues/new
 primary_gh = []

@@ -564,8 +564,8 @@ def build():
     pages.append(page("author/index.html", f"About the editor: who writes and reviews Tenant Recipes | {C.SITE_NAME}",
                       "Tenant Recipes is written and technically reviewed by an anonymous editor: IT professional since 1999, Microsoft-focused since 2013. Focus areas, fact-checking and principles.",
                       T.author_body))
-    pages.append(page("contact/index.html", f"Contact, corrections and security reports | {C.SITE_NAME}",
-                      "How to reach the Tenant Recipes editors: report an error or outdated step, flag a broken link, suggest a topic, or report a security problem privately.",
+    pages.append(page("contact/index.html", f"Contact Tenant Recipes | {C.SITE_NAME}",
+                      "Report an error, outdated information or a broken link, suggest a topic, or send a security or sponsorship message.",
                       T.contact_body))
     pages.append(page("methodology.html", f"Methodology: how every page is fact-checked | {C.SITE_NAME}",
                       "The source hierarchy, verification steps and re-check schedule behind every Tenant Recipes recipe, guide, CVE entry and template.", T.methodology_body))

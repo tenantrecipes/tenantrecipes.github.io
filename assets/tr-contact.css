@@ -34,4 +34,16 @@ article.doc .cf>h2,.prose .cf>h2{margin-top:0}
 .cf-priv li+li{margin-top:6px}
 @media (max-width:620px){.cf-row{grid-template-columns:1fr}.cf{padding:18px 16px;border-radius:14px}.cf-send{width:100%}.cf input[type=text],.cf input[type=email],.cf select,.cf textarea{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){.cf input,.cf select,.cf textarea{transition:none}}
+
+.cf-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cf-chip{appearance:none;-webkit-appearance:none;margin:0;border:1px solid #cdd4e3;background:#fff;color:var(--ink,#0e1424);
+ border-radius:999px;padding:8px 14px;font:650 .9rem/1.25 inherit;cursor:pointer;text-align:center}
+.cf-chip:hover{border-color:var(--brand,#1f6feb);color:var(--brand,#1f6feb);background:#eef4ff}
+.cf-chip:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+.cf-chip.on,.cf-chip[aria-pressed=true]{background:var(--brand,#1f6feb);border-color:var(--brand,#1f6feb);color:#fff}
+.cf-chip:disabled{opacity:.55;cursor:not-allowed}
+.cf-gh{margin:2.2rem 0 0;font-size:.92rem;color:var(--ink-3,#5d667c)}
+.cf-gh a{color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.cf-gh a:hover{color:var(--ink,#0e1424)}
+@media (max-width:620px){.cf-chip{padding:8px 12px;font-size:.88rem}}
 @media print{.cf{display:none}}

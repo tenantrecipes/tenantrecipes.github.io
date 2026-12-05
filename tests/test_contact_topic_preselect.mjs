@@ -206,6 +206,47 @@ async function screenshotFull(browser, sessionId, width, mobile) {
   return Buffer.from(data, "base64");
 }
 
+async function screenshotViewport(browser, sessionId, width, height, mobile) {
+  await setViewport(browser, sessionId, width, height, mobile);
+  const { data } = await browser.send("Page.captureScreenshot", {
+    format: "png", fromSurface: true, captureBeyondViewport: false,
+  }, sessionId);
+  return Buffer.from(data, "base64");
+}
+
+async function screenshotUnion(browser, sessionId, selectors, pad = 16) {
+  const box = await evaluate(browser, sessionId, `
+    (() => {
+      const sels = ${JSON.stringify(selectors)};
+      let x = Infinity, y = Infinity, r = 0, b = 0, found = false;
+      for (const s of sels) {
+        const el = document.querySelector(s);
+        if (!el || el.hidden) continue;
+        const rec = el.getBoundingClientRect();
+        if (!rec.width && !rec.height) continue;
+        found = true;
+        x = Math.min(x, rec.x + window.scrollX);
+        y = Math.min(y, rec.y + window.scrollY);
+        r = Math.max(r, rec.x + window.scrollX + rec.width);
+        b = Math.max(b, rec.y + window.scrollY + rec.height);
+      }
+      return found ? { x, y, width: r - x, height: b - y } : null;
+    })()
+  `);
+  if (!box) throw new Error(`no elements ${selectors.join(", ")}`);
+  const clip = {
+    x: Math.max(0, box.x - pad),
+    y: Math.max(0, box.y - pad),
+    width: box.width + pad * 2,
+    height: box.height + pad * 2,
+    scale: 1,
+  };
+  const { data } = await browser.send("Page.captureScreenshot", {
+    format: "png", fromSurface: true, clip, captureBeyondViewport: true,
+  }, sessionId);
+  return Buffer.from(data, "base64");
+}
+
 async function screenshotClip(browser, sessionId, selector, pad = 16) {
   const box = await evaluate(browser, sessionId, `
     (() => {
@@ -298,27 +339,42 @@ async function main() {
     })`);
     check("off-site ?page= is ignored", evil.aboutHidden || !evil.about.includes("evil.example"), JSON.stringify(evil));
 
+    await navigate(browser, sessionId, base);
+    for (const slug of ["sponsorship", "security"]) {
+      const got = await evaluate(browser, sessionId, `
+        (() => {
+          const btn = document.querySelector(${JSON.stringify('.cf-chip[data-topic="' + slug + '"]')});
+          if (!btn) return { missing: true };
+          btn.click();
+          return {
+            topic: document.getElementById("cf-category")?.value ?? null,
+            pressed: btn.getAttribute("aria-pressed"),
+          };
+        })()
+      `);
+      check(`clicking the ${slug} chip selects that topic`, got.topic === slug && got.pressed === "true", JSON.stringify(got));
+    }
+
     if (SHOT_DIR) {
       await fsp.mkdir(SHOT_DIR, { recursive: true });
       await navigate(browser, sessionId, base);
-      await fsp.writeFile(path.join(SHOT_DIR, "contact-desktop-full.png"), await screenshotFull(browser, sessionId, 1280, false));
-      await fsp.writeFile(path.join(SHOT_DIR, "contact-mobile-full.png"), await screenshotFull(browser, sessionId, 390, true));
-      await setViewport(browser, sessionId, 1280, 1600, false);
-      await fsp.writeFile(path.join(SHOT_DIR, "contact-cards-desktop.png"), await screenshotClip(browser, sessionId, ".ct-g", 20));
-      await setViewport(browser, sessionId, 390, 2000, true);
-      await fsp.writeFile(path.join(SHOT_DIR, "contact-cards-mobile.png"), await screenshotClip(browser, sessionId, ".ct-g", 16));
-      await navigate(browser, sessionId, `${base}?topic=outdated#contact-form`);
-      await setViewport(browser, sessionId, 1280, 1600, false);
-      await fsp.writeFile(path.join(SHOT_DIR, "contact-preselect-outdated-desktop.png"), await screenshotClip(browser, sessionId, "#contact-form", 20));
-      await setViewport(browser, sessionId, 390, 2000, true);
-      await fsp.writeFile(path.join(SHOT_DIR, "contact-preselect-outdated-mobile.png"), await screenshotClip(browser, sessionId, "#contact-form", 16));
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-v2-desktop-above-fold.png"), await screenshotViewport(browser, sessionId, 1440, 900, false));
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-v2-desktop-full.png"), await screenshotFull(browser, sessionId, 1440, false));
+      await setViewport(browser, sessionId, 1440, 900, false);
+      await fsp.writeFile(path.join(SHOT_DIR, "header-nav-desktop.png"), await screenshotClip(browser, sessionId, "header.sh nav", 8));
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-v2-mobile-full.png"), await screenshotFull(browser, sessionId, 390, true));
+      await setViewport(browser, sessionId, 390, 844, true);
+      await evaluate(browser, sessionId, `document.querySelector(".nv-mb")?.click()`);
+      await new Promise((r) => setTimeout(r, 250));
+      await fsp.writeFile(path.join(SHOT_DIR, "header-nav-mobile-menu.png"), await screenshotUnion(browser, sessionId, ["header.sh nav", "#nv-menu"], 12));
+      await evaluate(browser, sessionId, `document.querySelector(".nv-mb")?.click()`);
       const recipe = `${origin}/recipes/copilot-readiness-checklist.html`;
       await navigate(browser, sessionId, recipe);
-      await setViewport(browser, sessionId, 1280, 2000, false);
+      await setViewport(browser, sessionId, 1440, 2000, false);
       await fsp.writeFile(path.join(SHOT_DIR, "recipe-report-links-desktop.png"), await screenshotClip(browser, sessionId, ".sf-pg", 24));
       await fsp.writeFile(path.join(SHOT_DIR, "footer-trust-desktop.png"), await screenshotClip(browser, sessionId, "footer.sf", 16));
       await navigate(browser, sessionId, prefill);
-      await setViewport(browser, sessionId, 1280, 1600, false);
+      await setViewport(browser, sessionId, 1440, 1600, false);
       await fsp.writeFile(path.join(SHOT_DIR, "contact-prefilled-page-desktop.png"), await screenshotClip(browser, sessionId, "#contact-form", 20));
       await setViewport(browser, sessionId, 390, 2000, true);
       await fsp.writeFile(path.join(SHOT_DIR, "contact-prefilled-page-mobile.png"), await screenshotClip(browser, sessionId, "#contact-form", 16));

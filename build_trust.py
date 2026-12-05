@@ -23,16 +23,25 @@ def fmt(iso):
 
 
 # ---------------------------------------------------------------- header / footer
-NAV_LINKS = [("Recipes", "index.html#library"), ("Guides", "guides/index.html"), ("News", "news/index.html"), ("Security", "security/index.html"), ("Tools", "tools/index.html"), ("Code", "code/index.html"), ("Policies", "policies/index.html"),
-             ("Links", "links/index.html"), ("What's new", "changelog/index.html"), ("Status", "status/index.html"), ("About", "about.html")]
+# Desktop bar: primary sections, then About and Contact. Links, What's new and Status
+# stay in the overflow menu (and the footer) so the bar still fits a typical laptop.
+NAV_PRIMARY = [("Recipes", "index.html#library"), ("Guides", "guides/index.html"), ("News", "news/index.html"),
+               ("Security", "security/index.html"), ("Tools", "tools/index.html"), ("Code", "code/index.html"),
+               ("Policies", "policies/index.html")]
+NAV_TRUST = [("About", "about.html"), ("Contact", "contact/index.html")]
+NAV_MENU_EXTRA = [("Links", "links/index.html"), ("What's new", "changelog/index.html"),
+                  ("Status", "status/index.html"), ("Newsletter", "newsletter.html")]
+
+
+def _nav_anchors(rel, items):
+    return "".join(f'<a href="{rel}{u}">{esc(t)}</a>' for t, u in items)
 
 
 def nav(rel):
     """Header: logo mark + wordmark left; inline links on wide screens; search + menu button right.
     The menu panel sits in normal flow under the nav (no fixed positioning, no backdrop-filter ancestor: iOS Safari hit-testing); assets/ui.js toggles it."""
-    links = "".join(f'<a href="{rel}{u}">{esc(t)}</a>' for t, u in NAV_LINKS)
-    menu = "".join(f'<a href="{rel}{u}">{esc(t)}</a>' for t, u in NAV_LINKS if t != "About") \
-        + f'<a href="{rel}newsletter.html">Newsletter</a><a href="{rel}about.html">About</a>'
+    links = _nav_anchors(rel, NAV_PRIMARY + NAV_TRUST)
+    menu = _nav_anchors(rel, NAV_PRIMARY + NAV_MENU_EXTRA + NAV_TRUST)
     return (f'<header class="sh" id="top" tabindex="-1"><nav aria-label="Main">'
             f'<a class="logo" href="{rel}index.html" aria-label="Tenant Recipes, home"><img class="logo-m" src="{rel}assets/mark-64.png" srcset="{rel}assets/mark-128.png 2x" alt="" width="32" height="32">'
             f'<span class="logo-w">Tenant <b>Recipes</b></span></a>'
@@ -383,19 +392,23 @@ def contact_form(rel):
     dis = "" if live else " disabled"
     note = ('<p class="cf-note cf-note-js" id="cf-nojs">The form needs JavaScript. Without it, please use a GitHub issue below (account needed), or GitHub private vulnerability reporting for security problems.</p>' if live else
             '<p class="cf-note cf-note-warn" role="note">The contact form is not live yet. Until it is, please use a GitHub issue (account needed; public, so leave out confidential details) or GitHub private vulnerability reporting for security problems.</p>')
+    chips = (("error", "Content error"), ("outdated", "Outdated info"), ("broken-link", "Broken link"),
+             ("topic", "Suggest a topic"), ("sponsorship", "Sponsorship or partnership"), ("security", "Security report"))
+    chip_html = "".join(f'<button type="button" class="cf-chip" data-topic="{v}" aria-pressed="false"{dis}>{esc(lab)}</button>' for v, lab in chips)
     return (
-        '<section class="cf" id="contact-form" aria-labelledby="cf-h"><h2 id="cf-h">Contact the editors</h2>'
-        '<p class="cf-lead">No account and no email address needed. If you would like a reply, add an address below; otherwise your message is read but cannot be answered. '
-        'It goes straight to the editors by email and is not published.</p>' + note +
+        '<section class="cf" id="contact-form" aria-labelledby="cf-h"><h2 id="cf-h">Send a message</h2>'
+        '<p class="cf-lead">No account or email address is needed. Add an address only if you want a reply. '
+        'Messages go to the editors by email and are not published.</p>' + note +
         f'<form class="cf-form" id="cf-form" novalidate data-live="{"1" if live else "0"}">'
         '<p class="cf-about" id="cf-about" hidden></p>'
+        f'<div class="cf-chips" role="group" aria-label="Choose a topic">{chip_html}</div>'
+        '<div class="cf-f"><label for="cf-category">Topic <span class="cf-req">(required)</span></label>'
+        f'<select id="cf-category" name="category" required aria-describedby="cf-category-e"{dis}>{opts}</select><p class="cf-e" id="cf-category-e" hidden></p></div>'
         '<div class="cf-row"><div class="cf-f"><label for="cf-name">Name <span class="cf-opt">(optional)</span></label>'
         f'<input id="cf-name" name="name" type="text" maxlength="80" autocomplete="name" aria-describedby="cf-name-e"{dis}><p class="cf-e" id="cf-name-e" hidden></p></div>'
         '<div class="cf-f"><label for="cf-email">Email for a reply <span class="cf-opt">(optional)</span></label>'
         f'<input id="cf-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="cf-email-h cf-email-e"{dis}>'
         '<p class="cf-h" id="cf-email-h">Used only to answer you.</p><p class="cf-e" id="cf-email-e" hidden></p></div></div>'
-        '<div class="cf-f"><label for="cf-category">Topic <span class="cf-req">(required)</span></label>'
-        f'<select id="cf-category" name="category" required aria-describedby="cf-category-e"{dis}>{opts}</select><p class="cf-e" id="cf-category-e" hidden></p></div>'
         '<div class="cf-f"><label for="cf-subject">Subject <span class="cf-opt">(optional)</span></label>'
         f'<input id="cf-subject" name="subject" type="text" maxlength="100" aria-describedby="cf-subject-e"{dis}><p class="cf-e" id="cf-subject-e" hidden></p></div>'
         '<div class="cf-f"><label for="cf-message">Message <span class="cf-req">(required, 10 to 2000 characters)</span></label>'
@@ -416,60 +429,39 @@ def contact_form(rel):
 
 
 def contact_body(rel):
-    """/contact/: every way to reach the editors. No personal identity; the contact form is the primary channel."""
+    """/contact/: short intro, the form, then concise follow-up sections. No personal identity."""
     new = f"{REPO}/issues/new"
-    def card(title, blurb, topic, primary, gh_template):
-        # Primary control opens the form on this page with the topic already chosen.
-        # The hash scrolls to the form even without JavaScript; preselect needs the script.
-        return (
-            f'<div class="ct-c"><h3>{title}</h3><p>{blurb}</p>'
-            f'<p class="ct-go"><a class="btn p" href="?topic={topic}#contact-form">{primary}</a></p>'
-            f'<p class="ct-alt"><a href="{new}?template={gh_template}" rel="nofollow">Or open a GitHub issue (account needed)</a></p></div>'
-        )
     mail = (f'<p>Email: <a href="mailto:{esc(C.CONTACT_EMAIL)}">{esc(C.CONTACT_EMAIL)}</a> (read by the editors; we aim to reply within a few working days).</p>'
-            if C.CONTACT_EMAIL else '')
-    _sec = getattr(C, "SECURITY_EMAIL", "") or C.CONTACT_EMAIL
-    sec_mail = (f' or email <a href="mailto:{esc(_sec)}">{esc(_sec)}</a> with "Security" in the subject' if _sec else
-                f', or use the <a href="#contact-form">contact form</a> and choose “Security report” (no address is needed; add one if you want a reply)')
+            if C.CONTACT_EMAIL else "")
     return (
         page_hero(rel, crumbs_dark(rel, "contact/index.html", [("Home", rel + "index.html"), ("About", rel + "about.html"), ("Contact", None)]),
-                  "Contact &amp; corrections", "Contact Tenant Recipes",
-                  'Found a mistake, a setting that moved, a broken link, or a topic we should cover? This page lists every way to reach the editors '
-                  'and what happens next.', kind="page")
+                  "Contact", "Contact Tenant Recipes",
+                  "Found an error, something outdated, or have an idea? Tell us here.", kind="page")
         + '<main class="wrap pg"><article class="prose doc">'
         + mail + contact_form(rel)
-        + '<aside class="co co-warn" role="note"><p class="co-h">' + icon("alert") + 'Issues are public</p>'
-        '<p>GitHub issues can be read by anyone. Never include tenant names, domain names, user names, object IDs, screenshots with personal data, '
-        'logs, passwords, keys or other confidential details. Describe the problem in general terms instead.</p></aside>'
-        '<h2>Report a problem with a page</h2>'
-        '<p>Every recipe, guide, security entry, tool page and policy template has links at the bottom: <em>Report an error on this page</em> and '
-        '<em>Suggest an edit</em>. They open this form with the topic and page already filled in. You can also start with the buttons below:</p>'
-        '<div class="ct-g">'
-        + card("Content error", "A step, setting name, licence requirement or statement is wrong.", "error", "Report an error", "report-error.yml")
-        + card("Outdated information", "A portal path, feature name, default or date has changed since the page was verified.", "outdated", "Report outdated info", "outdated-info.yml")
-        + card("Broken link", "A link on the site, or a source we cite, no longer works.", "broken-link", "Report a broken link", "broken-link.yml")
-        + card("Suggest a topic", "A task, problem or tool you would like a recipe or guide for.", "topic", "Suggest a topic", "suggest-recipe.yml")
-        + '</div>'
-        '<h2>What happens next</h2><ol>'
-        '<li>The editors read every message and check the claim against the primary source (see the <a href="' + rel + 'methodology.html">methodology</a>).</li>'
-        '<li>Confirmed errors are fixed, the page\'s "last updated" date changes and the correction is listed in the '
+        + '<h2>What happens next</h2><ol class="ab-steps">'
+        '<li>Every message is read and checked against the primary source (see the <a href="' + rel + 'methodology.html">methodology</a>).</li>'
+        '<li>Confirmed errors are fixed, the page\'s last-updated date changes, and the correction is listed in the '
         f'<a href="{rel}changelog/index.html">changelog</a>.</li>'
         '<li>A short note is added on what changed, or why nothing changed.</li></ol>'
-        f'<h2>Prefer GitHub?</h2><p><a href="{new}/choose" rel="nofollow">Open a GitHub issue (account needed)</a> and choose the closest template. Public issues can be read by anyone, so leave out confidential details. Sponsorship and partnership enquiries are '
-        'welcome the same way; the site currently has no sponsors and no affiliate links (see <a href="' + rel + 'about.html">About</a>).</p>'
-        '<h2 id="security">Report a security problem (responsible disclosure)</h2>'
-        '<p>If you find a security problem with this website or its repository, for example a script or link that could be abused, please report it '
-        f'<strong>privately</strong>: use <a href="{REPO}/security/advisories/new" rel="nofollow">GitHub private vulnerability reporting</a>{sec_mail}. '
-        'Do not open a public issue for security problems.</p><ul>'
-        '<li>Include the affected URL, what you observed and how to reproduce it.</li>'
-        '<li>Test only against this website, do not access other people\'s data, and do not run denial-of-service or automated high-volume scans.</li>'
-        '<li>Give us reasonable time to fix the problem before you publish anything. We will confirm receipt and keep you updated.</li>'
-        '<li>This is a volunteer project: there is no bug bounty, but we are happy to credit you in the changelog if you want.</li></ul>'
-        '<p class="fine">Vulnerabilities in Microsoft or other vendors\' products are not ours to fix: report those to the vendor, for Microsoft via the '
-        '<a href="https://msrc.microsoft.com/report/vulnerability">Microsoft Security Response Center</a>. Our machine-readable contact file is at '
-        f'<a href="{rel}.well-known/security.txt">/.well-known/security.txt</a>.</p>'
-        '<h2>Privacy</h2><p>' + ('Email you send us is used only to answer you and is not shared. ' if C.CONTACT_EMAIL else 'What you enter in the contact form is sent as one email to the editors and used only to answer you. ') + 'Contacting us through GitHub is subject to GitHub\'s own terms and privacy statement. We do not use cookies or tracking for any of this. '
-        f'See the <a href="{rel}privacy.html">privacy policy</a>.</p>'
+        '<h2 id="security">Security reports</h2>'
+        '<p>If you find a security problem with this website or its repository, report it <strong>privately</strong>. '
+        'Use the <a href="?topic=security#contact-form">contact form</a> (choose Security report) or '
+        f'<a href="{REPO}/security/advisories/new" rel="nofollow">GitHub private vulnerability reporting</a>. '
+        'Do not open a public issue.</p>'
+        '<p>Include the affected URL, what you observed and how to reproduce it. Test only against this website, '
+        'do not access other people\'s data, and do not run denial-of-service or high-volume scans. '
+        'Give us reasonable time to fix the problem before you publish anything. This is a volunteer project: there is no bug bounty, '
+        'but we are happy to credit you in the changelog if you want.</p>'
+        '<p class="fine">Vulnerabilities in Microsoft or other vendors\' products should be reported to the vendor, for Microsoft via the '
+        '<a href="https://msrc.microsoft.com/report/vulnerability">Microsoft Security Response Center</a>. '
+        f'Our machine-readable contact file is at <a href="{rel}.well-known/security.txt">/.well-known/security.txt</a>.</p>'
+        '<h2 id="sponsorship">Sponsorship and partnership</h2>'
+        '<p>Enquiries are welcome through the <a href="?topic=sponsorship#contact-form">contact form</a> '
+        '(choose Sponsorship or partnership). The site currently has no sponsors and no affiliate links '
+        f'(see <a href="{rel}about.html">About</a>). If that ever changes, sponsored content will be clearly labelled.</p>'
+        f'<p class="cf-gh">Prefer GitHub? <a href="{new}/choose" rel="nofollow">Open an issue (GitHub account needed)</a>. '
+        'Issues are public, so leave out confidential details.</p>'
         '</article></main>')
 
 
