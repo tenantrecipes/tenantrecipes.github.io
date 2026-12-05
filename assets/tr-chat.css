@@ -8,10 +8,19 @@
 .trc-hd h2{margin:0;font-size:1rem;color:#fff;font-weight:700;letter-spacing:0;text-transform:none}.trc-hd p{margin:2px 0 0;font-size:.78rem;opacity:.85}
 .trc-x{background:transparent;border:0;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;padding:4px 8px;border-radius:6px}
 .trc-log{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:#f6f7fb}
-.trc-m{max-width:92%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;word-wrap:break-word}
+.trc-m{max-width:94%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;word-wrap:break-word}
 .trc-u{align-self:flex-end;background:#0f6cbd;color:#fff;border-bottom-right-radius:4px}
 .trc-a{align-self:flex-start;background:#fff;border:1px solid #e3e5ec;border-bottom-left-radius:4px}
-.trc-a ol{margin:8px 0 0;padding-left:20px;font-size:.84rem}.trc-a a{color:#0f6cbd}
+.trc-a{white-space:normal}.trc-a p{margin:0 0 .55em}.trc-a p:last-child{margin-bottom:0}
+.trc-list{margin:.2em 0 .6em;padding-left:1.35em}.trc-list li{margin:.18em 0}.trc-a code{font:.86em ui-monospace,Consolas,monospace;background:#eef1f7;padding:1px 4px;border-radius:4px}
+.trc-a a{color:#0f6cbd}
+.trc-src{margin-top:10px;padding-top:8px;border-top:1px solid #e3e5ec}
+.trc-srch{margin:0 0 4px!important;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5a6072}
+.trc-srcl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.trc-srcl li{font-size:.84rem;line-height:1.35;padding-left:14px;position:relative}
+.trc-srcl li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:#0f6cbd}
+.trc-srcl a{text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+.trc-tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;background:#e8f1fb;color:#0b5aa0;font-size:.68rem;font-weight:600;vertical-align:1px;white-space:nowrap}
 .trc-sys{align-self:center;font-size:.82rem;color:#555;text-align:center}
 .trc-f{border-top:1px solid #e3e5ec;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .trc-row{display:flex;gap:8px}

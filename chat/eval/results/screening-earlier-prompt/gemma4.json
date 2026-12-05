@@ -1,0 +1,96 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 5150,
+  "response": "To block device code flow, you should use an Entra Conditional Access policy targeting the specific authentication flow.\n\n1. Identify who and what still authenticates with the device code flow by auditing sign-ins using KQL to scope exclusions before applying the block.\n2. Create a Conditional Access policy.\n3. Under the **Authentication flows condition**, select the option to block device code flow.\n4. Apply the policy to everyone except for documented exceptions.\n\nTo avoid production lockouts, do not apply a block policy to **All resources** without exclusions, as you cannot exclude important endpoints like Microsoft Graph. Instead, scope the block policy specifically to the device code flow condition. Note that while Entra Conditional Access can block device code flow for Entra sign-ins, GitHub's own device flow remains outside of Entra CA.\n\nThe sources do not provide the specific step-by-step menu navigation within the Entra portal.\n\nUSED: 1, 2, 4",
+  "usage": {
+   "prompt_tokens": 1427,
+   "completion_tokens": 203,
+   "total_tokens": 1630,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 18.509090423583984
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ },
+ {
+  "id": "Q05",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 3265,
+  "response": "You can stop Copilot from surfacing overshared content by performing oversharing assessments, using DLP policies, or hiding specific sites.\n\n1. Run an oversharing assessment using **Purview DSPM** or **SharePoint Advanced Management's data access governance reports** to identify and fix top sites.\n2. Use **Restricted Content Discovery** for sites that cannot be cleaned up in time.\n3. To hide specific sites from Copilot or org-wide search, go to **SharePoint admin center** > **Sites** > **Active sites** > select the site > **Settings** > turn on **Restrict content from Microsoft Copilot** > **Save**.\n4. To prevent Copilot from processing highly confidential labeled content, use a **DLP policy**. Test this in **simulation mode** first.\n\nBefore implementing, ensure you have a **Microsoft Copilot license** and **SharePoint Advanced Management**. To roll back site restrictions, turn off **Restrict content from Microsoft Copilot** on the site and allow time for reindexing.\n\nUSED: 1, 2, 3",
+  "usage": {
+   "prompt_tokens": 1263,
+   "completion_tokens": 225,
+   "total_tokens": 1488,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 17.618181228637695
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q09",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 4212,
+  "response": "You should install the August 2026 SharePoint security updates for your specific version to mitigate this vulnerability.\n\n- **CVE-2026-65660** is a code injection flaw in on-premises **SharePoint Server** that allows an authenticated attacker to execute code over the network.\n- Affected products include **SharePoint Server Subscription Edition**, **SharePoint Server 2019**, and **SharePoint Enterprise Server 2016**.\n- The vulnerability has been exploited in the wild, and CISA added it to the KEV catalog on 25 September 2026.\n\nTo mitigate the risk:\n1. Identify your version of **SharePoint Server**.\n2. Install the August 2026 SharePoint security updates.\n\nThe sources do not provide information on how to detect if an exploitation has already occurred.\n\nUSED: 1, 2, 3, 4",
+  "usage": {
+   "prompt_tokens": 1286,
+   "completion_tokens": 196,
+   "total_tokens": 1482,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 17.03636360168457
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q11",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 6960,
+  "response": "Du kan blockera legacy authentication genom att anv\u00e4nda en **Conditional Access**-policy.\n\n1. Innan du blockerar, kontrollera vem som fortfarande anv\u00e4nder protokoll som **IMAP**, **POP**, **SMTP AUTH** eller **ActiveSync** genom att g\u00e5 till **Entra admin center** > **Entra ID** > **Monitoring & health** > **Sign-in logs**.\n2. L\u00e4gg till kolumnen **Client app** och filtrera p\u00e5 legacy authentication-protokoll, och kontrollera \u00e4ven fliken f\u00f6r **non-interactive sign-ins**.\n3. Om du inte har **Conditional Access**-licenser (**Entra ID P1**), anv\u00e4nd **security defaults** f\u00f6r att blockera legacy authentication ist\u00e4llet.\n4. N\u00e4r du skapar policyn, l\u00e5t den ligga i **report-only** l\u00e4ge i en till tv\u00e5 veckor.\n5. Granska effekten via **policy impact view** eller **Conditional Access insights and reporting workbook**.\n\nAnv\u00e4nd **What If** f\u00f6r g\u00e4ster och tj\u00e4nstekonton f\u00f6r att testa effekten.\n\nUSED: 1, 2, 3, 4",
+  "usage": {
+   "prompt_tokens": 1232,
+   "completion_tokens": 244,
+   "total_tokens": 1476,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 17.85454559326172
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ }
+]

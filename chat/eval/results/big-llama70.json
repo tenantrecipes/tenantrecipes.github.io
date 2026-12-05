@@ -1,0 +1,54 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "ms": 2914,
+  "response": "To block device code flow with Conditional Access, you need to create a policy that blocks the device code flow authentication protocol. \n1. Use the Conditional Access policy generator to create a policy that blocks device code flow.\n2. Scope the block policy to the conditions you actually mean, such as device code flow, instead of blocking everything and carving out exceptions.\n3. Exclude documented exceptions and service accounts, such as the Microsoft Entra Connect Sync account, from the policy.\n- Check the SigninLogs table to see who and what still authenticates with the device code flow before blocking it.\n- Use the Authentication flows condition in Entra Conditional Access to block device code flow for Entra sign-ins.\nUSED: 1,2,3",
+  "usage": {
+   "prompt_tokens": 1396,
+   "completion_tokens": 149,
+   "total_tokens": 1545,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 67.74406433105469
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q11",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "ms": 12630,
+  "response": "Du blockerar legacy authentication med Conditional Access genom att skapa en ny princip som blockerar äldre autentiseringsprotokoll som IMAP, POP, SMTP AUTH och ActiveSync. \n1. Gå till Entra admin center > Entra ID > Monitoring & health > Sign-in logs och lägg till kolumnen Client app och filtrera på legacy authentication-protokollen.\n2. Använd Conditional Access policy generator för att skapa en princip som blockerar legacy authentication.\n3. Kör principen i rapporteringsläge i en till två veckor och granska principens påverkan innan du aktiverar den.\nTenant Recipes does not cover hur du ångrar en princip som redan har aktiverats.\nUSED: 1,2,3",
+  "usage": {
+   "prompt_tokens": 1197,
+   "completion_tokens": 168,
+   "total_tokens": 1365,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 66.3284912109375
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ }
+]

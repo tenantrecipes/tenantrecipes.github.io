@@ -1,0 +1,262 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 594,
+  "response": "Block device code flow in Entra Conditional Access (Authentication flows condition) for everyone except documented exceptions. [2]",
+  "usage": {
+   "prompt_tokens": 773,
+   "completion_tokens": 24,
+   "total_tokens": 797,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 4.020476341247559
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q02",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 345,
+  "response": "To avoid locking everyone out when rolling out a new Conditional Access policy, roll it out in report-only mode. This allows you to test the policy without affecting user access. [1]",
+  "usage": {
+   "prompt_tokens": 617,
+   "completion_tokens": 38,
+   "total_tokens": 655,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 3.8661303520202637
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q03",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 465,
+  "response": "Use noncompliance actions with a grace period set. Also, test devices report Compliant in Intune before any Conditional Access policy relies on the result [1].",
+  "usage": {
+   "prompt_tokens": 874,
+   "completion_tokens": 34,
+   "total_tokens": 908,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 4.785129547119141
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q04",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 475,
+  "response": "Before assigning Microsoft Copilot licenses, check that users have a qualifying Microsoft 365 base license, a Microsoft Entra ID account, an Exchange Online mailbox, and OneDrive [1]. Also, ensure users have Microsoft 365 Apps on Current Channel or Monthly Enterprise Channel [2,3,4].",
+  "usage": {
+   "prompt_tokens": 802,
+   "completion_tokens": 61,
+   "total_tokens": 863,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 5.430024147033691
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 541,
+  "response": "Run an oversharing assessment using Purview DSPM or SharePoint Advanced Management's data access governance reports, fix the top sites first, and use Restricted Content Discovery for sites you can't clean up in time. [2] Also, use a DLP policy to stop Copilot processing labeled content. [1]",
+  "usage": {
+   "prompt_tokens": 713,
+   "completion_tokens": 63,
+   "total_tokens": 776,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 5.133208274841309
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q06",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 378,
+  "response": "Register devices in Windows Autopatch and organize them with Autopatch groups and update rings. Include Microsoft 365 Apps updates (Autopatch targets Monthly Enterprise Channel), plus Edge and Teams. Monitor Intune update reports for devices falling behind. [1]",
+  "usage": {
+   "prompt_tokens": 884,
+   "completion_tokens": 53,
+   "total_tokens": 937,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 5.488803863525391
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q07",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 234,
+  "response": "Intune OS version limits ending in .9999 break with Windows 11 five-digit revisions because Intune only accepts up to .65535 as per MC1575953 [3].",
+  "usage": {
+   "prompt_tokens": 680,
+   "completion_tokens": 38,
+   "total_tokens": 718,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 4.1255998611450195
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q08",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 385,
+  "response": "Baseline security mode (BSM) 2026 is generally available with a phased rollout. It extends the 2025 baseline to Intune, Purview, and Dynamics 365, adding 24 settings and a new Applications category. [1][2][3]",
+  "usage": {
+   "prompt_tokens": 814,
+   "completion_tokens": 55,
+   "total_tokens": 869,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 5.270240306854248
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q09",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 342,
+  "response": "Install the August 2026 SharePoint security updates for your version, including KB5002893 (Subscription Edition), KB5002894 and KB5002896 (2019), and KB5002905 and KB5002906 (2016) [1, 2, 3].",
+  "usage": {
+   "prompt_tokens": 891,
+   "completion_tokens": 59,
+   "total_tokens": 950,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 5.726840972900391
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q10",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 570,
+  "response": "Set the State to Microsoft managed in Entra ID > Authentication methods > Registration campaign, targeting the group to nudge users to register a passkey during MFA. Alternatively, choose Enabled to control the targeted method or snooze frequency. [1] [2]",
+  "usage": {
+   "prompt_tokens": 677,
+   "completion_tokens": 54,
+   "total_tokens": 731,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 4.67112922668457
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ }
+]

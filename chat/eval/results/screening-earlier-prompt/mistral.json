@@ -1,0 +1,106 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "ms": 6218,
+  "response": "To block device code flow with Conditional Access, create a Conditional Access policy that blocks the device code flow for all users except documented exceptions. Check the current sign-ins using the device code flow before you block it. This will help you scope exclusions. Do not block device code flow for all resources without exclusions, as this can lock out admins and important endpoints. You can use the Conditional Access policy generator to create the policy as Graph JSON or PowerShell.\n\n1. Audit device code flow sign-ins before you block it. Use the KQL code snippet to find out who and what still authenticates with the device code flow.\n2. Create a Conditional Access policy to block device code flow. Use the Conditional Access policy generator to create the policy as Graph JSON or PowerShell. Set the **Authentication flows** condition to block device code flow.\n3. Scope the policy to the conditions you actually mean (for example, legacy client apps, a country list) instead of blocking everything and carving out exceptions. Do not block device code flow for all resources without exclusions.\n4. Exclude service accounts such as the Microsoft Entra Connect Sync account from user-scoped policies. User-scoped policies don't apply to service principals anyway; target those with Conditional Access for workload identities, and move scripts to managed identities.\n5. Exclude the emergency access group from the block policy.\n6. Turn on protected actions so that creating, changing or deleting a Conditional Access policy needs a fresh strong authentication, and treat Conditional Access Administrator as a privileged role in PIM.\n\nUSED: 1,2,3,4",
+  "usage": {
+   "prompt_tokens": 1411,
+   "completion_tokens": 333,
+   "total_tokens": 1744,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 61.78954315185547
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q05",
+  "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "ms": 3235,
+  "response": "Run an oversharing assessment and fix the top sites first. If you cannot clean up the sites in time, use Restricted Content Discovery to hide them from Copilot. Check before: if you have a Microsoft Copilot license and SharePoint Advanced Management. 1. Run an oversharing assessment using Purview DSPM or SharePoint Advanced Management's data access governance reports. 2. Fix the top sites first. 3. If you cannot clean up the sites in time, use Restricted Content Discovery to hide them from Copilot. 4. Go to the SharePoint admin center > Sites > Active sites > select the site > Settings > turn on 'Restrict content from Microsoft Copilot' > Save. 5. Allow time for reindexing, then confirm the content is no longer discoverable. USED: 1,3.",
+  "usage": {
+   "prompt_tokens": 1249,
+   "completion_tokens": 176,
+   "total_tokens": 1425,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 48.699012756347656
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q09",
+  "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "ms": 2223,
+  "response": "Install the August 2026 SharePoint security updates for your version. This vulnerability affects SharePoint Server Subscription Edition, SharePoint Server 2019, and SharePoint Enterprise Server 2016. It is a code injection flaw that lets an authenticated attacker execute code over the network. CISA added it to the KEV catalog on 25 September 2026 after reports of attacks. Check your SharePoint Server version and apply the relevant update. USED: 1,2,3,4.",
+  "usage": {
+   "prompt_tokens": 1286,
+   "completion_tokens": 111,
+   "total_tokens": 1397,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 46.59670639038086
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q11",
+  "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "ms": 6697,
+  "response": "Du blockerar legacy authentication med Conditional Access genom att skapa en Conditional Access policy som f\u00f6rhindrar anv\u00e4ndning av legacy-protokoll. Kontrollera f\u00f6rst vilka som anv\u00e4nder legacy authentication. G\u00f6r sedan en Conditional Access policy i rapportl\u00e4ge f\u00f6r att se effekten. Om allt ser bra ut, aktivera policyn.\n\n1. Kontrollera vilka som anv\u00e4nder legacy authentication. G\u00e5 till Entra admin center > Entra ID > Monitoring & health > Sign-in logs. L\u00e4gg till kolumnen Client app och filtrera p\u00e5 legacy authentication-protokoll. Kontrollera \u00e4ven fliken f\u00f6r icke-interaktiva inloggningar.\n\n2. Skapa en Conditional Access policy. Anv\u00e4nd en Conditional Access policy generator f\u00f6r att skapa en policy som blockerar legacy authentication. K\u00f6r PowerShell som minst en Conditional Access Administrator. Anv\u00e4nd Connect-MgGraph f\u00f6r att ansluta till Microsoft Graph med Policy.Read.All och Policy.ReadWrite.ConditionalAccess.\n\n3. S\u00e4tt policyn i rapportl\u00e4ge. L\u00e5t policyn vara i rapportl\u00e4ge i en till tv\u00e5 veckor. Granska policyimpaktvyn eller Conditional Access-insikter och rapportarbetsbok. Anv\u00e4nd What If f\u00f6r att testa p\u00e5 g\u00e4ster och tj\u00e4nstekonton.\n\n4. Aktivera policyn. Om allt ser bra ut, aktivera policyn f\u00f6r att blockera legacy authentication.\n\nUSED: 1,2,3",
+  "usage": {
+   "prompt_tokens": 1210,
+   "completion_tokens": 312,
+   "total_tokens": 1522,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 54.32221603393555
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ }
+]

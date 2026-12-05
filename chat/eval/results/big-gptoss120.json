@@ -1,0 +1,56 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/openai/gpt-oss-120b",
+  "ms": 13343,
+  "response": "Block device‑code flow by creating a scoped Conditional Access policy that blocks the **Device code flow** authentication condition, test it in report‑only mode, then enforce it.\n\n1. **Audit** current usage with the KQL snippet from the *SigninLogs* table (source 1) to see who still authenticates via device‑code flow and decide on necessary exclusions.  \n2. In **Microsoft Entra ID** portal, go to **Conditional Access → New policy**.  \n3. **Assignments** – select the users/groups to target (e.g., All users) and **exclude** documented exceptions such as admin accounts, emergency‑access group, service accounts, and Microsoft Graph (source 4).  \n4. **Cloud apps or actions** – keep “All cloud apps” (or limit as needed) but avoid a blanket block without exclusions (source 4).  \n5. **Conditions → Authentication flows** – enable **Device code flow** and set it to “Yes”.  \n6. **Access controls** – choose **Block access**.  \n7. Set the policy to **Report‑only**, monitor sign‑in logs for blocked attempts, and verify no admin lockout (source 4).  \n8. After validation, switch the policy to **On** to enforce the block (source 2).  \n9. Optionally generate the policy JSON or PowerShell with the **Conditional Access policy generator** (source 3) for automation or version control.  \n\nUSED: 1,2,3,4",
+  "usage": {
+   "prompt_tokens": 1424,
+   "completion_tokens": 794,
+   "total_tokens": 2218,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 99.44517517089844
+  },
+  "finish": "stop",
+  "reasoning_chars": 2273,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning",
+   "reasoning_content"
+  ]
+ },
+ {
+  "id": "Q11",
+  "model": "@cf/openai/gpt-oss-120b",
+  "ms": 15387,
+  "response": "Blockera legacy‑autentisering genom att skapa en Conditional Access‑policy som blockerar “Other clients” (legacy‑klienter) och först köra den i rapport‑only‑läge.  \n\n1. Säkerställ att du har en Conditional Access‑licens (Entra ID P1); utan licens kan du bara använda security defaults.  \n2. Identifiera vilka konton som fortfarande använder legacy‑protokoll: gå till **Entra admin center > Entra ID > Monitoring & health > Sign‑in logs**, lägg till kolumnen *Client app* och filtrera på IMAP, POP, SMTP AUTH, ActiveSync osv. (se KQL‑snutten för detaljer).  \n3. I **Entra admin center > Security > Conditional Access** skapa en ny policy.  \n4. Tilldela policy‑mål (t.ex. alla användare och alla molnappar).  \n5. Under **Conditions > Client apps** välj **Other clients** – detta motsvarar legacy authentication.  \n6. I **Grant**‑delen välj **Block access**.  \n7. Sätt policy‑status till **Report‑only** och låt den köra 1‑2 veckor; granska påverkan i *policy impact view* eller *Conditional Access insights and reporting workbook*.  \n8. När du är säker på att inga legitima användare blockeras, ändra status till **On** för att verkställa blockeringen.  \n9. Vid behov återställ genom att återgå till **Report‑only** eller inaktivera/ta bort policyn.  \n\nTenant Recipes täcker inte exakt hur du genererar samma policy med Graph‑JSON eller PowerShell‑skript.  \n\nUSED: 1,2,3,4",
+  "usage": {
+   "prompt_tokens": 1232,
+   "completion_tokens": 827,
+   "total_tokens": 2059,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 95.58612060546875
+  },
+  "finish": "stop",
+  "reasoning_chars": 1903,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning",
+   "reasoning_content"
+  ]
+ }
+]

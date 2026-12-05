@@ -1,0 +1,110 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "ms": 1345,
+  "response": "To block device code flow, first audit current usage with a KQL query on SigninLogs to identify exceptions, then create a Conditional Access policy targeting the Authentication flows condition to block device code flow for all users except documented exceptions. Scope the policy to specific conditions rather than All resources to avoid production lockouts, and exclude service accounts and emergency access groups. If you need to generate the policy configuration, use the Conditional Access policy generator code snippet. USED: 1,2,3,4",
+  "usage": {
+   "prompt_tokens": 1337,
+   "completion_tokens": 100,
+   "total_tokens": 1437,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 10.993499755859375
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning",
+   "reasoning_content"
+  ]
+ },
+ {
+  "id": "Q05",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "ms": 753,
+  "response": "To stop Copilot from surfacing overshared SharePoint content, run an oversharing assessment using Purview DSPM or SharePoint Advanced Management's data access governance reports, fix the top sites, and use Restricted Content Discovery for sites you cannot clean up in time. The sources do not cover how to block Copilot from citing items that are not summarized. USED: 1",
+  "usage": {
+   "prompt_tokens": 1185,
+   "completion_tokens": 74,
+   "total_tokens": 1259,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 9.211099624633789
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning",
+   "reasoning_content"
+  ]
+ },
+ {
+  "id": "Q09",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "ms": 918,
+  "response": "Install the August 2026 SharePoint security updates for your version to patch the code injection flaw CVE-2026-65660, which allows authenticated attackers to execute code over the network. The vulnerability affects SharePoint Server Subscription Edition, SharePoint Server 2019, and SharePoint Enterprise Server 2016. USED: 1,2,3,4",
+  "usage": {
+   "prompt_tokens": 1139,
+   "completion_tokens": 71,
+   "total_tokens": 1210,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 8.848899841308594
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning",
+   "reasoning_content"
+  ]
+ },
+ {
+  "id": "Q11",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "ms": 1074,
+  "response": "F\u00f6r att blockera legacy authentication med Conditional Access b\u00f6r du f\u00f6rst identifiera vilka anv\u00e4ndare som fortfarande anv\u00e4nder protokoll som IMAP, POP, SMTP AUTH eller ActiveSync i inloggningsloggar. Anv\u00e4nd sedan en Conditional Access-policy f\u00f6r att blockera dessa protokoll, och k\u00f6r den i rapportl\u00e4ge i en till tv\u00e5 veckor f\u00f6r att granska p\u00e5verkan innan du aktiverar den. Om du saknar licenser f\u00f6r Conditional Access kan du ist\u00e4llet anv\u00e4nda s\u00e4kerhetsstandarder f\u00f6r att blockera protokollen. Om du vill generera policyn automatiskt kan du anv\u00e4nda koden f\u00f6r Conditional Access-policygeneratorn. OBS: K\u00e4llorna t\u00e4cker inte hur du konfigurerar specifika Conditional Access-regler i portalen eller hur du hanterar undantag f\u00f6r tj\u00e4nstkonton.\n\nUSED: 1,2,3",
+  "usage": {
+   "prompt_tokens": 1138,
+   "completion_tokens": 192,
+   "total_tokens": 1330,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 13.24779987335205
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning",
+   "reasoning_content"
+  ]
+ }
+]

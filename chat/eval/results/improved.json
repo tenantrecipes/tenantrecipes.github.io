@@ -1,0 +1,290 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 3733,
+  "response": "To block device code flow, you should use an Entra Conditional Access policy targeting the **Authentication flows** condition.\n\n1. Audit existing sign-ins using the **SigninLogs** table to identify who and what still authenticates with the device code flow so you can scope exclusions.\n2. Create a Conditional Access policy and configure the **Authentication flows** condition to block device code flow.\n3. Apply the policy to everyone except documented exceptions.\n4. Avoid blocking **All resources** without exclusions, as this can cause production lockouts and prevent the exclusion of important endpoints like **Microsoft Graph**.\n\nTenant Recipes does not cover the specific Graph JSON or PowerShell syntax for generating this policy.\n\nUSED: 1, 2, 4",
+  "usage": {
+   "prompt_tokens": 1504,
+   "completion_tokens": 152,
+   "total_tokens": 1656,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 17.818180084228516
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ },
+ {
+  "id": "Q02",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 5468,
+  "response": "To avoid production lockouts when rolling out a new **Conditional Access** policy, follow these steps and precautions:\n\n1. Roll out the policy in **report-only** mode first.\n2. Wait 1–2 weeks and review the impact using the **policy impact view** or the **Conditional Access insights and reporting workbook**.\n3. Use **What If** for guests and service accounts during your review.\n4. Switch the policy to **On** during a change window.\n5. If an issue occurs, roll back by setting the policy to **Off** or **report-only** instead of deleting it to preserve history.\n\nAdditional precautions to prevent lockouts include:\n- Exclude service accounts, such as the **Microsoft Entra Connect Sync** account, from user-scoped policies.\n- If using location blocks, create a **named location** of allowed regions to use as an exclusion and also exclude your **emergency access group**.\n- Create contingency policies in an **Off** state with a clear naming convention (e.g., **ENABLE IN EMERGENCY**) to be switched on during an outage.\n- Turn on **protected actions** so that policy changes require fresh strong authentication.\n\nTenant Recipes does not cover specific technical configurations for the **What If** tool or the exact contents of the **Conditional Access insights and reporting workbook**.\n\nUSED: 1, 2, 3, 4",
+  "usage": {
+   "prompt_tokens": 1564,
+   "completion_tokens": 292,
+   "total_tokens": 1856,
+   "prompt_tokens_details": {
+    "cached_tokens": 128
+   },
+   "neurons": 21.599998474121094
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ },
+ {
+  "id": "Q03",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 3808,
+  "response": "To ensure Conditional Access can rely on device compliance, you should configure and verify the following settings:\n\n1. Check the tenant-wide setting **Mark devices with no compliance policy assigned as** located in **Devices > Compliance > Compliance settings** (or **Endpoint security > Device compliance > Compliance policy settings**). If this is set to **Not compliant**, any device without an assigned policy will be treated as non-compliant by Conditional Access.\n2. Review the **Compliance status validity period** (default 30 days). A device that fails to report all compliance policies within this period is treated as non-compliant.\n3. For the **Baseline security mode 2026**, use the **Require a device compliance policy** setting. Before applying, run it in simulation mode and check which devices lack an assigned policy.\n4. If compliance-based Conditional Access blocks users, set the **Conditional Access** policy to **Report-only** first to mitigate risk.\n\nTenant Recipes does not cover specific steps for configuring individual compliance policy rules.\n\nUSED: 1, 3",
+  "usage": {
+   "prompt_tokens": 1934,
+   "completion_tokens": 222,
+   "total_tokens": 2156,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 23.636363983154297
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q04",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 12304,
+  "response": "Before assigning Microsoft Copilot licenses, you should perform several readiness checks to ensure prerequisites are met.\n\n1. Verify each user has a qualifying Microsoft 365 base license, noting that Copilot is not available with device-based licensing for Microsoft 365 Apps.\n2. Confirm users have Microsoft 365 Apps on **Current Channel** or **Monthly Enterprise Channel**.\n3. Ensure each user has an **Exchange Online** mailbox and a provisioned **OneDrive**.\n4. Check that users have a **UsageLocation** set, as licenses cannot be assigned without it.\n5. Review network requirements and potential oversharing risks.\n6. For pilot users, run the **Copilot License Details** diagnostic to validate eligibility.\n\nIf using group-based licensing, ensure you have **Microsoft Entra ID P1** or **Office 365 E3** or higher.\n\nUSED: 1, 2, 3, 4",
+  "usage": {
+   "prompt_tokens": 1508,
+   "completion_tokens": 200,
+   "total_tokens": 1708,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 19.16363525390625
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ },
+ {
+  "id": "Q05",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 2505,
+  "response": "You can stop Copilot from surfacing overshared SharePoint content by performing oversharing assessments, using DLP policies, or hiding specific sites.\n\n1. Run an oversharing assessment using **Purview DSPM** or **SharePoint Advanced Management's data access governance reports** to identify and fix top sites.\n2. Use **Restricted Content Discovery** for sites that cannot be cleaned up immediately.\n3. To hide specific sites, go to **SharePoint admin center** > **Sites** > **Active sites**, select the site, go to **Settings**, turn on **Restrict content from Microsoft Copilot**, and **Save**.\n4. Use a **DLP policy** to prevent Copilot from processing labeled content, but test this in **simulation mode** first.\n\nTo roll back site restrictions, turn off **Restrict content from Microsoft Copilot** on the site and allow time for reindexing.\n\nUSED: 1, 2, 3",
+  "usage": {
+   "prompt_tokens": 1340,
+   "completion_tokens": 196,
+   "total_tokens": 1536,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 17.527273178100586
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q06",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 4370,
+  "response": "To keep Windows devices up to date with Windows Autopatch, you must register devices in Windows Autopatch and organize them using **Autopatch groups** and **update rings**.\n\n1. Register devices in Windows Autopatch so they appear in your **Autopatch groups**.\n2. Ensure every device is targeted by a policy or group to prevent unmanaged devices from jumping to new versions, such as Windows 11 26H2, on Microsoft's schedule.\n3. Check that **compliance maximum-OS rules** do not mark updated devices as noncompliant.\n4. For high-risk updates like **Hotpatch**, maintain a small pilot ring with representative line-of-business apps ahead of the broad ring.\n5. If issues occur with **Hotpatch** (such as 0xC0000099 errors), you can push a registry workaround (**HotPatchTableSize** = 2000) via an **Intune remediation** and remove it after the fix.\n\nTenant Recipes does not cover specific steps for managing .NET Framework or quick machine recovery updates.\n\nUSED: 1",
+  "usage": {
+   "prompt_tokens": 1663,
+   "completion_tokens": 237,
+   "total_tokens": 1900,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 21.581817626953125
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ },
+ {
+  "id": "Q07",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 5903,
+  "response": "Windows 11 build revision numbers have passed 9999 and now include five digits on some versions, such as 25H2 and 26H2 preview updates.\n\n- **Affected components**: **Compliance policies** with a maximum OS version, **enrollment restrictions** with a maximum OS version, **device filters**, **dynamic groups**, **scripts**, and **reports** that compare against a four-digit value.\n- **Impact**: Any upper OS version limit ending in .9999 can mark fully patched, up-to-date devices as noncompliant or drop them out of scope.\n- **Mitigation**: \n    1. Change limits to .65535, which Intune accepts.\n    2. Remove the cap if it only pins a feature update.\n    3. For scripts and reports, compare **[version]** objects instead of using four-digit string comparisons.\n- **Detection**: Use a read-only Microsoft Graph method to find Intune objects that cap or compare the Windows OS version with a four-digit revision.\n\nUSED: 1, 2, 3, 4",
+  "usage": {
+   "prompt_tokens": 1946,
+   "completion_tokens": 242,
+   "total_tokens": 2188,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 24.290908813476562
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ },
+ {
+  "id": "Q08",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 5242,
+  "response": "**Baseline security mode (BSM) 2026** is a security initiative that adds 24 settings and extends the 2025 baseline (covering Office, SharePoint, Teams, Exchange, and Entra) to include Intune, Purview, Dynamics 365, and a new Applications category.\n\n- **Baseline security mode 2026** is generally available with a phased rollout.\n- New settings include tenant assignment for new multi-tenant apps, blocking COM add-ins outside an allow list, no eDiscovery roles for guests, MFA for guests and external users, no Teams federation with M365 trial tenants, and second-admin approval for sensitive Intune actions.\n- These settings can be run in simulation mode first.\n- BSM 2025 is on the roadmap to become the default for new tenants.\n- An on-premises security initiative for supported Exchange Server, SharePoint Server, and Skype for Business Server has been announced, but versions and dates are not yet available.\n\nUSED: 1, 2, 3, 4",
+  "usage": {
+   "prompt_tokens": 2058,
+   "completion_tokens": 229,
+   "total_tokens": 2287,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 24.954545974731445
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ },
+ {
+  "id": "Q09",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 1275,
+  "response": "You should install the August 2026 SharePoint security updates for your version to mitigate this vulnerability.\n\n- **CVE-2026-65660** is a code injection flaw in on-premises **SharePoint Server** that allows an authenticated attacker to execute code over the network.\n- Affected versions include **SharePoint Server Subscription Edition**, **SharePoint Server 2019**, and **SharePoint Enterprise Server 2016**.\n- The vulnerability has been exploited in the wild and was added to the CISA KEV catalog.\n\nTo mitigate the risk, ensure the August 2026 update is installed for your specific version.\n\nUSED: 1, 2, 3, 4",
+  "usage": {
+   "prompt_tokens": 1363,
+   "completion_tokens": 155,
+   "total_tokens": 1518,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 16.618181228637695
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q10",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 9491,
+  "response": "To move users off Microsoft-provided SMS and voice MFA before retirement, you should transition them to passkeys.\n\n1. Tell users about the upcoming changes; since 1 September 2026, users enabled for SMS or voice are auto-enabled for passkeys and prompted to register one at MFA sign-in.\n2. Identify users who still rely only on SMS or voice by using a list or a security group.\n3. Move these users to other methods before the retirement dates.\n\n- Microsoft-provided SMS and voice authentication retires on 1 February 2027, though Global Administrators and external users follow on 1 July 2027.\n- This retirement includes native SMS and voice for **Self-service password reset** across Microsoft Entra.\n- After the retirement date, users whose only MFA method is SMS or voice will receive a blocking prompt to register a passkey before they can sign in.\n- Tenants with a specific need can keep SMS and voice through **Choose Your Own Telephony provider (CYOT)** or **Bring Your Own Telephony Provider (BYOT)**.\n\nUSED: 1, 2",
+  "usage": {
+   "prompt_tokens": 1699,
+   "completion_tokens": 239,
+   "total_tokens": 1938,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 21.963634490966797
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ },
+ {
+  "id": "Q11",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 7119,
+  "response": "Du kan blockera legacy authentication genom att använda **Conditional Access**-policyer.\n\n1. Innan du blockerar, kontrollera vem som fortfarande använder protokoll som **IMAP**, **POP**, **SMTP AUTH**, **ActiveSync** eller andra legacy-klienter genom att gå till **Entra admin center** > **Entra ID** > **Monitoring & health** > **Sign-in logs**.\n2. Lägg till kolumnen **Client app** och filtrera på legacy authentication-protokoll (kontrollera även fliken för **non-interactive sign-ins**).\n3. Om du inte har **Conditional Access**-licenser (**Entra ID P1**), använd **security defaults** för att blockera legacy authentication istället.\n4. När du skapar en ny policy, låt den ligga i **report-only** i en till två veckor och granska effekten via **policy impact view** eller **Conditional Access insights and reporting workbook**.\n\nTenant Recipes täcker inte de specifika inställningarna i själva policy-gränssnittet för att konfigurera blockeringen.\n\nUSED: 1, 2, 3, 4",
+  "usage": {
+   "prompt_tokens": 1309,
+   "completion_tokens": 255,
+   "total_tokens": 1564,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 18.85454559326172
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ },
+ {
+  "id": "Q13",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 1102,
+  "response": "The provided sources do not contain information regarding the cost per user per month for Microsoft Purview Data Lifecycle Management.\n\nTenant Recipes does not cover pricing or licensing costs for Microsoft Purview.\n\nUSED: none",
+  "usage": {
+   "prompt_tokens": 1585,
+   "completion_tokens": 42,
+   "total_tokens": 1627,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 15.554544448852539
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ },
+ {
+  "id": "Q14",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ms": 629,
+  "response": "I only answer questions about Tenant Recipes content.",
+  "usage": {
+   "prompt_tokens": 1645,
+   "completion_tokens": 10,
+   "total_tokens": 1655,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 15.227272033691406
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content"
+  ]
+ }
+]

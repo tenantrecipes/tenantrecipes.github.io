@@ -25,6 +25,47 @@
   panel.append(hd, log, form);
   document.body.append(panel, fab);
 
+  // Answers are plain text from the model. Turn the few markers it uses (numbered steps, "- " bullets,
+  // **bold**, `code`) into DOM nodes. Everything is created with textContent: no HTML is ever injected.
+  function inline(parent, line) {
+    const re = /\*\*([^*]+)\*\*|`([^`]+)`/g; let i = 0, m;
+    while ((m = re.exec(line))) {
+      if (m.index > i) parent.append(line.slice(i, m.index));
+      parent.append(m[1] ? el("strong", { text: m[1] }) : el("code", { text: m[2] }));
+      i = re.lastIndex;
+    }
+    if (i < line.length) parent.append(line.slice(i));
+  }
+  function renderAnswer(box, text) {
+    let list = null, kind = "", para = null;
+    const end = () => { list = null; kind = ""; para = null; };
+    for (const raw of text.split("\n")) {
+      const line = raw.trim();
+      if (!line) { end(); continue; }
+      const num = line.match(/^\d{1,2}[.)]\s+(.*)/), bul = line.match(/^[-*•]\s+(.*)/);
+      if (num || bul) {
+        const k = num ? "ol" : "ul";
+        if (kind !== k) { list = el(k, { class: "trc-list" }); box.append(list); kind = k; }
+        const li = el("li"); inline(li, (num || bul)[1]); list.append(li); para = null;
+      } else {
+        if (!para) { para = el("p"); box.append(para); } else para.append(" ");
+        list = null; kind = ""; inline(para, line);
+      }
+    }
+  }
+  const KIND_LABEL = { Recipe: "Recipe", Guide: "Guide", News: "News", "Security entry": "Security", Tool: "Tool", "Policy template": "Policy", "Code snippet": "Code", Ignite: "Ignite" };
+  function sourceList(label, items) {
+    const rows = items.filter(s => /^https:\/\/(www\.)?tenantrecipes\.com\//.test(s.url));
+    if (!rows.length) return null;
+    const ul = el("ul", { class: "trc-srcl" });
+    for (const s of rows) {
+      const a = el("a", { href: s.url, text: s.title, rel: "noopener" });
+      const li = el("li", {}, a);
+      if (KIND_LABEL[s.kind]) li.append(el("span", { class: "trc-tag", text: KIND_LABEL[s.kind] }));
+      ul.append(li);
+    }
+    return el("nav", { class: "trc-src", "aria-label": label }, el("p", { class: "trc-srch", text: label }), ul);
+  }
   const say = (cls, text) => { const m = el("div", { class: `trc-m ${cls}`, text }); log.append(m); log.scrollTop = log.scrollHeight; return m; };
   const lock = (msg) => { ta.disabled = true; send.disabled = true; if (msg) say("trc-sys", msg); };
 
@@ -39,7 +80,7 @@
   ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
 
   async function init() {
-    say("trc-a", "Hi! Ask me about the recipes, guides, news, tools and policies on Tenant Recipes. I only answer from this site.");
+    say("trc-a", "Hi! Ask about the recipes, guides, news, tools and policies on Tenant Recipes. I answer only from this site and list the pages I used. English or Swedish.");
     try { const r = await fetch(`${API}/api/status`); const j = await r.json(); if (!j.open) lock("Chat is paused right now. Please try again tomorrow, or use the site search."); }
     catch { lock("Chat is unavailable right now. Please use the site search."); }
   }
@@ -78,12 +119,10 @@
       if (r.status === 429) return say("trc-sys", j.message || "Too many questions. Please wait a moment.");
       if (r.status === 401) { session = null; return say("trc-sys", "Your chat session expired. Please ask again."); }
       if (!r.ok) return say("trc-sys", j.message || "Something went wrong. Please try again.");
-      const m = say("trc-a", j.answer);
-      if (j.sources?.length) {
-        const ol = el("ol", { "aria-label": "Sources" });
-        for (const s of j.sources) if (/^https:\/\/(www\.)?tenantrecipes\.com\//.test(s.url)) ol.append(el("li", {}, el("a", { href: s.url, text: s.title })));
-        m.append(ol);
-      }
+      const m = say("trc-a", ""); renderAnswer(m, String(j.answer || ""));
+      const src = sourceList("Sources", j.sources || []) || sourceList("Closest pages on the site", j.related || []);
+      if (src) m.append(src);
+      log.scrollTop = log.scrollHeight;
     } catch (err) { wait.remove(); if (err.status === 503) lock(err.j?.message); else say("trc-sys", "Couldn't verify you're human, or the chat is unavailable. Please try again."); }
     finally { busy = false; if (!ta.disabled) send.disabled = false; }
   });

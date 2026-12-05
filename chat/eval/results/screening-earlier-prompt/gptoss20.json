@@ -1,0 +1,110 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/openai/gpt-oss-20b",
+  "ms": 4907,
+  "response": "To block device code flow, create a Conditional Access policy that blocks the **Authentication flows** condition for **device\u2011code flow** after auditing current sign\u2011ins and defining any necessary exclusions.\n\n1. **Audit existing usage** \u2013 run the KQL snippet from the \u201cAudit device code flow sign\u2011ins\u201d recipe to see which users or apps still use device\u2011code flow.  \n2. **Identify exceptions** \u2013 note any service accounts, GitHub Copilot CLI, or other legitimate uses that must remain.  \n3. **Create the policy** \u2013 in the Entra portal, add a new Conditional Access policy, set the **Authentication flows** condition, and select **Block** for **Device code flow**.  \n4. **Scope the policy** \u2013 target the users or groups that need the block, exclude critical endpoints such as Microsoft\u202fGraph, and add any documented exceptions.  \n5. **Test first** \u2013 enable the policy in **Report\u2011only** mode, review the impact, then switch to **Enforced**.  \n6. **Protect the policy** \u2013 turn on protected actions so changes require strong authentication, and treat the CA Administrator role as privileged in PIM.  \n\nNote that GitHub\u2019s own device flow is outside Entra CA, so it cannot be blocked by this policy.  \n\nUSED: 1,2,3,4",
+  "usage": {
+   "prompt_tokens": 1400,
+   "completion_tokens": 779,
+   "total_tokens": 2179,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 46.699953300000004
+  },
+  "finish": "stop",
+  "reasoning_chars": 2277,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "tool_calls",
+   "reasoning_content"
+  ]
+ },
+ {
+  "id": "Q05",
+  "model": "@cf/openai/gpt-oss-20b",
+  "ms": 4527,
+  "response": "Copilot only surfaces content that users already have view access to, so overshared SharePoint sites become easy to find. To stop this, first run an oversharing assessment (Purview DSPM or SharePoint Advanced Management reports), fix the top\u2011rated sites, and then hide the remaining sites with **Restricted Content Discovery**.\n\n1. Run an oversharing assessment to identify the most overshared sites.  \n2. Clean up or remove the top sites that can\u2019t be fixed quickly.  \n3. In the SharePoint admin center, go to **Sites\u202f>\u202fActive sites**, select a site, click **Settings**, turn on **Restrict content from Microsoft Copilot**, and click **Save**.  \n4. Allow time for re\u2011indexing, then confirm the site no longer appears in Copilot searches.  \n5. (Optional) Create a DLP policy that blocks Copilot from processing content labeled highly confidential, testing in simulation mode first.\n\nThese steps prevent Copilot from surfacing overshared SharePoint content.  \n\nUSED: 1,3,2",
+  "usage": {
+   "prompt_tokens": 1263,
+   "completion_tokens": 766,
+   "total_tokens": 2029,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 43.854501600000006
+  },
+  "finish": "stop",
+  "reasoning_chars": 2637,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "tool_calls",
+   "reasoning_content"
+  ]
+ },
+ {
+  "id": "Q09",
+  "model": "@cf/openai/gpt-oss-20b",
+  "ms": 3103,
+  "response": "Install the August\u202f2026 SharePoint security updates for your version to remediate CVE\u20112026\u201165660.  \n\n1. Verify which SharePoint Server edition you run (Subscription Edition, 2019, or Enterprise Server\u202f2016).  \n2. Download the August\u202f2026 update package from Microsoft\u2019s vendor advisory.  \n3. Apply the update following your organization\u2019s patch\u2011management process.  \n4. Confirm the update is installed and that the vulnerability is no longer present.  \n\nThe flaw is a code\u2011injection vulnerability that lets an authenticated attacker execute code over the network; Microsoft fixed it in August\u202f2026 and CISA added it to the KEV catalog on 25\u202fSeptember\u202f2026.  \n\nUSED: 1,2,3,4",
+  "usage": {
+   "prompt_tokens": 1221,
+   "completion_tokens": 482,
+   "total_tokens": 1703,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 35.3454192
+  },
+  "finish": "stop",
+  "reasoning_chars": 1355,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "tool_calls",
+   "reasoning_content"
+  ]
+ },
+ {
+  "id": "Q11",
+  "model": "@cf/openai/gpt-oss-20b",
+  "ms": 2283,
+  "response": "Du blockerar legacy\u2011autentisering med Conditional Access genom att skapa en policy som blockerar protokoll som IMAP, POP, SMTP AUTH, ActiveSync och andra legacy\u2011klienter.  \n\n1. Logga in p\u00e5 **Entra admin center** \u2192 **Entra ID** \u2192 **Conditional Access**.  \n2. Skapa en ny policy och v\u00e4lj **Block legacy authentication** som **Access control**.  \n3. V\u00e4lj m\u00e5l: anv\u00e4ndare, grupper eller roller som ska skyddas.  \n4. L\u00e4gg till **Conditions** (t.ex. **Client apps** \u2013 v\u00e4lj \u201cLegacy authentication\u201d).  \n5. Spara policyen i **Report\u2011only** f\u00f6rst, k\u00f6r **What If** f\u00f6r g\u00e4ster och service\u2011konton, och granska p\u00e5verkan via **Conditional Access insights**.  \n6. N\u00e4r du \u00e4r s\u00e4ker, byt status till **On**.  \n\nOm du inte har Conditional Access\u2011licenser (Entra\u202fID\u202fP1) kan du ist\u00e4llet aktivera **Security defaults** f\u00f6r att blockera legacy\u2011auth.  \n\n**Notera:** Kontrollera sign\u2011in\u2011loggarna (Entra ID \u2192 Monitoring & health \u2192 Sign\u2011in logs) f\u00f6r att se vilka konton fortfarande anv\u00e4nder legacy\u2011protokoll innan du blockerar.  \n\nUSED: 1,2,3,4",
+  "usage": {
+   "prompt_tokens": 1208,
+   "completion_tokens": 331,
+   "total_tokens": 1539,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 30.990878100000003
+  },
+  "finish": "stop",
+  "reasoning_chars": 159,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "tool_calls",
+   "reasoning_content"
+  ]
+ }
+]

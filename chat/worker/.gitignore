@@ -1,7 +1,7 @@
 .dev.vars
 .env
 .env.*
-node_modules/
+node_modules
 .wrangler/
 *.pem
 *.key

@@ -4,13 +4,14 @@
 // (no site match = no model call) -> answer cache -> strict budget reservation in a
 // Durable Object (per-IP/day, per-session, global/day, neurons/day, USD/month) -> capped
 // output tokens -> output sanitising. Questions are never logged or stored.
-import { search } from "./retrieve.js";
-import { buildMessages, estimateCost, generate, sanitizeAnswer } from "./backends.js";
+import INDEX from "./index.json";
+import { createSearcher, gated } from "./retrieve.js";
+import { NOT_FOUND, buildMessages, chooseSources, estimateCost, generate, parseReply, sanitizeAnswer } from "./backends.js";
 export { Budget } from "./budget.js";
 
 const enc = new TextEncoder();
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const NOT_FOUND = "I can't find that on Tenant Recipes. Try the site search, or rephrase with a product or feature name.";
+const { search } = createSearcher(INDEX);
 const PAUSED = "The chat is paused for today (daily budget reached). Please try again tomorrow, or use the site search.";
 
 function allowedOrigin(req, env) {
@@ -121,16 +122,18 @@ async function handle(req, env, ctx) {
       const deny = r => r.code === "paused" ? json({ error: "paused", message: PAUSED }, 503, origin) : json({ error: "limit", why: r.why, message: r.why === "per-session" ? "This chat session has reached its question limit. Reload the page later to start a new one." : "You've reached today's question limit. Please try again tomorrow." }, 429, origin);
       const base = { ipHash: ih, sid: sess.sid, limits: limits(env) };
 
-      const hits = search(q);
-      if (!hits.length) {                       // off-topic / not on the site: no model call at all
+      const found = search(q);
+      const lang = found.lang;
+      const nf = NOT_FOUND[lang] || NOT_FOUND.en;
+      if (gated(found, +(env.MIN_COVERAGE || 0.3))) {   // off-topic / not on the site: no model call at all
         const r = await budget(env).reserve({ ...base, neurons: 0, usd: 0, free: true });
         if (!r.ok) return deny(r);
-        return json({ answer: NOT_FOUND, sources: [], cached: false }, 200, origin);
+        return json({ answer: nf, sources: [], cached: false }, 200, origin);
       }
-      const sources = hits.map((h, i) => ({ n: i + 1, title: h.title, url: h.url }));
 
-      const norm = q.toLowerCase().replace(/[^a-z0-9 ]/g, "").slice(0, 300);
-      const ck = new Request(`https://chat-cache.invalid/v1/${b64u(await crypto.subtle.digest("SHA-256", enc.encode(norm)))}`);
+      // cache v2: key = normalised question (+ language); repeats cost nothing
+      const norm = q.toLowerCase().replace(/[^a-z0-9åäö ]/g, "").slice(0, 300);
+      const ck = new Request(`https://chat-cache.invalid/v2/${lang}/${b64u(await crypto.subtle.digest("SHA-256", enc.encode(norm)))}`);
       const cache = caches.default;
       const hit = await cache.match(ck);
       if (hit) {
@@ -139,18 +142,22 @@ async function handle(req, env, ctx) {
         return json({ ...(await hit.json()), cached: true }, 200, origin);
       }
 
-      const msgs = buildMessages(q, hits, +env.MAX_CONTEXT_CHARS);
+      const { messages: msgs, used: ctxHits } = buildMessages(q, found.hits, +env.MAX_CONTEXT_CHARS, { lang, weak: found.coverage < 0.55 });
       const cost = estimateCost(env, msgs);       // worst case, reserved up-front
       const r = await budget(env).reserve({ ...base, ...cost, free: false });
       if (!r.ok) return deny(r);
-      let answer;
+      let reply;
       try {
-        answer = sanitizeAnswer(await Promise.race([generate(env, msgs, hits), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 20000))]));
+        reply = parseReply(await Promise.race([generate(env, msgs, ctxHits), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 25000))]), ctxHits.length);
       } catch (e) {
         return json({ error: "upstream", message: "The assistant is unavailable right now. Please use the site search." }, 502, origin);
       }
-      if (!answer) answer = NOT_FOUND;
-      const payload = { answer, sources };
+      const answer = sanitizeAnswer(reply.text) || nf;
+      // Sources shown under the answer = the pages the model says it used (fallback: the 3 best pages).
+      // "USED: none" -> no sources, but offer the 2 closest pages as "related".
+      const pick = chooseSources(reply, ctxHits, answer);
+      const card = h => ({ title: h.title, url: h.url, kind: h.kind });
+      const payload = answer === nf ? { answer, sources: [] } : { answer, sources: pick.map(card), ...(reply.used && !reply.used.length ? { related: ctxHits.slice(0, 2).map(card) } : {}) };
       ctx.waitUntil(cache.put(ck, new Response(JSON.stringify(payload), { headers: { "cache-control": "max-age=86400", "content-type": "application/json" } })));
       return json({ ...payload, cached: false }, 200, origin);
     }

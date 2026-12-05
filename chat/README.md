@@ -1,4 +1,21 @@
-# Tenant Recipes site chat — local prototype (NOT deployed)
+# Tenant Recipes site chat
+
+> **Branch `draft/smarter-chat` (5 Dec 2026): smarter answers, not deployed.** See [`eval/REPORT.md`](eval/REPORT.md) for the before/after comparison.
+>
+> What changed vs the Worker live since 23 Nov (`tr-site-chat`):
+> - **Index v2** (`build_index.py`): chunks follow the page's headings (~900 chars), every chunk keeps page title, URL, kind and section; a summary chunk per page; boilerplate removed; stemming shared with the Worker (`worker/src/text.js`, parity test).
+> - **Retrieval v2** (`worker/src/retrieve.js`): BM25 + local rerank (phrase, title and heading match, question intent, hub pages lower), best 4 pages with up to 3 chunks each, line-level trimming to the lines that carry the question's words, Swedish questions translated through a small glossary, idf-weighted coverage gate (replaces the 60 % word rule).
+> - **Prompt + answer format** (`worker/src/backends.js`): grounded-only, honest about gaps, steps for how-to, answers in the question's language, no URLs or "[1]" in the text. The model ends with `USED: 1,3`; the Worker strips it and returns only those pages as `sources` (`related` when none).
+> - **Model:** `@cf/google/gemma-4-26b-a4b-it` with thinking off; automatic fallback to `llama-3.1-8b-instruct-fp8-fast` on error or empty reply. Context 6,000 chars, 450 tokens. Limits unchanged (6/min, 20/day per IP, 400/day, 8,000 neurons/day).
+> - **Widget** (`../assets/tr-chat.js/.css`): answers render numbered steps, bullets, bold and code (DOM nodes, no HTML injection); sources are a card list with clickable links and a type tag. Screenshots: `eval/ui/`.
+> - Cache key bumped to v2 (old cached answers are not reused).
+>
+> Files most likely to conflict with `draft/contact-form` (same Worker): `chat/worker/src/index.js`, `chat/worker/wrangler.toml` (+ `wrangler.dev.toml`), `chat/tests/run.mjs`, `chat/README.md`, and `assets/tr-chat.js/.css` if the form touches the widget. `retrieve.js`, `text.js`, `backends.js` and `build_index.py` are only touched here.
+>
+> Evaluate again: `python3 build_index.py --dist <built dist> --out worker/src/index.json`, then `node eval/prepare.mjs …`, run the jobs through `node eval/make_runner.mjs` + the Cloudflare MCP `execute` tool (or `wrangler dev --remote`), then `node eval/report.mjs > eval/REPORT.md`. Tests: `cd worker && node ../tests/run.mjs` (47 checks, mock backend).
+>
+> The sections below describe the original design; where they disagree with the list above, the list wins.
+
 
 Status 2026-11-22: local only. No Cloudflare account, no keys, nothing pushed or committed to the site repo.
 

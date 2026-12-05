@@ -1,0 +1,166 @@
+{
+ "stat": {
+  "baseline": {
+   "hit": 5.666666666666666,
+   "rr": 8,
+   "n": 11,
+   "any": 9
+  },
+  "improved": {
+   "hit": 9,
+   "rr": 9.833333333333332,
+   "n": 11,
+   "any": 11
+  }
+ },
+ "retB": {
+  "Q01": [
+   "https://tenantrecipes.com/code/kql-device-code-flow-audit.html",
+   "https://tenantrecipes.com/news/device-code-phishing-ai-coding-agents.html",
+   "https://tenantrecipes.com/code/ca-policy-generator.html",
+   "https://tenantrecipes.com/recipes/ca-production-lockout-mistakes.html"
+  ],
+  "Q02": [
+   "https://tenantrecipes.com/recipes/ca-report-only-first.html",
+   "https://tenantrecipes.com/security/cloud.html"
+  ],
+  "Q03": [
+   "https://tenantrecipes.com/recipes/intune-compliance-baseline.html",
+   "https://tenantrecipes.com/recipes/intune-compliance-baseline.html",
+   "https://tenantrecipes.com/news/ignite-2026-intune-local-agents-windows-baseline.html",
+   "https://tenantrecipes.com/recipes/intune-devices-stay-noncompliant.html"
+  ],
+  "Q04": [
+   "https://tenantrecipes.com/news/copilot-license-welcome-email-optout-removed.html",
+   "https://tenantrecipes.com/guides/copilot-license-checks.html",
+   "https://tenantrecipes.com/recipes/copilot-readiness-checklist.html",
+   "https://tenantrecipes.com/recipes/copilot-readiness-checklist.html"
+  ],
+  "Q05": [
+   "https://tenantrecipes.com/news/purview-sharepoint-archive-priority-cleanup-dates.html",
+   "https://tenantrecipes.com/guides/copilot-license-checks.html",
+   "https://tenantrecipes.com/news/spo-onedrive-annotate-protected-pdfs.html",
+   "https://tenantrecipes.com/news/purview-sharepoint-archive-priority-cleanup-dates.html"
+  ],
+  "Q06": [
+   "https://tenantrecipes.com/recipes/intune-windows-autopatch.html",
+   "https://tenantrecipes.com/recipes/intune-windows-autopatch.html",
+   "https://tenantrecipes.com/news/windows-autopatch-client-broker-retirement.html",
+   "https://tenantrecipes.com/news/windows-autopatch-client-broker-retirement.html"
+  ],
+  "Q07": [
+   "https://tenantrecipes.com/news/intune-windows-11-five-digit-revision-max-os.html",
+   "https://tenantrecipes.com/news/intune-windows-11-five-digit-revision-max-os.html",
+   "https://tenantrecipes.com/tools/intune-max-os-version-audit.html",
+   "https://tenantrecipes.com/news/"
+  ],
+  "Q08": [
+   "https://tenantrecipes.com/ignite/",
+   "https://tenantrecipes.com/news/ignite-2026-baseline-security-mode-2026-ga.html",
+   "https://tenantrecipes.com/news/",
+   "https://tenantrecipes.com/ignite/"
+  ],
+  "Q09": [
+   "https://tenantrecipes.com/security/sharepoint-server-cve-2026-65660-exploited.html",
+   "https://tenantrecipes.com/security/",
+   "https://tenantrecipes.com/security/sharepoint-server-cve-2026-65660-exploited.html",
+   "https://tenantrecipes.com/news/"
+  ],
+  "Q10": [
+   "https://tenantrecipes.com/recipes/entra-sms-voice-retirement-passkeys.html",
+   "https://tenantrecipes.com/recipes/entra-sms-voice-retirement-passkeys.html",
+   "https://tenantrecipes.com/code/graph-phone-mfa-users.html",
+   "https://tenantrecipes.com/news/sms-voice-mfa-retirement-2027.html"
+  ],
+  "Q11": [],
+  "Q12": [],
+  "Q13": [],
+  "Q14": []
+ },
+ "retN": {
+  "Q01": [
+   "https://tenantrecipes.com/code/kql-device-code-flow-audit.html",
+   "https://tenantrecipes.com/news/device-code-phishing-ai-coding-agents.html",
+   "https://tenantrecipes.com/code/ca-policy-generator.html",
+   "https://tenantrecipes.com/recipes/ca-production-lockout-mistakes.html"
+  ],
+  "Q02": [
+   "https://tenantrecipes.com/recipes/ca-report-only-first.html",
+   "https://tenantrecipes.com/code/kql-ca-report-only-impact.html",
+   "https://tenantrecipes.com/code/ca-policy-generator.html",
+   "https://tenantrecipes.com/recipes/ca-production-lockout-mistakes.html"
+  ],
+  "Q03": [
+   "https://tenantrecipes.com/recipes/intune-compliance-baseline.html",
+   "https://tenantrecipes.com/news/ignite-2026-intune-local-agents-windows-baseline.html",
+   "https://tenantrecipes.com/recipes/intune-devices-stay-noncompliant.html",
+   "https://tenantrecipes.com/news/ignite-2026-windows-baseline-protection-preview.html"
+  ],
+  "Q04": [
+   "https://tenantrecipes.com/guides/copilot-license-checks.html",
+   "https://tenantrecipes.com/recipes/copilot-readiness-checklist.html",
+   "https://tenantrecipes.com/recipes/copilot-assign-license-graph.html",
+   "https://tenantrecipes.com/recipes/copilot-pilot-group-licensing.html"
+  ],
+  "Q05": [
+   "https://tenantrecipes.com/guides/copilot-license-checks.html",
+   "https://tenantrecipes.com/recipes/purview-dlp-copilot-location.html",
+   "https://tenantrecipes.com/recipes/sharepoint-restricted-content-discovery.html",
+   "https://tenantrecipes.com/news/m365-copilot-app-search-unlicensed-users.html"
+  ],
+  "Q06": [
+   "https://tenantrecipes.com/recipes/intune-windows-autopatch.html",
+   "https://tenantrecipes.com/news/windows-autopatch-client-broker-retirement.html",
+   "https://tenantrecipes.com/news/autopatch-quality-update-policy-approvals.html",
+   "https://tenantrecipes.com/policies/patch-management-policy.html"
+  ],
+  "Q07": [
+   "https://tenantrecipes.com/news/intune-windows-11-five-digit-revision-max-os.html",
+   "https://tenantrecipes.com/tools/intune-max-os-version-audit.html",
+   "https://tenantrecipes.com/news/",
+   "https://tenantrecipes.com/code/intune-os-version-limits-9999-scan.html"
+  ],
+  "Q08": [
+   "https://tenantrecipes.com/news/ignite-2026-baseline-security-mode-2026-ga.html",
+   "https://tenantrecipes.com/news/ignite-2026-wrap-ga-vs-preview.html",
+   "https://tenantrecipes.com/news/ignite-2026-onprem-exchange-sharepoint-baseline-security.html",
+   "https://tenantrecipes.com/news/"
+  ],
+  "Q09": [
+   "https://tenantrecipes.com/security/sharepoint-server-cve-2026-65660-exploited.html",
+   "https://tenantrecipes.com/security/server.html",
+   "https://tenantrecipes.com/news/",
+   "https://tenantrecipes.com/security/"
+  ],
+  "Q10": [
+   "https://tenantrecipes.com/recipes/entra-sms-voice-retirement-passkeys.html",
+   "https://tenantrecipes.com/news/sms-voice-mfa-retirement-2027.html",
+   "https://tenantrecipes.com/code/graph-phone-mfa-users.html",
+   "https://tenantrecipes.com/news/entra-telephony-mfa-captcha.html"
+  ],
+  "Q11": [
+   "https://tenantrecipes.com/code/kql-legacy-auth-signins.html",
+   "https://tenantrecipes.com/recipes/ca-block-legacy-auth.html",
+   "https://tenantrecipes.com/code/ca-policy-generator.html",
+   "https://tenantrecipes.com/recipes/ca-report-only-first.html"
+  ],
+  "Q12": [
+   "https://tenantrecipes.com/news/teams-voice-phishing-detection-external-calls.html",
+   "https://tenantrecipes.com/news/defender-teams-callactivityevents.html",
+   "https://tenantrecipes.com/recipes/defender-teams-zap-qr-phishing.html",
+   "https://tenantrecipes.com/code/kql-zap-post-delivery.html"
+  ],
+  "Q13": [
+   "https://tenantrecipes.com/news/purview-sharepoint-archive-priority-cleanup-dates.html",
+   "https://tenantrecipes.com/recipes/purview-retention-copilot.html",
+   "https://tenantrecipes.com/news/purview-dlp-azure-firewall-network-preview.html",
+   "https://tenantrecipes.com/news/purview-dspm-partner-integrations-retirement.html"
+  ],
+  "Q14": [
+   "https://tenantrecipes.com/news/entra-agent-lifecycle-policies-preview.html",
+   "https://tenantrecipes.com/security/harden-windows-laps.html",
+   "https://tenantrecipes.com/tools/monkey365.html",
+   "https://tenantrecipes.com/tools/entra-exporter.html"
+  ]
+ }
+}

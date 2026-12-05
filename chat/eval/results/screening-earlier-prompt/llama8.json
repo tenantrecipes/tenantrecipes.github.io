@@ -1,0 +1,106 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 1905,
+  "response": "To block device code flow with Conditional Access, you need to create a block policy with the correct exclusions.\n\n1. Determine who and what still authenticates with the device code flow, so you can scope exclusions before a block-device-code Conditional Access policy (refer to the Audit device code flow sign-ins before you block it KQL snippet).\n2. Create a Conditional Access policy with the **Authentication flows condition** set to block device code flow (refer to the Conditional Access policy generator: Graph JSON and PowerShell).\n3. Scope the block policy to the conditions you actually mean, such as legacy client apps, device code flow, or a country list, instead of blocking everything and carving out exceptions (refer to the Conditional Access: the mistakes that cause production lockouts recipe).\n- Check your block policy for exclusions, such as service accounts and emergency access groups.\n- Consider turning on protected actions for Conditional Access policies to require fresh strong authentication for creating, changing, or deleting policies.\n\nUSED: 1,2,3,4",
+  "usage": {
+   "prompt_tokens": 1366,
+   "completion_tokens": 208,
+   "total_tokens": 1574,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 12.878463745117188
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 570,
+  "response": "Run an oversharing assessment using Purview DSPM or SharePoint Advanced Management's data access governance reports, fix the top sites first, and use Restricted Content Discovery for sites you can't clean up in time.\n\n1. Check for oversharing using Purview DSPM or SharePoint Advanced Management's data access governance reports.\n2. Fix the top oversharing sites first.\n3. Use Restricted Content Discovery for sites that cannot be cleaned up in time.\n\nUSED: 1",
+  "usage": {
+   "prompt_tokens": 1214,
+   "completion_tokens": 93,
+   "total_tokens": 1307,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 8.242642402648926
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q09",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 958,
+  "response": "Make sure the August 2026 update is installed for your version of SharePoint Server.\n\n1. Check which version of SharePoint Server you are using to determine which update you need.\n2. Install the August 2026 SharePoint security updates for your version.\n- The vulnerability, CVE-2026-65660, is a code injection flaw in on-premises SharePoint Server that lets an authenticated attacker execute code over the network.\n- Microsoft fixed it in August 2026.\n- CISA added it to the KEV catalog on 25 September 2026 after reports of attacks.\n- Install the August 2026 SharePoint security updates for your version to mitigate the vulnerability.\n\nUSED: 1,2,3,4",
+  "usage": {
+   "prompt_tokens": 1155,
+   "completion_tokens": 146,
+   "total_tokens": 1301,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 9.847641944885254
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q11",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 1332,
+  "response": "Du kan blockera legacy authentication med Conditional Access genom att anv\u00e4nda en ny policy som blockerar legacy-autentisering.\n\n1. Kontrollera f\u00f6rst vem som fortfarande anv\u00e4nder legacy-autentisering med hj\u00e4lp av Entra ID > Monitoring & health > Sign-in logs och l\u00e4gg till Client app-kolumnen och filtera p\u00e5 legacy-autentisering.\n2. Om du har Conditional Access-licenser, skapa en ny policy med hj\u00e4lp av Conditional Access policy generator och l\u00e4gg till en regel som blockerar legacy-autentisering.\n3. Om du inte har Conditional Access-licenser, anv\u00e4nd security defaults f\u00f6r att blockera legacy-autentisering ist\u00e4llet.\n\n- Kontrollera att du har r\u00e4tt beh\u00f6righet f\u00f6r att skapa en ny policy.\n- L\u00e4mna policyn i rapporteringsl\u00e4ge i minst en vecka f\u00f6r att kunna granska policyns inverkan.\n- Anv\u00e4nd What If f\u00f6r att testa policyns inverkan p\u00e5 g\u00e4ster och tj\u00e4nstekonton.\n\nUSED: 2,3",
+  "usage": {
+   "prompt_tokens": 1167,
+   "completion_tokens": 234,
+   "total_tokens": 1401,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 12.965434074401855
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ }
+]

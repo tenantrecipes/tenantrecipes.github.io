@@ -1,0 +1,106 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+  "ms": 7950,
+  "response": "To block device code flow with Conditional Access, create a Conditional Access policy with the Authentication flows condition.\n\n1. Go to the Conditional Access policy generator for Graph JSON or PowerShell.\n2. Use the **Authentication flows** condition to block device code flow.\n3. Scope exclusions to documented exceptions, such as service accounts like the Microsoft Entra Connect Sync account, and emergency access groups.\n4. Verify the policy in report-only mode before enforcing it.\n5. Consider protecting the policy itself with protected actions and treat Conditional Access Administrator as a privileged role in PIM.\n\nBefore blocking, audit device code flow sign-ins using KQL to identify who and what still authenticates with device code flow.\n\nBlocking device code flow in Entra Conditional Access will not affect GitHub's own device flow.\n\nUSED: 1, 2, 3, 4",
+  "usage": {
+   "prompt_tokens": 1335,
+   "completion_tokens": 171,
+   "total_tokens": 1506,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 45.98181915283203
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "annotations",
+   "audio",
+   "content",
+   "function_call",
+   "reasoning",
+   "refusal",
+   "role"
+  ]
+ },
+ {
+  "id": "Q05",
+  "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+  "ms": 6564,
+  "response": "To stop Copilot from surfacing overshared SharePoint content, run an oversharing assessment using Purview DSPM or SharePoint Advanced Management's data access governance reports. \n\n1. Fix the top overshared sites first.\n2. For sites that can't be cleaned up in time, use **Restricted Content Discovery** to hide them from Copilot.\nAlternatively, \n- you can also use a **DLP policy** to stop Copilot from processing labeled content.\n\nBefore assigning Copilot licenses, check for oversharing issues. \nTo detect, run an oversharing assessment. \nTo mitigate, restrict content discovery or apply DLP policies.\n\nUSED: 1, 2, 3",
+  "usage": {
+   "prompt_tokens": 1200,
+   "completion_tokens": 144,
+   "total_tokens": 1344,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 40.581817626953125
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "annotations",
+   "audio",
+   "content",
+   "function_call",
+   "reasoning",
+   "refusal",
+   "role"
+  ]
+ },
+ {
+  "id": "Q09",
+  "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+  "ms": 5065,
+  "response": "To address the exploited SharePoint Server vulnerability CVE-2026-65660, install the August 2026 SharePoint security updates for your version. \n- CVE-2026-65660 is a code injection flaw in on-premises SharePoint Server that lets an authenticated attacker execute code over the network.\n- Microsoft fixed it in August 2026.\n- CISA added it to the KEV catalog on 25 September 2026 after reports of attacks.\n- Affected versions include SharePoint Server Subscription Edition, SharePoint Server 2019, and SharePoint Enterprise Server 2016.\n- The CVSS score is 8.8.\n\nUSED: 1, 2, 3, 4",
+  "usage": {
+   "prompt_tokens": 1149,
+   "completion_tokens": 146,
+   "total_tokens": 1295,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 39.48454666137695
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "annotations",
+   "audio",
+   "content",
+   "function_call",
+   "reasoning",
+   "refusal",
+   "role"
+  ]
+ },
+ {
+  "id": "Q11",
+  "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+  "ms": 9747,
+  "response": "Du kan blockera legacy authentication med Conditional Access genom att skapa en policy som specifikt riktar sig mot legacy-autentiseringsprotokoll. \n\n1. G\u00e5 till Entra admin center > Entra ID > Monitoring & health > Sign-in logs f\u00f6r att se vilka som fortfarande anv\u00e4nder legacy authentication.\n2. Skapa en ny Conditional Access-policy som blockerar legacy authentication, antingen med hj\u00e4lp av **security defaults** om du inte har Conditional Access-licenser (Entra ID P1), eller genom att anv\u00e4nda Conditional Access-policy-generatorn f\u00f6r att skapa en policy i Graph JSON eller PowerShell.\n3. L\u00e4mna policyn i report-only-l\u00e4ge under en till tv\u00e5 veckor f\u00f6r att granska policyens inverkan innan du aktiverar den.\n\nDet rekommenderas att kontrollera icke-interaktiva inloggningar ocks\u00e5. Tenant Recipes t\u00e4cker inte detaljer om policy-konfiguration f\u00f6r specifika legacy-protokoll. \n\nUSED: 1, 2, 3",
+  "usage": {
+   "prompt_tokens": 1142,
+   "completion_tokens": 201,
+   "total_tokens": 1343,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 43.56272888183594
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "annotations",
+   "audio",
+   "content",
+   "function_call",
+   "reasoning",
+   "refusal",
+   "role"
+  ]
+ }
+]

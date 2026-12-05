@@ -1,0 +1,340 @@
+[
+ {
+  "id": "Q01",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 688,
+  "response": "To block device code flow with Conditional Access, you need to create a policy that targets the device code flow authentication flow.\n\n1. Go to the Conditional Access policy generator and select the \"Block authentication flows\" option.\n2. Choose the \"device code flow\" authentication flow to block.\n3. Set the policy to apply to all users and devices, or scope it to specific groups or conditions as needed.\n4. Make sure to exclude any necessary endpoints or users, such as service accounts or emergency access groups.\n\nUSED: 2,3",
+  "usage": {
+   "prompt_tokens": 1443,
+   "completion_tokens": 109,
+   "total_tokens": 1552,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 9.743678092956543
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q02",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 1009,
+  "response": "Wait 1–2 weeks and review the policy impact view (no Log Analytics needed) or the Conditional Access insights and reporting workbook to measure what a report-only Conditional Access policy would block. \n\n1. Generate the Microsoft Entra Conditional Access policy using the Conditional Access policy generator as Graph JSON or PowerShell, and leave the policy in report-only for one to two weeks.\n2. Review the policy impact view or the Conditional Access insights and reporting workbook to see who would fail or be interrupted.\n3. Exclude service accounts such as the Microsoft Entra Connect Sync account from user-scoped policies, and target those with Conditional Access for workload identities.\n4. Set the policy to Off or back to Report-only instead of deleting it to roll back.\n \nTenant Recipes does not cover how to avoid blocking users due to country blocks without the right exclusions.\n\nUSED: 1,2,3",
+  "usage": {
+   "prompt_tokens": 1488,
+   "completion_tokens": 178,
+   "total_tokens": 1666,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 12.334894180297852
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q03",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 781,
+  "response": "To ensure Conditional Access can rely on device compliance, you should use the **Baseline security mode 2026** and configure the tenant-wide setting 'Mark devices with no compliance policy assigned as' accordingly. \n\n1. Run the **Baseline security mode 2026** in simulation mode to check which devices have no compliance policy assigned and how the tenant-wide setting is configured.\n2. If the tenant-wide setting 'Mark devices with no compliance policy assigned as' is set to Not compliant, assign a compliance policy to the group or revert the setting while you fix assignments.\n3. Check Devices > Compliance > Compliance settings to ensure compliance policies are assigned correctly.\n\nUSED: 1,2",
+  "usage": {
+   "prompt_tokens": 1848,
+   "completion_tokens": 137,
+   "total_tokens": 1985,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 12.387994766235352
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q04",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 604,
+  "response": "Compare your base plans with Microsoft's current list of eligible plans, then run the Copilot License Details diagnostic for a handful of pilot users. \n\n1. Confirm each user has a qualifying Microsoft 365 base license.\n2. Confirm each user has an Exchange Online mailbox and a provisioned OneDrive before the license lands.\n3. Confirm users have Microsoft 365 Apps on Current Channel or Monthly Enterprise Channel.\n\nUSED: 1,2",
+  "usage": {
+   "prompt_tokens": 1436,
+   "completion_tokens": 88,
+   "total_tokens": 1524,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 8.982624053955078
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q05",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 570,
+  "response": "Run an oversharing assessment using Purview DSPM or SharePoint Advanced Management's data access governance reports to identify and fix the top sites first. \n\n1. Use Purview DSPM or SharePoint Advanced Management's data access governance reports to find oversharing.\n2. Fix the top oversharing sites first.\n3. Use Restricted Content Discovery for sites you can't clean up in time.\n\nUSED: 1",
+  "usage": {
+   "prompt_tokens": 1291,
+   "completion_tokens": 81,
+   "total_tokens": 1372,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 8.141357421875
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q06",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 319,
+  "response": "Register devices in Windows Autopatch and organize them with Autopatch groups and update rings. \n\n1. Register devices in Windows Autopatch.\n2. Organize the registered devices with Autopatch groups and update rings.\n\nUSED: 1",
+  "usage": {
+   "prompt_tokens": 1568,
+   "completion_tokens": 51,
+   "total_tokens": 1619,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 8.236165046691895
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q07",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 758,
+  "response": "Intune OS version limits ending in .9999 break with Windows 11 five-digit revisions because they are based on a four-digit revision value, which is no longer sufficient to accommodate the new five-digit revisions.\n\n- Any upper OS version limit that ends in .9999, such as 10.0.26200.9999, can put up-to-date devices outside the allowed range.\n- Intune accepts revision values up to 65535, which is a higher limit than .9999.\n- Windows compliance policies, enrollment restrictions, assignment filters, and dynamic device groups that cap or compare the Windows OS version with a four-digit revision are affected.\n\nUSED: 1,2,3",
+  "usage": {
+   "prompt_tokens": 1736,
+   "completion_tokens": 141,
+   "total_tokens": 1877,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 12.066187858581543
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q08",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 673,
+  "response": "Baseline security mode (BSM) is a set of security settings that can be applied to a Microsoft 365 tenant to help reduce configuration drift and improve security. It is generally available with a phased rollout, adding 24 settings and extending the 2025 baseline to Intune, Purview, and Dynamics 365, plus a new Applications category.\n\n1. As a Global Administrator, open the Microsoft 365 admin center and navigate to Org Settings → Security & Privacy → Baseline security mode.\n2. Run the new 2026 settings in simulation mode to test the changes before applying them to your tenant.\n\nUSED: 1,2",
+  "usage": {
+   "prompt_tokens": 1958,
+   "completion_tokens": 129,
+   "total_tokens": 2087,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 12.562094688415527
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q09",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 523,
+  "response": "Install the August 2026 SharePoint security updates for your version.\n\n1. Check the version of your SharePoint Server to determine which update you need to install.\n2. Go to the Microsoft update catalog or your organization's update portal to download the August 2026 SharePoint security update.\n3. Follow the installation instructions to apply the update to your SharePoint Server.\n\nUSED: 1,2,4",
+  "usage": {
+   "prompt_tokens": 1232,
+   "completion_tokens": 80,
+   "total_tokens": 1312,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 7.863494873046875
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q10",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 924,
+  "response": "Tell users what is coming: since 1 September 2026, users enabled for SMS or voice are auto-enabled for passkeys and prompted to register one at MFA sign-in. They can skip the prompt until their retirement date, but not after it.\n\n1. Check your list of users who still rely only on SMS or voice, and the security group you have for them.\n2. Use the PowerShell snippet from \"Find users with a phone registered for MFA and what else they have\" to identify these users.\n3. Inform these users that they will need to register a passkey before their retirement date, and that they can skip the prompt until then but not after.\n4. Before the retirement date, ensure that all users have registered a passkey or have an alternative MFA method.\n\nUSED: 1,2",
+  "usage": {
+   "prompt_tokens": 1596,
+   "completion_tokens": 168,
+   "total_tokens": 1764,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 12.431020736694336
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q11",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 1115,
+  "response": "Du blockerar legacy authentication med Conditional Access genom att använda en ny policy som blockerar dessa protokoll. \n\n1. Använd en ny policy i Conditional Access och välj **Block legacy authentication** som åtgärd.\n2. Välj de klienter och användare som ska omfattas av policyt.\n3. Spara policyt i report-only-läge för en till två veckor för att granska policyt och dess inverkan.\n4. Använd What If för att testa policyt på gäster och tjänstekonton.\n\n- Kontrollera att du har rätt licenser för Conditional Access.\n- Använd Entra ID P1 för att blockera legacy authentication utan Conditional Access-licenser.\n- Använd Entra admin center > Entra ID > Monitoring & health > Sign-in logs för att granska sign-in-loggar och lägga till Client app-kolumnen.\n\nUSED: 2,3",
+  "usage": {
+   "prompt_tokens": 1244,
+   "completion_tokens": 211,
+   "total_tokens": 1455,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 12.480602264404297
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q13",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 1088,
+  "response": "Tenant Recipes does not cover the pricing of Microsoft Purview Data Lifecycle Management.\n\nUSED: none",
+  "usage": {
+   "prompt_tokens": 1492,
+   "completion_tokens": 19,
+   "total_tokens": 1511,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 6.8073835372924805
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ },
+ {
+  "id": "Q14",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "ms": 182,
+  "response": "Tenant Recipes only answers questions about Tenant Recipes content.\n\nUSED: none",
+  "usage": {
+   "prompt_tokens": 1578,
+   "completion_tokens": 14,
+   "total_tokens": 1592,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "neurons": 6.987240791320801
+  },
+  "finish": "stop",
+  "reasoning_chars": 0,
+  "keys": [
+   "role",
+   "content",
+   "refusal",
+   "annotations",
+   "audio",
+   "function_call",
+   "reasoning"
+  ]
+ }
+]

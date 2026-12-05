@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../../assets/tr-chat.css"><title>widget test</title>
+<style>body{font:16px system-ui;margin:24px;color:#222}</style></head><body><h1>Tenant Recipes (widget visual test, mock API)</h1><p>Sample page text.</p>
+<script>
+window.turnstile={render:(el,o)=>{setTimeout(()=>o.callback("tok"),10);return 1},remove(){}};
+const real=window.fetch;
+window.fetch=async(u,o)=>{const j=(b,s=200)=>new Response(JSON.stringify(b),{status:s,headers:{"content-type":"application/json"}});
+ if(u.endsWith("/api/status"))return j({open:true});
+ if(u.endsWith("/api/session"))return j({session:"s",ttl:1800});
+ return j({answer:"Yes: block device code flow with a Conditional Access policy that uses the **Authentication flows** condition.\n1. Audit first: run the KQL query to see who uses device code flow today.\n2. Put real exceptions (for example Teams Rooms) in a dedicated group.\n3. Create the policy in report-only mode, then block it for everyone except that group.\n- Note: GitHub's own device flow is outside Entra Conditional Access.",
+  sources:[{title:"Audit device code flow sign-ins before you block it (KQL)",url:"https://tenantrecipes.com/code/kql-device-code-flow-audit.html",kind:"Code snippet"},{title:"Device code phishing now reaches AI coding agents",url:"https://tenantrecipes.com/news/device-code-phishing-ai-coding-agents.html",kind:"News"},{title:"Conditional Access policy generator: Graph JSON and PowerShell",url:"https://tenantrecipes.com/code/ca-policy-generator.html",kind:"Code snippet"}]});};
+</script>
+<script src="../../../assets/tr-chat.js" data-endpoint="https://mock" data-sitekey="x" defer></script>
+<script>addEventListener("load",()=>{document.querySelector(".trc-fab").click();setTimeout(()=>{document.querySelector("#trc-q").value="How do I block device code flow with Conditional Access?";document.querySelector(".trc-f").requestSubmit()},300)})</script>
+</body></html>

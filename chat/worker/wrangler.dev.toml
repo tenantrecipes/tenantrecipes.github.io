@@ -12,8 +12,9 @@ CHAT_ENABLED = "true"            # global kill switch: set "false" and redeploy 
 MODEL_BACKEND = "workers-ai"     # "workers-ai" | "openai-compatible" | "mock"
 WORKERS_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
 # Neuron rates for the model above (developers.cloudflare.com/workers-ai/platform/pricing, 2026-11-22)
-NEURONS_PER_M_IN = "4119"
-NEURONS_PER_M_OUT = "34868"
+NEURONS_PER_M_IN = "9091"
+NEURONS_PER_M_OUT = "27273"
+MIN_COVERAGE = "0.3"
 DAILY_NEURON_BUDGET = "8000"     # stays under the 10,000/day free allocation
 # Only used by the openai-compatible backend (prepaid credit, auto-reload OFF):
 OPENAI_BASE_URL = "https://api.openai.com/v1"
@@ -23,8 +24,8 @@ USD_PER_M_OUT = "0.40"
 MONTHLY_USD_CAP = "3.00"         # ~30-35 SEK, below the 40 SEK ceiling (FX unverified)
 MAX_INPUT_CHARS = "500"
 MAX_BODY_BYTES = "2048"
-MAX_OUTPUT_TOKENS = "350"
-MAX_CONTEXT_CHARS = "2800"
+MAX_OUTPUT_TOKENS = "450"
+MAX_CONTEXT_CHARS = "6000"
 PER_IP_DAILY = "20"
 PER_SESSION_MAX = "15"
 GLOBAL_DAILY_MAX = "400"
