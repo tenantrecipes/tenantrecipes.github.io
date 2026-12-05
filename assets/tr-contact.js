@@ -7,6 +7,31 @@
   const SITEKEY = me.dataset.sitekey || "";
   const $ = id => document.getElementById(id);
   const form = $("cf-form"), send = $("cf-send"), status = $("cf-status"), ts = $("cf-ts"), msg = $("cf-message"), count = $("cf-count");
+
+  // Cards link to ?topic=outdated#contact-form (hash also accepted as #topic=outdated).
+  // The hash scrolls to the form without JS; this sets the matching <select> value when JS runs.
+  const TOPICS = new Set(["error", "outdated", "broken-link", "topic", "sponsorship", "security", "other"]);
+  function topicFromPage() {
+    const fromQuery = new URLSearchParams(location.search).get("topic") || "";
+    const h = (location.hash || "").replace(/^#/, "");
+    let fromHash = "";
+    if (h.startsWith("topic=")) {
+      try { fromHash = decodeURIComponent(h.slice(6).split("&")[0]); } catch { fromHash = ""; }
+    }
+    const raw = fromQuery || fromHash;
+    return TOPICS.has(raw) ? raw : "";
+  }
+  (function applyTopic() {
+    const cat = $("cf-category");
+    const topic = topicFromPage();
+    if (!cat || !topic) return;
+    if (![...cat.options].some(o => o.value === topic)) return;
+    cat.value = topic;
+    const section = $("contact-form") || form;
+    if (section && section.scrollIntoView) section.scrollIntoView({ block: "start" });
+    try { cat.focus({ preventScroll: true }); } catch { cat.focus(); }
+  })();
+
   if (!form || !API || !SITEKEY) return;
   const FIELDS = ["name", "email", "category", "subject", "message"];
   const input = n => $("cf-" + n);

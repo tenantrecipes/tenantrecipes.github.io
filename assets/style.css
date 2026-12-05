@@ -708,8 +708,13 @@ header.sh .nv-md{margin-top:4px;max-height:calc(100vh - 60px);max-height:calc(10
 @media (max-width:760px){.t2-in{grid-template-columns:1fr}}
 /* contact page */
 .ct-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0 24px}
-.ct-c{border:1px solid var(--line,#e3e6ef);border-radius:12px;padding:14px 16px;background:#fff}
-.ct-c h3{margin:0 0 6px;font-size:1rem}.ct-c p{margin:0 0 8px;font-size:.92rem}.ct-c p:last-child{margin:0;font-weight:600}
+.ct-c{border:1px solid var(--line,#e3e6ef);border-radius:12px;padding:14px 16px;background:#fff;display:flex;flex-direction:column}
+.ct-c h3{margin:0 0 6px;font-size:1rem}.ct-c p{margin:0 0 8px;font-size:.92rem}
+.ct-c .ct-go{margin:auto 0 0;font-weight:650}
+.ct-c .ct-go .btn{padding:9px 14px;font-size:.9rem}
+.ct-c .ct-alt{margin:10px 0 0;font-size:.82rem;font-weight:500;color:var(--ink-3,#5d667c)}
+.ct-c .ct-alt a{color:var(--ink-3,#5d667c);font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.ct-c .ct-alt a:hover{color:var(--ink,#0e1424)}
 
 /* ---- What's new bar (2026-10-31): thin ticker at the bottom edge of the sticky header. Collapsed it shows the
    newest 1-2 entries inline; the toggle opens a dropdown (absolute, so the sticky header height never changes).

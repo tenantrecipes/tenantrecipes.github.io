@@ -62,5 +62,23 @@ check("script never uses innerHTML/outerHTML/document.write/eval", not re.search
 check("script uses textContent for server messages", "textContent" in js)
 check("script resets the Turnstile widget after each attempt (single-use tokens)", "turnstile.reset" in js)
 check("Turnstile loads lazily (only on first focus/input)", "focusin" in js and 'addEventListener("input", start)' in js)
+
+# 5. Contact cards open the form with a topic preselected; GitHub is a secondary link
+topics = [
+    ("error", "Report an error", "report-error.yml"),
+    ("outdated", "Report outdated info", "outdated-info.yml"),
+    ("broken-link", "Report a broken link", "broken-link.yml"),
+    ("topic", "Suggest a topic", "suggest-recipe.yml"),
+]
+for slug, label, tmpl in topics:
+    primary = re.search(rf'href="(\?topic={re.escape(slug)}#contact-form)"[^>]*>{re.escape(label)}</a>', contact)
+    check(f"card primary button '{label}' opens the form with topic={slug}", bool(primary))
+    check(f"card '{label}' still has a GitHub issue fallback ({tmpl})", tmpl in contact and "issues/new?template=" + tmpl in contact)
+check("four GitHub fallbacks are labelled as needing an account", contact.count("Or open a GitHub issue (account needed)") == 4)
+check("form section has id=contact-form for the no-JS anchor", 'id="contact-form"' in contact)
+check("script reads ?topic= (or #topic=) and sets the category select",
+      "URLSearchParams" in js and 'get("topic")' in js and "cf-category" in js and "location.hash" in js)
+check("script only accepts known topic values", all(t in js for t in ["error", "outdated", "broken-link", "topic"]))
+
 print(f"\n{ok} passed, {fail} failed")
 sys.exit(1 if fail else 0)

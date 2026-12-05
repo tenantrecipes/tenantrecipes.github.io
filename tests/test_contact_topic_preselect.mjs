@@ -1,0 +1,313 @@
+#!/usr/bin/env node
+/**
+ * Headless check that /contact/?topic=…#contact-form (and #topic=…) preselects the topic.
+ * Run after `python3 build.py`:
+ *   node tests/test_contact_topic_preselect.mjs [dist-folder]
+ * Requires Google Chrome or Chromium (CHROME can point at the binary). Exit != 0 if a check failed.
+ *
+ * Optional screenshots (used for previews, not required for the check):
+ *   TR_SCREENSHOT_DIR=/path node tests/test_contact_topic_preselect.mjs [dist-folder]
+ */
+import http from "node:http";
+import fs from "node:fs";
+import fsp from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { spawn, execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DIST = path.resolve(process.argv[2] || process.env.TR_DIST || path.join(ROOT, "dist"));
+const TOPICS = ["error", "outdated", "broken-link", "topic"];
+const SHOT_DIR = process.env.TR_SCREENSHOT_DIR || "";
+let ok = 0, fail = 0;
+
+function check(name, cond, extra = "") {
+  ok += cond ? 1 : 0;
+  fail += cond ? 0 : 1;
+  console.log((cond ? "PASS  " : "FAIL  ") + name + (!cond && extra ? `  - ${extra}` : ""));
+}
+
+function findChrome() {
+  const env = process.env.CHROME || process.env.CHROMIUM;
+  if (env && fs.existsSync(env)) return env;
+  const names = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"];
+  for (const n of names) {
+    try { return execFileSync("which", [n], { encoding: "utf8" }).trim(); } catch {}
+  }
+  for (const p of ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"]) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function getJson(url) {
+  return new Promise((resolve, reject) => {
+    http.get(url, (res) => {
+      let d = "";
+      res.on("data", (c) => { d += c; });
+      res.on("end", () => {
+        try { resolve(JSON.parse(d)); } catch (e) { reject(e); }
+      });
+    }).on("error", reject);
+  });
+}
+
+function waitPort(url, ms = 15000) {
+  const t0 = Date.now();
+  return new Promise((resolve, reject) => {
+    const tick = () => {
+      http.get(url, (res) => { res.resume(); resolve(); }).on("error", () => {
+        if (Date.now() - t0 > ms) reject(new Error(`timeout waiting for ${url}`));
+        else setTimeout(tick, 80);
+      });
+    };
+    tick();
+  });
+}
+
+function serve(root) {
+  const mime = {
+    ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
+    ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png",
+    ".jpg": "image/jpeg", ".ico": "image/x-icon", ".xml": "application/xml",
+    ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2",
+  };
+  const server = http.createServer((req, res) => {
+    const u = new URL(req.url, "http://127.0.0.1");
+    let rel = decodeURIComponent(u.pathname);
+    if (rel.endsWith("/")) rel += "index.html";
+    const file = path.normalize(path.join(root, rel));
+    if (!file.startsWith(root)) { res.writeHead(403); res.end(); return; }
+    fs.readFile(file, (err, buf) => {
+      if (err) { res.writeHead(err.code === "ENOENT" ? 404 : 500); res.end(); return; }
+      res.writeHead(200, { "content-type": mime[path.extname(file)] || "application/octet-stream" });
+      res.end(buf);
+    });
+  });
+  return new Promise((resolve) => {
+    server.listen(0, "127.0.0.1", () => {
+      const { port } = server.address();
+      resolve({ server, port, url: `http://127.0.0.1:${port}` });
+    });
+  });
+}
+
+class Cdp {
+  constructor(wsUrl) {
+    this.ws = new WebSocket(wsUrl);
+    this.id = 0;
+    this.pending = new Map();
+    this.ready = new Promise((res, rej) => {
+      this.ws.addEventListener("open", () => res());
+      this.ws.addEventListener("error", (e) => rej(e));
+    });
+    this.ws.addEventListener("message", (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.id != null && this.pending.has(msg.id)) {
+        const { resolve, reject } = this.pending.get(msg.id);
+        this.pending.delete(msg.id);
+        if (msg.error) reject(new Error(`${msg.error.message || JSON.stringify(msg.error)}`));
+        else resolve(msg.result);
+      }
+    });
+  }
+  send(method, params = {}, sessionId) {
+    const id = ++this.id;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
+      const payload = { id, method, params };
+      if (sessionId) payload.sessionId = sessionId;
+      this.ws.send(JSON.stringify(payload));
+    });
+  }
+  once(method, sessionId, timeout = 20000) {
+    return new Promise((resolve, reject) => {
+      const t = setTimeout(() => {
+        this.ws.removeEventListener("message", handler);
+        reject(new Error(`timeout waiting for ${method}`));
+      }, timeout);
+      const handler = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.method !== method) return;
+        if (sessionId && msg.sessionId && msg.sessionId !== sessionId) return;
+        clearTimeout(t);
+        this.ws.removeEventListener("message", handler);
+        resolve(msg.params);
+      };
+      this.ws.addEventListener("message", handler);
+    });
+  }
+  close() { try { this.ws.close(); } catch {} }
+}
+
+async function startChrome(chromeBin, profile, port) {
+  const args = [
+    "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
+    "--no-first-run", "--no-default-browser-check", "--disable-extensions",
+    "--disable-background-networking", "--disable-sync", "--disable-component-update",
+    "--disable-crash-reporter", "--mute-audio", "--hide-scrollbars",
+    "--disable-features=Translate,MediaRouter,DialMediaRouteProvider",
+    `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`,
+    "--remote-debugging-address=127.0.0.1", "about:blank",
+  ];
+  const child = spawn(chromeBin, args, { stdio: ["ignore", "ignore", "pipe"] });
+  let err = "";
+  child.stderr.on("data", (c) => { err += c; });
+  try {
+    await waitPort(`http://127.0.0.1:${port}/json/version`);
+  } catch (e) {
+    child.kill("SIGKILL");
+    throw new Error(`${e.message}\n${err.slice(-800)}`);
+  }
+  return child;
+}
+
+async function attachPage(browser) {
+  const { targetId } = await browser.send("Target.createTarget", { url: "about:blank" });
+  const { sessionId } = await browser.send("Target.attachToTarget", { targetId, flatten: true });
+  await browser.send("Page.enable", {}, sessionId);
+  await browser.send("Runtime.enable", {}, sessionId);
+  return sessionId;
+}
+
+async function navigate(browser, sessionId, url) {
+  const loaded = browser.once("Page.loadEventFired", sessionId, 20000);
+  await browser.send("Page.navigate", { url }, sessionId);
+  await loaded;
+}
+
+async function evaluate(browser, sessionId, expression) {
+  const r = await browser.send("Runtime.evaluate", {
+    expression, returnByValue: true, awaitPromise: true,
+  }, sessionId);
+  if (r.exceptionDetails) {
+    const msg = r.exceptionDetails.exception?.description || r.exceptionDetails.text;
+    throw new Error(msg);
+  }
+  return r.result?.value;
+}
+
+async function setViewport(browser, sessionId, width, height, mobile) {
+  await browser.send("Emulation.setDeviceMetricsOverride", {
+    width, height, deviceScaleFactor: mobile ? 2 : 1, mobile, fitWindow: false,
+  }, sessionId);
+}
+
+async function screenshotFull(browser, sessionId, width, mobile) {
+  await setViewport(browser, sessionId, width, mobile ? 844 : 900, mobile);
+  const metrics = await browser.send("Page.getLayoutMetrics", {}, sessionId);
+  const size = metrics.cssContentSize || metrics.contentSize;
+  const height = Math.min(Math.ceil(size.height) + 8, 16000);
+  await setViewport(browser, sessionId, width, height, mobile);
+  const { data } = await browser.send("Page.captureScreenshot", {
+    format: "png", fromSurface: true, captureBeyondViewport: true,
+  }, sessionId);
+  return Buffer.from(data, "base64");
+}
+
+async function screenshotClip(browser, sessionId, selector, pad = 16) {
+  const box = await evaluate(browser, sessionId, `
+    (() => {
+      const el = document.querySelector(${JSON.stringify(selector)});
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: r.x + window.scrollX, y: r.y + window.scrollY, width: r.width, height: r.height };
+    })()
+  `);
+  if (!box) throw new Error(`no element ${selector}`);
+  const clip = {
+    x: Math.max(0, box.x - pad),
+    y: Math.max(0, box.y - pad),
+    width: box.width + pad * 2,
+    height: box.height + pad * 2,
+    scale: 1,
+  };
+  const { data } = await browser.send("Page.captureScreenshot", {
+    format: "png", fromSurface: true, clip, captureBeyondViewport: true,
+  }, sessionId);
+  return Buffer.from(data, "base64");
+}
+
+async function main() {
+  if (!fs.existsSync(path.join(DIST, "contact", "index.html"))) {
+    console.error(`No built contact page at ${path.join(DIST, "contact", "index.html")}; run the site build first.`);
+    process.exit(1);
+  }
+  const chromeBin = findChrome();
+  if (!chromeBin) {
+    console.error("Google Chrome or Chromium not found (set CHROME to the binary).");
+    process.exit(1);
+  }
+
+  const { server, port: sitePort, url: origin } = await serve(DIST);
+  const base = `${origin}/contact/`;
+  const profile = await fsp.mkdtemp(path.join(os.tmpdir(), "tr-cf-preselect-"));
+  const dbg = http.createServer();
+  const dbgPort = await new Promise((resolve) => dbg.listen(0, "127.0.0.1", () => {
+    const { port } = dbg.address();
+    dbg.close(() => resolve(port));
+  }));
+
+  let child;
+  try {
+    child = await startChrome(chromeBin, profile, dbgPort);
+    const version = await getJson(`http://127.0.0.1:${dbgPort}/json/version`);
+    const browser = new Cdp(version.webSocketDebuggerUrl);
+    await browser.ready;
+    const sessionId = await attachPage(browser);
+
+    const topicOf = () => evaluate(browser, sessionId, `document.getElementById("cf-category")?.value ?? null`);
+
+    for (const slug of TOPICS) {
+      await navigate(browser, sessionId, `${base}?topic=${slug}#contact-form`);
+      const got = await topicOf();
+      check(`?topic=${slug}#contact-form selects ${slug}`, got === slug, `got ${JSON.stringify(got)}`);
+    }
+    await navigate(browser, sessionId, `${base}#topic=outdated`);
+    let got = await topicOf();
+    check("#topic=outdated (no query) selects outdated", got === "outdated", `got ${JSON.stringify(got)}`);
+
+    await navigate(browser, sessionId, `${base}?topic=not-a-topic#contact-form`);
+    got = await topicOf();
+    check("unknown ?topic= is ignored", got === "", `got ${JSON.stringify(got)}`);
+
+    await navigate(browser, sessionId, base);
+    got = await topicOf();
+    check("plain /contact/ leaves the topic unset", got === "", `got ${JSON.stringify(got)}`);
+
+    if (SHOT_DIR) {
+      await fsp.mkdir(SHOT_DIR, { recursive: true });
+      await navigate(browser, sessionId, base);
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-desktop-full.png"), await screenshotFull(browser, sessionId, 1280, false));
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-mobile-full.png"), await screenshotFull(browser, sessionId, 390, true));
+      await setViewport(browser, sessionId, 1280, 1600, false);
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-cards-desktop.png"), await screenshotClip(browser, sessionId, ".ct-g", 20));
+      await setViewport(browser, sessionId, 390, 2000, true);
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-cards-mobile.png"), await screenshotClip(browser, sessionId, ".ct-g", 16));
+      await navigate(browser, sessionId, `${base}?topic=outdated#contact-form`);
+      await setViewport(browser, sessionId, 1280, 1600, false);
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-preselect-outdated-desktop.png"), await screenshotClip(browser, sessionId, "#contact-form", 20));
+      await setViewport(browser, sessionId, 390, 2000, true);
+      await fsp.writeFile(path.join(SHOT_DIR, "contact-preselect-outdated-mobile.png"), await screenshotClip(browser, sessionId, "#contact-form", 16));
+      console.log(`screenshots written to ${SHOT_DIR}`);
+    }
+
+    browser.close();
+  } finally {
+    if (child) {
+      child.kill("SIGTERM");
+      setTimeout(() => { try { child.kill("SIGKILL"); } catch {} }, 2000);
+    }
+    server.close();
+    await fsp.rm(profile, { recursive: true, force: true });
+  }
+
+  console.log(`\n${ok} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

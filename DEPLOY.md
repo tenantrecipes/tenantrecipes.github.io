@@ -192,8 +192,7 @@ the Defender portal. Do not type them from memory: Microsoft assigns parts of th
       to get aggregate reports, then move to `p=reject` after a week or two of clean reports. The domain only sends through Microsoft 365.
 - [ ] Optional hardening: MTA-STS (`_mta-sts` TXT + policy file on `https://mta-sts.tenantrecipes.com`) and TLS-RPT
       (`_smtp._tls` TXT `v=TLSRPTv1; rua=mailto:tlsrpt@tenantrecipes.com`).
-- [x] Aliases `contact@tenantrecipes.com` and `security@tenantrecipes.com` created and test mail received (2026-10-31).
-      Superseded by the contact form (see "Contact form" below): `CONTACT_EMAIL` / `SECURITY_EMAIL` are now `""` so no address is shown.
+- [x] Temporary Microsoft 365 mailbox aliases on the domain were created for testing (2026-10-31). They are being removed together with the domain from Microsoft 365 and must not be listed on the site. Public contact is the form and GitHub only (`CONTACT_EMAIL` / `SECURITY_EMAIL` stay `""`).
 - [ ] Optional: `dmarc@` / `tlsrpt@` aliases for reports (see DMARC / TLS-RPT above).
 
 ### GitHub account `tenantrecipes`

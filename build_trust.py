@@ -399,7 +399,14 @@ def contact_form(rel):
 def contact_body(rel):
     """/contact/: every way to reach the editors. No personal identity; GitHub issues are the primary channel until CONTACT_EMAIL is set."""
     new = f"{REPO}/issues/new"
-    card = lambda h, d, links: (f'<div class="ct-c"><h3>{h}</h3><p>{d}</p><p>' + " · ".join(f'<a href="{u}" rel="nofollow">{t}</a>' for t, u in links) + '</p></div>')
+    def card(title, blurb, topic, primary, gh_template):
+        # Primary control opens the form on this page with the topic already chosen.
+        # The hash scrolls to the form even without JavaScript; preselect needs the script.
+        return (
+            f'<div class="ct-c"><h3>{title}</h3><p>{blurb}</p>'
+            f'<p class="ct-go"><a class="btn p" href="?topic={topic}#contact-form">{primary}</a></p>'
+            f'<p class="ct-alt"><a href="{new}?template={gh_template}" rel="nofollow">Or open a GitHub issue (account needed)</a></p></div>'
+        )
     mail = (f'<p>Email: <a href="mailto:{esc(C.CONTACT_EMAIL)}">{esc(C.CONTACT_EMAIL)}</a> (read by the editors; we aim to reply within a few working days).</p>'
             if C.CONTACT_EMAIL else '')
     _sec = getattr(C, "SECURITY_EMAIL", "") or C.CONTACT_EMAIL
@@ -417,12 +424,12 @@ def contact_body(rel):
         'logs, passwords, keys or other confidential details. Describe the problem in general terms instead.</p></aside>'
         '<h2>Report a problem with a page</h2>'
         '<p>Every recipe, guide, security entry, tool page and policy template has links at the bottom: <em>Report an error on this page</em> and '
-        '<em>Suggest an edit</em>. They open a GitHub issue with the page title and URL already filled in. You can also start here:</p>'
+        '<em>Suggest an edit</em>. They open a GitHub issue with the page title and URL already filled in. From this page, the buttons below open the form with the topic already chosen:</p>'
         '<div class="ct-g">'
-        + card("Content error", "A step, setting name, licence requirement or statement is wrong.", [("Report an error", f"{new}?template=report-error.yml")])
-        + card("Outdated information", "A portal path, feature name, default or date has changed since the page was verified.", [("Report outdated info", f"{new}?template=outdated-info.yml")])
-        + card("Broken link", "A link on the site, or a source we cite, no longer works.", [("Report a broken link", f"{new}?template=broken-link.yml")])
-        + card("Suggest a topic", "A task, problem or tool you would like a recipe or guide for.", [("Suggest a topic", f"{new}?template=suggest-recipe.yml")])
+        + card("Content error", "A step, setting name, licence requirement or statement is wrong.", "error", "Report an error", "report-error.yml")
+        + card("Outdated information", "A portal path, feature name, default or date has changed since the page was verified.", "outdated", "Report outdated info", "outdated-info.yml")
+        + card("Broken link", "A link on the site, or a source we cite, no longer works.", "broken-link", "Report a broken link", "broken-link.yml")
+        + card("Suggest a topic", "A task, problem or tool you would like a recipe or guide for.", "topic", "Suggest a topic", "suggest-recipe.yml")
         + '</div>'
         '<h2>What happens next</h2><ol>'
         '<li>The editors read every issue and check the claim against the primary source (see the <a href="' + rel + 'methodology.html">methodology</a>).</li>'
