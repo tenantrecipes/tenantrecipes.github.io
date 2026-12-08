@@ -1,5 +1,14 @@
 [
  {
+  "id": "consumer-CopilotConsumer",
+  "first_seen": "2026-12-08T05:03:15Z",
+  "title": "Users may not be receiving responses from Microsoft Copilot to their prompts relating to uploaded local files",
+  "source": "Microsoft 365 consumer services",
+  "link": "https://status.cloud.microsoft/",
+  "start": null,
+  "last_seen": "2026-12-08T05:03:15Z"
+ },
+ {
   "id": "consumer-M365Consumer",
   "first_seen": "2026-11-13T01:02:13Z",
   "title": "Users may be unable to access or perform several actions in Microsoft 365 services",
