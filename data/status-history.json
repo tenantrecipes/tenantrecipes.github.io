@@ -1,5 +1,14 @@
 [
  {
+  "id": "consumer-Outlook.com",
+  "first_seen": "2026-12-09T02:10:54Z",
+  "title": "Some users may be unable to send email messages to intended recipients through Outlook.com",
+  "source": "Microsoft 365 consumer services",
+  "link": "https://status.cloud.microsoft/",
+  "start": null,
+  "last_seen": "2026-12-09T02:10:54Z"
+ },
+ {
   "id": "consumer-CopilotConsumer",
   "first_seen": "2026-12-08T05:03:15Z",
   "title": "Users may not be receiving responses from Microsoft Copilot to their prompts relating to uploaded local files",
