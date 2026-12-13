@@ -1,0 +1,29 @@
+{
+ "id": "copilot-cowork-browser-use-on-by-default",
+ "status": "published",
+ "title": "Copilot Cowork browser use turns on by default",
+ "date": "2026-12-13",
+ "category": "Copilot/AI",
+ "summary": "MC1585902 (9 December 2026, updated 10 December) says browser use becomes on by default in Copilot Cowork: Frontier from 15 December 2026, worldwide from 21 January 2027. Cowork then does web tasks in Microsoft Edge or the Copilot desktop app with the user's own sign-ins; Microsoft says credentials and tokens stay on the device, Conditional Access, web filtering, Edge and Copilot policies and Purview DLP still apply, users see a one-time consent notice, sign-in, MFA and CAPTCHA steps are handed to the user, payments, posting and destructive actions need approval, and browser activity is written to the unified audit log. A setting you changed earlier is kept. Admins control it under Copilot > Settings > Browser use in Microsoft Copilot (Allow local browser), and with the policies CopilotBrowserUseAllowList, CopilotBrowserUseBlockList (Edge 158 or later) and CopilotCoworkToolActionsEnabled.",
+ "why": "An agent acting in the user's authenticated browser session reaches every SaaS app the user can, including ones outside your Microsoft 365 controls. Default-on means you need a decision before users discover it.",
+ "todo": [
+  "Do now: decide who gets local browser use and set Allow local browser before 21 January 2027 (15 December for Frontier tenants).",
+  "Use CopilotBrowserUseAllowList/BlockList to keep the agent off admin portals, banking and other high-risk sites.",
+  "Confirm users sign into Edge with their work account, which Microsoft lists as a requirement.",
+  "Add Cowork browser events from the unified audit log to your Copilot monitoring."
+ ],
+ "effective": "2027-01-21",
+ "effective_note": "Frontier from 15 December 2026; worldwide from 21 January 2027 (complete late January).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1585902",
+  "url": "https://mc.merill.net/message/MC1585902"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1585902: Browser on by default in Copilot Cowork (9 Dec 2026, updated 10 Dec)",
+   "url": "https://mc.merill.net/message/MC1585902",
+   "checked": "2026-12-13"
+  }
+ ],
+ "last_verified": "2026-12-13"
+}

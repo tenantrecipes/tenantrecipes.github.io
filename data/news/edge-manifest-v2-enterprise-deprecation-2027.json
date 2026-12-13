@@ -1,0 +1,29 @@
+{
+ "id": "edge-manifest-v2-enterprise-deprecation-2027",
+ "status": "published",
+ "title": "Edge Manifest V2 extensions stop working by April 2027",
+ "date": "2026-12-13",
+ "category": "Retirements",
+ "summary": "MC1585913 (9 December 2026) is a reminder that Microsoft Edge is retiring support for Manifest V2 browser extensions and moving fully to Manifest V3. MV2 extensions will no longer run once enterprise deprecation completes: it is planned to start by the end of January 2027 (rollout from early January) and complete by the end of April 2027, in Worldwide, GCC, GCC High and DoD. Details are in the original post MC1467356.",
+ "why": "Line-of-business and security extensions (password managers, DLP agents, SSO helpers, internal tools) that are still MV2 will stop working, and policies that kept MV2 alive will not help after the deprecation.",
+ "todo": [
+  "Do now: inventory installed extensions with Edge management reporting or Intune and flag MV2 ones.",
+  "Ask vendors for MV3 versions and dates; plan replacements for internal MV2 extensions.",
+  "Test MV3 versions in a pilot ring before January 2027.",
+  "Wait: read MC1467356 for policy details before changing ExtensionManifestV2Availability settings."
+ ],
+ "effective": "2027-04-30",
+ "effective_note": "Enterprise deprecation planned to start by end of January 2027, complete by end of April 2027.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1585913",
+  "url": "https://mc.merill.net/message/MC1585913"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1585913: Reminder: Deprecation for Manifest V2 browser extensions support in Microsoft Edge (9 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1585913",
+   "checked": "2026-12-13"
+  }
+ ],
+ "last_verified": "2026-12-13"
+}

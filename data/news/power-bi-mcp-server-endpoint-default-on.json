@@ -1,0 +1,28 @@
+{
+ "id": "power-bi-mcp-server-endpoint-default-on",
+ "status": "published",
+ "title": "Power BI MCP server endpoint on by default (Jan 2027)",
+ "date": "2026-12-13",
+ "category": "Copilot/AI",
+ "summary": "MC1579699 (4 December 2026) says the Fabric tenant setting 'Users can use the Power BI Model Context Protocol server endpoint' will be enabled by default from early to mid January 2027 in tenants that have not configured it. The Power BI Authoring MCP server lets AI agents create and edit Power BI semantic models in Fabric workspaces, so users can connect AI clients such as GitHub Copilot to semantic models. An existing choice is kept. To turn it off or limit it to security groups, use Fabric admin portal > Tenant settings; Microsoft gives 15 January 2027 as the act-by date.",
+ "why": "Default-on agent write access to semantic models changes who and what can modify reporting logic. Agents connecting through MCP should be a deliberate choice with a named group, not a tenant default.",
+ "todo": [
+  "Do now: set the tenant setting explicitly (off or a security group) before 15 January 2027, so the default never applies.",
+  "List which AI clients are approved to connect to Fabric and who owns that decision.",
+  "Check workspace roles: the MCP endpoint acts with the user's permissions, so Contributor rights on workspaces matter more."
+ ],
+ "effective": "2027-01-15",
+ "effective_note": "Rollout early to mid January 2027 for tenants that have not configured the setting.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1579699",
+  "url": "https://mc.merill.net/message/MC1579699"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1579699: Power BI MCP server endpoint tenant setting will be enabled by default (4 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1579699",
+   "checked": "2026-12-13"
+  }
+ ],
+ "last_verified": "2026-12-13"
+}

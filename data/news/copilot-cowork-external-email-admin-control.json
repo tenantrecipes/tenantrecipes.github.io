@@ -1,0 +1,29 @@
+{
+ "id": "copilot-cowork-external-email-admin-control",
+ "status": "published",
+ "title": "Copilot Cowork external email gets an admin control",
+ "date": "2026-12-13",
+ "category": "Copilot/AI",
+ "summary": "MC1583195 (7 December 2026) says Copilot Cowork can send, reply to and forward email inside and outside the organization after the user approves, and that approvals given when setting up a scheduled task carry over so recurring emails run on their own. A new Microsoft 365 admin center setting under Copilot > Settings, 'Allow Copilot to send external emails on behalf of the user', has three options: Allow (default; one-time approval per recurring task), Require approval (every external send needs its own confirmation, including each run of a scheduled task) and Restrict (Cowork saves the message as a draft instead, with an optional list of partner domains set to Allow or Require approval). External means any domain that is not an accepted domain; the strictest rule wins when there are several recipients, and a timed-out approval never sends. Frontier rollout early December, worldwide GA mid to late December 2026.",
+ "why": "By default an agent can send recurring external mail on a user's behalf after one approval. That is a data-loss and impersonation path that many DLP and outbound-mail reviews have not modelled yet.",
+ "todo": [
+  "Do now: decide between Allow, Require approval and Restrict before GA lands in late December.",
+  "If you choose Restrict, list the partner domains Cowork may still email and whether they need approval.",
+  "Tell users that scheduled tasks may pause for approval and that blocked mail ends up in Drafts.",
+  "Check that outbound DLP and transport rules also cover agent-sent mail; Microsoft does not say this setting replaces them."
+ ],
+ "effective": "2026-12-31",
+ "effective_note": "Frontier early December 2026; worldwide GA mid to late December 2026.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1583195",
+  "url": "https://mc.merill.net/message/MC1583195"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1583195: Restrict External Email sharing for Copilot (7 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1583195",
+   "checked": "2026-12-13"
+  }
+ ],
+ "last_verified": "2026-12-13"
+}

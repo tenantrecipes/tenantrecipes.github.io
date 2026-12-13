@@ -1,37 +1,29 @@
 {
  "id": "teams-voice-phishing-detection-external-calls",
  "status": "published",
- "title": "Teams to flag voice phishing in external 1:1 calls",
- "date": "2026-11-20",
- "category": "M365",
- "summary": "A new Microsoft 365 Roadmap item (580443, in development, GA targeted for December 2026) says Teams will use AI to analyse one-to-one calls with people outside the organisation for signs of social engineering, and alert the recipient when something looks suspicious. The roadmap entry does not say which licences are needed, whether admins can turn it off, or where alerts are logged.",
- "why": "Help-desk impersonation over external Teams chat and calls is a well-documented initial-access pattern, used by several ransomware crews. A user-side warning helps, but it does not replace locking down who can reach your users from outside. It also raises a privacy and works-council question, because call content is being analysed.",
+ "title": "Teams AI warns about voice phishing in external calls",
+ "date": "2026-12-13",
+ "category": "Defender",
+ "summary": "MC1584670 (8 December 2026) announces AI-based Voice Phishing Detection for inbound one-to-one Teams VoIP calls from people outside the organization. When an admin enables it, AI evaluates the call transcript from the start of the call and, if it suspects social engineering, shows the recipient a banner, plays an audio alert, or both; the warning is informational, does not end the call, and the feature is off by default and enabled with the VoicePhishingDetection setting in the Teams admin center. Targeted Release from mid December 2026, GA early to mid February 2027. Microsoft notes that audit records between 9 and 13 November 2026 may show the setting changing from BannerAndAudio to None without an admin doing it; that was Microsoft preparing the opt-in.",
+ "why": "External Teams calls posing as IT support are a known initial-access path. A built-in warning gives users a second signal, but it only works if you turn it on and train users on what it means.",
  "todo": [
-  "Do now: review external access and Teams federation (allow list rather than open federation where you can) and the policy for unmanaged Teams accounts; that is what stops these calls in the first place.",
-  "Brief your privacy officer or works council that AI analysis of external call content is coming, so the decision is not made when it appears in the client.",
-  "Wait: announced on the roadmap only; no Message Center post, licensing or admin control documented yet. Not verified."
+  "Do now: decide whether to pilot VoicePhishingDetection with a Targeted Release group (help desk and finance first).",
+  "Choose banner, audio or both, and tell users what the warning means and how to report the call.",
+  "Explain the November audit-log entries to your SOC so they are not chased as tampering.",
+  "Keep external access restrictions; the warning does not block anything. Microsoft does not state the licence requirement in this post (not verified)."
  ],
- "effective_note": "Roadmap 580443, in development, GA December 2026 — per Microsoft. Not verified.",
+ "effective": "2027-02-15",
+ "effective_note": "Targeted Release mid to late December 2026; GA early to mid February 2027.",
  "primary": {
-  "title": "Microsoft 365 Roadmap 580443: Teams voice phishing detection for external calls",
-  "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580443"
+  "title": "Microsoft 365 Message Center: MC1584670",
+  "url": "https://mc.merill.net/message/MC1584670"
  },
- "related": [
-  {
-   "title": "Recipe: Defender ZAP and QR phishing in Teams",
-   "url": "recipes/defender-teams-zap-qr-phishing.html"
-  },
-  {
-   "title": "News: phishing using the M365 outage as a lure",
-   "url": "news/m365-outage-lure-phishing-campaign-nov-2026.html"
-  }
- ],
  "sources": [
   {
-   "title": "Microsoft 365 Roadmap 580443",
-   "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580443",
-   "checked": "2026-11-20"
+   "title": "Message Center MC1584670: AI-based Voice Phishing Detection for external calls (8 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1584670",
+   "checked": "2026-12-13"
   }
  ],
- "last_verified": "2026-11-20"
+ "last_verified": "2026-12-13"
 }

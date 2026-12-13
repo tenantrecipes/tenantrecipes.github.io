@@ -1,0 +1,29 @@
+{
+ "id": "mdca-sspm-default-on-app-connectors",
+ "status": "published",
+ "title": "Defender for Cloud Apps turns on SSPM for app connectors",
+ "date": "2026-12-13",
+ "category": "Defender",
+ "summary": "MC1578588 (4 December 2026) says Microsoft Defender for Cloud Apps will enable SaaS Security Posture Management (SSPM) by default for app connectors that support it. From mid December 2026 new supported connectors get SSPM automatically (the opt-in checkbox is removed), existing supported connectors are enabled gradually through late January 2027, and once enabled it stays enabled. Posture recommendations for those apps then show up in Microsoft Secure Score and Microsoft Security Exposure Management. Applies to Worldwide, GCC, GCC High and DoD; Microsoft says no action is required.",
+ "why": "Secure Score will move, possibly down, as new SaaS recommendations appear, and new findings land in Exposure Management queues. Teams that report Secure Score to management should know why the number changes.",
+ "todo": [
+  "Do now: tell whoever reports Secure Score that SaaS recommendations will be added between mid December and late January.",
+  "Check connector status under Settings > Cloud Apps > App connectors to see which apps are in scope.",
+  "Assign owners for SaaS posture recommendations (Salesforce, ServiceNow, GitHub and others) before they appear.",
+  "Wait: no configuration change is needed for the rollout itself."
+ ],
+ "effective": "2027-01-31",
+ "effective_note": "Rollout mid December 2026 to late January 2027 (all clouds listed).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1578588",
+  "url": "https://mc.merill.net/message/MC1578588"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1578588: Defender for Cloud Apps: SaaS Security Posture recommendations enabled by default (4 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1578588",
+   "checked": "2026-12-13"
+  }
+ ],
+ "last_verified": "2026-12-13"
+}

@@ -1,0 +1,59 @@
+{
+ "id": "iis-forms-auth-url-authz-inventory",
+ "status": "published",
+ "kind": "method",
+ "name": "Find IIS apps exposed to CVE-2026-105519 conditions",
+ "category": "Methods",
+ "what": "A read-only PowerShell method to list every IIS site and application that uses ASP.NET Forms authentication or URL authorization rules, the two conditions Microsoft names for exploiting the out-of-band IIS flaw CVE-2026-105519. It gives you a patch-first list and a scope for log review, not a vulnerability test.",
+ "when": "Right after the 10 December 2026 out-of-band IIS update, to decide which servers to patch and restart first and where to hunt. Documentation-verified method (IIS configuration reference and WebAdministration cmdlets); not lab-tested.",
+ "cost": "free",
+ "cost_note": "Built-in WebAdministration module on Windows Server with IIS; run as local administrator on each server or through your remote management tool.",
+ "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+ "example": [
+  "On each IIS server, list sites and applications: `Import-Module WebAdministration; Get-Website; Get-WebApplication`.",
+  "For each site and application path, read the ASP.NET authentication mode: `Get-WebConfigurationProperty -PSPath 'IIS:\\Sites\\<site>' -Filter system.web/authentication -Name mode` (Forms means in scope).",
+  "Read URL authorization rules: `Get-WebConfiguration -PSPath 'IIS:\\Sites\\<site>' -Filter system.webServer/security/authorization/*` and the ASP.NET rules under `system.web/authorization`.",
+  "Also check `<location path=...>` blocks in web.config files, where protected folders usually get their own rules; a text search of web.config files under the site roots finds them.",
+  "Write site, application, auth mode, rule count and whether the site has a public binding to a CSV, and patch and restart those servers first.",
+  "Use the list to scope IIS log review: requests to protected paths that returned 200 without an authenticated user name (cs-username '-') since late November deserve a closer look.",
+  "Confirm the fix with the build number from the MSRC table after the restart (for example 10.0.20348.6019 for Server 2022)."
+ ],
+ "pitfalls": [
+  "Configuration is inherited: a rule set in applicationHost.config or a parent web.config applies to child apps even when their own web.config is empty; read effective configuration per path, not files alone.",
+  "Microsoft says you are not protected until the restart completes; an installed-but-pending update shows up as patched in some inventories.",
+  "Not being on the list does not mean nothing to do: the .NET Framework fix for CVE-2026-142748 is a separate December update.",
+  "Vendor appliances and products that run on IIS count too; ask the vendor when you cannot run scripts on them.",
+  "Only run this on servers you administer or have written permission to assess."
+ ],
+ "sources": [
+  {
+   "title": "MSRC: CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+   "checked": "2026-12-13"
+  },
+  {
+   "title": "Microsoft Learn: IIS Authorization <authorization> configuration reference",
+   "url": "https://learn.microsoft.com/en-us/iis/configuration/system.webserver/security/authorization/",
+   "checked": "2026-12-13"
+  },
+  {
+   "title": "Microsoft Learn: Get-WebConfigurationProperty (WebAdministration)",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/webadministration/get-webconfigurationproperty",
+   "checked": "2026-12-13"
+  }
+ ],
+ "related": [
+  {
+   "title": "IIS out-of-band fix for exploited CVE-2026-105519 (KEV)",
+   "url": "security/iis-path-equivalence-oob-cve-2026-105519-kev.html"
+  },
+  {
+   "title": ".NET Framework ASP.NET RCE exploited (KEV)",
+   "url": "security/dotnet-framework-aspnet-nemesiis-cve-2026-142748-kev.html"
+  }
+ ],
+ "last_verified": "2026-12-13",
+ "created": "2026-12-13",
+ "updated": "2026-12-13",
+ "order": 399
+}

@@ -18,7 +18,8 @@
   "Policies are applied via Cloud Policy and can take time to reach clients.",
   "The DPA and EU Data Boundary don't apply to the generated Bing queries.",
   "Web search is not the only outside-content path. The Copilot desktop app can also use open tabs in its built-in browser as page context (MC1552386, rolling out November 2026); that is governed by whether the built-in browser is enabled, not by the web search policy.",
-  "Users also have a Web content toggle where the admin allows it, and Analyst and Cowork have no user toggle; test each Copilot surface you allow instead of assuming one behaviour."
+  "Users also have a Web content toggle where the admin allows it, and Analyst and Cowork have no user toggle; test each Copilot surface you allow instead of assuming one behaviour.",
+  "Cowork browser use is a third outside-content path: from 15 December 2026 (Frontier) and 21 January 2027 (worldwide) it is on by default and acts in the user's own Edge sessions (MC1585902). It is controlled by Allow local browser under Copilot settings and the CopilotBrowserUse allow/block list policies, not by the web search policy."
  ],
  "done_when": [
   "The 'Allow web search in Copilot' policy is set to the value you chose, in the Cloud Policy service, and assigned to the right groups.",
@@ -34,12 +35,17 @@
    "title": "DLP for Microsoft 365 Copilot and Copilot Chat",
    "url": "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about",
    "checked": "2026-10-30"
+  },
+  {
+   "title": "Message Center MC1585902: Browser on by default in Copilot Cowork",
+   "url": "https://mc.merill.net/message/MC1585902",
+   "checked": "2026-12-13"
   }
  ],
- "last_verified": "2026-11-15",
+ "last_verified": "2026-12-13",
  "verified_by": "Pascal",
  "created": "2026-10-12",
- "updated": "2026-11-15",
+ "updated": "2026-12-13",
  "screenshots": [],
  "markers": {
   "steps": "official",
@@ -62,6 +68,11 @@
    "symptom": "Copilot summarises an internal page even though web search is off",
    "cause": "The page was open in the Copilot desktop app's built-in browser and used as page context",
    "fix": "Decide separately whether the built-in browser should be enabled; see the related news item on open-tab page context."
+  },
+  {
+   "symptom": "Cowork completes web tasks although web search is turned off",
+   "cause": "Browser use in Copilot Cowork is a separate setting that becomes on by default (MC1585902)",
+   "fix": "Set Allow local browser under Copilot > Settings > Browser use in Microsoft Copilot, and limit sites with CopilotBrowserUseAllowList/BlockList; see the Cowork egress review method on the Tools page."
   }
  ],
  "rollback": [
@@ -76,6 +87,10 @@
   {
    "date": "2026-11-15",
    "note": "Added a verification step via web search query logging, pitfalls on other outside-content paths (desktop app open-tab context, user toggles), troubleshooting and rollback."
+  },
+  {
+   "date": "2026-12-13",
+   "note": "Added Copilot Cowork browser use (on by default, MC1585902) as a separate outside-content path: pitfall, troubleshooting row and source."
   }
  ]
 }

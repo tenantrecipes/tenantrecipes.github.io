@@ -1,0 +1,28 @@
+{
+ "id": "windows-server-2025-hotpatch-smis-december-2026",
+ "status": "published",
+ "title": "Server 2025 hotpatch misses SMI-S fixes in December",
+ "date": "2026-12-13",
+ "category": "Windows",
+ "summary": "MC1584388 (8 December 2026): most hotpatch-enrolled Windows Server 2025 machines just take the December hotpatch (KB5134633) without a restart. But the standard December security update (KB5134635) includes protections for the optional Windows Standards-Based Storage Management feature (an SMI-S client) that the hotpatch does not. Servers where that feature was manually enabled should install the standard December update from the Microsoft Update Catalog to address CVE-2026-81965, CVE-2026-81966, CVE-2026-81967 and CVE-2026-81968.",
+ "why": "Hotpatch dashboards will show these servers as current while four CVEs stay open. It is a small population, so it is easy to miss without a targeted check.",
+ "todo": [
+  "Do now: check hotpatch-enrolled Windows Server 2025 machines for the Windows Standards-Based Storage Management feature (Microsoft describes the check in the MC post).",
+  "On servers where it is enabled, install KB5134635 from the Microsoft Update Catalog and plan the restart.",
+  "Everyone else: keep deploying KB5134633 as usual.",
+  "Note it in your hotpatch runbook: baseline months and feature exceptions both need a restart."
+ ],
+ "effective_note": "December 2026 update cycle (available from 8 December 2026).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1584388",
+  "url": "https://mc.merill.net/message/MC1584388"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1584388: Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature (8 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1584388",
+   "checked": "2026-12-13"
+  }
+ ],
+ "last_verified": "2026-12-13"
+}

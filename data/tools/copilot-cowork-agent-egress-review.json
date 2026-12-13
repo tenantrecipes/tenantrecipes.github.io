@@ -1,0 +1,58 @@
+{
+ "id": "copilot-cowork-agent-egress-review",
+ "status": "published",
+ "kind": "method",
+ "name": "Review what Copilot Cowork may send and browse",
+ "category": "Methods",
+ "what": "A short admin review of the two agent egress paths Microsoft changed in December 2026: Copilot Cowork sending external email on the user's behalf (MC1583195) and Cowork browser use turning on by default (MC1585902). The goal is an explicit, documented decision per path before the defaults apply.",
+ "when": "Before late December 2026 (external email GA) and before 21 January 2027 (browser use default worldwide; 15 December 2026 for Frontier). Documentation-verified against the Message Center posts; not lab-tested.",
+ "cost": "free",
+ "cost_note": "Microsoft 365 admin center Copilot settings, Edge/Copilot app policies via Intune or Group Policy, and Purview audit you already have.",
+ "url": "https://mc.merill.net/message/MC1585902",
+ "example": [
+  "Email: in the Microsoft 365 admin center go to Copilot > Settings and find 'Allow Copilot to send external emails on behalf of the user'; choose Allow, Require approval or Restrict and record why.",
+  "If Restrict: add only partner domains with a business owner, and pick Allow or Require approval per domain.",
+  "Browser: go to Copilot > Settings > View all > Browser use in Microsoft Copilot and set who may use Allow local browser (everyone, groups, or off).",
+  "Sites: deploy CopilotBrowserUseAllowList or CopilotBrowserUseBlockList (Edge 158 or later and the Copilot desktop app) to keep the agent away from admin portals and high-risk sites; use CopilotCoworkToolActionsEnabled to turn agentic browser actions off where needed.",
+  "Identity: confirm users sign into Edge with the same work account as Copilot, which Microsoft lists as a requirement, and that Conditional Access covers Edge sign-in.",
+  "Monitoring: Microsoft says Cowork browser activity is written to the unified audit log; add it to the searches you use for Copilot activity and test that events arrive.",
+  "Tell users what changes: scheduled tasks may wait for approval, blocked mail lands in Drafts, and a one-time consent notice appears before Cowork first uses the browser."
+ ],
+ "pitfalls": [
+  "Default Allow lets one approval cover every run of a recurring task; Require approval removes that.",
+  "With several recipients the strictest rule wins and the whole message is blocked; users may read that as a bug.",
+  "The agent uses the user's own sessions: anything the user can reach in a browser, the agent can reach, including non-Microsoft SaaS.",
+  "An earlier local-browser choice is kept, so tenants that never touched the setting are the ones that flip to on.",
+  "Policy names and the Edge 158 requirement come from MC1585902; check Microsoft's Edge policy reference before deploying in production."
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1583195: Restrict External Email sharing for Copilot",
+   "url": "https://mc.merill.net/message/MC1583195",
+   "checked": "2026-12-13"
+  },
+  {
+   "title": "Message Center MC1585902: Browser on by default in Copilot Cowork",
+   "url": "https://mc.merill.net/message/MC1585902",
+   "checked": "2026-12-13"
+  }
+ ],
+ "related": [
+  {
+   "title": "Copilot Cowork external email gets an admin control",
+   "url": "news/copilot-cowork-external-email-admin-control.html"
+  },
+  {
+   "title": "Copilot Cowork browser use turns on by default",
+   "url": "news/copilot-cowork-browser-use-on-by-default.html"
+  },
+  {
+   "title": "Recipe: Decide whether Copilot can use web content",
+   "url": "recipes/copilot-web-grounding-control.html"
+  }
+ ],
+ "last_verified": "2026-12-13",
+ "created": "2026-12-13",
+ "updated": "2026-12-13",
+ "order": 400
+}
