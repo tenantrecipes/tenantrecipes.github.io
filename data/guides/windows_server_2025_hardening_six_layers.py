@@ -14,7 +14,7 @@ DESC = ("A role-first hardening programme for Windows Server 2025 in six layers 
         "Defender Antivirus, ASR rules and App Control for Business; separate admin identities, JEA, Windows LAPS, gMSA/dMSA and Credential Guard; "
         "Defender Firewall, Remote Desktop and SMB; risk-based patching, advanced auditing and central alerting; TLS, BitLocker and isolated backups. "
         "Each technique lists what it protects against, verification commands, pitfalls and rollback, plus a pilot, ring and exception-tracking rollout.")
-BADGE = "fact-checked against Microsoft Learn, Microsoft Support and the Microsoft ITOps Talk blog"
+BADGE = "fact-checked against Microsoft Learn, Microsoft Support and MSRC, starting from the infographic and post by Orin Thomas (22 Jul 2026)"
 SRC_LABEL = "Official sources"
 TAGS = ("windows-server", "hardening", "defender", "laps", "smb", "bitlocker")
 RELATED = ("tiered-windows-ad-hardening", "windows-11-cis-hardening", "azure-update-manager-enterprise-patching")
