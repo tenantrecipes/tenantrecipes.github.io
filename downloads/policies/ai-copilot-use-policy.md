@@ -30,6 +30,7 @@ It covers chat assistants, AI features in business apps, coding assistants and a
 - Microsoft-managed AI subprocessors (for example Anthropic models in Microsoft Copilot) are approved only for the users and groups that IT has assigned in the admin center. IT reviews these settings before any announced default change takes effect and records the decision in the AI inventory.
 - AI features that read content from outside the conversation, such as Copilot reading open tabs in a built-in browser or connectors to other systems, are reviewed by IT and security before they are enabled, and the decision is recorded in the AI service register.
 - AI tools that answer questions about workforce or HR data (org structure, roles, skills) are enabled only after review by HR and the data protection officer, and are never used to monitor, evaluate, rank or make decisions about individual employees.
+- AI features that build and run code or apps against company data (for example Microsoft Copilot Code) are enabled only for the groups listed in {{APPROVED_AI_TOOLS}}. IT records where that code runs (cloud sandbox or local session) and whether local sessions may reach organisational data, and apps built this way are reviewed like any other business app before they are shared beyond their creator.
 
 ## 4. What you may not put into AI tools
 

@@ -2376,22 +2376,65 @@
    {
     "title": "Audit logs for Copilot and AI applications",
     "url": "https://learn.microsoft.com/en-us/purview/audit-copilot",
-    "checked": "2026-10-30"
+    "checked": "2026-12-14"
    },
    {
     "title": "Search the audit log",
     "url": "https://learn.microsoft.com/en-us/purview/audit-search",
-    "checked": "2026-10-30"
+    "checked": "2026-12-14"
+   },
+   {
+    "title": "Search-UnifiedAuditLog (Exchange PowerShell reference)",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/search-unifiedauditlog",
+    "checked": "2026-12-14"
+   },
+   {
+    "title": "Manage audit log retention policies",
+    "url": "https://learn.microsoft.com/en-us/purview/audit-log-retention-policies",
+    "checked": "2026-12-14"
    }
   ],
-  "last_verified": "2026-10-30",
+  "last_verified": "2026-12-14",
   "verified_by": "Pascal",
   "created": "2026-10-12",
-  "updated": "2026-10-30",
+  "updated": "2026-12-14",
   "screenshots": [],
   "markers": {
-   "steps": "official"
-  }
+   "steps": "official",
+   "troubleshooting": "official"
+  },
+  "troubleshooting": [
+   {
+    "symptom": "A search right after a Copilot interaction returns nothing.",
+    "cause": "Audit records are not available immediately: Microsoft says core-service records typically appear 60 to 90 minutes after the event, other services can take longer, and there is no guaranteed time.",
+    "fix": "Wait and search again with a wider date range before concluding that auditing is broken."
+   },
+   {
+    "symptom": "Search-UnifiedAuditLog returns exactly 100 records.",
+    "cause": "That is the cmdlet's default page size.",
+    "fix": "Page with -SessionId and -SessionCommand ReturnLargeSet (up to 50,000 unsorted results) or set -ResultSize; for regular exports use the Microsoft 365 Management Activity API, which Microsoft recommends for programmatic download."
+   },
+   {
+    "symptom": "Interactions with a custom agent or third-party AI app are missing from a CopilotInteraction search.",
+    "cause": "Those use other record types: ConnectedAIAppInteraction for custom or third-party AI apps registered in your organization, AIAppInteraction for AI apps not deployed in your organization.",
+    "fix": "Add those record types to the search."
+   },
+   {
+    "symptom": "Older Copilot events have disappeared.",
+    "cause": "Retention depends on licensing: records for users without an E5-level audit license (and guests) are kept for 180 days.",
+    "fix": "Check audit retention policies and licensing before relying on the audit log for investigations further back."
+   },
+   {
+    "symptom": "A large tenant-wide search in the Purview portal stays in progress for hours.",
+    "fix": "Microsoft notes broad searches in large tenants can take up to 48 hours; narrow by users, record type and dates."
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-14",
+    "note": "Added troubleshooting: audit latency, 100-record default page size, other AI record types, retention by license, long searches (checked against Microsoft Learn)."
+   }
+  ]
  },
  {
   "id": "purview-retention-copilot",

@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "data" / "tools"
 CATEGORIES = ["Domain & email", "External exposure", "M365 & Entra", "Active Directory", "Vulnerability scanning",
               "Web apps", "Client hardening", "Leaks & threat intel", "Credential access", "Lateral movement",
-              "Cloud assessment", "Pivoting", "Methods"]
+              "Cloud assessment", "Pivoting", "Detection & DFIR", "Methods"]
 COSTS = {"free", "open source", "freemium"}
 KINDS = {"tool", "method"}
 REQ = ["id", "status", "kind", "name", "category", "what", "when", "cost", "url", "example", "pitfalls", "sources", "last_verified"]
@@ -79,6 +79,7 @@ TITLE_USE = {
     "Lateral movement": "lateral movement in authorized tests", "Leaks & threat intel": "breach and leak checks",
     "M365 & Entra": "Microsoft 365 and Entra ID security testing", "Pivoting": "network pivoting in pentests",
     "Vulnerability scanning": "vulnerability scanning", "Web apps": "web application testing",
+    "Detection & DFIR": "threat hunting and DFIR",
 }
 
 

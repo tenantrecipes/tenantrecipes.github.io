@@ -1,0 +1,137 @@
+{
+ "id": "legacy-server-flaws-kev-2026-10-08-bind-struts-proftpd-onlyoffice-strapi",
+ "status": "published",
+ "type": "vulnerability",
+ "last_verified": "2026-12-14",
+ "verified_by": "Pascal",
+ "created": "2026-12-14",
+ "updated": "2026-12-14",
+ "order": 173,
+ "area": "services",
+ "category": "Web/Runtime",
+ "title": "Five old server flaws added to KEV on 8 Oct (backlog)",
+ "summary": "On 8 October 2026 CISA added five long-patched flaws to KEV (due 11 October), which means it has evidence they are still exploited: CVE-2015-5477 (ISC BIND TKEY query crash, fixed in 9.9.7-P2 and 9.10.2-P3), CVE-2016-3081 (Apache Struts 2 remote code execution when Dynamic Method Invocation is enabled, S2-032, fixed in 2.3.20.3, 2.3.24.3 and 2.3.28.1), CVE-2015-3306 (ProFTPD mod_copy unauthenticated file copy via SITE CPFR/CPTO in 1.3.5, fixed per ProFTPD's change log from 1.3.6rc1), CVE-2021-3199 (ONLYOFFICE Document Server path traversal to code execution when JWT is used, fixed in 5.6.3) and CVE-2023-22894 (Strapi admin-panel query filter leaking password hashes and reset tokens, affected 3.2.1 to before 4.8.0, no fix for end-of-life 3.x). CVSS 3.1: 7.5, 8.1, 10.0, 9.8 and 4.9 (sources per CVE below). This is a backlog entry; the risk is forgotten appliances and images that embed these versions.",
+ "vendor": "Multiple (ISC, Apache, ProFTPD, ONLYOFFICE, Strapi)",
+ "product": "BIND, Struts 2, ProFTPD, ONLYOFFICE Docs, Strapi",
+ "cves": [
+  {
+   "id": "CVE-2015-5477",
+   "cvss": 7.5,
+   "cvss_version": "3.1",
+   "cvss_source": "CISA-ADP (via NVD)",
+   "severity": "High",
+   "note": "BIND denial of service via TKEY. KEV 8 Oct 2026, due 11 Oct (backlog)."
+  },
+  {
+   "id": "CVE-2016-3081",
+   "cvss": 8.1,
+   "cvss_version": "3.1",
+   "cvss_source": "NIST NVD",
+   "severity": "High",
+   "note": "Struts S2-032, CWE-77. KEV 8 Oct 2026, due 11 Oct (backlog)."
+  },
+  {
+   "id": "CVE-2015-3306",
+   "cvss": 10.0,
+   "cvss_version": "3.1",
+   "cvss_source": "CISA-ADP (via NVD)",
+   "severity": "Critical",
+   "note": "ProFTPD mod_copy, CWE-284. KEV 8 Oct 2026, due 11 Oct, forensic triage required (backlog)."
+  },
+  {
+   "id": "CVE-2021-3199",
+   "cvss": 9.8,
+   "cvss_version": "3.1",
+   "cvss_source": "NIST NVD",
+   "severity": "Critical",
+   "note": "ONLYOFFICE path traversal, CWE-22. KEV 8 Oct 2026, due 11 Oct (backlog)."
+  },
+  {
+   "id": "CVE-2023-22894",
+   "cvss": 4.9,
+   "cvss_version": "3.1",
+   "cvss_source": "NIST NVD (CISA-ADP: 7.2)",
+   "severity": "Medium",
+   "note": "Strapi info leak, CWE-312; chains with CVE-2023-22621 to RCE per CISA. KEV 8 Oct 2026, due 11 Oct (backlog)."
+  }
+ ],
+ "severity": "Critical",
+ "exploited": true,
+ "kev_added": "2026-10-08",
+ "advisory_date": "2026-10-08",
+ "advisory_id": "CISA KEV additions 8 October 2026",
+ "impact": "Depending on the product: DNS outage (BIND), remote code execution (Struts, ONLYOFFICE, ProFTPD file write) or theft of admin password hashes and reset tokens (Strapi).",
+ "action": "Find every instance of these five products, including inside appliances and container images, and upgrade to a supported release; retire what cannot be upgraded.",
+ "affected": [
+  "ISC BIND 9.x before 9.9.7-P2 and 9.10.x before 9.10.2-P3",
+  "Apache Struts 2.3.19–2.3.20.2, 2.3.21–2.3.24.1, 2.3.25–2.3.28 with Dynamic Method Invocation enabled",
+  "ProFTPD 1.3.5 with mod_copy loaded",
+  "ONLYOFFICE Document Server before 5.6.3 (JWT enabled)",
+  "Strapi 3.2.1 to before 4.8.0"
+ ],
+ "fixed": [
+  "BIND 9.9.7-P2 / 9.10.2-P3 (current supported BIND releases include the fix)",
+  "Struts 2.3.20.3, 2.3.24.3, 2.3.28.1 (or disable Dynamic Method Invocation)",
+  "ProFTPD 1.3.6rc1 and later (Bug 4169)",
+  "ONLYOFFICE Document Server 5.6.3",
+  "Strapi 4.8.0 or later; 3.x is end of life"
+ ],
+ "steps": [
+  "Search the asset inventory, SBOMs and container registries for BIND, Struts 2, ProFTPD, ONLYOFFICE Document Server and Strapi, and record versions.",
+  "Upgrade to a supported release; for Struts also confirm Dynamic Method Invocation is off, and for ProFTPD that mod_copy is not loaded unless needed.",
+  "Ask appliance vendors which of these components they embed and in which version.",
+  "For internet-facing hits, check for web shells and unexpected files (Struts, ONLYOFFICE, ProFTPD) and rotate Strapi admin passwords and API tokens."
+ ],
+ "pitfalls": [
+  "'Fixed ten years ago' does not mean fixed in your estate: KEV additions like these usually point at embedded or abandoned systems.",
+  "Distribution packages backport fixes without changing the upstream version number; check the vendor's advisory before flagging a host.",
+  "Strapi 3.x will never get a fix; migration is the only remedy."
+ ],
+ "sources": [
+  {
+   "title": "ISC KB AA-01272: CVE-2015-5477 (archived copy)",
+   "url": "https://web.archive.org/web/20150729014733/https://kb.isc.org/article/AA-01272",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "Apache Struts security bulletin S2-032",
+   "url": "https://cwiki.apache.org/confluence/display/WW/S2-032",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "ProFTPD NEWS (Bug 4169, mod_copy)",
+   "url": "https://raw.githubusercontent.com/proftpd/proftpd/master/NEWS",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "ONLYOFFICE Document Server CHANGELOG 5.6.3",
+   "url": "https://github.com/ONLYOFFICE/DocumentServer/blob/903fe5ab7a275bd69c3c3346af2d21cf87ebeabf/CHANGELOG.md#563",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "Strapi: Security disclosure of CVE-2023-22893, CVE-2023-22621 and CVE-2023-22894",
+   "url": "https://strapi.io/blog/security-disclosure-of-vulnerabilities-cve",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "NIST NVD: CVE-2015-3306",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-3306",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "NIST NVD: CVE-2021-3199",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3199",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "CISA Known Exploited Vulnerabilities Catalog",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "checked": "2026-12-14"
+  }
+ ],
+ "hashtags": [
+  "CVE",
+  "CyberSecurity",
+  "PatchManagement"
+ ]
+}

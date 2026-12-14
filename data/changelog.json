@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-14",
+  "kind": "site",
+  "type": "News",
+  "title": "Purview agent role, Copilot Code GA, Bluetooth OOB, VBScript, Power Apps price",
+  "blurb": "Purview Data Classification agent role may trigger PIM alerts in January (MC1588801); Copilot Code GA with execution location, Sandbox and Work IQ controls (MC1587361); out-of-band fix for Bluetooth hands-free calls after the December update (MC1588616); VBScript off by default in the 2027 Windows 11 feature update (MC1588533); Power Apps Premium +$2 from 1 January 2027 (MC1592076); disk sanitization in Windows Cloud rebuild (MC1592118).",
+  "url": "news/index.html",
+  "text": "MC1588801 MC1587361 MC1588616 KB5143899 KB5143901 MC1588533 VBScript MC1592076 MC1592118 DataSanitization"
+ },
+ {
+  "date": "2026-12-14",
+  "kind": "site",
+  "type": "Security",
+  "title": "KEV backlog: Zammad, SiteGuard, Openwave, five legacy server flaws",
+  "blurb": "Zammad CVE-2026-102489/102490 (fixed 7.2.2 for packaged installs); SiteGuard Server Edition CVE-2026-106931; Openwave Webtop Media Transcoder CVE-2026-111793; 8 October KEV additions for BIND, Struts S2-032, ProFTPD mod_copy, ONLYOFFICE and Strapi. NemesIIS entry updated with Unit 42's 12 December ransomware report and machineKey rotation.",
+  "url": "security/index.html",
+  "text": "CVE-2026-102489 CVE-2026-102490 CVE-2026-106931 CVE-2026-111793 CVE-2015-5477 CVE-2016-3081 CVE-2015-3306 CVE-2021-3199 CVE-2023-22894 CVE-2026-142748 CVE-2026-145705"
+ },
+ {
+  "date": "2026-12-14",
+  "kind": "site",
+  "type": "Tool",
+  "title": "New: Hayabusa and a Microsoft-managed agent role check",
+  "blurb": "Hayabusa (Windows event log timelines with Sigma rules) in a new Detection & DFIR category, and a method to verify Microsoft-managed agent role assignments such as the Purview Data Classification Agent User.",
+  "url": "tools/hayabusa.html",
+  "text": "Hayabusa Sigma dfir-timeline RPL-1.5 PurviewRoleAssignmentMigrator Purview Workload Content Writer"
+ },
+ {
   "date": "2026-12-03",
   "kind": "site",
   "type": "News",

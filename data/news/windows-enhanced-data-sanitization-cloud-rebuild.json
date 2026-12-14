@@ -1,0 +1,28 @@
+{
+ "id": "windows-enhanced-data-sanitization-cloud-rebuild",
+ "status": "published",
+ "title": "Windows Cloud rebuild adds disk sanitization",
+ "date": "2026-12-14",
+ "category": "Windows",
+ "summary": "MC1592118 (14 December 2026) announces enhanced data sanitization as part of Cloud rebuild, available on Windows 11 and Windows Server 2025 from the November 2026 Windows updates. It securely removes existing data before a device is retired, reassigned or reused, which Microsoft describes as stronger than standard file removal, and then installs a clean copy of Windows. It runs from the Windows Recovery Environment (Troubleshoot > Cloud rebuild > Remove & sanitize, then select disks and confirm with Sanitize and install) or with DataSanitization.exe from the command line. Microsoft warns that the action is irreversible, depends on the hardware and may need mains power.",
+ "why": "Device reuse and disposal is a recurring GDPR and audit question. A built-in, documented sanitize step can replace ad-hoc wipe tools in the reassignment process, if you know what the hardware actually supports.",
+ "todo": [
+  "Do now: test Remove & sanitize on each hardware model you reuse or dispose of, and record whether it completes.",
+  "Update the reassignment and disposal procedure to say when sanitize is used and who confirms it.",
+  "Keep certified destruction or vendor tools where policy or contract demands certificates; Microsoft does not mention one here.",
+  "Make sure devices run the November 2026 or later update before relying on it."
+ ],
+ "effective_note": "Available from the November 2026 Windows updates (Windows 11 and Windows Server 2025).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1592118",
+  "url": "https://mc.merill.net/message/MC1592118"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1592118: Enhanced data sanitization in Windows (14 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1592118",
+   "checked": "2026-12-14"
+  }
+ ],
+ "last_verified": "2026-12-14"
+}

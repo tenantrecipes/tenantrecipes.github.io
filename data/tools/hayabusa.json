@@ -1,0 +1,67 @@
+{
+ "id": "hayabusa",
+ "status": "published",
+ "kind": "tool",
+ "name": "Hayabusa",
+ "vendor": "Yamato Security",
+ "category": "Detection & DFIR",
+ "what": "A fast, multi-threaded Windows event log analyzer written in Rust that applies Sigma and Hayabusa detection rules to .evtx files (or JSON exports) and writes one CSV, JSON or JSONL timeline of alerts and events, from one host or many.",
+ "when": "For first-pass triage of collected event logs after an incident or a suspected exploitation (for example IIS or Exchange servers after the December 2026 NemesIIS wave), and for hunting across log sets with Sigma rules before deeper analysis in Timeline Explorer, Timesketch or Elastic.",
+ "license": "RPL-1.5 (detection rules: DRL 1.1)",
+ "cost": "open source",
+ "cost_note": "The engine is licensed under the Reciprocal Public License 1.5 and the rules under the Detection Rule License 1.1; check both before embedding Hayabusa in a commercial service.",
+ "url": "https://yamato-security.github.io/hayabusa/",
+ "repo": "https://github.com/Yamato-Security/hayabusa",
+ "example": [
+  "Download a signed release from GitHub (v4.5.2 was the latest on 14 December 2026) and run `hayabusa.exe update-rules` to sync the hayabusa-rules repository.",
+  "Copy the logs off the host first, then build a timeline: `hayabusa.exe dfir-timeline -d .\\logs -o results.csv`. The scan wizard asks which rule sets to load (Core, Core+, Core++, Emerging Threats, Threat Hunting); `-w` skips it and loads everything.",
+  "Use `-t jsonl -o results.jsonl` for Elastic or jq, or `-p timesketch --rfc-3339 -U` for a Timesketch import, and `-H report.html` for a results summary.",
+  "Narrow the window with `--timeline-start` / `--timeline-end` or `--time-offset 30d`, then pivot with `logon-summary`, `eid-metrics` and `search` on the same log set.",
+  "Live triage on a single Windows host (Administrator) with `hayabusa.exe dfir-timeline -l -m low`, only when collecting the logs first is not possible."
+ ],
+ "pitfalls": [
+  "Channel filtering assumes one channel per .evtx file; for merged or mixed-channel exports use `-A` (all rules), and `-a` to scan files the filter would skip.",
+  "Results are only as good as the logging: without process creation auditing or Sysmon, many execution rules have nothing to match.",
+  "Core++ and Threat Hunting rules are noisy by design; triage by level and tune with `level-tuning` instead of deleting output.",
+  "In this version timelines are built with `dfir-timeline` and `-t csv|json|jsonl`; older blog posts show other command names, so check the command reference for the version you run.",
+  "Event logs contain usernames, IPs and command lines; store timelines as incident evidence, not on shared drives."
+ ],
+ "sources": [
+  {
+   "title": "Hayabusa documentation: DFIR Timeline Commands",
+   "url": "https://yamato-security.github.io/hayabusa/commands/dfir-timeline/",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "Hayabusa documentation: Command list",
+   "url": "https://yamato-security.github.io/hayabusa/commands/",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "Hayabusa on GitHub (README and license)",
+   "url": "https://github.com/Yamato-Security/hayabusa",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "Hayabusa releases",
+   "url": "https://github.com/Yamato-Security/hayabusa/releases",
+   "checked": "2026-12-14"
+  }
+ ],
+ "related": [
+  {
+   "title": ".NET Framework ASP.NET RCE 'NemesIIS' exploited (KEV)",
+   "url": "security/dotnet-framework-aspnet-nemesiis-cve-2026-142748-kev.html"
+  }
+ ],
+ "last_verified": "2026-12-14",
+ "created": "2026-12-14",
+ "updated": "2026-12-14",
+ "order": 10,
+ "hashtags": [
+  "DFIR",
+  "ThreatHunting",
+  "CyberSecurity",
+  "InfoSec"
+ ]
+}

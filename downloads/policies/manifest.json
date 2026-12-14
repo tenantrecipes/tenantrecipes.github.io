@@ -1,7 +1,7 @@
 {
  "acceptable-use-policy": "1ea86393d0bbae02",
  "access-management-policy": "c95d27284206c061",
- "ai-copilot-use-policy": "fbc767b8a78c359a",
+ "ai-copilot-use-policy": "1aa331916c2bc18a",
  "backup-recovery-policy": "945b5a5d947622c5",
  "byod-mobile-device-policy": "23992140ba76f925",
  "incident-response-policy": "28308adcc536ee23",
@@ -9,7 +9,7 @@
  "offboarding-checklist": "53bf96b36d03c2e3",
  "onboarding-checklist": "55762c1a6e512edc",
  "password-mfa-policy": "cf219fab3cee1a98",
- "patch-management-policy": "368467d3fa7d6112",
+ "patch-management-policy": "8cf061b113179160",
  "role-change-checklist": "1acbd3a3b4d4cddb",
  "third-party-security-policy": "bb61b00bf9a9c28e"
 }

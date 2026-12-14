@@ -1,0 +1,34 @@
+{
+ "id": "purview-data-classification-agent-role-pim-alerts",
+ "status": "published",
+ "title": "Purview agent role may trigger PIM alerts in January",
+ "date": "2026-12-14",
+ "category": "Purview",
+ "summary": "MC1588801 (12 December 2026) introduces a Microsoft Purview role, Data Classification Contributor (role group Data Classification Contributors), for long-running operations such as recurring content scans and classification; in tenants where a Global Administrator grants consent in Purview, Purview creates an agent user named 'Purview Data Classification Agent User', assigns it the role and maps it to the Microsoft Entra role 'Purview Workload Content Writer'. When that assignment syncs to Entra, admins may get PIM notification emails about a new principal in the role and matching Entra audit entries, and Microsoft lists the expected details: initiator PurviewRoleAssignmentMigrator (application ID 7fe3d988-4f3b-4f33-83bd-1fb921a35ed2), assignee Purview Data Classification Agent User, role Purview Workload Content Writer. Microsoft says the role is for the agent only and must not be assigned manually, authorizes Purview operations only, and that the agent cannot create other agent identities; rollout runs early to mid January 2027.",
+ "why": "A new principal appearing in a privileged-looking Entra role is exactly what a SOC is trained to escalate. Knowing the expected initiator and assignee in advance avoids a false incident, and anything that does not match is worth a real investigation.",
+ "todo": [
+  "Do now: give the SOC and PIM notification recipients the expected initiator app ID, assignee name and role from MC1588801.",
+  "Decide who may grant the Purview consent and record when it was granted.",
+  "Do not assign Data Classification Contributor or Purview Workload Content Writer to people or other apps.",
+  "Treat any assignment of that role with a different initiator or assignee as a security event."
+ ],
+ "effective": "2027-01-15",
+ "effective_note": "Rollout early January 2027, complete by mid January 2027 (worldwide).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1588801",
+  "url": "https://mc.merill.net/message/MC1588801"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1588801: Microsoft Purview: Introducing a new role and role group to support long-running operations (12 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1588801",
+   "checked": "2026-12-14"
+  }
+ ],
+ "last_verified": "2026-12-14",
+ "hashtags": [
+  "MicrosoftPurview",
+  "EntraID",
+  "Microsoft365"
+ ]
+}

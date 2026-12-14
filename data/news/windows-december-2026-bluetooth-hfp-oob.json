@@ -1,0 +1,28 @@
+{
+ "id": "windows-december-2026-bluetooth-hfp-oob",
+ "status": "published",
+ "title": "December Windows update breaks Bluetooth calls: OOB fix",
+ "date": "2026-12-14",
+ "category": "Windows",
+ "summary": "MC1588616 (11 December 2026) says that after the December 2026 Windows security update, devices using the Bluetooth Hands-Free Profile (HFP) might be unable to make or receive calls, including through Microsoft Phone Link. Microsoft released a cumulative non-security out-of-band update, offered as an optional update in Windows Update and in the Microsoft Update Catalog: KB5143899 for Windows 11 versions 26H2, 25H2 and 24H2 (hotpatch: KB5143900, installed automatically without a restart on hotpatch-enabled devices) and KB5143901 for Windows 11 version 26H1.",
+ "why": "Headset calling is how many Teams users work. Rolling back the December security update to fix it would reopen exploited server and client flaws; the OOB update is the safer path.",
+ "todo": [
+  "Do now: if users report broken Bluetooth headset calls after the December update, deploy KB5143899 or KB5143901 to the affected rings.",
+  "Do not uninstall the December security update to fix calling.",
+  "Optional updates are not pushed by default: approve them in Intune or WSUS, or import them from the Update Catalog.",
+  "Hotpatch devices receive KB5143900 automatically; check that it arrived."
+ ],
+ "effective_note": "Out-of-band update released 11 December 2026 (optional).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1588616",
+  "url": "https://mc.merill.net/message/MC1588616"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1588616: Out-of-band update released to address an issue affecting applications using Bluetooth hands-free calling (11 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1588616",
+   "checked": "2026-12-14"
+  }
+ ],
+ "last_verified": "2026-12-14"
+}

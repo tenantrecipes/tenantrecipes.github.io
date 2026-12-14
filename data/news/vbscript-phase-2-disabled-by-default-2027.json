@@ -1,0 +1,28 @@
+{
+ "id": "vbscript-phase-2-disabled-by-default-2027",
+ "status": "published",
+ "title": "VBScript off by default in Windows 11's 2027 update",
+ "date": "2026-12-14",
+ "category": "Retirements",
+ "summary": "MC1588533 (11 December 2026) points to a new FAQ and restates the timeline: phase 2 of the VBScript deprecation starts in 2027 with the next annual Windows 11 feature update, when the VBScript feature on demand (FOD) is disabled by default; removal from Windows comes in a later, unannounced release. The change is limited to vbscript.dll and only affects Windows versions released from 2024, starting with Windows 11 24H2 and Windows Server 2025. Organizations that still need it can enable the FOD under Settings > System > Optional features or with Add-WindowsCapability -Online -Name 'VBSCRIPT~~~~', and Microsoft suggests finding dependencies through Event Viewer and its VBScript detection guidance before migrating to PowerShell, JavaScript or ASP.NET.",
+ "why": "Logon scripts, legacy installers, HTA tools and Office macros that shell out to VBScript tend to break silently. A dependency inventory now turns the 2027 feature update into a non-event; enabling the FOD everywhere just postpones the work.",
+ "todo": [
+  "Do now: inventory VBScript use (.vbs logon scripts, scheduled tasks, installers, macros calling wscript or cscript) on Windows 11 24H2+ and Server 2025.",
+  "Plan replacements; enable the FOD only on named devices that still need it, with an end date.",
+  "Test the next annual feature update in a pilot ring with the FOD disabled.",
+  "Keep in mind that removal is coming later, so the FOD is a bridge, not a fix."
+ ],
+ "effective_note": "Phase 2 with the next annual Windows 11 feature update in 2027; removal in a future release (date not announced).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1588533",
+  "url": "https://mc.merill.net/message/MC1588533"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1588533: VBScript deprecation: Frequently asked questions (11 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1588533",
+   "checked": "2026-12-14"
+  }
+ ],
+ "last_verified": "2026-12-14"
+}

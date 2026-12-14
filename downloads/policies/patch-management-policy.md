@@ -37,6 +37,7 @@ The inventory records bundled components that carry their own security fixes, su
 - Monthly vendor updates, such as Microsoft's Patch Tuesday, are deployed through test, pilot and broad rings.
 - Temporary workarounds that switch off a security check (for example a registry value that disables a new domain controller verification) need an owner, an end date and a ticket, and are reviewed at every patch cycle until removed.
 - Devices that may only update inside a maintenance window (for example kiosks, medical or production equipment) have a configured window long enough for the largest expected update and restart. The owner knows which settings can still force updates outside the window (for example expired installation deadlines or expedited updates) and uses them deliberately as a safety net, so a device that is switched off or keeps missing its window is still brought up to date.
+- When a monthly security update causes a regression and the vendor ships an optional or out-of-band fix, the fix is tested in the pilot ring and deployed to the affected devices; the security update itself is not uninstalled unless {{OWNER}} approves a time-limited exception.
 
 ## 5. When you cannot patch
 
@@ -46,6 +47,7 @@ The inventory records bundled components that carry their own security fixes, su
 - End of vendor support is planned, not discovered: every system has its end-of-support date in the inventory, and at the latest 90 days before that date the owner records a decision to upgrade, replace or buy extended security updates (with activation tested before the date). Identity infrastructure such as domain controllers and federation servers is never left without security updates.
 - Products that embed another vendor's code (for example Chromium-based browsers, or appliances built on open-source components) are patched only when their own vendor ships a fixed build. An upstream fix does not close the risk; track the downstream vendor's release notes and record an exception with a mitigation until it ships.
 - Components that are end of life upstream and will not get a fixed release (for example an unmaintained SOAP library listed in CISA's Known Exploited Vulnerabilities catalog) are replaced on a dated plan; until then they are kept off the internet and recorded as an exception.
+- Components the vendor has announced for deprecation (for example VBScript, which Windows 11 disables by default from the 2027 feature update) are inventoried with the scripts and apps that depend on them, and re-enabling them is limited to named devices with an end date.
 
 ## 6. Verification
 

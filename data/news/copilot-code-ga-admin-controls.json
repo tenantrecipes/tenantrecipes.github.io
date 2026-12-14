@@ -1,0 +1,35 @@
+{
+ "id": "copilot-code-ga-admin-controls",
+ "status": "published",
+ "title": "Copilot Code reaches GA with new admin controls",
+ "date": "2026-12-14",
+ "category": "Copilot/AI",
+ "summary": "MC1587361 (10 December 2026) says Microsoft Copilot Code, which builds apps, dashboards and trackers from natural language using the user's work context through Work IQ, is generally available beyond Frontier: phased Standard Release rollout from mid December 2026, Deferred Release from mid January 2027, for users with a Microsoft 365 Copilot license and an applicable spending policy. Code-specific settings for execution location, automatic approval in local sessions and Sandbox move into the Microsoft Copilot admin controls. Work IQ is on by default for cloud coding sessions, while Global Admins decide whether local coding sessions may reach organizational data through Work IQ (extra admin consent required). Organizations that use local plugins must configure a separate plugins policy before the transition, or local plugins may stop working.",
+ "why": "Copilot Code turns users into app builders that run code against tenant data. The execution location, sandbox and Work IQ decisions are the boundary between a productivity feature and an unreviewed code path into your data.",
+ "todo": [
+  "Do now: review execution location and Sandbox settings under the Microsoft Copilot controls before the Standard Release rollout reaches you.",
+  "Decide whether local coding sessions may use Work IQ; grant the admin consent only if you want that.",
+  "If you use local plugins, configure the plugins policy before the transition.",
+  "Check which spending policies enable Code and who is covered by them."
+ ],
+ "effective": "2027-01-31",
+ "effective_note": "Standard Release from mid December 2026; Deferred Release from mid January 2027 (phased; not every tenant at the start).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1587361",
+  "url": "https://mc.merill.net/message/MC1587361"
+ },
+ "related": [
+  {
+   "title": "Ignite 2026: Office in Copilot GA; Copilot Code GA in December",
+   "url": "news/ignite-2026-copilot-app-office-code-autopilot.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1587361: Microsoft Copilot Code is now rolling out (10 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1587361",
+   "checked": "2026-12-14"
+  }
+ ],
+ "last_verified": "2026-12-14"
+}

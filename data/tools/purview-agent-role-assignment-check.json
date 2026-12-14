@@ -1,0 +1,58 @@
+{
+ "id": "purview-agent-role-assignment-check",
+ "status": "published",
+ "kind": "method",
+ "name": "Verify Microsoft-managed agent role assignments",
+ "category": "Methods",
+ "what": "A short check that separates expected Microsoft service activity from a real privileged-role change when a Microsoft-managed agent identity is added to an Entra role. The worked example is the Purview Data Classification Agent User that Microsoft starts provisioning in January 2027 (MC1588801).",
+ "when": "When PIM sends a 'new principal added to role' email or an alert fires on Entra role changes for a principal nobody on the team created, and before the January 2027 Purview rollout so the SOC knows what to expect. Documentation-verified against MC1588801 and Microsoft Learn; not lab-tested.",
+ "cost": "free",
+ "cost_note": "Entra audit logs (portal, Graph or Log Analytics if you stream AuditLogs) and the PIM notifications you already receive.",
+ "url": "https://mc.merill.net/message/MC1588801",
+ "example": [
+  "Collect the expected values from the vendor notice. For Purview (MC1588801): initiator PurviewRoleAssignmentMigrator, application ID 7fe3d988-4f3b-4f33-83bd-1fb921a35ed2; assignee Purview Data Classification Agent User; role Purview Workload Content Writer.",
+  "Open Entra admin center > Monitoring & health > Audit logs, filter Category RoleManagement and Activity 'Add member to role', and open the event for the principal in question.",
+  "Compare Initiated by (app and application ID), Target (assignee) and the role name with the expected values. All three must match.",
+  "If you stream AuditLogs to Log Analytics: `AuditLogs | where OperationName == \"Add member to role\" | where tostring(InitiatedBy.app.appId) == \"7fe3d988-4f3b-4f33-83bd-1fb921a35ed2\" or TargetResources has \"Purview Workload Content Writer\" | project TimeGenerated, OperationName, InitiatedBy, TargetResources, Result`.",
+  "Confirm that a Global Administrator actually granted the Purview consent and record who and when; the agent is only created after that consent.",
+  "If any value differs, or the role is assigned to a person or another app, follow your incident process for an unauthorized privileged-role change."
+ ],
+ "pitfalls": [
+  "Display names can be copied; match on application ID and object ID, not names alone.",
+  "Microsoft says the role must not be assigned manually; a manual assignment is itself a finding, even by an admin.",
+  "PIM emails are a signal, not evidence; the audit log entry is what you verify.",
+  "The KQL is an untested starting point built from the AuditLogs schema; check the field values in your own workspace first."
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1588801: Microsoft Purview: new role and role group for long-running operations",
+   "url": "https://mc.merill.net/message/MC1588801",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "Microsoft Entra audit log activity reference (RoleManagement: Add member to role)",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities",
+   "checked": "2026-12-14"
+  },
+  {
+   "title": "AuditLogs table reference (Azure Monitor)",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+   "checked": "2026-12-14"
+  }
+ ],
+ "related": [
+  {
+   "title": "Purview agent role may trigger PIM alerts in January",
+   "url": "news/purview-data-classification-agent-role-pim-alerts.html"
+  }
+ ],
+ "last_verified": "2026-12-14",
+ "created": "2026-12-14",
+ "updated": "2026-12-14",
+ "order": 410,
+ "hashtags": [
+  "EntraID",
+  "MicrosoftPurview",
+  "CyberSecurity"
+ ]
+}

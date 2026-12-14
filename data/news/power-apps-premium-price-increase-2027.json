@@ -1,0 +1,34 @@
+{
+ "id": "power-apps-premium-price-increase-2027",
+ "status": "published",
+ "title": "Power Apps Premium goes up $2 per user on 1 January",
+ "date": "2026-12-14",
+ "category": "M365",
+ "summary": "MC1592076 (14 December 2026) reminds tenants of the price change first announced in MC1470566 on 4 September 2026: from 1 January 2027 the list price of Power Apps Premium rises from $20.00 to $22.00 per user per month, and Power Apps Premium (2,000-seat minimum) from $12.00 to $14.00 (annual billing, comparable increases in local currencies). New prices apply to new purchases, renewals and co-terminations with terms starting on or after 1 January 2027; current terms keep their price until they end. No capabilities are removed, other Power Apps and Power Platform products are not affected, entitlements included with Microsoft 365 and Dynamics 365 do not change, and nonprofit and education discounts still apply.",
+ "why": "Renewals landing in early 2027 cost 10% more per seat for the standard SKU (about 17% for the 2,000-seat SKU). Seat clean-up before renewal is the only lever most tenants have.",
+ "todo": [
+  "Do now: list Power Apps Premium subscriptions with renewal or co-termination dates in 2027.",
+  "Remove or reassign unused Premium seats before the renewal date.",
+  "Check whether some makers only need the Power Apps rights included with Microsoft 365.",
+  "Agreement-specific prices: ask your Microsoft account team or partner."
+ ],
+ "effective": "2027-01-01",
+ "effective_note": "Applies to new purchases, renewals and co-terminations with terms starting on or after 1 January 2027.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1592076",
+  "url": "https://mc.merill.net/message/MC1592076"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1592076: Power Apps - Information about a price increase for Power Apps Premium plans effective January 1, 2027 (14 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1592076",
+   "checked": "2026-12-14"
+  }
+ ],
+ "last_verified": "2026-12-14",
+ "hashtags": [
+  "PowerApps",
+  "PowerPlatform",
+  "Microsoft365"
+ ]
+}
