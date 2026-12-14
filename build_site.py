@@ -303,6 +303,42 @@ def signup(rel, source, heading=True):
             f'<p class="fine">Free. Unsubscribe anytime. See the <a href="{rel}privacy.html">privacy policy</a>.</p>{note}</section>')
 
 
+# DRAFT privacy text for the "Email me this report" feature. Shown only while REPORT_EMAIL_ENABLED is True (site_config.py) and visibly marked as a draft.
+# Remove the draft box only after the site owner has approved the wording (and the legal basis marked [to confirm]).
+REPORT_PRIVACY_MTASTS = '<p><strong>MTA-STS lookup.</strong> Browsers cannot read the MTA-STS policy file, so the security check sends the domain you typed to a Tenant Recipes Cloudflare Worker, which fetches that domain’s public policy file (https://mta-sts.&lt;domain&gt;/.well-known/mta-sts.txt) and returns it to your browser. The domain and the result are not stored or logged; only an anonymous per-day counter derived from your IP address is kept to limit abuse [to confirm]. Cloudflare, Inc. processes this on our behalf.</p>'
+REPORT_PRIVACY_DRAFT = (
+    '<h2 id="report-emails">Security check: report by email (draft)</h2>'
+    '<aside class="co co-warn" role="note"><p class="co-h">Draft: not approved yet</p><p>This section is a draft for review by the site owner. '
+    'Parts marked [to confirm] depend on the final mail setup.</p></aside>'
+    '<p>The <a href="tools/security-check/">security check</a> runs in your browser. Apart from the MTA-STS lookup described below, it sends nothing to us. If you choose “Email me this report”, '
+    'you send us your email address, the domain you checked and the result of the check (grade, status and short text per check), together with the answer to the optional newsletter box.</p>'
+    '<p><strong>What we do with it.</strong> We store the request only to send you a confirmation email. You must click the link in it before we send the report (double opt-in). '
+    'The request is kept until you confirm or for 48 hours at the longest, and is deleted when you confirm or when it expires. After the report is sent, we do not keep your address or the report. '
+    'Cloudflare Turnstile checks that the request comes from a person, and a daily-rotating technical identifier derived from your IP address and from your email address (a salted hash, not the address itself) '
+    'is kept in an anonymous counter until the end of the UTC day to enforce usage limits. We do not log your address, the domain or your IP address.</p>'
+    '<p><strong>Legal basis.</strong> Sending you the report you asked for is based on our legitimate interest in delivering what you request (GDPR Art. 6(1)(f)) [to confirm]. '
+    'Receiving the report never depends on the newsletter.</p>'
+    '<p><strong>Newsletter box.</strong> The box is separate, optional and never pre-ticked. Only if you tick it do we pass your address to our newsletter provider, '
+    '<a href="https://buttondown.com/legal/privacy">Buttondown</a>, which sends its own confirmation email; you are subscribed only after you confirm that one too. '
+    'The legal basis is your consent (Art. 6(1)(a)). Every newsletter email has an unsubscribe link, you can withdraw consent at any time, and on request we delete your address. See also “Newsletter” above.</p>'
+    '<p><strong>Who processes it.</strong> Cloudflare, Inc. (the Worker, the Turnstile check and sending the emails) [to confirm: sending provider] and, if you tick the box, Buttondown, each on our behalf and possibly outside the EU/EEA under appropriate safeguards.</p>'
+)
+
+
+def _report_privacy():
+    """Draft privacy text for the security-check Worker features; empty unless a feature flag is on (site_config.py)."""
+    email = getattr(C, "REPORT_EMAIL_ENABLED", False)
+    endpoint = bool(getattr(C, "REPORT_ENDPOINT", ""))
+    if email:
+        # the mail section, plus the MTA-STS paragraph just before its closing
+        return REPORT_PRIVACY_DRAFT + REPORT_PRIVACY_MTASTS
+    if endpoint:
+        return ('<h2 id="report-mtasts">Security check: MTA-STS lookup (draft)</h2>'
+                '<aside class="co co-warn" role="note"><p class="co-h">Draft: not approved yet</p>'
+                '<p>This section is a draft for review by the site owner.</p></aside>' + REPORT_PRIVACY_MTASTS)
+    return ""
+
+
 def page(path, title, desc, body, og_type="website"):
     rel = "../" * path.count("/")
     desc = meta_desc(desc)
@@ -649,6 +685,7 @@ def build():
         'The legal basis is our legitimate interest in answering messages and keeping the site secure (GDPR Art. 6(1)(f)); for a reply you asked for it is also taking steps at your request. '
         'Cloudflare, Inc. and the email provider of the receiving mailbox process the data on our behalf. See Cloudflare’s '
         '<a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>. The form is optional; a <a href="' + T.github_issue_url() + '" rel="nofollow">GitHub issue (account needed)</a> is a secondary option.</p>'
+        + _report_privacy() +
         '<h2>Sponsors</h2><p>Sponsors never receive subscriber lists or personal data.</p>'
         '<h2>Your rights</h2><p>Under the GDPR you can ask for access to, correction of, or deletion of your personal data, and you can '
         f'withdraw consent at any time. To do so, ' + (f'email <a href="mailto:{E(C.CONTACT_EMAIL)}">{E(C.CONTACT_EMAIL)}</a>, ' if C.CONTACT_EMAIL else f'use the <a href="{T.form_url(rel)}">contact form</a>, ') + f'reply to any newsletter email (replies reach the editor privately), or open a <a href="{T.github_issue_url()}" rel="nofollow">GitHub issue (account needed)</a> asking us to get in touch — please do not post personal data in the issue itself. You can also complain to the Swedish Authority for Privacy Protection '

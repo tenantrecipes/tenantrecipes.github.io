@@ -2,7 +2,7 @@
 
 The check runs in the visitor's browser (assets/security-check.js): public DNS over HTTPS and the public
 Entra discovery document. The "Email me this report" form posts to the report Worker only when the visitor
-submits it. REPORT_ENDPOINT / REPORT_SITEKEY are empty by default, so the form is shown as a stub.
+submits it. REPORT_ENDPOINT / REPORT_SITEKEY are empty and REPORT_EMAIL_ENABLED is False by default, so the email form is not rendered at all.
 Local preview: TR_REPORT_ENDPOINT=http://localhost:8790 TR_REPORT_SITEKEY=<Turnstile test key> TR_PREVIEW=1.
 """
 from html import escape as E
@@ -21,34 +21,47 @@ DESC = ("Free automated check of a domain's public email and Microsoft 365 DNS r
         "TLS-RPT, BIMI, CAA, DNSSEC, Autodiscover, Intune enrollment, Teams and Entra tenant discovery. Report with "
         "grade, fixes and links.")
 
-ENDPOINT = os.environ.get("TR_REPORT_ENDPOINT", getattr(C, "REPORT_ENDPOINT", "") or "").strip().rstrip("/")
-SITEKEY = os.environ.get("TR_REPORT_SITEKEY", getattr(C, "REPORT_SITEKEY", "") or "").strip()
+ENDPOINT = (getattr(C, "REPORT_ENDPOINT", "") or "").strip().rstrip("/")
+SITEKEY = (getattr(C, "REPORT_SITEKEY", "") or "").strip()
+EMAIL_ON = bool(getattr(C, "REPORT_EMAIL_ENABLED", False)) and bool(ENDPOINT)   # feature flag, see site_config.py
 
 
 def body(rel, fmt_date, preview=False):
     banner = ""
-    if preview or not ENDPOINT:
+    local = ENDPOINT.startswith(("http://127.", "http://localhost"))
+    if preview or local:   # prototype banner only for local previews, never on a normal build
         banner = ('<aside class="co co-warn" role="status"><p class="co-h">Prototype: not published</p>'
                   "<p>This page is a local draft. The checks run in your browser. "
-                  + ("The email form talks to a local stub Worker: no email is sent." if ENDPOINT else
-                     "The email form is not connected to any service yet, so nothing is sent.")
+                  + ("The email form talks to a local stub Worker: no email is sent." if EMAIL_ON else "Emailing the report is switched off.")
                   + "</p></aside>")
+    sent = ""
+    if ENDPOINT:
+        sent += (" To read the MTA-STS policy file, which browsers cannot fetch, the domain you typed is also sent to a Tenant Recipes Cloudflare Worker "
+                 "that fetches that public file for you. It is not stored.")
+    if EMAIL_ON:
+        sent += " If you fill in “Email me this report” and submit it, your email address and the result are sent to the same Worker."
     privacy = ('<aside class="co co-info" id="privacy"><p class="co-h">' + T.icon("shield") + "What leaves your browser</p>"
                "<p>The check runs in your browser. It asks Cloudflare's public DNS resolver (Google Public DNS as fallback) and "
-               "Microsoft's public sign-in discovery endpoint about the domain you type. Nothing is sent to Tenant Recipes unless "
-               "you fill in “Email me this report” and submit it. Check domains you own or administer.</p></aside>")
+               "Microsoft's public sign-in discovery endpoint about the domain you type."
+               + ("" if sent else " Nothing is sent to Tenant Recipes.") + sent
+               + ' See the <a href="' + rel + 'privacy.html">privacy policy</a>. Check domains you own or administer.</p></aside>')
     form = (
         '<form id="sc-form" class="ap-form mdc-form" novalidate>'
         '<label for="sc-domain"><strong>Domain</strong></label>'
         '<div class="mdc-row"><input id="sc-domain" name="domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" '
         'placeholder="contoso.com" required> <button type="submit" class="btn p">Run check</button></div>'
+        '<details class="sc-adv"><summary>Advanced: check your own DKIM selectors</summary>'
+        '<label for="sc-selectors">DKIM selectors (comma-separated, up to 5)</label>'
+        '<input id="sc-selectors" name="selectors" type="text" autocomplete="off" spellcheck="false" placeholder="selector1, google, k1">'
+        '<p class="fine">DKIM selectors cannot be discovered from DNS, so enter the ones your mail provider uses (visible in the DKIM-Signature header, field s=). Each is looked up as selector._domainkey.your-domain.</p></details>'
         '<p class="fine">Only public records are read. No mail is sent to the domain and no server is probed.</p>'
         '</form>'
         '<p class="sc-err" id="sc-error" role="alert" hidden></p>'
         '<div id="sc-out" class="mdc-out" tabindex="-1" aria-live="polite"></div>'
     )
-    stub = "" if ENDPOINT else '<p class="fine sc-stub"><strong>Stub:</strong> the email service is not connected in this prototype. Submitting validates the form but sends nothing.</p>'
-    mail = (
+    # Shown only while the Worker reports stub:true on /api/report-status (see initMail in security-check.js). Disappears by itself when real sending exists.
+    stub = '<p class="fine sc-stub" id="sc-stub" hidden><strong>Stub:</strong> the email service is not connected yet. Submitting validates the form but no email is sent.</p>'
+    mail = "" if not EMAIL_ON else (
         '<section id="sc-mail" class="sc-mail" hidden aria-labelledby="sc-mail-h">'
         '<h2 id="sc-mail-h">Email me this report</h2>'
         + stub +
@@ -73,11 +86,12 @@ def body(rel, fmt_date, preview=False):
         "Microsoft 365 records (Autodiscover, Intune enrollment, Teams) and Entra tenant discovery are shown for information and do not change the grade, "
         "because a domain does not need them unless it uses those services.</p>"
         "<ul><li>DKIM is checked only for the Microsoft 365 selectors selector1 and selector2. An empty key (p=) counts as not published.</li>"
-        "<li>The MTA-STS policy file is not downloaded; the result links to it.</li>"
+        "<li>The MTA-STS policy file is read by a small Worker, because policy hosts do not allow browsers to read them. It fetches only https://mta-sts.&lt;your domain&gt;/.well-known/mta-sts.txt, follows no redirects and refuses non-public addresses. If the Worker is not connected, the result links to the file instead.</li>"
+        "<li>Certificate expiry is not checked: a browser cannot read the certificate a server presents, and certificate-transparency logs show issued certificates, not the one in use.</li>"
         "<li>Entra discovery shows whether the domain is registered in a tenant and its public tenant ID. It does not show users, settings or whether sign-in is federated.</li></ul>"
         '<p>For a deeper look at mail records only, use the <a href="' + rel + 'tools/mail-dns-checker.html">Mail DNS checker</a>.</p></section>'
     )
-    attrs = f' data-rel="{rel}" data-endpoint="{E(ENDPOINT)}" data-sitekey="{E(SITEKEY)}"'
+    attrs = f' data-rel="{rel}" data-endpoint="{E(ENDPOINT)}" data-sitekey="{E(SITEKEY)}"' + (' data-email="1"' if EMAIL_ON else "")
     return (
         T.page_hero(rel, T.crumbs_dark(rel, PATH, [("Home", rel + "index.html"), ("Tools", rel + "tools/index.html"), ("Security check", None)]),
                     f'{T.icon("target")}Automated check · Prototype', TITLE, E(LEAD),

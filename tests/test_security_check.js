@@ -65,5 +65,64 @@ let n = 0; const ok = (name, fn) => fn().then(() => { n++; console.log("ok  ", n
     const b = await SC.run("s.com", mockResolve({ ...base, "sip.s.com|CNAME": ["sipdir.online.lync.com."] }), entra(true));
     assert.equal(a.score, b.score);
   });
+  const crypto = require("node:crypto");
+  const spki = bits => crypto.generateKeyPairSync("rsa", { modulusLength: bits }).publicKey.export({ type: "spki", format: "der" }).toString("base64");
+  const mxz = { "10 mx.t.com.": 1 };
+  const base = (extra = {}) => ({ "t.com|MX": ["10 t-com.mail.protection.outlook.com."], "t.com|TXT": ['"v=spf1 include:spf.protection.outlook.com -all"'], "spf.protection.outlook.com|TXT": ['"v=spf1 -all"'], "_dmarc.t.com|TXT": ['"v=DMARC1; p=reject"'],
+    "_mta-sts.t.com|TXT": ['"v=STSv1; id=1"'], ...extra });
+  await ok("mx pattern matching follows RFC 8461 (wildcard = exactly one label)", async () => {
+    assert.equal(SC.mxMatches("*.mail.protection.outlook.com", "t-com.mail.protection.outlook.com"), true);
+    assert.equal(SC.mxMatches("*.example.com", "a.b.example.com"), false);
+    assert.equal(SC.mxMatches("*.example.com", "example.com"), false);
+    assert.equal(SC.mxMatches("mail.example.com", "MAIL.example.com."), true);
+    assert.equal(SC.mxMatches("mail.example.com", "mail.example.com.evil.net"), false);
+    assert.equal(SC.mxMatches("*.example.com", "x.notexample.com"), false);
+  });
+  const pol = (mode, mx, extra = {}) => async () => ({ found: true, status: 200, contentType: "text/plain", policy: { version: "STSv1", mode, mx, maxAge: 604800, errors: [] }, ...extra });
+  await ok("MTA-STS policy: enforce + matching mx = ok", async () => {
+    const r = await SC.run("t.com", mockResolve(base()), entra(false), { policyLookup: pol("enforce", ["*.mail.protection.outlook.com"]) });
+    assert.equal(by(r, "mtasts").status, "ok"); assert.equal(by(r, "mtasts").score, 1);
+  });
+  await ok("MTA-STS policy: enforce but mx mismatch = fail; testing = warn; none = warn", async () => {
+    assert.equal(by(await SC.run("t.com", mockResolve(base()), entra(false), { policyLookup: pol("enforce", ["mail.other.com"]) }), "mtasts").status, "fail");
+    assert.equal(by(await SC.run("t.com", mockResolve(base()), entra(false), { policyLookup: pol("testing", ["*.mail.protection.outlook.com"]) }), "mtasts").status, "warn");
+    assert.equal(by(await SC.run("t.com", mockResolve(base()), entra(false), { policyLookup: pol("none", ["*.mail.protection.outlook.com"]) }), "mtasts").status, "warn");
+  });
+  await ok("MTA-STS policy: missing/invalid file and lookup failure are handled", async () => {
+    const miss = await SC.run("t.com", mockResolve(base()), entra(false), { policyLookup: async () => ({ found: false, error: "bad-status", status: 404 }) });
+    assert.equal(by(miss, "mtasts").status, "warn"); assert.ok(by(miss, "mtasts").fix.includes("mta-sts.t.com"));
+    const inv = await SC.run("t.com", mockResolve(base()), entra(false), { policyLookup: async () => ({ found: true, contentType: "text/plain", policy: { mode: "enforce", mx: [], maxAge: 1, errors: ["no mx lines"] } }) });
+    assert.equal(by(inv, "mtasts").status, "fail");
+    const down = await SC.run("t.com", mockResolve(base()), entra(false), { policyLookup: async () => { throw new Error("net"); } });
+    assert.equal(by(down, "mtasts").status, "ok"); assert.ok(by(down, "mtasts").details.join(" ").includes("not checked"));
+    const none = await SC.run("t.com", mockResolve(base()), entra(false), {});
+    assert.equal(by(none, "mtasts").status, "ok");
+  });
+  await ok("RSA modulus size is read from the DKIM key", async () => {
+    assert.equal(SC.rsaModulusBits(spki(1024)), 1024); assert.equal(SC.rsaModulusBits(spki(2048)), 2048); assert.equal(SC.rsaModulusBits("AAAA"), null);
+  });
+  await ok("selector list is normalised and limited", async () => {
+    assert.deepEqual(SC.normSelectors("Google, k1;selector-2  s1.sub, google"), ["google", "k1", "selector-2", "s1.sub"]);
+    assert.deepEqual(SC.normSelectors("sel!, -x, a/b, _x, ok"), ["ok"]);
+    assert.equal(SC.normSelectors("a,b,c,d,e,f,g").length, 5); assert.deepEqual(SC.normSelectors(""), []);
+  });
+  await ok("custom DKIM selectors: 2048 ok, 1024 warn, revoked fail, missing fail, t=y warn", async () => {
+    const z = base({ "good._domainkey.t.com|TXT": ['"v=DKIM1; k=rsa; p=' + spki(2048) + '"'], "old._domainkey.t.com|TXT": ['"v=DKIM1; p=' + spki(1024) + '"'], "rev._domainkey.t.com|TXT": ['"v=DKIM1; p="'], "test._domainkey.t.com|TXT": ['"v=DKIM1; t=y; p=' + spki(2048) + '"'] });
+    const st = async sel => by(await SC.run("t.com", mockResolve(z), entra(false), { selectors: sel }), "dkimcustom");
+    assert.equal((await st("good")).status, "ok"); assert.equal((await st("old")).status, "warn"); assert.equal((await st("rev")).status, "fail");
+    assert.equal((await st("missing")).status, "fail"); assert.equal((await st("test")).status, "warn"); assert.equal((await st("good, old")).status, "warn");
+    assert.equal(by(await SC.run("t.com", mockResolve(z), entra(false), {}), "dkimcustom"), undefined);
+  });
+  await ok("a valid custom selector lifts the non-Microsoft DKIM check", async () => {
+    const z = { "o.com|MX": ["10 mx.o.com."], "o.com|TXT": ['"v=spf1 -all"'], "_dmarc.o.com|TXT": ['"v=DMARC1; p=reject"'], "k1._domainkey.o.com|TXT": ['"v=DKIM1; p=' + spki(2048) + '"'] };
+    const r = await SC.run("o.com", mockResolve(z), entra(false), { selectors: "k1" });
+    assert.equal(by(r, "dkim").status, "ok"); assert.equal(by(r, "dkimcustom").status, "ok");
+  });
+  await ok("every check links to a guide, recipe or source", async () => {
+    const r = await SC.run("t.com", mockResolve(base({ "t.com|CAA": ['0 issue "x.org"'] })), entra(true), {});
+    for (const c of r.checks) assert.ok(c.links.length >= 1, c.id);
+    const guides = id => by(r, id).links.some(l => /^guides\//.test(l.u));
+    for (const id of ["mx", "spf", "dmarc", "dkim", "mtasts", "tlsrpt", "bimi", "caa", "dnssec", "autodiscover", "enrollment", "registration", "entra"]) assert.ok(guides(id), id + " has a guide link");
+  });
   console.log(n + " passed");
 })();

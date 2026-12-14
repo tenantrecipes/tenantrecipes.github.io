@@ -37,11 +37,13 @@ def policy(scripts, styles, connect="", contact_page=False):
     # Turnstile is loaded only if the visitor opens the site chat (see assets/tr-chat.js).
     contact = (getattr(C, "CONTACT_ENDPOINT", "") or "").strip().rstrip("/") if getattr(C, "CONTACT_SITEKEY", "") else ""
     # The contact form (only on /contact/) posts to its own Worker and lazy-loads Turnstile when the visitor starts typing.
-    contact_conn = f" {contact}" if (contact and contact_page) else ""
+    contact_conn = f" {contact}" if (contact and contact_page is True) else ""
     # Prototype report form on /tools/security-check/: Turnstile + the report Worker (TR_REPORT_ENDPOINT, local preview only).
-    report = __import__("os").environ.get("TR_REPORT_ENDPOINT", "").strip().rstrip("/") if contact_page == "report" else ""
+    # The Worker URL is allowed for the MTA-STS lookup whenever REPORT_ENDPOINT is set; Turnstile only when the email feature flag is on.
+    report = (getattr(C, "REPORT_ENDPOINT", "") or "").strip().rstrip("/") if contact_page == "report" else ""
     report_conn = f" {report}" if report else ""
-    turnstile = " https://challenges.cloudflare.com" if (chat or (contact and contact_page) or contact_page == "report") else ""
+    report_mail = contact_page == "report" and bool(report) and bool(getattr(C, "REPORT_EMAIL_ENABLED", False))
+    turnstile = " https://challenges.cloudflare.com" if (chat or (contact and contact_page is True) or report_mail) else ""
     return "; ".join([
         "default-src 'self'",
         "script-src 'self'" + turnstile + "".join(" " + x for x in scripts),  # GoatCounter count.js is self-hosted (assets/goatcounter.js)

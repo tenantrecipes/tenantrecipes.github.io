@@ -15,6 +15,14 @@
     autopilot: { t: "Recipe: Troubleshoot Autopilot enrollment", u: "recipes/autopilot-troubleshoot-enrollment.html" },
     website: { t: "Guide: Secure your website", u: "guides/secure-your-website.html" },
     consent: { t: "Recipe: Restrict user consent in Entra ID", u: "recipes/entra-user-consent-restrict.html" },
+    g_email: { t: "Guide: SPF, DKIM and DMARC for Microsoft 365", u: "guides/m365-email-authentication-spf-dkim-dmarc.html" },
+    g_mtasts: { t: "Guide: MTA-STS, TLS-RPT and BIMI for Exchange Online", u: "guides/exchange-online-mta-sts-tls-rpt-bimi.html" },
+    g_dns: { t: "Guide: DNS for Microsoft 365 (Autodiscover, Intune, Teams)", u: "guides/microsoft-365-dns-records-autodiscover-intune-teams.html" },
+    g_dnssec: { t: "Guide: DNSSEC, CAA and SMTP DANE", u: "guides/dnssec-caa-microsoft-365-domains.html" },
+    g_ca: { t: "Guide: Conditional Access baseline, report-only to enforced", u: "guides/conditional-access-baseline-report-only-to-enforced.html" },
+    g_mfa: { t: "Guide: Phishing-resistant MFA and passkeys in Entra ID", u: "guides/entra-phishing-resistant-mfa-passkeys.html" },
+    g_laps: { t: "Guide: Windows LAPS with Intune", u: "guides/windows-laps-intune.html" },
+    rfc8301: { t: "RFC 8301: cryptographic algorithm and key usage update for DKIM", u: "https://www.rfc-editor.org/rfc/rfc8301.html" },
     learn_auth: { t: "Microsoft Learn: Email authentication in Microsoft 365", u: "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about" },
     learn_dkim: { t: "Microsoft Learn: DKIM in Microsoft 365", u: "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure" },
     learn_dmarc: { t: "Microsoft Learn: DMARC in Microsoft 365", u: "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" },
@@ -101,7 +109,7 @@
   /* ---------- mail ---------- */
   function checkMx(resolve, d) {
     var c = C("mx", "MX (where mail is received)", "mail", 6);
-    c.links = [L.learn_dns, L.rfc7505];
+    c.links = [L.g_dns, L.learn_dns, L.rfc7505];
     return resolve(d, "MX").then(function (r) {
       var mx = r.answers.map(parseMx).sort(function (a, b) { return a.pref - b.pref; });
       c.records = mx.map(function (m) { return m.pref + " " + m.host; });
@@ -119,7 +127,7 @@
   }
   function checkSpf(resolve, d, mx) {
     var c = C("spf", "SPF", "mail", 25);
-    c.links = [L.learn_spf, L.mail];
+    c.links = [L.g_email, L.learn_spf, L.mail];
     return txt(resolve, d).then(function (recs) {
       var spf = recs.filter(function (r) { return /^v=spf1(\s|$)/i.test(r); });
       c.records = spf;
@@ -144,7 +152,7 @@
   }
   function checkDmarc(resolve, d) {
     var c = C("dmarc", "DMARC", "mail", 30);
-    c.links = [L.learn_dmarc, L.mail];
+    c.links = [L.g_email, L.learn_dmarc, L.mail];
     return txt(resolve, "_dmarc." + d).then(function (recs) {
       var dm = recs.filter(function (r) { return /^v=DMARC1(\s*;|\s*$)/i.test(r.trim()); });
       c.records = dm;
@@ -167,7 +175,7 @@
   }
   function checkDkim(resolve, d, mx, spf) {
     var c = C("dkim", "DKIM (Microsoft 365 selectors)", "mail", 20);
-    c.links = [L.learn_dkim, L.mail];
+    c.links = [L.g_email, L.learn_dkim, L.mail];
     var expect = mx.m365 || spf.includesM365;
     return Promise.all(["selector1", "selector2"].map(function (sel) {
       return resolve(sel + "._domainkey." + d, "CNAME").then(function (r) {
@@ -185,9 +193,39 @@
       return set(c, "info", 0.5, "No Microsoft 365 DKIM selectors found.");
     });
   }
-  function checkMtaSts(resolve, d, mx) {
+  /* RFC 8461 section 4.1: an mx pattern is an exact host name or "*.suffix", where the wildcard stands for exactly one leftmost label. */
+  function mxMatches(pattern, host) {
+    pattern = String(pattern).toLowerCase().replace(/\.$/, ""); host = String(host).toLowerCase().replace(/\.$/, "");
+    if (pattern.indexOf("*.") === 0) {
+      var suffix = pattern.slice(1);                       // ".example.com"
+      return host.length > suffix.length && host.slice(-suffix.length) === suffix && host.slice(0, -suffix.length).indexOf(".") < 0;
+    }
+    return pattern === host;
+  }
+  function judgePolicy(c, res, mx) {
+    if (!res || res.error === "lookup-unavailable") { c.details.push("The policy file was not checked (the lookup service is not connected). Open https://mta-sts." + c.domain + "/.well-known/mta-sts.txt and confirm mode: enforce and mx: lines that match your MX."); return c; }
+    if (!res.found) {
+      var why = { "redirect": "the server redirects (clients must not follow redirects)", "bad-status": "the server answered HTTP " + (res.status || "error"), "not-public-or-missing": "the host mta-sts." + c.domain + " does not resolve to a public address", "unreachable": "the host could not be reached over HTTPS", "too-large": "the file is larger than 16 KB" }[res.error] || "it could not be fetched";
+      c.fix = "Publish the policy at https://mta-sts." + c.domain + "/.well-known/mta-sts.txt (HTTPS, valid certificate, no redirect, text/plain).";
+      return set(c, "warn", 0.2, "The _mta-sts record exists, but the policy file is not usable: " + why + ". Senders then ignore MTA-STS.");
+    }
+    var p = res.policy || { errors: ["empty"] };
+    c.details.push("Policy file: mode " + (p.mode || "?") + ", max_age " + (p.maxAge === null || p.maxAge === undefined ? "?" : p.maxAge) + " s, " + (p.mx ? p.mx.length : 0) + " mx line(s).");
+    if (res.contentType && res.contentType !== "text/plain") c.details.push("The policy is served as " + res.contentType + ". RFC 8461 requires text/plain, so strict senders may reject it.");
+    if (p.errors && p.errors.length) { c.fix = "Fix the policy file: " + p.errors.join("; ") + "."; return set(c, "fail", 0.1, "The MTA-STS policy file is invalid (" + p.errors[0] + ")."); }
+    var hosts = (mx.hosts || []).map(function (m) { return m.host; }).filter(Boolean);
+    var missing = hosts.filter(function (h) { return !p.mx.some(function (pat) { return mxMatches(pat, h); }); });
+    c.records = c.records.concat(["mode: " + p.mode].concat(p.mx.map(function (m) { return "mx: " + m; })));
+    if (p.mode !== "none" && missing.length) { c.fix = "Add mx: lines that cover " + missing.join(", ") + " (or a matching wildcard) before you switch to enforce."; return set(c, p.mode === "enforce" ? "fail" : "warn", p.mode === "enforce" ? 0.2 : 0.5, "The policy's mx lines do not cover your MX host(s): " + missing.join(", ") + (p.mode === "enforce" ? ". In enforce mode senders may refuse to deliver." : ".")); }
+    if (p.mode === "none") { c.fix = "Use mode: testing while you collect TLS-RPT reports, then mode: enforce."; return set(c, "warn", 0.4, "mode: none disables MTA-STS protection."); }
+    if (p.mode === "testing") { c.fix = "After reviewing TLS-RPT reports without failures, change mode to enforce and update the id in the _mta-sts record."; return set(c, "warn", 0.7, "mode: testing reports problems but does not stop delivery to a wrong or unencrypted server."); }
+    if (p.maxAge < 604800) c.details.push("max_age is short (" + p.maxAge + " s). A short value limits the protection; many deployments use at least one week once the policy is stable.");
+    return set(c, "ok", 1, "MTA-STS is enforced: the policy file is valid and its mx lines cover your MX hosts.");
+  }
+  function checkMtaSts(resolve, d, mx, policyLookup) {
     var c = C("mtasts", "MTA-STS", "mail", 7);
-    c.links = [L.learn_mtasts, L.rfc8461];
+    c.domain = d;
+    c.links = [L.g_mtasts, L.learn_mtasts, L.rfc8461];
     return txt(resolve, "_mta-sts." + d).then(function (recs) {
       var r = recs.filter(function (x) { return /^v=STSv1(\s*;|\s*$)/i.test(x.trim()); });
       c.records = r;
@@ -195,13 +233,14 @@
       if (!r.length) { c.fix = "Publish _mta-sts." + d + " TXT \"v=STSv1; id=<version>\" and host the policy file at https://mta-sts." + d + "/.well-known/mta-sts.txt (start with mode: testing)."; return set(c, "warn", 0, "No MTA-STS record. Sending servers are not told to require TLS when delivering to your MX."); }
       var t = tags(r[0]);
       if (r.length > 1 || !t.id) { c.fix = "Publish exactly one MTA-STS record with an id= value, and change the id whenever the policy changes."; return set(c, "warn", 0.5, r.length > 1 ? "More than one MTA-STS record." : "The MTA-STS record has no id= value."); }
-      c.details.push("The policy file itself is not downloaded by this check. Open https://mta-sts." + d + "/.well-known/mta-sts.txt and confirm mode: enforce and mx: lines that match your MX.");
-      return set(c, "ok", 1, "MTA-STS is announced (id=" + t.id + ").");
+      set(c, "ok", 1, "MTA-STS is announced (id=" + t.id + ").");
+      if (!policyLookup) return judgePolicy(c, null, mx);
+      return policyLookup(d).then(function (res) { return judgePolicy(c, res, mx); }, function () { return judgePolicy(c, { error: "lookup-unavailable" }, mx); });
     });
   }
   function checkTlsRpt(resolve, d, mx) {
     var c = C("tlsrpt", "TLS-RPT", "mail", 4);
-    c.links = [L.rfc8460];
+    c.links = [L.g_mtasts, L.rfc8460];
     return txt(resolve, "_smtp._tls." + d).then(function (recs) {
       var r = recs.filter(function (x) { return /^v=TLSRPTv1(\s*;|\s*$)/i.test(x.trim()); });
       c.records = r;
@@ -211,9 +250,65 @@
       return set(c, "ok", 1, "TLS-RPT is published with a report destination.");
     });
   }
+  /* Minimal DER reader: returns the RSA modulus size in bits from a base64 SubjectPublicKeyInfo, or null. */
+  function rsaModulusBits(b64) {
+    try {
+      var bin = atob(b64.replace(/\s+/g, "")), b = []; for (var i = 0; i < bin.length; i++) b.push(bin.charCodeAt(i));
+      var pos = 0;
+      function len() { var l = b[pos++]; if (l < 128) return l; var n = l & 127, v = 0; while (n--) v = v * 256 + b[pos++]; return v; }
+      if (b[pos++] !== 0x30) return null; len();                       // SPKI sequence
+      if (b[pos++] !== 0x30) return null; var algLen = len(); pos += algLen;   // AlgorithmIdentifier
+      if (b[pos++] !== 0x03) return null; len(); pos++;                // BIT STRING + unused-bits byte
+      if (b[pos++] !== 0x30) return null; len();                       // RSAPublicKey sequence
+      if (b[pos++] !== 0x02) return null; var nl = len();              // modulus INTEGER
+      while (nl > 1 && b[pos] === 0) { pos++; nl--; }                  // strip sign padding
+      return nl * 8 - (8 - (32 - Math.clz32(b[pos])));
+    } catch (e) { return null; }
+  }
+  function normSelectors(input) {
+    var out = [], seen = {};
+    String(input || "").toLowerCase().split(/[\s,;]+/).forEach(function (x) {
+      if (!x || seen[x] || out.length >= 5) return;
+      if (/^[a-z0-9]([a-z0-9_-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9_-]{0,61}[a-z0-9])?){0,3}$/.test(x)) { seen[x] = true; out.push(x); }
+    });
+    return out;
+  }
+  function checkDkimCustom(resolve, d, selectors) {
+    var c = C("dkimcustom", "DKIM (your selectors: " + selectors.join(", ") + ")", "mail", 0);
+    c.links = [L.g_email, L.rfc8301, L.learn_dkim];
+    return Promise.all(selectors.map(function (sel) {
+      return txt(resolve, sel + "._domainkey." + d).then(function (recs) {
+        var rec = recs.filter(function (r) { return /(^|;)\s*(v\s*=\s*DKIM1|p\s*=)/i.test(r); })[0];
+        return { sel: sel, rec: rec };
+      }, function () { return { sel: sel, rec: undefined, err: true }; });
+    })).then(function (res) {
+      var worst = "ok", score = 1, notes = [];
+      function bad(level, sc, msg) { notes.push(msg); var rank = { ok: 0, info: 1, warn: 2, fail: 3 }; if (rank[level] > rank[worst]) worst = level; if (sc < score) score = sc; }
+      res.forEach(function (x) {
+        if (!x.rec) { bad("fail", 0, x.sel + ": no DKIM record found" + (x.err ? " (lookup failed)" : "") + "."); return; }
+        c.records.push(x.sel + "._domainkey: " + x.rec.slice(0, 120) + (x.rec.length > 120 ? "…" : ""));
+        var t = tags(x.rec), k = (t.k || "rsa").toLowerCase(), p = (t.p || "").replace(/\s+/g, "");
+        if (!p) { bad("fail", 0, x.sel + ": the key is empty (p=), which means it has been revoked."); return; }
+        if (k === "rsa") {
+          var bits = rsaModulusBits(p);
+          if (bits === null) bad("warn", 0.6, x.sel + ": the RSA key could not be parsed, check the record for copy errors.");
+          else if (bits < 1024) bad("fail", 0, x.sel + ": RSA key of " + bits + " bits is too weak (RFC 8301: verifiers must not accept keys below 1024 bits).");
+          else if (bits < 2048) bad("warn", 0.6, x.sel + ": RSA key of " + bits + " bits. RFC 8301 recommends signers use at least 2048 bits.");
+          else c.details.push(x.sel + ": RSA " + bits + " bits.");
+        } else if (k === "ed25519") c.details.push(x.sel + ": Ed25519 key. Some receivers do not verify Ed25519 signatures yet, so keep an RSA signature as well.");
+        else bad("warn", 0.6, x.sel + ": unknown key type k=" + k + ".");
+        if (/(^|:)y(:|$)/.test((t.t || "").toLowerCase())) bad("warn", 0.7, x.sel + ": t=y marks the domain as testing DKIM, so receivers may ignore failures.");
+        if (t.s && !/(^|:)(email|\*)(:|$)/i.test(t.s)) bad("warn", 0.7, x.sel + ": the key is restricted to service type s=" + t.s + ", so it does not apply to email.");
+      });
+      c.details = notes.concat(c.details);
+      if (worst === "ok") return set(c, "ok", null, selectors.length === 1 ? "The selector publishes a valid DKIM key." : "All " + selectors.length + " selectors publish valid DKIM keys.");
+      c.fix = worst === "fail" ? "Publish (or fix) the DKIM key at selector._domainkey." + d + " with your mail provider's record, and use at least a 2048-bit RSA key." : "Rotate to a 2048-bit RSA key and remove t=y once signing is verified.";
+      return set(c, worst, null, worst === "fail" ? "At least one selector has no usable DKIM key." : "The DKIM key works but should be improved.");
+    });
+  }
   function checkBimi(resolve, d, dmarc) {
     var c = C("bimi", "BIMI (brand logo, optional)", "mail", 0);
-    c.links = [L.bimi];
+    c.links = [L.g_mtasts, L.bimi];
     return txt(resolve, "default._bimi." + d).then(function (recs) {
       var r = recs.filter(function (x) { return /^v=BIMI1/i.test(x.trim()); });
       c.records = r;
@@ -224,7 +319,7 @@
   }
   function checkCaa(resolve, d) {
     var c = C("caa", "CAA (which CAs may issue certificates)", "dns", 4);
-    c.links = [L.rfc8659, L.website];
+    c.links = [L.g_dnssec, L.rfc8659, L.website];
     return resolve(d, "CAA").then(function (r) {
       c.records = r.answers;
       if (!r.answers.length) { c.fix = "Publish CAA records that name the certificate authorities you use (and iodef for reports, optional)."; return set(c, "warn", 0.3, "No CAA record on " + d + ": any public CA may issue certificates for it."); }
@@ -233,7 +328,7 @@
   }
   function checkDnssec(mxLike) {
     var c = C("dnssec", "DNSSEC", "dns", 4);
-    c.links = [L.rfc4033];
+    c.links = [L.g_dnssec, L.rfc4033];
     if (mxLike.ad) return set(c, "ok", 1, "Answers are DNSSEC-validated (AD flag set by the resolver).");
     c.fix = "If your DNS host supports DNSSEC, sign the zone and add the DS record at the registrar.";
     return set(c, "info", 0.3, "Answers are not DNSSEC-validated: the zone is unsigned or the chain is incomplete.");
@@ -256,7 +351,7 @@
   /* ---------- Entra ---------- */
   function checkEntra(fetchFn, d, m365dns) {
     var c = C("entra", "Microsoft Entra tenant for this domain", "entra", 0);
-    c.links = [L.learn_domains, L.consent];
+    c.links = [L.g_ca, L.g_mfa, L.learn_domains, L.consent];
     return fetchFn("https://login.microsoftonline.com/" + encodeURIComponent(d) + "/.well-known/openid-configuration", { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" })
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (x) {
@@ -276,7 +371,9 @@
 
   function grade(score) { return score >= 90 ? "A" : score >= 75 ? "B" : score >= 60 ? "C" : score >= 40 ? "D" : "F"; }
 
-  function run(domain, resolve, fetchFn) {
+  function run(domain, resolve, fetchFn, opts) {
+    opts = opts || {};
+    var selectors = normSelectors(opts.selectors);
     var d = normDomain(domain);
     if (!d) return Promise.reject(new Error("That doesn't look like a public domain name. Type something like contoso.com."));
     return checkMx(resolve, d).then(function (mx) {
@@ -285,20 +382,22 @@
         var spf = a[0], dmarc = a[1];
         var m365mail = mx.m365 || spf.includesM365;
         return Promise.all([
-          checkDkim(resolve, d, mx, spf), checkMtaSts(resolve, d, mx), checkTlsRpt(resolve, d, mx), checkCaa(resolve, d),
-          presence(resolve, d, "autodiscover", "Autodiscover (Outlook)", "autodiscover." + d, "CNAME", m365mail, "Outlook clients use autodiscover." + d + " to find Exchange Online.", "Add CNAME autodiscover -> autodiscover.outlook.com if the domain uses Exchange Online.", [L.learn_dns, L.autodiscover]),
-          presence(resolve, d, "enrollment", "Intune enrollment (enterpriseenrollment)", "enterpriseenrollment." + d, "CNAME", false, "Needed only if users enroll Windows devices with this domain; without it they must type the enrollment server address.", "Add CNAME enterpriseenrollment -> enterpriseenrollment-s.manage.microsoft.com.", [L.learn_dns, L.autopilot]),
-          presence(resolve, d, "registration", "Device registration (enterpriseregistration)", "enterpriseregistration." + d, "CNAME", false, "Used for Microsoft Entra device registration with this domain.", "Add CNAME enterpriseregistration -> enterpriseregistration.windows.net.", [L.learn_dns, L.autopilot]),
-          presence(resolve, d, "lyncdiscover", "Teams / Skype lyncdiscover", "lyncdiscover." + d, "CNAME", false, "Used by Teams and Skype for Business clients to find the service.", "Add CNAME lyncdiscover -> webdir.online.lync.com if you use Teams with this domain.", [L.learn_dns]),
-          presence(resolve, d, "sip", "Teams / Skype sip", "sip." + d, "CNAME", false, "Used by Skype for Business clients.", "Add CNAME sip -> sipdir.online.lync.com if needed.", [L.learn_dns]),
-          presence(resolve, d, "siptls", "Teams / Skype _sip._tls (SRV)", "_sip._tls." + d, "SRV", false, "SRV record for Skype for Business federation/clients.", "Add SRV _sip._tls -> sipdir.online.lync.com:443 if needed.", [L.learn_dns]),
-          presence(resolve, d, "sipfed", "Teams / Skype _sipfederationtls._tcp (SRV)", "_sipfederationtls._tcp." + d, "SRV", false, "SRV record for federation.", "Add SRV _sipfederationtls._tcp -> sipfed.online.lync.com:5061 if needed.", [L.learn_dns])
+          checkDkim(resolve, d, mx, spf), checkMtaSts(resolve, d, mx, opts.policyLookup), checkTlsRpt(resolve, d, mx), checkCaa(resolve, d),
+          presence(resolve, d, "autodiscover", "Autodiscover (Outlook)", "autodiscover." + d, "CNAME", m365mail, "Outlook clients use autodiscover." + d + " to find Exchange Online.", "Add CNAME autodiscover -> autodiscover.outlook.com if the domain uses Exchange Online.", [L.g_dns, L.learn_dns, L.autodiscover]),
+          presence(resolve, d, "enrollment", "Intune enrollment (enterpriseenrollment)", "enterpriseenrollment." + d, "CNAME", false, "Needed only if users enroll Windows devices with this domain; without it they must type the enrollment server address.", "Add CNAME enterpriseenrollment -> enterpriseenrollment-s.manage.microsoft.com.", [L.g_dns, L.learn_dns, L.autopilot]),
+          presence(resolve, d, "registration", "Device registration (enterpriseregistration)", "enterpriseregistration." + d, "CNAME", false, "Used for Microsoft Entra device registration with this domain.", "Add CNAME enterpriseregistration -> enterpriseregistration.windows.net.", [L.g_dns, L.learn_dns, L.autopilot]),
+          presence(resolve, d, "lyncdiscover", "Teams / Skype lyncdiscover", "lyncdiscover." + d, "CNAME", false, "Used by Teams and Skype for Business clients to find the service.", "Add CNAME lyncdiscover -> webdir.online.lync.com if you use Teams with this domain.", [L.g_dns, L.learn_dns]),
+          presence(resolve, d, "sip", "Teams / Skype sip", "sip." + d, "CNAME", false, "Used by Skype for Business clients.", "Add CNAME sip -> sipdir.online.lync.com if needed.", [L.g_dns, L.learn_dns]),
+          presence(resolve, d, "siptls", "Teams / Skype _sip._tls (SRV)", "_sip._tls." + d, "SRV", false, "SRV record for Skype for Business federation/clients.", "Add SRV _sip._tls -> sipdir.online.lync.com:443 if needed.", [L.g_dns, L.learn_dns]),
+          presence(resolve, d, "sipfed", "Teams / Skype _sipfederationtls._tcp (SRV)", "_sipfederationtls._tcp." + d, "SRV", false, "SRV record for federation.", "Add SRV _sipfederationtls._tcp -> sipfed.online.lync.com:5061 if needed.", [L.g_dns, L.learn_dns])
         ]).then(function (b) {
-          return checkBimi(resolve, d, dmarc).then(function (bimi) {
+          return Promise.all([checkBimi(resolve, d, dmarc), selectors.length ? checkDkimCustom(resolve, d, selectors) : Promise.resolve(null)]).then(function (x2) {
+            var bimi = x2[0], dkimc = x2[1];
+            if (dkimc && dkimc.status === "ok" && b[0].status === "info") { b[0].status = "ok"; b[0].score = 1; b[0].summary = "DKIM keys are published for the selector(s) you entered. The Microsoft 365 selectors were not found, which is fine if another provider signs your mail."; }
             var m365dns = m365mail || b.slice(4).some(function (c) { return c.present; });
             return checkEntra(fetchFn, d, m365dns).then(function (entra) {
               var dnssec = checkDnssec(mx);
-              var checks = [mx, spf, dmarc, b[0], b[1], b[2], bimi, b[3], dnssec].concat(b.slice(4), [entra]);
+              var checks = [mx, spf, dmarc, b[0]].concat(dkimc ? [dkimc] : [], [b[1], b[2], bimi, b[3], dnssec], b.slice(4), [entra]);
               var wsum = 0, ssum = 0;
               checks.forEach(function (c) { if (c.weight && c.score !== null) { wsum += c.weight; ssum += c.weight * c.score; } });
               var score = wsum ? Math.round(100 * ssum / wsum) : 0;
@@ -312,7 +411,7 @@
     });
   }
 
-  var API = { normDomain: normDomain, txtJoin: txtJoin, makeResolver: makeResolver, run: run, grade: grade, LINKS: L };
+  var API = { normSelectors: normSelectors, mxMatches: mxMatches, rsaModulusBits: rsaModulusBits, normDomain: normDomain, txtJoin: txtJoin, makeResolver: makeResolver, run: run, grade: grade, LINKS: L };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
   root.TRSecurityCheck = API;
 
@@ -323,6 +422,8 @@
   var REL = (document.currentScript && document.currentScript.getAttribute("data-rel")) || "../../";
   var ENDPOINT = (document.currentScript && document.currentScript.getAttribute("data-endpoint")) || "";
   var SITEKEY = (document.currentScript && document.currentScript.getAttribute("data-sitekey")) || "";
+  var EMAIL_ON = (document.currentScript && document.currentScript.getAttribute("data-email")) === "1";   /* feature flag: "Email me this report" */
+  var NEXT = [L.g_ca, L.g_mfa, L.g_laps];   /* "where to go next" guides for an Entra/Intune admin */
   var last = null, runs = [];
   function linkHref(u) { return /^https?:/.test(u) ? u : REL + u; }
 
@@ -346,7 +447,7 @@
     dl.addEventListener("click", function () { downloadHtml(rep); });
     pr.addEventListener("click", function () { window.print(); });
     em.addEventListener("click", function () { var f = document.getElementById("sc-mail"); f.hidden = false; f.scrollIntoView({ behavior: "smooth", block: "start" }); document.getElementById("sc-email").focus(); });
-    bar.appendChild(dl); bar.appendChild(pr); bar.appendChild(em);
+    bar.appendChild(dl); bar.appendChild(pr); if (EMAIL_ON) bar.appendChild(em);
     out.appendChild(bar);
     GROUPS.forEach(function (grp) {
       var cs = rep.checks.filter(function (c) { return c.group === grp[0]; });
@@ -366,7 +467,10 @@
       });
     });
     out.appendChild(el("p", "fine", "Only public DNS records and the public Entra discovery document are read. No mail is sent to the checked domain and no server is probed. DNS changes can take time to propagate. Verify findings against the linked sources before changing production DNS. Provided as is, without warranty."));
-    document.getElementById("sc-mail").hidden = true;
+    var nx = el("section", "sc-next"); nx.appendChild(el("h3", "", "Where to go next"));
+    nx.appendChild(el("p", "", "The public records above are one layer. These guides cover the tenant settings that a public check cannot see:"));
+    var nul = el("ul"); NEXT.forEach(function (l) { var li = el("li"), a = el("a", "", l.t); a.href = linkHref(l.u); li.appendChild(a); nul.appendChild(li); }); nx.appendChild(nul); out.appendChild(nx);
+    var mailBox = document.getElementById("sc-mail"); if (mailBox) mailBox.hidden = true;
     out.focus();
   }
 
@@ -388,6 +492,7 @@
         h += "</section>";
       });
     });
+    h += "<h2>Where to go next</h2><ul>" + NEXT.map(function (l) { return "<li><a href=\"https://tenantrecipes.com/" + esc(l.u) + "\">" + esc(l.t) + "</a></li>"; }).join("") + "</ul>";
     h += "<p class=\"fine\">Only public DNS records and the public Entra discovery document were read. Verify findings against the linked sources before changing production DNS. Provided as is, without warranty. https://tenantrecipes.com/</p></body></html>";
     return h;
   }
@@ -407,6 +512,8 @@
     var form = document.getElementById("sc-mail-form"); if (!form) return;
     var status = document.getElementById("sc-mail-status");
     var widget = null;
+    if (ENDPOINT) window.fetch(ENDPOINT.replace(/\/$/, "") + "/api/report-status", { credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { return r.json(); }).then(function (j) { var n = document.getElementById("sc-stub"); if (n && j && j.stub === true) n.hidden = false; }).catch(function () {});
     function loadTurnstile() {
       if (!SITEKEY || widget !== null) return;
       var s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true;
@@ -452,11 +559,17 @@
       if (runs.length >= 6) { err.textContent = "Too many checks in a short time. Please wait a minute."; err.hidden = false; return; }
       runs.push(now);
       btn.disabled = true; btn.textContent = "Checking…";
-      run(d, makeResolver(window.fetch.bind(window)), window.fetch.bind(window)).then(function (rep) { last = rep.nx ? null : rep; render(rep); })
+      var selInput = document.getElementById("sc-selectors");
+      var lookup = ENDPOINT ? function (dom) {
+        return window.fetch(ENDPOINT.replace(/\/$/, "") + "/api/mta-sts?domain=" + encodeURIComponent(dom), { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error("lookup " + r.status); return j; }); });
+      } : null;
+      run(d, makeResolver(window.fetch.bind(window)), window.fetch.bind(window), { selectors: selInput ? selInput.value : "", policyLookup: lookup }).then(function (rep) { last = rep.nx ? null : rep; render(rep); })
         .catch(function (e) { err.textContent = "The check failed: " + e.message; err.hidden = false; })
         .then(function () { btn.disabled = false; btn.textContent = "Run check"; });
     });
     initMail();
+    var qs = /[?&]selectors=([^&]+)/.exec(location.search); if (qs && document.getElementById("sc-selectors")) document.getElementById("sc-selectors").value = decodeURIComponent(qs[1]);
     var q = /[?&]domain=([^&]+)/.exec(location.search);   // convenience for previews only; the value is validated
     if (q) { var dd = normDomain(decodeURIComponent(q[1])); if (dd) { input.value = dd; form.requestSubmit ? form.requestSubmit() : btn.click(); } }
   }
