@@ -1,4 +1,4 @@
-/* Tenant Recipes: automated domain & Microsoft 365 security check (prototype, draft/automated-checks).
+/* Tenant Recipes: automated domain & Microsoft 365 security check (published).
    Runs in the visitor's browser. Public DNS is read over DNS-over-HTTPS straight from Cloudflare (fallback Google).
    Public Entra discovery uses login.microsoftonline.com/<domain>/.well-known/openid-configuration (CORS: *).
    Nothing is sent to Tenant Recipes unless the visitor explicitly asks to have the report e-mailed. */
@@ -211,7 +211,7 @@
     return pattern === host;
   }
   function judgePolicy(c, res, mx) {
-    if (!res || res.error === "lookup-unavailable") { c.details.push("The policy file was not checked (the lookup service is not connected). Open https://mta-sts." + c.domain + "/.well-known/mta-sts.txt and confirm mode: enforce and mx: lines that match your MX."); return c; }
+    if (!res || res.error === "lookup-unavailable") { c.details.push("The policy file was not checked (the lookup through the Worker was not available). Open https://mta-sts." + c.domain + "/.well-known/mta-sts.txt and confirm mode: enforce and mx: lines that match your MX."); return c; }
     if (!res.found) {
       var why = { "redirect": "the server redirects (clients must not follow redirects)", "bad-status": "the server answered HTTP " + (res.status || "error"), "not-public-or-missing": "the host mta-sts." + c.domain + " does not resolve to a public address", "unreachable": "the host could not be reached over HTTPS", "too-large": "the file is larger than 16 KB" }[res.error] || "it could not be fetched";
       c.fix = "Publish the policy at https://mta-sts." + c.domain + "/.well-known/mta-sts.txt (HTTPS, valid certificate, no redirect, text/plain).";
@@ -486,7 +486,7 @@
   function reportHtml(rep) {
     var h = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Security check report: " + esc(rep.domain) + "</title>"
       + "<style>body{font:15px/1.5 system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1b2233}h1{margin-bottom:4px}.g{display:inline-block;padding:6px 14px;border-radius:10px;background:#1b2233;color:#fff;font-weight:800;font-size:1.6rem}section{border:1px solid #d9deea;border-left:4px solid #9aa4bd;border-radius:8px;padding:10px 14px;margin:10px 0}section.ok{border-left-color:#1f8a4c}section.warn{border-left-color:#c98a00}section.fail{border-left-color:#c8322b}.pill{font-size:.72rem;font-weight:700;text-transform:uppercase;margin-right:6px}pre{background:#0b1224;color:#dfe6ff;padding:8px 10px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font-size:.82rem}.fine{color:#555;font-size:.85rem}</style></head><body>";
-    h += "<p class=\"fine\">Tenant Recipes · automated security check (prototype)</p><h1>Report for " + esc(rep.domain) + "</h1><p><span class=\"g\">" + esc(rep.grade) + "</span> &nbsp; Score " + rep.score + "/100 · " + rep.counts.ok + " pass · " + rep.counts.warn + " improve · " + rep.counts.fail + " fail · " + rep.counts.info + " info</p><p class=\"fine\">Generated " + esc(rep.generated) + "</p>";
+    h += "<p class=\"fine\">Tenant Recipes · automated security check</p><h1>Report for " + esc(rep.domain) + "</h1><p><span class=\"g\">" + esc(rep.grade) + "</span> &nbsp; Score " + rep.score + "/100 · " + rep.counts.ok + " pass · " + rep.counts.warn + " improve · " + rep.counts.fail + " fail · " + rep.counts.info + " info</p><p class=\"fine\">Generated " + esc(rep.generated) + "</p>";
     GROUPS.forEach(function (grp) {
       var cs = rep.checks.filter(function (c) { return c.group === grp[0]; });
       if (!cs.length) return;
@@ -539,12 +539,12 @@
       var body = { email: email, newsletter: document.getElementById("sc-newsletter").checked === true, report: payload(last),
         website: form.elements.website ? form.elements.website.value : "",
         turnstile: (window.turnstile && widget !== null) ? window.turnstile.getResponse(widget) : "" };
-      if (!ENDPOINT) { status.textContent = "Prototype: the email service is not connected, so nothing was sent."; return; }
+      if (!ENDPOINT) { status.textContent = "The email service is not available, so nothing was sent."; return; }
       status.textContent = "Sending request…";
       fetch(ENDPOINT.replace(/\/$/, "") + "/api/report-request", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), credentials: "omit", referrerPolicy: "no-referrer" })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
-          if (x.ok && x.j.ok) status.textContent = (x.j.stub ? "Prototype (stub): the request passed all checks, but no email is sent yet. " : "Check your inbox: ") + (x.j.message || "Confirm via the link in the email to receive the report.");
+          if (x.ok && x.j.ok) status.textContent = (x.j.stub ? "Stub: the request passed all checks, but no email is sent yet. " : "Check your inbox: ") + (x.j.message || "Confirm via the link in the email to receive the report.");
           else status.textContent = "The request could not be processed (" + (x.j.error || "error") + ").";
           if (x.ok && x.j.ok && x.j.confirmUrl && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(x.j.confirmUrl)) {
             var a = el("a", "", " Open the local confirmation link (preview only)"); a.href = x.j.confirmUrl; a.target = "_blank"; a.rel = "noopener"; status.appendChild(a);

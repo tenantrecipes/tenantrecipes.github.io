@@ -1,4 +1,4 @@
-/* Tenant Recipes: website security headers & TLS check (draft 2026-12-14, prototype).
+/* Tenant Recipes: website security headers & TLS check (2026-12-14).
    The browser cannot read another site's response headers, so a small Tenant Recipes Cloudflare Worker requests the public start page
    of the domain you type and returns an allowlist of response metadata (selected headers, cookie flags, redirect facts; never the page
    content or cookie values). This file judges that metadata. Without the Worker the page only shows an information row. */
@@ -272,7 +272,7 @@
       checks: rep.checks.map(function (c) { return { id: c.id, title: c.title, status: c.status, summary: String(c.summary).slice(0, 300), fix: String(c.fix || "").slice(0, 300) }; }) };
   }
   var NEXT = [L.guide, L.headersTool, L.testssl, L.domainCheck, { t: "Check: Microsoft 365 security self-assessment", u: "tools/m365-self-assessment/" }];
-  var OPTS = { groups: GROUPS, next: NEXT, kicker: "Website security headers & TLS check (prototype)", disclaimer: "Only the public start page response headers of the domain were requested; the page content was not read. A grade here is Tenant Recipes' own weighting, not a certification.",
+  var OPTS = { groups: GROUPS, next: NEXT, kicker: "Website security headers & TLS check", disclaimer: "Only the public start page response headers of the domain were requested; the page content was not read. A grade here is Tenant Recipes' own weighting, not a certification.",
     scoreNote: "The grade uses Tenant Recipes' own weights (see How the grade works) and covers only what a single request to the start page can show." };
   var API = { normDomain: normDomain, parseHsts: parseHsts, parseCsp: parseCsp, analyseCsp: analyseCsp, judge: judge, payload: payload, reportHtml: function (rep) { return R.reportHtml(rep, OPTS); }, LINKS: L, WEIGHTS: WEIGHTS, GROUPS: GROUPS, NEXT: NEXT };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }

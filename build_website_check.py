@@ -64,11 +64,11 @@ def body(rel, fmt_date, preview=False):
     attrs = f' data-rel="{rel}" data-endpoint="{E(RC.ENDPOINT)}" data-sitekey="{E(RC.SITEKEY)}"' + (' data-email="1"' if RC.EMAIL_ON else "")
     return (
         T.page_hero(rel, T.crumbs_dark(rel, PATH, [("Home", rel + "index.html"), ("Tools", rel + "tools/index.html"), ("Website security check", None)]),
-                    f'{T.icon("target")}Automated check · Draft', TITLE, E(LEAD),
+                    f'{T.icon("target")}Automated check', TITLE, E(LEAD),
                     T.chip("shield", "Public start page only") + T.chip("list", "Report with fixes") + T.chip("layers", "Download as HTML or PDF"),
                     kind="page")
         + '<main class="wrap pg"><article class="doc ap sc-page">'
-        + RC.banner(preview) + f'<p class="fine">Drafted {fmt_date(PUBLISHED)}. Draft, not verified for publication.</p>'
+        + RC.banner(preview) + '<p class="fine">This is an automated check of one public start page. It is not a full security review.</p>'
         + info + privacy + form + RC.mail_html(rel) + how
         + f'<script src="{rel}assets/report-ui.js" defer></script><script src="{rel}assets/website-check.js"{attrs} defer></script>'
         + '</article></main>'

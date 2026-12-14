@@ -48,7 +48,7 @@ def body(rel, fmt_date, preview=False):
     data_json = json.dumps(DATA, ensure_ascii=False).replace("<", "\\u003c")
     privacy = ('<aside class="co co-info" id="privacy"><p class="co-h">' + T.icon("shield") + "What leaves your browser</p>"
                "<p>Nothing. This page makes no network requests with your answers and stores nothing: the answers exist only on this page until you close or reset it. "
-               "The report downloads from your own browser. (Unlike the other checks, there is no “Email me this report” option here, on purpose.)</p></aside>")
+               "The report downloads from your own browser.</p></aside>")
     form = (
         '<form id="sa-form" class="sa-form" novalidate>' + _questions(rel)
         + '<div class="mdc-bar"><button type="submit" class="btn p">Show my report</button> <button type="button" class="btn" id="sa-reset">Reset</button> '
@@ -70,10 +70,10 @@ def body(rel, fmt_date, preview=False):
     )
     return (
         T.page_hero(rel, T.crumbs_dark(rel, PATH, [("Home", rel + "index.html"), ("Tools", rel + "tools/index.html"), ("Microsoft 365 self-assessment", None)]),
-                    f'{T.icon("target")}Self-assessment · Draft', TITLE, E(LEAD),
+                    f'{T.icon("target")}Self-assessment', TITLE, E(LEAD),
                     T.chip("shield", "Nothing is sent") + T.chip("list", "Prioritised actions") + T.chip("layers", "Download as HTML or PDF"), kind="page")
         + '<main class="wrap pg"><article class="doc ap sc-page">'
-        + RC.banner(preview) + f'<p class="fine">Drafted {fmt_date(PUBLISHED)}. Draft, not verified for publication.</p>'
+        + RC.banner(preview) + '<p class="fine">This is a self-assessment based on your own answers. It is not a full security review.</p>'
         + privacy + form + how
         + f'<script type="application/json" id="sa-data">{data_json}</script>'
         + f'<script src="{rel}assets/report-ui.js" defer></script><script src="{rel}assets/m365-assessment.js" data-rel="{rel}" defer></script>'

@@ -1,4 +1,4 @@
-/* Tenant Recipes: Microsoft 365 security self-assessment (draft 2026-12-14, prototype).
+/* Tenant Recipes: Microsoft 365 security self-assessment (2026-12-14).
    Runs entirely in the browser. No network requests, no storage: answers exist only on this page until you close it.
    Questions, weights and links come from the JSON block in the page (generated from data/self_assessment.json). */
 (function (root) {
@@ -48,7 +48,7 @@
     return a.status === "no" ? a.fix : "Find out first: " + a.how + " Then: " + a.fix;
   }
   function reportHtml(res, data, now) {
-    var e = R.esc, h = "<p class=\"fine\">Tenant Recipes · Microsoft 365 security self-assessment (prototype)</p><h1>Your Microsoft 365 security self-assessment</h1>";
+    var e = R.esc, h = "<p class=\"fine\">Tenant Recipes · Microsoft 365 security self-assessment</p><h1>Your Microsoft 365 security self-assessment</h1>";
     h += "<p><span class=\"g\">" + e(res.grade) + "</span> &nbsp; Score " + res.score + "/100 · " + res.counts.yes + " yes · " + res.counts.no + " no · " + res.counts.unknown + " not sure</p><p class=\"fine\">Generated " + e((now || new Date()).toISOString()) + ". Based on your own answers: nothing was verified against your tenant.</p>";
     h += "<h2>Score per area</h2><table><tr><th>Area</th><th>Score</th><th>Yes / No / Not sure</th></tr>" + res.areas.map(function (a) { return "<tr><td>" + e(a.title) + "</td><td>" + a.score + "/100</td><td>" + a.counts.yes + " / " + a.counts.no + " / " + a.counts.unknown + "</td></tr>"; }).join("") + "</table>";
     h += "<h2>Your prioritised action list</h2>";

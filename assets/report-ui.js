@@ -1,4 +1,4 @@
-/* Tenant Recipes: shared report UI for the interactive checks (draft 2026-12-14). Used by website-check.js and m365-assessment.js.
+/* Tenant Recipes: shared report UI for the interactive checks (2026-12-14). Used by website-check.js and m365-assessment.js.
    Renders a graded report (summary, status per item, explanation, action, guide link), builds a standalone HTML download
    and drives the optional "Email me this report" form. Nothing here talks to the network except initMail (only when the e-mail flag is on). */
 (function (root) {
@@ -110,12 +110,12 @@
       var body = { email: email, newsletter: document.getElementById("sc-newsletter").checked === true, report: cfg.payload(rep),
         website: form.elements.website ? form.elements.website.value : "",
         turnstile: (window.turnstile && widget !== null) ? window.turnstile.getResponse(widget) : "" };
-      if (!cfg.endpoint) { status.textContent = "Prototype: the email service is not connected, so nothing was sent."; return; }
+      if (!cfg.endpoint) { status.textContent = "The email service is not available, so nothing was sent."; return; }
       status.textContent = "Sending request…";
       fetch(cfg.endpoint.replace(/\/$/, "") + "/api/report-request", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), credentials: "omit", referrerPolicy: "no-referrer" })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
-          if (x.ok && x.j.ok) status.textContent = (x.j.stub ? "Prototype (stub): the request passed all checks, but no email is sent yet. " : "Check your inbox: ") + (x.j.message || "Confirm via the link in the email to receive the report.");
+          if (x.ok && x.j.ok) status.textContent = (x.j.stub ? "Stub: the request passed all checks, but no email is sent yet. " : "Check your inbox: ") + (x.j.message || "Confirm via the link in the email to receive the report.");
           else status.textContent = "The request could not be processed (" + (x.j.error || "error") + ").";
           if (x.ok && x.j.ok && x.j.confirmUrl && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(x.j.confirmUrl)) {
             var a = el("a", "", " Open the local confirmation link (preview only)"); a.href = x.j.confirmUrl; a.target = "_blank"; a.rel = "noopener"; status.appendChild(a);

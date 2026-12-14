@@ -16,7 +16,7 @@ VERIFIED = "2026-12-14"
 TITLE = "Domain & Microsoft 365 security check"
 LEAD = ("Enter a domain and get a report on its public email, DNS and Microsoft 365 setup: SPF, DKIM, DMARC, "
         "MTA-STS, TLS-RPT, BIMI, CAA, DNSSEC, Autodiscover, Intune enrollment records, Teams records and whether "
-        "the domain is registered in a Microsoft Entra tenant. Download the report or ask to have it e-mailed.")
+        "the domain is registered in a Microsoft Entra tenant. Download the report as HTML or save it as a PDF from your browser.")
 DESC = ("Free automated check of a domain's public email and Microsoft 365 DNS records: SPF, DKIM, DMARC, MTA-STS, "
         "TLS-RPT, BIMI, CAA, DNSSEC, Autodiscover, Intune enrollment, Teams and Entra tenant discovery. Report with "
         "grade, fixes and links.")
@@ -86,7 +86,7 @@ def body(rel, fmt_date, preview=False):
         "Microsoft 365 records (Autodiscover, Intune enrollment, Teams) and Entra tenant discovery are shown for information and do not change the grade, "
         "because a domain does not need them unless it uses those services.</p>"
         "<ul><li>DKIM is checked only for the Microsoft 365 selectors selector1 and selector2. An empty key (p=) counts as not published.</li>"
-        "<li>The MTA-STS policy file is read by a small Worker, because policy hosts do not allow browsers to read them. It fetches only https://mta-sts.&lt;your domain&gt;/.well-known/mta-sts.txt, follows no redirects and refuses non-public addresses. If the Worker is not connected, the result links to the file instead.</li>"
+        "<li>The MTA-STS policy file is read by a small Worker, because policy hosts do not allow browsers to read them. It fetches only https://mta-sts.&lt;your domain&gt;/.well-known/mta-sts.txt, follows no redirects and refuses non-public addresses. If the policy file cannot be read through the Worker, the result links to the file instead.</li>"
         "<li>Certificate expiry is not checked: a browser cannot read the certificate a server presents, and certificate-transparency logs show issued certificates, not the one in use.</li>"
         "<li>Entra discovery shows whether the domain is registered in a tenant and its public tenant ID. It does not show users, settings or whether sign-in is federated.</li></ul>"
         '<p>For a deeper look at mail records only, use the <a href="' + rel + 'tools/mail-dns-checker.html">Mail DNS checker</a>.</p></section>'
@@ -99,11 +99,11 @@ def body(rel, fmt_date, preview=False):
     attrs = f' data-rel="{rel}" data-endpoint="{E(ENDPOINT)}" data-sitekey="{E(SITEKEY)}"' + (' data-email="1"' if EMAIL_ON else "")
     return (
         T.page_hero(rel, T.crumbs_dark(rel, PATH, [("Home", rel + "index.html"), ("Tools", rel + "tools/index.html"), ("Security check", None)]),
-                    f'{T.icon("target")}Automated check · Prototype', TITLE, E(LEAD),
+                    f'{T.icon("target")}Automated check', TITLE, E(LEAD),
                     T.chip("shield", "Public records only") + T.chip("list", "Report with fixes") + T.chip("layers", "Download as HTML or PDF"),
                     kind="page")
         + '<main class="wrap pg"><article class="doc ap sc-page">'
-        + banner + f'<p class="fine">Drafted {fmt_date(PUBLISHED)}. Prototype, not verified for publication.</p>'
+        + banner + '<p class="fine">This is an automated check of public records. It is not a full security review.</p>'
         + privacy + form + mail + how + more
         + f'<script src="{rel}assets/security-check.js"{attrs} defer></script>'
         + '</article></main>'
