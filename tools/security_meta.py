@@ -22,7 +22,9 @@ SCRIPT = re.compile(r"<script(\s[^>]*)?>(.*?)</script>", re.S | re.I)
 STYLE = re.compile(r"<style(\s[^>]*)?>(.*?)</style>", re.S | re.I)
 MARK = 'http-equiv="Content-Security-Policy"'
 # Extra connect-src per page (relative to dist/). Only the mail DNS checker talks to other hosts: the two public DoH resolvers.
-EXTRA_CONNECT = {"tools/mail-dns-checker.html": "https://cloudflare-dns.com https://dns.google"}
+REPORT_PAGES = {"tools/security-check/index.html", "tools/website-security-check/index.html"}   # may call the report Worker (CSP connect-src, Turnstile)
+EXTRA_CONNECT = {"tools/mail-dns-checker.html": "https://cloudflare-dns.com https://dns.google",
+                 "tools/security-check/index.html": "https://cloudflare-dns.com https://dns.google https://login.microsoftonline.com"}
 
 
 def h(s):
@@ -36,14 +38,19 @@ def policy(scripts, styles, connect="", contact_page=False):
     # Turnstile is loaded only if the visitor opens the site chat (see assets/tr-chat.js).
     contact = (getattr(C, "CONTACT_ENDPOINT", "") or "").strip().rstrip("/") if getattr(C, "CONTACT_SITEKEY", "") else ""
     # The contact form (only on /contact/) posts to its own Worker and lazy-loads Turnstile when the visitor starts typing.
-    contact_conn = f" {contact}" if (contact and contact_page) else ""
-    turnstile = " https://challenges.cloudflare.com" if (chat or (contact and contact_page)) else ""
+    contact_conn = f" {contact}" if (contact and contact_page is True) else ""
+    # Prototype report form on /tools/security-check/: Turnstile + the report Worker (TR_REPORT_ENDPOINT, local preview only).
+    # The Worker URL is allowed for the MTA-STS lookup whenever REPORT_ENDPOINT is set; Turnstile only when the email feature flag is on.
+    report = (getattr(C, "REPORT_ENDPOINT", "") or "").strip().rstrip("/") if contact_page == "report" else ""
+    report_conn = f" {report}" if report else ""
+    report_mail = contact_page == "report" and bool(report) and bool(getattr(C, "REPORT_EMAIL_ENABLED", False))
+    turnstile = " https://challenges.cloudflare.com" if (chat or (contact and contact_page is True) or report_mail) else ""
     return "; ".join([
         "default-src 'self'",
         "script-src 'self'" + turnstile + "".join(" " + x for x in scripts),  # GoatCounter count.js is self-hosted (assets/goatcounter.js)
         "style-src 'self'" + "".join(" " + x for x in styles),
         "img-src 'self' data:" + gc_conn,
-        "connect-src 'self'" + ((" " + connect) if connect else "") + gc_conn + chat_conn + contact_conn,
+        "connect-src 'self'" + ((" " + connect) if connect else "") + gc_conn + chat_conn + contact_conn + report_conn,
         "font-src 'self'",
         "manifest-src 'self'",
         "object-src 'none'",
@@ -90,7 +97,7 @@ def main():
                      if not re.search(r"\ssrc\s*=", m.group(1) or "") and not NONEXEC.search(m.group(1) or "")})
         st = sorted({h(m.group(2)) for m in STYLE.finditer(t)})
         rel = p.relative_to(DIST).as_posix()
-        meta = (f'<meta {MARK} content="{policy(sc, st, EXTRA_CONNECT.get(rel, ""), rel == "contact/index.html")}">'
+        meta = (f'<meta {MARK} content="{policy(sc, st, EXTRA_CONNECT.get(rel, ""), ("report" if rel in REPORT_PAGES else rel == "contact/index.html"))}">'
                 '<meta name="referrer" content="strict-origin-when-cross-origin">')
         new, k = re.subn(r'(<meta charset="utf-8">)', r"\1" + meta.replace("\\", "\\\\"), t, count=1, flags=re.I)
         if not k:
