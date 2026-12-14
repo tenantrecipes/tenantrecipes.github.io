@@ -30,8 +30,9 @@ import patch_azure_devops_server_25h2 as GADSP
 import cloud_native_ad_decommission as GADCN
 import tiered_windows_ad_hardening as GTWN
 import windows_server_2025_hardening_six_layers as GWS25
+import windows_laps_intune as GLAPS
 import quick_copilot_license_checks as Q
-GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25]
+GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS]
 import build_cyber as CY
 import build_trust as T
 import build_ux as UX
