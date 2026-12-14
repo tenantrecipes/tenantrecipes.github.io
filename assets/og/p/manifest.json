@@ -43,6 +43,7 @@
  "guides--enterprise-ai-governance": "d848deb745f2a157",
  "guides--enterprise-ai-service-approval": "fd3d50ab44f6bebc",
  "guides--index": "c5fde5a0ececc6c8",
+ "guides--m365-email-authentication-spf-dkim-dmarc": "efc786f09509b5a7",
  "guides--mdca-session-control-unmanaged-devices": "046d7c70edeb6511",
  "guides--patch-azure-devops-server-25h2": "3119bf71afb3ecef",
  "guides--pivot-lateral-movement-segmented": "dcbb798258def6ef",
