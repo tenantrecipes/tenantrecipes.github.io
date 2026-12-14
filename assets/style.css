@@ -1288,3 +1288,34 @@ background:linear-gradient(120deg,#ffe3f1 0%,#fff1d6 45%,#dff8ff 100%);box-shado
 .sa-tier{margin:20px 0 4px;font-size:1.02rem}.sa-wt{margin:10px 0}.sa-wt summary{cursor:pointer;font-weight:600}
 @media (max-width:600px){.sa-areas meter{width:90px}.sa-w th:first-child,.sa-w td:first-child{display:none}}
 .mdc-c h4 .sc-pts{margin-left:10px;white-space:nowrap}
+
+/* ---- homepage: free checks + new guides; tools index interactive section; nav checks (draft 2026-12-14) ---- */
+.fc{margin-top:26px}
+.fc .fc-sh .sec-k{margin:0 0 4px}
+.fc h2{margin:0;font-size:1.45rem;letter-spacing:-.02em;color:var(--brand-ink)}
+.fc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.fc-card{border-top:3px solid var(--ok)}
+.fc-top{display:flex;align-items:center;gap:10px}
+.fc-top .card-i{width:36px;height:36px;margin:0;background:linear-gradient(135deg,#0f7a4f,#1f6feb)}
+.fc-top .card-i .ic{width:20px;height:20px}
+.fc-new{margin-left:auto;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a4b00;background:#fff3dc;border:1px solid #f1d39a;border-radius:999px;padding:2px 8px}
+.fc-card h3 a{color:var(--ink);text-decoration:none}
+.fc-card h3 a:hover{color:var(--brand)}
+.fc-card p{flex:1}
+.fc-btn{align-self:flex-start;margin-top:10px;padding:9px 14px;font-size:.92rem;display:inline-flex;align-items:center;gap:6px}
+.fc-btn .ic{width:16px;height:16px}
+.fc-tools{margin-top:26px}
+.ng{margin-top:22px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);box-shadow:var(--sh-1)}
+.ng h2{font-size:1.25rem;color:var(--brand-ink)}
+.ng-sub{margin:2px 0 0;font-size:.88rem;color:var(--ink-3)}
+.ng-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ng-list a{display:inline-block;padding:6px 12px;border:1px solid #d6e0f2;border-radius:999px;background:#f3f7ff;color:var(--brand-ink);font-size:.9rem;font-weight:600;text-decoration:none}
+.ng-list a:hover{background:#e6efff;border-color:var(--brand)}
+.nv-tools{display:inline-flex;align-items:center;gap:5px}
+.nv-badge{font-size:.64rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#0b5a3a;background:#e3f5ec;border:1px solid #b6e2cc;border-radius:999px;padding:1px 6px;line-height:1.4}
+.nv-grp{margin:6px 0;padding:6px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nv-md .nv-grp-h{margin:4px 0 2px;padding:0 14px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.nv-md a.nv-sub{padding-left:24px;font-weight:600;font-size:.94rem}
+@media (max-width:1100px){.fc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fc-grid{grid-template-columns:1fr;gap:12px}.fc h2{font-size:1.25rem}.ng{padding:14px 14px}.fc-btn{align-self:stretch;justify-content:center}}
+.hm-dest-below{margin-top:26px;margin-bottom:6px}

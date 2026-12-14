@@ -450,8 +450,63 @@ def home_front(rel, R, guides, quick, CYL, tools, pols, last_verified):
         f'<div class="wrap hm-body"><div class="hm-in">'
         f'{NW.latest_panel(rel, esc, T.fmt, CYL, 5)}'
         f'{latest_guides_panel(rel, guides, 5)}'
-        f'</div><div class="hm-dest" role="navigation" aria-label="Site sections">{dest}</div></div></section>'
+        f'</div></div></section>'
+        + free_checks("") + new_guides("", guides)
+        + f'<div class="wrap hm-dest hm-dest-below" role="navigation" aria-label="Site sections">{dest}</div>'
     )
+
+
+
+# ---------------------------------------------------------------- homepage: free checks + new guides (draft 2026-12-14)
+FREE_CHECKS = [
+    # (path, tag, title, description, button, icon, is_new)
+    ("tools/security-check/", "Domain &amp; email", "Domain &amp; Microsoft 365 security check",
+     "Enter a domain and get a graded report on its public email and DNS records: SPF, DKIM, DMARC, MTA-STS, TLS-RPT and more, "
+     "plus Microsoft 365 records. Every finding has a fix.", "Run the check", "shield", True),
+    ("tools/website-security-check/", "Website", "Website security headers &amp; TLS check",
+     "Check how a website's public start page is protected: HTTPS and the http to https redirect, HSTS, "
+     "Content-Security-Policy, cookie flags and other security headers.", "Check a website", "target", True),
+    ("tools/m365-self-assessment/", "Microsoft 365", "Microsoft 365 security self-assessment",
+     "Answer 31 yes/no/not-sure questions on identity, devices, email, data and Copilot, and logging. "
+     "You get a score per area and a prioritised action list with guide links.", "Start the assessment", "list", True),
+    ("tools/mail-dns-checker.html", "Domain &amp; email", "Mail DNS checker",
+     "A simpler check of a domain's mail records: MX, SPF lookups, DMARC, Microsoft 365 DKIM, MTA-STS, TLS-RPT and CAA, "
+     "graded in your browser.", "Open the checker", "check", False),
+]
+
+
+def free_checks(rel):
+    """Homepage section: the interactive checks that run on the site itself. No mention of email reports (feature is off)."""
+    cards = []
+    for path, tag, title, desc, btn, ic, is_new in FREE_CHECKS:
+        new = '<span class="fc-new">New</span>' if is_new else ""
+        cards.append(
+            f'<article class="card fc-card"><div class="fc-top"><span class="card-i">{T.icon(ic)}</span>' 
+            f'<div class="tag">{tag}</div>{new}</div>'
+            f'<h3><a href="{rel}{path}">{title}</a></h3><p>{desc}</p>'
+            f'<a class="btn p fc-btn" href="{rel}{path}">{btn} {T.icon("arrow")}</a></article>')
+    return (f'<section class="wrap fc" id="free-checks" aria-labelledby="fc-h">'
+            f'<div class="nw-sh-row fc-sh"><div><p class="sec-k">Free checks · run on this site</p>'
+            f'<h2 id="fc-h">Check your domain, website and Microsoft 365 security</h2></div>'
+            f'<a href="{rel}tools/#interactive">All interactive tools →</a></div>'
+            f'<div class="fc-grid">{ "".join(cards)}</div></section>')
+
+
+def new_guides(rel, guides):
+    """Homepage 'New guides': every guide whose PUBLISHED date equals the newest PUBLISHED date (from guide data)."""
+    if not guides:
+        return ""
+    newest = max(g.PUBLISHED for g in guides)
+    items = sorted((g for g in guides if g.PUBLISHED == newest), key=lambda g: g.SHORT.lower())
+    lis = "".join(
+        f'<li><a href="{rel}guides/{g.SLUG}.html" title="{esc(g.TITLE)}">{esc(g.SHORT)}</a></li>' for g in items)
+    n = len(items)
+    label = f'{n} guide{"s" if n != 1 else ""} published {T.fmt(newest)}'
+    return (f'<section class="wrap ng" id="new-guides" aria-labelledby="ng-h">'
+            f'<div class="nw-sh-row"><div><h2 id="ng-h">New guides</h2>'
+            f'<p class="ng-sub"><time datetime="{newest}">{label}</time></p></div>'
+            f'<a href="{rel}guides/index.html">All guides →</a></div>'
+            f'<ul class="ng-list">{lis}</ul></section>')
 
 
 # ---------------------------------------------------------------- quick guide page

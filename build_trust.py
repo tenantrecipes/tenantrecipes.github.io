@@ -33,15 +33,34 @@ NAV_MENU_EXTRA = [("Links", "links/index.html"), ("What's new", "changelog/index
                   ("Status", "status/index.html"), ("Newsletter", "newsletter.html")]
 
 
+NAV_CHECKS = [  # interactive checks that run on this site; listed in the menu panel (draft 2026-12-14)
+    ("Domain &amp; Microsoft 365 security check", "tools/security-check/"),
+    ("Website security headers &amp; TLS check", "tools/website-security-check/"),
+    ("Microsoft 365 security self-assessment", "tools/m365-self-assessment/"),
+    ("Mail DNS checker", "tools/mail-dns-checker.html"),
+]
+
+
 def _nav_anchors(rel, items):
-    return "".join(f'<a href="{rel}{u}">{esc(t)}</a>' for t, u in items)
+    # "Tools" gets a small badge so the interactive checks are easy to spot (draft 2026-12-14)
+    return "".join(f'<a href="{rel}{u}"' + (' class="nv-tools"' if u == "tools/index.html" else '') + f'>{esc(t)}'
+                   + ('<span class="nv-badge" aria-hidden="true">Checks</span>' if u == "tools/index.html" else '')
+                   + '</a>' for t, u in items)
+
+
+def _nav_menu(rel):
+    """Menu panel: sections, then the interactive checks grouped under Tools, then the extra and trust links."""
+    checks = "".join(f'<a class="nv-sub" href="{rel}{u}">{t}</a>' for t, u in NAV_CHECKS)
+    return (_nav_anchors(rel, NAV_PRIMARY)
+            + f'<section class="nv-grp" aria-label="Interactive checks"><p class="nv-grp-h">Interactive checks</p>{checks}</section>'
+            + _nav_anchors(rel, NAV_MENU_EXTRA + NAV_TRUST))
 
 
 def nav(rel):
     """Header: logo mark + wordmark left; inline links on wide screens; search + menu button right.
     The menu panel sits in normal flow under the nav (no fixed positioning, no backdrop-filter ancestor: iOS Safari hit-testing); assets/ui.js toggles it."""
     links = _nav_anchors(rel, NAV_PRIMARY + NAV_TRUST)
-    menu = _nav_anchors(rel, NAV_PRIMARY + NAV_MENU_EXTRA + NAV_TRUST)
+    menu = _nav_menu(rel)
     return (f'<header class="sh" id="top" tabindex="-1"><nav aria-label="Main">'
             f'<a class="logo" href="{rel}index.html" aria-label="Tenant Recipes, home"><img class="logo-m" src="{rel}assets/mark-64.png" srcset="{rel}assets/mark-128.png 2x" alt="" width="32" height="32">'
             f'<span class="logo-w">Tenant <b>Recipes</b></span></a>'

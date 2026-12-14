@@ -89,6 +89,36 @@ def tool_title(e):
     return f'{e["name"]} for {use}: usage and pitfalls' if use else f'{e["name"]}: usage, examples and pitfalls'
 
 
+INTERACTIVE = [
+    # (path, tag, title, description, button, is_new) -- tools that run on this site
+    ("tools/security-check/", "Domain &amp; email", "Domain &amp; Microsoft 365 security check",
+     "Graded report on a domain's public email and DNS records (SPF, DKIM, DMARC, MTA-STS, TLS-RPT and more) "
+     "and its Microsoft 365 records, with a fix for every finding.", "Run the check", True),
+    ("tools/website-security-check/", "Website", "Website security headers &amp; TLS check",
+     "HTTPS and the http to https redirect, HSTS, Content-Security-Policy, cookie flags and other security headers "
+     "of a website's public start page.", "Check a website", True),
+    ("tools/m365-self-assessment/", "Microsoft 365", "Microsoft 365 security self-assessment",
+     "31 yes/no/not-sure questions on identity, devices, email, data and Copilot, and logging: a score per area "
+     "and a prioritised action list with guide links.", "Start the assessment", True),
+    ("tools/mail-dns-checker.html", "Domain &amp; email", "Mail DNS checker",
+     "MX, SPF lookups, DMARC, Microsoft 365 DKIM, MTA-STS, TLS-RPT and CAA for a domain, graded in your browser.",
+     "Open the checker", False),
+]
+
+
+def interactive(rel):
+    """Interactive tools that run on this site, shown above the catalogue of external tools."""
+    cards = []
+    for path, tag, title, desc, btn, is_new in INTERACTIVE:
+        new = '<span class="fc-new">New</span>' if is_new else ""
+        cards.append(f'<article class="card fc-card"><div class="fc-top"><div class="tag">{tag}</div>{new}</div>'
+                     f'<h3><a href="{rel}{path}">{title}</a></h3><p>{desc}</p>'
+                     f'<a class="btn p fc-btn" href="{rel}{path}">{btn} {T.icon("arrow")}</a></article>')
+    return ('<section class="sec fc fc-tools" id="interactive" aria-labelledby="fc-tl-h"><p class="sec-k">Interactive tools · run on this site</p>'
+            '<h2 id="fc-tl-h">Free checks you can run right here</h2>'
+            f'<div class="fc-grid">{"".join(cards)}</div></section>')
+
+
 def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME):
     ents = load()
     tools = [e for e in ents if e["kind"] == "tool"]
@@ -125,7 +155,7 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME):
                 'Microsoft 365 and Entra, Active Directory and AD CS, credential access and lateral movement, web fuzzing, cloud assessment and pivoting. '
                 'Each entry has a short example and the pitfalls. Plus a method for scoping an internal pentest.</p>'
                 f'<dl class="hx-stats">{st}</dl></div></section>'
-                f'<main class="wrap">{notice()}{AP.promo(rel)}'
+                f'<main class="wrap">{interactive(rel)}{notice()}{AP.promo(rel, others=True)}'
                 f'<section class="sec" id="tools" aria-labelledby="tl-h"><p class="sec-k">Toolbox</p><h2 id="tl-h">Pick a tool by what you want to check</h2>{filt}'
                 f'<div class="grid">{"".join(card(rel, e) for e in ents)}</div></section>'
                 + T.ad_slot("tools-between-sections") +

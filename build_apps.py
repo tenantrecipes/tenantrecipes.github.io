@@ -51,11 +51,14 @@ DNS_SOURCES = [
 ]
 
 
-def promo(rel, here=""):
-    """Small strip linking both interactive tools; shown on /code/ and /tools/."""
-    items = [(CA_PATH, "Conditional Access policy generator", "Pick a scenario, get Graph JSON and PowerShell. Report-only by default."),
-             (DNS_PATH, "Mail DNS checker", "MX, SPF lookups, DMARC, DKIM, MTA-STS, TLS-RPT and CAA, graded in your browser.")]
-    return ('<section class="ap-promo" aria-labelledby="ap-promo-h"><p class="sec-k" id="ap-promo-h">Interactive tools · run in your browser</p><div class="ap-pg">'
+def promo(rel, here="", others=False):
+    """Small strip linking both interactive tools; shown on /code/ and /tools/.
+    others=True (/tools/ index, which lists the mail DNS checker in its own interactive section above): CA generator only."""
+    items = [(CA_PATH, "Conditional Access policy generator", "Pick a scenario, get Graph JSON and PowerShell. Report-only by default.")]
+    if not others:
+        items.append((DNS_PATH, "Mail DNS checker", "MX, SPF lookups, DMARC, DKIM, MTA-STS, TLS-RPT and CAA, graded in your browser."))
+    label = "Also interactive · runs in your browser" if others else "Interactive tools · run in your browser"
+    return (f'<section class="ap-promo" aria-labelledby="ap-promo-h"><p class="sec-k" id="ap-promo-h">{label}</p><div class="ap-pg">'
             + "".join(f'<a class="ap-pc" href="{rel}{p}"><strong>{t}</strong><span>{d}</span></a>' for p, t, d in items if p != here)
             + '</div></section>')
 
