@@ -45,6 +45,7 @@
  "guides--enterprise-ai-governance": "d848deb745f2a157",
  "guides--enterprise-ai-service-approval": "fd3d50ab44f6bebc",
  "guides--entra-app-consent-governance": "7d817533af5eba18",
+ "guides--entra-connect-sync-hardening": "6cd1572cb7a0a12a",
  "guides--entra-phishing-resistant-mfa-passkeys": "a079ffee6c0a9239",
  "guides--entra-pim-admin-roles-just-in-time": "14aac999755e4149",
  "guides--exchange-online-mta-sts-tls-rpt-bimi": "64d7ea8d57e05ae1",
