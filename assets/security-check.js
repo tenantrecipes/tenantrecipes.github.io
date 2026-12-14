@@ -22,6 +22,7 @@
     g_ca: { t: "Guide: Conditional Access baseline, report-only to enforced", u: "guides/conditional-access-baseline-report-only-to-enforced.html" },
     g_mfa: { t: "Guide: Phishing-resistant MFA and passkeys in Entra ID", u: "guides/entra-phishing-resistant-mfa-passkeys.html" },
     g_laps: { t: "Guide: Windows LAPS with Intune", u: "guides/windows-laps-intune.html" },
+    g_sync: { t: "Guide: Entra Connect and Cloud Sync hardening", u: "guides/entra-connect-sync-hardening.html" },
     g_pim: { t: "Guide: Entra PIM for admin roles (just-in-time access)", u: "guides/entra-pim-admin-roles-just-in-time.html" },
     g_defender: { t: "Guide: Defender for Office 365 preset policies, Safe Links and Safe Attachments", u: "guides/defender-office-365-preset-policies-safe-links-attachments.html" },
     g_consent: { t: "Guide: App consent governance in Entra ID", u: "guides/entra-app-consent-governance.html" },
@@ -428,7 +429,7 @@
   var ENDPOINT = (document.currentScript && document.currentScript.getAttribute("data-endpoint")) || "";
   var SITEKEY = (document.currentScript && document.currentScript.getAttribute("data-sitekey")) || "";
   var EMAIL_ON = (document.currentScript && document.currentScript.getAttribute("data-email")) === "1";   /* feature flag: "Email me this report" */
-  var NEXT = [L.g_ca, L.g_mfa, L.g_pim, L.g_consent, L.g_compliance, L.g_laps, L.g_audit, L.g_defender];   /* "where to go next" guides for an Entra/Intune admin */
+  var NEXT = [L.g_ca, L.g_mfa, L.g_pim, L.g_consent, L.g_compliance, L.g_laps, L.g_sync, L.g_audit, L.g_defender];   /* "where to go next" guides for an Entra/Intune admin */
   var last = null, runs = [];
   function linkHref(u) { return /^https?:/.test(u) ? u : REL + u; }
 
