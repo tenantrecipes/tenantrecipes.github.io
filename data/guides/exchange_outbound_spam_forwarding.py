@@ -22,7 +22,7 @@ CTA_FIRST = "Start with the current policy →"
 
 NOTICE = {"title": "What is not verified",
           "text": ("Nothing on this page has been lab-tested by Tenant Recipes; procedures were checked against the linked Microsoft Learn pages on 14 December 2026. "
-                   "The PowerShell property AutoForwardingMode is the parameter name we know from Exchange Online PowerShell; the configure page we read describes the setting by its portal name only, so check the cmdlet reference. "
+                   "The PowerShell property AutoForwardingMode (values Automatic, On, Off) was checked against the Set-HostedOutboundSpamFilterPolicy cmdlet reference on 14 December 2026; the configure page describes the same setting only by its portal name, Automatic forwarding rules. "
                    "Sending limit values are your choice; Learn documents the range (0 to 10000, 0 = service defaults) but not recommended numbers. "
                    "Microsoft's own thresholds for blocking accounts that send too much spam are undisclosed according to Learn.")}
 
@@ -45,6 +45,7 @@ L = {
     "cfg": ("Configure outbound spam policies", M + "outbound-spam-policies-configure"),
     "fwd": ("Control automatic external email forwarding", M + "outbound-spam-policies-external-email-forwarding"),
     "restr": ("Remove blocked users from the Restricted entities page", M + "outbound-spam-restore-restricted-users"),
+    "cmdlet": ("Set-HostedOutboundSpamFilterPolicy (Exchange Online PowerShell reference)", "https://learn.microsoft.com/en-us/powershell/module/exchange/set-hostedoutboundspamfilterpolicy"),
     "remote": ("Remote domains in Exchange Online", "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/remote-domains/remote-domains"),
     "alerts": ("Alert policies in the Microsoft Defender portal", "https://learn.microsoft.com/en-us/defender-xdr/alert-policies"),
     "comp": ("Respond to a compromised email account", M + "responding-to-a-compromised-email-account"),
@@ -64,7 +65,7 @@ PHASES = [
 Get-HostedOutboundSpamFilterPolicy | Format-Table Name, AutoForwardingMode, RecipientLimitExternalPerHour, RecipientLimitInternalPerHour, RecipientLimitPerDay, ActionWhenThresholdReached
 Get-Mailbox -ResultSize Unlimited -Filter 'ForwardingSmtpAddress -ne $null -or ForwardingAddress -ne $null' |
   Select-Object UserPrincipalName, ForwardingSmtpAddress, ForwardingAddress, DeliverToMailboxAndForward""")],
-    "rec": [], "src": S("fwd"), "marker": "official"},
+    "rec": [], "src": S("fwd", "cmdlet"), "marker": "official"},
    {"t": "Set automatic forwarding to Off, with a custom policy for exceptions",
     "check": "The default outbound spam policy has Automatic forwarding rules = Off - Forwarding is disabled, and a higher-priority custom policy with On applies only to the approved mailboxes",
     "do": ["Learn's three values: Automatic - System-controlled (default, behaviour differs by organization), On - Forwarding is enabled, Off - Forwarding is disabled. Learn recommends configuring On or Off instead of Automatic.",

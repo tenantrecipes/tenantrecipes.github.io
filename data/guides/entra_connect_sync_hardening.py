@@ -22,7 +22,7 @@ CTA_FIRST = "Start with the server →"
 
 NOTICE = {"title": "What is not verified",
           "text": ("Nothing on this page has been lab-tested by Tenant Recipes; procedures were checked against the linked Microsoft Learn pages on 14 December 2026. "
-                   "Learn's hardening list says to disable hard match takeover, and the tenant feature list shows the flag BlockCloudObjectTakeoverThroughHardMatchEnabled, but the page we read only shows a full example for BlockSoftMatchEnabled. We assume the same Update-MgDirectoryOnPremiseSynchronization pattern applies; check the current Learn page before you run it. "
+                   "Learn's hardening list says to disable hard match takeover, and the property BlockCloudObjectTakeoverThroughHardMatchEnabled is documented in the Microsoft Graph onPremisesDirectorySynchronizationFeature resource ('used to block cloud object takeover via source anchor hard match if enabled') and appears in the tenant feature list. The sync features page only shows a full update example for BlockSoftMatchEnabled; that the same Update-MgDirectoryOnPremiseSynchronization -Features pattern works for the hard-match flag is our inference from the Graph resource, so test it on a lab tenant first. "
                    "Learn also describes newer hard-match security enforcement in Entra ID; how it interacts with the takeover flag in your tenant is not something we verified. "
                    "Version support dates change with every release; read the version history page for your version. Cloud Sync is covered only for accidental-delete protection.")}
 
@@ -45,6 +45,7 @@ L = {
     "accts": ("Microsoft Entra Connect: accounts and permissions", H + "connect/reference-connect-accounts-permissions"),
     "appauth": ("Authenticate to Microsoft Entra ID by using application identity", H + "connect/authenticate-application-id"),
     "perms": ("Configure AD DS Connector account permissions", H + "connect/how-to-connect-configure-ad-ds-connector-account"),
+    "graphfeat": ("onPremisesDirectorySynchronizationFeature resource type (Microsoft Graph)", "https://learn.microsoft.com/en-us/graph/api/resources/onpremisesdirectorysynchronizationfeature"),
     "feat": ("Microsoft Entra Connect Sync service features (BlockSoftMatch and other tenant flags)", H + "connect/how-to-connect-syncservice-features"),
     "deletes": ("Prevent accidental deletes (Connect Sync)", H + "connect/how-to-connect-sync-feature-prevent-accidental-deletes"),
     "history": ("Microsoft Entra Connect: version release history and retirement", H + "connect/reference-connect-version-history"),
@@ -101,12 +102,13 @@ Get-MgDirectoryRoleMember -DirectoryRoleId $role.Id |
     "check": "Get-MgDirectoryOnPremiseSynchronization shows BlockSoftMatchEnabled True and BlockCloudObjectTakeoverThroughHardMatchEnabled True, with a documented procedure for temporarily turning them off during a planned migration",
     "do": ["Learn's hardening list: disable soft matching if you don't need it, and disable hard match takeover. Learn explains that once Connect takes over a cloud object, the AD object's values overwrite the cloud data, including the password hash if Password Hash Sync is on.",
            "BlockSoftMatch: Learn encourages customers to enable it and keep it enabled until soft matching is needed again, and to re-enable it after the matching is done. The example uses Update-MgDirectoryOnPremiseSynchronization with BlockSoftMatchEnabled = true.",
+           "Hard match: the Graph resource describes BlockCloudObjectTakeoverThroughHardMatchEnabled as the flag that blocks cloud object takeover via source anchor hard match. Learn does not show an update example for it; the sync features page shows the pattern only for BlockSoftMatch (see the notice at the top).",
            "Read the current flags first with the read-only command below."],
     "pit": ["Learn: with BlockSoftMatch enabled, new hybrid-joined devices can get an InvalidSoftMatch error when the synced computer object is merged with the device registered in the cloud. Plan device joins around it or turn the block off temporarily."],
     "code": [("Read the tenant sync feature flags (read-only, Microsoft Graph PowerShell)", r"""Connect-MgGraph -Scopes 'OnPremDirectorySynchronization.Read.All'
 Get-MgDirectoryOnPremiseSynchronization | Select-Object -ExpandProperty Features |
   Format-List BlockSoftMatchEnabled, BlockCloudObjectTakeoverThroughHardMatchEnabled, SoftMatchOnUpnEnabled""")],
-    "rec": [], "src": S("prereq", "feat"), "marker": "official"},
+    "rec": [], "src": S("prereq", "feat", "graphfeat"), "marker": "official"},
    {"t": "Keep accidental-delete protection on, in Connect Sync and Cloud Sync",
     "check": "Connect Sync's export deletion threshold is set for your size and Cloud Sync configurations have 'Prevent accidental deletions' checked with a monitored notification email",
     "do": ["Connect Sync: the default threshold is 500 objects; Learn says to set it to fit your organization with Enable-ADSyncExportDeletionThreshold. When exceeded, the export stops before deleting anything and an email is sent from MSSecurity-noreply@microsoft.com.",
