@@ -39,8 +39,9 @@ import microsoft_365_dns_records as GM365DNS
 import dnssec_caa_m365 as GDNSSEC
 import entra_pim_admin_roles as GPIM
 import defender_office_365_presets as GMDO
+import entra_app_consent as GCONSENT
 import quick_copilot_license_checks as Q
-GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS, GDNSSEC, GPIM, GMDO]
+GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS, GDNSSEC, GPIM, GMDO, GCONSENT]
 import build_cyber as CY
 import build_trust as T
 import build_ux as UX
