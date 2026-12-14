@@ -30,7 +30,7 @@ CONTACT_SITEKEY = _os.environ.get("TR_CONTACT_SITEKEY", "0x4AAAAAAGhaC7M7R_3EtZQ
 # With an endpoint the page can read MTA-STS policy files through the Worker. REPORT_EMAIL_ENABLED is a feature flag: only when it is True does the page show
 # "Email me this report" (form, Turnstile, double opt-in, optional newsletter box) and the privacy policy get the draft section about report emails.
 # Both stay off until the mail route and the Buttondown key exist. Local preview: TR_REPORT_ENDPOINT, TR_REPORT_SITEKEY, TR_REPORT_EMAIL_ENABLED=1.
-REPORT_ENDPOINT = _os.environ.get("TR_REPORT_ENDPOINT", "")
+REPORT_ENDPOINT = _os.environ.get("TR_REPORT_ENDPOINT", "https://tr-contact.tenantrecipes.workers.dev")
 REPORT_SITEKEY = _os.environ.get("TR_REPORT_SITEKEY", "")
 REPORT_EMAIL_ENABLED = _os.environ.get("TR_REPORT_EMAIL_ENABLED", "") == "1"
 
