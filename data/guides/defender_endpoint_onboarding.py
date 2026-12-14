@@ -82,7 +82,7 @@ PHASES = [
            "For control over groups and settings, create a custom EDR policy and choose 'Auto from connector' as the client configuration package type. Choose Sample Sharing according to your data sensitivity.",
            "Manual method (multiple tenants, air-gapped, strict change control): download the onboarding package in the Defender portal (Settings > Endpoints > Device management > Onboarding, Mobile Device Management / Microsoft Intune), create an EDR policy with package type Onboard and paste the file contents.",
            "Learn notes that the automatic and manual methods apply the same onboarding configuration; only the source of the package differs."],
-    "pit": ["Only one onboarding package per tenant should be in use. Mixing policies from different Defender tenants onboards devices to the wrong place."],
+    "pit": ["If you run more than one Defender for Endpoint tenant, make sure each device group gets the package from the right tenant; Learn lists multiple tenants as a reason to use the manual method."],
     "rec": [], "src": S("edr"), "marker": "official"},
    {"t": "Verify onboarding",
     "check": "Pilot devices show as onboarded in the EDR Onboarding Status report and in the Defender device inventory, and Microsoft's detection test produced an alert",
