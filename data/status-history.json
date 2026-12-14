@@ -34,14 +34,5 @@
   "link": "https://status.cloud.microsoft/",
   "start": null,
   "last_seen": "2026-11-15T02:48:36Z"
- },
- {
-  "id": "mac-78aed2ae-2c7a-4748-8d46-674dec2631b7",
-  "first_seen": "2026-11-13T22:27:18Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T22:00:36Z",
-  "last_seen": "2026-11-14T05:32:03Z"
  }
 ]
