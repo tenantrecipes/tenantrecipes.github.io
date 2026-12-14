@@ -91,6 +91,11 @@ def body(rel, fmt_date, preview=False):
         "<li>Entra discovery shows whether the domain is registered in a tenant and its public tenant ID. It does not show users, settings or whether sign-in is federated.</li></ul>"
         '<p>For a deeper look at mail records only, use the <a href="' + rel + 'tools/mail-dns-checker.html">Mail DNS checker</a>.</p></section>'
     )
+    more = (
+        '<section id="more-checks" class="sc-next"><h2>More checks</h2><ul>'
+        '<li><a href="' + rel + 'tools/website-security-check/">Website security headers &amp; TLS check</a>: HSTS, CSP, cookies and the http to https redirect of your public website.</li>'
+        '<li><a href="' + rel + 'tools/m365-self-assessment/">Microsoft 365 security self-assessment</a>: 31 questions on identity, devices, email, data and logging, with a prioritised action list. Runs in your browser.</li></ul></section>'
+    )
     attrs = f' data-rel="{rel}" data-endpoint="{E(ENDPOINT)}" data-sitekey="{E(SITEKEY)}"' + (' data-email="1"' if EMAIL_ON else "")
     return (
         T.page_hero(rel, T.crumbs_dark(rel, PATH, [("Home", rel + "index.html"), ("Tools", rel + "tools/index.html"), ("Security check", None)]),
@@ -99,7 +104,7 @@ def body(rel, fmt_date, preview=False):
                     kind="page")
         + '<main class="wrap pg"><article class="doc ap sc-page">'
         + banner + f'<p class="fine">Drafted {fmt_date(PUBLISHED)}. Prototype, not verified for publication.</p>'
-        + privacy + form + mail + how
+        + privacy + form + mail + how + more
         + f'<script src="{rel}assets/security-check.js"{attrs} defer></script>'
         + '</article></main>'
     )

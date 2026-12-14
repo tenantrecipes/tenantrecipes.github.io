@@ -1,0 +1,514 @@
+{
+ "updated": "2026-12-14",
+ "weighting": {
+  "yes": 1,
+  "no": 0,
+  "unknown": 0,
+  "note": "Each question has a weight of 1 (good practice), 2 (important) or 3 (high impact). Yes earns the full weight. No and Not sure earn nothing, because a control you cannot confirm cannot be counted."
+ },
+ "areas": [
+  {
+   "id": "identity",
+   "title": "Identity and access"
+  },
+  {
+   "id": "devices",
+   "title": "Devices and endpoints"
+  },
+  {
+   "id": "email",
+   "title": "Email and domains"
+  },
+  {
+   "id": "data",
+   "title": "Data and Copilot"
+  },
+  {
+   "id": "logging",
+   "title": "Logging and detection"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "area": "identity",
+   "w": 3,
+   "q": "Do all administrator accounts sign in with phishing-resistant MFA (a passkey, FIDO2 security key or Windows Hello for Business)?",
+   "why": "Admin accounts are the most valuable target, and codes or push approvals can be phished in real time; phishing-resistant methods cannot.",
+   "fix": "Turn on passkeys/FIDO2 in the Authentication methods policy, pilot with the admin group, then require a phishing-resistant authentication strength for admin roles with Conditional Access.",
+   "how": "Entra admin center > Protection > Authentication methods; Conditional Access > Authentication strengths.",
+   "links": [
+    {
+     "t": "Guide: Phishing-resistant MFA and passkeys in Entra ID",
+     "u": "guides/entra-phishing-resistant-mfa-passkeys.html"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "area": "identity",
+   "w": 3,
+   "q": "Is there a Conditional Access baseline that requires MFA for all users and blocks legacy authentication, and has it moved past report-only into enforcement?",
+   "why": "Report-only policies log what would happen but protect nothing; legacy protocols cannot do MFA.",
+   "fix": "Build the baseline in report-only, check the impact in the sign-in logs, exclude only the documented emergency accounts, then switch the policies to On in stages.",
+   "how": "Entra admin center > Protection > Conditional Access > Policies (state column) and Insights and reporting.",
+   "links": [
+    {
+     "t": "Guide: Conditional Access baseline, report-only to enforced",
+     "u": "guides/conditional-access-baseline-report-only-to-enforced.html"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "area": "identity",
+   "w": 3,
+   "q": "Do you have fewer than five permanent Global Administrators, with other privileged roles held as eligible (just-in-time) assignments?",
+   "why": "Microsoft's guidance is to keep Global Administrators to fewer than five; standing access means a stolen session has full rights at any hour.",
+   "fix": "List the role assignments, remove Global Administrator where a narrower role is enough, and make the rest eligible in Privileged Identity Management with approval or MFA at activation (needs the licence PIM requires).",
+   "how": "Entra admin center > Roles & admins > Global Administrator > Assignments; Identity Governance > Privileged Identity Management.",
+   "links": [
+    {
+     "t": "Guide: Entra PIM for admin roles",
+     "u": "guides/entra-pim-admin-roles-just-in-time.html"
+    },
+    {
+     "t": "Microsoft Learn: Best practices for Microsoft Entra roles",
+     "u": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "area": "identity",
+   "w": 2,
+   "q": "Do you have at least two emergency access (break-glass) accounts with a documented, tested sign-in method and an alert whenever they are used?",
+   "why": "If Conditional Access or MFA breaks, these accounts are the way back in; untested or unmonitored ones fail or are abused unnoticed.",
+   "fix": "Create two cloud-only accounts that do not depend on a single admin's phone or device, prefer a FIDO2 key for them, store the credentials safely, test them, and alert on every sign-in.",
+   "how": "Entra admin center > Users; check the accounts' sign-in logs and your alert rules.",
+   "links": [
+    {
+     "t": "Guide: Conditional Access baseline, report-only to enforced",
+     "u": "guides/conditional-access-baseline-report-only-to-enforced.html"
+    },
+    {
+     "t": "Microsoft Learn: Manage emergency access accounts",
+     "u": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "area": "identity",
+   "w": 2,
+   "q": "Is user consent to applications restricted, with an admin consent workflow for requests?",
+   "why": "Consent phishing tricks users into granting a malicious app access to mail and files without a password ever being stolen.",
+   "fix": "Limit user consent to low-risk permissions from verified publishers or turn it off, enable the admin consent workflow with named reviewers, and review existing grants.",
+   "how": "Entra admin center > Enterprise applications > Consent and permissions.",
+   "links": [
+    {
+     "t": "Guide: App consent governance in Entra ID",
+     "u": "guides/entra-app-consent-governance.html"
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "area": "identity",
+   "w": 2,
+   "q": "Have you reviewed guest access and cross-tenant access settings (who can invite, default inbound and outbound trust, regular review of guests)?",
+   "why": "Defaults can be wider than the business needs, and unused guest accounts keep their access.",
+   "fix": "Review the cross-tenant access defaults and per-organisation settings, restrict who can invite guests, and put guest access reviews on a schedule.",
+   "how": "Entra admin center > External Identities > Cross-tenant access settings and External collaboration settings.",
+   "links": [
+    {
+     "t": "Guide: Guest access and cross-tenant access settings",
+     "u": "guides/entra-guest-access-cross-tenant-settings.html"
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "area": "identity",
+   "w": 2,
+   "q": "If you synchronise from on-premises Active Directory: is the Entra Connect or Cloud Sync server treated as Tier 0 (patched, few admins, monitored)? Answer Yes if you do not synchronise at all.",
+   "why": "The sync server and its accounts can write to your cloud identities; whoever controls them controls those identities.",
+   "fix": "Move the server into the Tier 0 admin model, limit who can log on, patch it on a schedule, review the connector accounts and matching rules, and monitor changes.",
+   "how": "On the sync server: Microsoft Entra Connect wizard and the Synchronization Service Manager; Entra admin center > Entra Connect.",
+   "links": [
+    {
+     "t": "Guide: Entra Connect and Cloud Sync hardening",
+     "u": "guides/entra-connect-sync-hardening.html"
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "area": "devices",
+   "w": 3,
+   "q": "Do your Intune compliance policies for Windows check real security state (for example BitLocker, Secure Boot, a minimum OS version and Defender), not just an empty or default policy?",
+   "why": "A compliance policy that checks nothing makes 'compliant' meaningless.",
+   "fix": "Create a Windows compliance policy with the checks you can actually enforce, assign it to all users or devices, and watch the compliance report before relying on it.",
+   "how": "Intune admin center > Devices > Compliance.",
+   "links": [
+    {
+     "t": "Guide: Intune compliance for Windows and compliant-device access",
+     "u": "guides/intune-windows-compliance-require-compliant-device.html"
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "area": "devices",
+   "w": 3,
+   "q": "Does Conditional Access require a compliant (or hybrid-joined) device for access to Microsoft 365?",
+   "why": "Without it, any unmanaged device with a stolen password or token reaches your data.",
+   "fix": "Add a Conditional Access policy that requires a compliant device, start in report-only for a pilot group, handle BYOD and guests with a separate rule, then enforce.",
+   "how": "Entra admin center > Protection > Conditional Access > Grant controls.",
+   "links": [
+    {
+     "t": "Guide: Intune compliance for Windows and compliant-device access",
+     "u": "guides/intune-windows-compliance-require-compliant-device.html"
+    },
+    {
+     "t": "Guide: Conditional Access baseline, report-only to enforced",
+     "u": "guides/conditional-access-baseline-report-only-to-enforced.html"
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "area": "devices",
+   "w": 3,
+   "q": "Is the local administrator password on Windows devices unique per device and rotated automatically (Windows LAPS)?",
+   "why": "A shared local admin password lets one compromised laptop open every other laptop.",
+   "fix": "Deploy Windows LAPS through an Intune account protection policy, back passwords up to Entra ID, and limit who may read them.",
+   "how": "Intune admin center > Endpoint security > Account protection; Entra admin center > Devices > Local administrator password recovery.",
+   "links": [
+    {
+     "t": "Guide: Windows LAPS with Intune",
+     "u": "guides/windows-laps-intune.html"
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "area": "devices",
+   "w": 2,
+   "q": "Are Windows 11 devices configured to a security baseline (CIS Benchmark or the Microsoft security baseline) through Intune?",
+   "why": "Default settings leave known hardening options off.",
+   "fix": "Pick a baseline, deploy it to a pilot ring through Intune, review conflicts and exceptions, then widen it.",
+   "how": "Intune admin center > Endpoint security > Security baselines, or your CIS profile assignments.",
+   "links": [
+    {
+     "t": "Guide: Harden Windows 11 with the CIS Benchmark",
+     "u": "guides/windows-11-cis-hardening.html"
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "area": "devices",
+   "w": 2,
+   "q": "Do users work without permanent local administrator rights, with a controlled, logged way to elevate when needed?",
+   "why": "Standing local admin rights turn one phishing click into full control of the device.",
+   "fix": "Remove users from local Administrators and introduce a just-in-time elevation tool or process with approval and logging.",
+   "how": "A device's local Administrators group; your elevation tooling's audit log.",
+   "links": [
+    {
+     "t": "Guide: Admin By Request: just-in-time elevation",
+     "u": "guides/admin-by-request-endpoint-privilege.html"
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "area": "devices",
+   "w": 2,
+   "q": "Are servers patched on a schedule with central reporting (for example Azure Update Manager through Azure Arc)?",
+   "why": "Unpatched servers are a common way in, and without reporting you cannot prove what is patched.",
+   "fix": "Define maintenance windows and waves, onboard servers to a central patch tool, and review the compliance report after each wave.",
+   "how": "Azure portal > Azure Update Manager > Overview and Machines.",
+   "links": [
+    {
+     "t": "Guide: Azure Update Manager at enterprise scale",
+     "u": "guides/azure-update-manager-enterprise-patching.html"
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "area": "devices",
+   "w": 2,
+   "q": "Is administrative access separated by tier, so that domain admin accounts never sign in to workstations or ordinary servers?",
+   "why": "Admin credentials left on lower-trust machines can be captured and reused to reach domain controllers.",
+   "fix": "Define Tier 0, 1 and 2, give admins separate accounts per tier, and block cross-tier logons with policy.",
+   "how": "Group Policy 'Deny log on' settings for admin groups; Authentication Policy Silos.",
+   "links": [
+    {
+     "t": "Guide: Build a tiered Windows network",
+     "u": "guides/tiered-windows-ad-hardening.html"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "area": "email",
+   "w": 3,
+   "q": "Do all domains you send mail from have an SPF record and DKIM signing enabled?",
+   "why": "Without SPF and DKIM, receivers cannot tell your mail from a forgery, and DMARC cannot work.",
+   "fix": "Publish one SPF record per domain that includes your mail services, enable DKIM for each custom domain in Microsoft 365, and test with the security check.",
+   "how": "Defender portal > Email & collaboration > Policies & rules > Threat policies > Email authentication settings.",
+   "links": [
+    {
+     "t": "Guide: SPF, DKIM and DMARC for Microsoft 365",
+     "u": "guides/m365-email-authentication-spf-dkim-dmarc.html"
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "area": "email",
+   "w": 3,
+   "q": "Is DMARC published with an enforcing policy (p=quarantine or p=reject) on your sending domains and on domains that never send mail?",
+   "why": "p=none only watches; spoofed mail is still delivered.",
+   "fix": "Publish DMARC at p=none with reports, fix senders that fail alignment, then move to quarantine and reject. Use p=reject for parked domains.",
+   "how": "DNS: TXT _dmarc.<domain>; or run the Tenant Recipes domain security check.",
+   "links": [
+    {
+     "t": "Guide: SPF, DKIM and DMARC for Microsoft 365",
+     "u": "guides/m365-email-authentication-spf-dkim-dmarc.html"
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "area": "email",
+   "w": 3,
+   "q": "Are the Defender for Office 365 preset security policies (Standard or Strict), including Safe Links and Safe Attachments, applied to all users? Answer No if your licence includes Defender for Office 365 but they are not applied.",
+   "why": "Preset policies keep protection aligned with Microsoft's recommended settings as threats change.",
+   "fix": "Review and apply the Standard (or Strict) preset to everyone, check the exclusions, and remove custom policies that weaken it.",
+   "how": "Defender portal > Email & collaboration > Policies & rules > Threat policies > Preset security policies.",
+   "links": [
+    {
+     "t": "Guide: Defender for Office 365 preset policies",
+     "u": "guides/defender-office-365-preset-policies-safe-links-attachments.html"
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "area": "email",
+   "w": 2,
+   "q": "Have you inventoried and replaced Basic authentication for SMTP AUTH (printers, scanners, apps, old scripts)?",
+   "why": "Microsoft is retiring Basic authentication for SMTP AUTH in Exchange Online: from the end of December 2026 it is disabled by default for existing tenants (administrators can still switch it on), and a final removal date is to be announced in the second half of 2027 (Exchange Team, 27 January 2026). Devices and scripts that depend on it stop sending once it is off.",
+   "fix": "Find which accounts use SMTP AUTH, move them to OAuth, a connector or a supported relay, then turn Basic authentication off.",
+   "how": "Exchange admin center > Settings > Mail flow; the SMTP AUTH sign-in report in the Entra sign-in logs.",
+   "links": [
+    {
+     "t": "Guide: SMTP AUTH Basic authentication retirement",
+     "u": "guides/smtp-auth-basic-retirement.html"
+    },
+    {
+     "t": "Microsoft: Updated SMTP AUTH Basic authentication deprecation timeline",
+     "u": "https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835"
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "area": "email",
+   "w": 1,
+   "q": "Is MTA-STS published in enforce mode, with TLS-RPT reporting?",
+   "why": "MTA-STS makes sending servers require TLS to your mail servers, which stops downgrade and interception on the way in.",
+   "fix": "Publish the MTA-STS policy and DNS record in testing mode, review TLS-RPT reports, then switch to enforce.",
+   "how": "Run the Tenant Recipes domain security check; DNS: TXT _mta-sts and _smtp._tls.",
+   "links": [
+    {
+     "t": "Guide: MTA-STS, TLS-RPT and BIMI",
+     "u": "guides/exchange-online-mta-sts-tls-rpt-bimi.html"
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "area": "email",
+   "w": 1,
+   "q": "Are your main domains DNSSEC-signed and protected by CAA records that name the certificate authorities allowed to issue for them?",
+   "why": "DNSSEC protects DNS answers from tampering; CAA limits who may issue certificates for your names.",
+   "fix": "Sign the zone at your DNS host, publish the DS record at the registrar, and add CAA records for the authorities you use.",
+   "how": "Run the Tenant Recipes domain security check; your DNS host's DNSSEC page.",
+   "links": [
+    {
+     "t": "Guide: DNSSEC, CAA and SMTP DANE",
+     "u": "guides/dnssec-caa-microsoft-365-domains.html"
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "area": "data",
+   "w": 3,
+   "q": "Before giving users Copilot, did you check SharePoint and OneDrive for oversharing (broad groups, 'Anyone' or organisation-wide links, stale permissions) and fix the worst findings?",
+   "why": "Copilot only shows what a user can already open, so oversharing becomes visible to everyone who asks the right question.",
+   "fix": "Run a permissions review for your most sensitive sites, remove broad access and old links, and re-check before widening the licence assignment.",
+   "how": "SharePoint admin center > Reports; Data access governance reports (where your licence includes them).",
+   "links": [
+    {
+     "t": "Guide: Roll out Microsoft Copilot securely",
+     "u": "guides/secure-copilot-rollout.html"
+    }
+   ]
+  },
+  {
+   "id": "q22",
+   "area": "data",
+   "w": 2,
+   "q": "Are sensitivity labels and Data Loss Prevention policies in use for your most sensitive content?",
+   "why": "Labels and DLP let you protect content by its classification instead of by trust in each user.",
+   "fix": "Define a small label taxonomy, publish it, label the sensitive sites and files, and add DLP policies for the data types that matter (check what your licence includes).",
+   "how": "Microsoft Purview portal > Information protection and Data loss prevention.",
+   "links": [
+    {
+     "t": "Guide: Roll out Microsoft Copilot securely",
+     "u": "guides/secure-copilot-rollout.html"
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "area": "data",
+   "w": 2,
+   "q": "Are Copilot licences assigned on purpose (through a group, to reviewed users) rather than to everyone, and is usage reviewed?",
+   "why": "Licences handed out broadly widen the audience for any data problem and waste budget.",
+   "fix": "Create a licence group with an owner, start with a pilot, and review usage reports before expanding.",
+   "how": "Microsoft 365 admin center > Billing > Licenses; Copilot usage reports.",
+   "links": [
+    {
+     "t": "Guide: 5 things to check before you assign Copilot licenses",
+     "u": "guides/copilot-license-checks.html"
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "area": "data",
+   "w": 2,
+   "q": "Is there a list of approved AI services and a process to approve new ones, including a way to find unapproved use?",
+   "why": "People adopt AI tools faster than policies appear, and each unapproved tool is an unreviewed data path.",
+   "fix": "Keep an inventory of AI services, define approval criteria and an owner, and review network and app data for unapproved tools.",
+   "how": "Your AI service inventory or register; Defender for Cloud Apps discovery where available.",
+   "links": [
+    {
+     "t": "Guide: Approve and deploy an enterprise AI service",
+     "u": "guides/enterprise-ai-service-approval.html"
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "area": "data",
+   "w": 2,
+   "q": "Do you have an AI governance policy that covers acceptable use, data handling, ownership and review?",
+   "why": "Without written rules, decisions on AI are made case by case and cannot be audited.",
+   "fix": "Write a short policy with an accountable owner, the data classes allowed per tool, a review cycle and an exception path.",
+   "how": "Your policy library or intranet: look for a current, approved AI policy with a named owner.",
+   "links": [
+    {
+     "t": "Guide: Enterprise AI governance",
+     "u": "guides/enterprise-ai-governance.html"
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "area": "data",
+   "w": 2,
+   "q": "Is access to OneDrive and SharePoint from unmanaged devices limited (browser-only access, no download, or session controls)?",
+   "why": "Files downloaded to unmanaged devices leave your control.",
+   "fix": "Use a Conditional Access session control (or the built-in SharePoint unmanaged-device policy) so unmanaged devices get browser-only access, and test the experience.",
+   "how": "SharePoint admin center > Policies > Access control; Conditional Access > Session.",
+   "links": [
+    {
+     "t": "Guide: MDCA session control for unmanaged devices",
+     "u": "guides/mdca-session-control-unmanaged-devices.html"
+    }
+   ]
+  },
+  {
+   "id": "q27",
+   "area": "logging",
+   "w": 3,
+   "q": "Is the unified audit log on, and do you know how long your licences keep audit data?",
+   "why": "You cannot investigate what you did not record, and default retention can be shorter than the time an intruder stays unnoticed.",
+   "fix": "Confirm auditing is on, document the retention for each licence, and extend retention (or export) where it is too short for your needs.",
+   "how": "Microsoft Purview portal > Audit; PowerShell: Get-AdminAuditLogConfig.",
+   "links": [
+    {
+     "t": "Guide: Incident-ready audit logging in Microsoft 365",
+     "u": "guides/microsoft-365-audit-log-incident-ready.html"
+    }
+   ]
+  },
+  {
+   "id": "q28",
+   "area": "logging",
+   "w": 2,
+   "q": "Is mailbox auditing verified for all mailboxes (it is on by default, so check there is no organisation or per-mailbox override that turns it off)?",
+   "why": "Mailbox audit records show who read, moved or deleted mail, which is central in a business email compromise.",
+   "fix": "Check the organisation setting and look for mailboxes with auditing bypassed, then fix them.",
+   "how": "Exchange Online PowerShell: Get-OrganizationConfig | fl AuditDisabled; Get-MailboxAuditBypassAssociation.",
+   "links": [
+    {
+     "t": "Guide: Incident-ready audit logging in Microsoft 365",
+     "u": "guides/microsoft-365-audit-log-incident-ready.html"
+    }
+   ]
+  },
+  {
+   "id": "q29",
+   "area": "logging",
+   "w": 2,
+   "q": "Are Entra sign-in and audit logs sent to a store you control (Log Analytics, Sentinel or another SIEM) with a retention you chose?",
+   "why": "Built-in log retention is limited, and logs kept in the same tenant can be changed by an attacker with admin rights.",
+   "fix": "Create diagnostic settings that stream sign-in and audit logs to a workspace or SIEM with the retention you need.",
+   "how": "Entra admin center > Monitoring & health > Diagnostic settings.",
+   "links": [
+    {
+     "t": "Guide: Incident-ready audit logging in Microsoft 365",
+     "u": "guides/microsoft-365-audit-log-incident-ready.html"
+    }
+   ]
+  },
+  {
+   "id": "q30",
+   "area": "logging",
+   "w": 2,
+   "q": "Do you have alerts for high-risk changes, such as a new Global Administrator, Conditional Access changes, new mail forwarding or inbox rules, and new app consents?",
+   "why": "These are early signs of an account takeover, and they are only useful if somebody is told.",
+   "fix": "Create alert rules (Purview, Defender or your SIEM) for these events and route them to a monitored mailbox or ticket queue.",
+   "how": "Microsoft Purview portal > Audit search for these events; Defender portal > Alert policies.",
+   "links": [
+    {
+     "t": "Guide: Incident-ready audit logging in Microsoft 365",
+     "u": "guides/microsoft-365-audit-log-incident-ready.html"
+    }
+   ]
+  },
+  {
+   "id": "q31",
+   "area": "logging",
+   "w": 1,
+   "q": "Have you tested your detection with a simulated attack or a tabletop exercise in the last 12 months?",
+   "why": "Untested detection often fails in ways nobody has seen yet.",
+   "fix": "Run a scoped attack simulation or a tabletop on a scenario such as a stolen admin token, and fix the gaps found.",
+   "how": "Your exercise records.",
+   "links": [
+    {
+     "t": "Guide: Cloud hardening under attack simulation",
+     "u": "guides/cloud-hardening-adversary-emulation.html"
+    }
+   ]
+  }
+ ]
+}

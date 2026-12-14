@@ -1274,3 +1274,17 @@ background:linear-gradient(120deg,#ffe3f1 0%,#fff1d6 45%,#dff8ff 100%);box-shado
 @media print{.sc-actions,.sc-mail,#sc-form,.hdr,.ft,header,footer,nav{display:none!important}}
 .sc-adv{margin:10px 0}.sc-adv summary{cursor:pointer;font-weight:600}.sc-adv input{width:100%;max-width:420px;margin:6px 0}
 .sc-next{margin:22px 0;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}.sc-next h3{margin-top:0}
+
+/* Interactive self-assessment (/tools/m365-self-assessment/) and report tools (draft 2026-12-14) */
+.sa-form{margin:16px 0}.sa-area{border:1px solid var(--line);border-radius:var(--r-m);padding:8px 16px 12px;margin:16px 0;background:var(--surface)}
+.sa-area legend{font-weight:700;font-size:1.05rem;padding:0 8px}
+.sa-q{padding:10px 0;border-top:1px solid var(--line-2)}.sa-area .sa-q:first-of-type{border-top:0}
+.sa-qt{margin:0 0 6px;font-weight:600}.sa-n{color:var(--ink-2);font-weight:700}
+.sa-opts{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0}.sa-opt{display:inline-flex;gap:6px;align-items:center;cursor:pointer;padding:4px 2px}
+.sa-opt input{width:18px;height:18px}
+.sa-why{margin:4px 0 0}.sa-why summary{cursor:pointer;color:var(--ink-2);font-size:.92rem}.sa-why p{margin:6px 0;font-size:.94rem}
+.sa-areas,.sa-w{width:100%;border-collapse:collapse;margin:8px 0}.sa-areas th,.sa-areas td,.sa-w th,.sa-w td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+.sa-areas meter{width:140px;height:14px;vertical-align:middle}
+.sa-tier{margin:20px 0 4px;font-size:1.02rem}.sa-wt{margin:10px 0}.sa-wt summary{cursor:pointer;font-weight:600}
+@media (max-width:600px){.sa-areas meter{width:90px}.sa-w th:first-child,.sa-w td:first-child{display:none}}
+.mdc-c h4 .sc-pts{margin-left:10px;white-space:nowrap}

@@ -22,6 +22,7 @@ SCRIPT = re.compile(r"<script(\s[^>]*)?>(.*?)</script>", re.S | re.I)
 STYLE = re.compile(r"<style(\s[^>]*)?>(.*?)</style>", re.S | re.I)
 MARK = 'http-equiv="Content-Security-Policy"'
 # Extra connect-src per page (relative to dist/). Only the mail DNS checker talks to other hosts: the two public DoH resolvers.
+REPORT_PAGES = {"tools/security-check/index.html", "tools/website-security-check/index.html"}   # may call the report Worker (CSP connect-src, Turnstile)
 EXTRA_CONNECT = {"tools/mail-dns-checker.html": "https://cloudflare-dns.com https://dns.google",
                  "tools/security-check/index.html": "https://cloudflare-dns.com https://dns.google https://login.microsoftonline.com"}
 
@@ -96,7 +97,7 @@ def main():
                      if not re.search(r"\ssrc\s*=", m.group(1) or "") and not NONEXEC.search(m.group(1) or "")})
         st = sorted({h(m.group(2)) for m in STYLE.finditer(t)})
         rel = p.relative_to(DIST).as_posix()
-        meta = (f'<meta {MARK} content="{policy(sc, st, EXTRA_CONNECT.get(rel, ""), ("report" if rel == "tools/security-check/index.html" else rel == "contact/index.html"))}">'
+        meta = (f'<meta {MARK} content="{policy(sc, st, EXTRA_CONNECT.get(rel, ""), ("report" if rel in REPORT_PAGES else rel == "contact/index.html"))}">'
                 '<meta name="referrer" content="strict-origin-when-cross-origin">')
         new, k = re.subn(r'(<meta charset="utf-8">)', r"\1" + meta.replace("\\", "\\\\"), t, count=1, flags=re.I)
         if not k:

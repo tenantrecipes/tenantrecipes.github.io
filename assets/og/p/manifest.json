@@ -479,6 +479,7 @@
  "tools--ldaprelayscan": "2cdb2098942a101c",
  "tools--ligolo-ng": "a7f70e1c45cdf479",
  "tools--locksmith": "913831e93d0a573c",
+ "tools--m365-self-assessment--index": "f8607e09615b658e",
  "tools--maester": "1d8ca841a3dbd300",
  "tools--metasploit": "35f30c99c5902df8",
  "tools--microsoft-365-assessment": "eaa0d75f34d3b6b4",
@@ -504,6 +505,7 @@
  "tools--ssh-audit": "b95131b8a6d67608",
  "tools--ssl-labs": "083bc160e771fcad",
  "tools--testssl-sh": "66d7514eed3a24ea",
+ "tools--website-security-check--index": "08f44e4579150254",
  "tools--windows-telnet-client-inventory": "80f41371c85ce93b",
  "tools--zap": "e512a4226f19d780",
  "tools--zero-trust-assessment": "3339fce5d99079da"
