@@ -22,6 +22,11 @@
     g_ca: { t: "Guide: Conditional Access baseline, report-only to enforced", u: "guides/conditional-access-baseline-report-only-to-enforced.html" },
     g_mfa: { t: "Guide: Phishing-resistant MFA and passkeys in Entra ID", u: "guides/entra-phishing-resistant-mfa-passkeys.html" },
     g_laps: { t: "Guide: Windows LAPS with Intune", u: "guides/windows-laps-intune.html" },
+    g_pim: { t: "Guide: Entra PIM for admin roles (just-in-time access)", u: "guides/entra-pim-admin-roles-just-in-time.html" },
+    g_defender: { t: "Guide: Defender for Office 365 preset policies, Safe Links and Safe Attachments", u: "guides/defender-office-365-preset-policies-safe-links-attachments.html" },
+    g_consent: { t: "Guide: App consent governance in Entra ID", u: "guides/entra-app-consent-governance.html" },
+    g_audit: { t: "Guide: Incident-ready audit logging in Microsoft 365", u: "guides/microsoft-365-audit-log-incident-ready.html" },
+    g_compliance: { t: "Guide: Intune compliance for Windows and compliant-device access", u: "guides/intune-windows-compliance-require-compliant-device.html" },
     rfc8301: { t: "RFC 8301: cryptographic algorithm and key usage update for DKIM", u: "https://www.rfc-editor.org/rfc/rfc8301.html" },
     learn_auth: { t: "Microsoft Learn: Email authentication in Microsoft 365", u: "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about" },
     learn_dkim: { t: "Microsoft Learn: DKIM in Microsoft 365", u: "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure" },
@@ -152,7 +157,7 @@
   }
   function checkDmarc(resolve, d) {
     var c = C("dmarc", "DMARC", "mail", 30);
-    c.links = [L.g_email, L.learn_dmarc, L.mail];
+    c.links = [L.g_email, L.g_defender, L.learn_dmarc, L.mail];
     return txt(resolve, "_dmarc." + d).then(function (recs) {
       var dm = recs.filter(function (r) { return /^v=DMARC1(\s*;|\s*$)/i.test(r.trim()); });
       c.records = dm;
@@ -351,7 +356,7 @@
   /* ---------- Entra ---------- */
   function checkEntra(fetchFn, d, m365dns) {
     var c = C("entra", "Microsoft Entra tenant for this domain", "entra", 0);
-    c.links = [L.g_ca, L.g_mfa, L.learn_domains, L.consent];
+    c.links = [L.g_ca, L.g_mfa, L.g_consent, L.learn_domains, L.consent];
     return fetchFn("https://login.microsoftonline.com/" + encodeURIComponent(d) + "/.well-known/openid-configuration", { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" })
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (x) {
@@ -423,7 +428,7 @@
   var ENDPOINT = (document.currentScript && document.currentScript.getAttribute("data-endpoint")) || "";
   var SITEKEY = (document.currentScript && document.currentScript.getAttribute("data-sitekey")) || "";
   var EMAIL_ON = (document.currentScript && document.currentScript.getAttribute("data-email")) === "1";   /* feature flag: "Email me this report" */
-  var NEXT = [L.g_ca, L.g_mfa, L.g_laps];   /* "where to go next" guides for an Entra/Intune admin */
+  var NEXT = [L.g_ca, L.g_mfa, L.g_pim, L.g_consent, L.g_compliance, L.g_laps, L.g_audit, L.g_defender];   /* "where to go next" guides for an Entra/Intune admin */
   var last = null, runs = [];
   function linkHref(u) { return /^https?:/.test(u) ? u : REL + u; }
 
