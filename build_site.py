@@ -33,8 +33,9 @@ import windows_server_2025_hardening_six_layers as GWS25
 import windows_laps_intune as GLAPS
 import conditional_access_baseline as GCAB
 import m365_email_authentication as GMAIL
+import entra_phishing_resistant_mfa as GPRMFA
 import quick_copilot_license_checks as Q
-GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL]
+GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA]
 import build_cyber as CY
 import build_trust as T
 import build_ux as UX
