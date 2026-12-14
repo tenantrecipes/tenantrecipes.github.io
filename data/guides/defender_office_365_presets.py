@@ -27,7 +27,7 @@ NOTICE = {"title": "What is not verified",
                    "Recommended values in Microsoft's settings tables change over time; the configuration analyzer shows the current Standard and Strict values for your tenant.")}
 
 INTRO = [
-    "Most tenants with Defender for Office 365 have threat policies that someone built by hand years ago, with exceptions nobody remembers. Microsoft's preset security policies replace that with two maintained profiles, Standard and Strict, whose settings Microsoft updates as recommendations change.",
+    "Most tenants with Defender for Office 365 have threat policies that someone built by hand years ago, with exceptions nobody remembers. Microsoft's preset security policies replace that with two profiles, Standard and Strict, that use Microsoft's recommended settings. The threat policies inside them cannot be edited, so they do not drift the way hand-built policies do.",
     "Learn explains that Built-in protection is assigned to all recipients by default and gives Safe Links and Safe Attachments protection to everyone not covered by Standard, Strict or a custom policy. That is a floor, not a target: for example, Built-in protection does not apply Safe Links to mail sent inside the organization, while Standard and Strict do.",
     "This guide moves a tenant from 'whatever is configured' to Standard for everyone, Strict for the people attackers target most, Safe Attachments for SharePoint, OneDrive and Teams with infected downloads blocked, and a monthly drift check.",
 ]
