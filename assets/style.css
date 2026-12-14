@@ -1254,3 +1254,21 @@ background:linear-gradient(120deg,#ffe3f1 0%,#fff1d6 45%,#dff8ff 100%);box-shado
 .feat .pt-cd{margin:0 0 16px}
 .feat .car-s{min-height:300px}
 @media (max-width:560px){.feat{margin-top:24px}.feat .car-s{min-height:0}}
+/* Prototype: automated security check (/tools/security-check/) */
+.sc-group{margin:22px 0 6px;font-size:1.1rem}
+.sc-pts{margin-left:auto;font-size:.8rem;color:var(--ink-2);font-weight:600}
+.sc-fix{padding:6px 10px;border-radius:var(--r-s);background:var(--warn-bg)}
+.sc-err{color:var(--danger);font-weight:600}
+.sc-mail{margin:28px 0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface)}
+.sc-mail h2{margin-top:0}
+.sc-mail label{display:block;margin:10px 0 4px;font-weight:600}
+.sc-mail input[type=email]{width:100%;max-width:420px}
+.sc-mail .sc-check{font-weight:400;display:flex;gap:8px;align-items:flex-start}
+.sc-mail .sc-check input{margin-top:4px;flex:none}
+.sc-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.sc-turnstile{margin:12px 0;min-height:0}
+.sc-stub{padding:8px 10px;border-radius:var(--r-s);background:var(--warn-bg)}
+.sc-status{font-weight:600}
+.sc-actions{margin-top:4px}
+.mdc-grade.mdc-g-a{background:#1f8a4c}.mdc-grade.mdc-g-b{background:#4f8a1f}.mdc-grade.mdc-g-c{background:#c98a00}.mdc-grade.mdc-g-d{background:#d0661b}.mdc-grade.mdc-g-f{background:#c8322b}
+@media print{.sc-actions,.sc-mail,#sc-form,.hdr,.ft,header,footer,nav{display:none!important}}
