@@ -47,8 +47,9 @@ import entra_guest_cross_tenant as GGUEST
 import purview_dlp_exchange_teams as GDLP
 import defender_endpoint_onboarding as GMDEONB
 import exchange_outbound_spam_forwarding as GOUTSPAM
+import macos_ade_enrollment_intune as GMACADE
 import quick_copilot_license_checks as Q
-GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS, GDNSSEC, GPIM, GMDO, GCONSENT, GAUDIT, GCOMPL, GSYNC, GGUEST, GDLP, GMDEONB, GOUTSPAM]
+GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS, GDNSSEC, GPIM, GMDO, GCONSENT, GAUDIT, GCOMPL, GSYNC, GGUEST, GDLP, GMDEONB, GOUTSPAM, GMACADE]
 import build_cyber as CY
 import build_trust as T
 import build_ux as UX
