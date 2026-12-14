@@ -40,6 +40,7 @@
  "guides--azure-devops-hardening-key-eater": "3c68f72df18293a7",
  "guides--cloud-native-ad-decommission": "bb5bf7b60f9cd7c0",
  "guides--conditional-access-baseline-report-only-to-enforced": "ae67048df1ac8502",
+ "guides--defender-endpoint-onboarding-intune-edr": "65200e2026f7cb08",
  "guides--defender-office-365-preset-policies-safe-links-attachments": "f53cfca12b6cbbd9",
  "guides--dnssec-caa-microsoft-365-domains": "8a33bc3ba28d3328",
  "guides--enterprise-ai-governance": "d848deb745f2a157",
