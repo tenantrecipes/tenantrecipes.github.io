@@ -1,5 +1,14 @@
 [
  {
+  "id": "azure-a3df33426755",
+  "first_seen": "2026-12-14T00:00:28Z",
+  "title": "Azure Storage experiencing issues across multiple regions",
+  "source": "Azure status feed (incidents)",
+  "link": "https://azure.status.microsoft/en-us/status/",
+  "start": "2026-12-13T18:00:00Z",
+  "last_seen": "2026-12-14T00:00:28Z"
+ },
+ {
   "id": "consumer-Outlook.com",
   "first_seen": "2026-12-09T02:10:54Z",
   "title": "Some users may be unable to send email messages to intended recipients through Outlook.com",
@@ -34,104 +43,5 @@
   "link": "https://status.cloud.microsoft/",
   "start": "2026-11-13T22:00:36Z",
   "last_seen": "2026-11-14T05:32:03Z"
- },
- {
-  "id": "mac-8699075d-35c0-49b1-8949-b505b6efeaca",
-  "first_seen": "2026-11-13T20:35:05Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T20:02:18Z",
-  "last_seen": "2026-11-13T21:30:19Z"
- },
- {
-  "id": "mac-389205a0-f8d9-4acb-9572-d501c1d8de97",
-  "first_seen": "2026-11-13T18:29:52Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T17:57:50Z",
-  "last_seen": "2026-11-13T19:30:25Z"
- },
- {
-  "id": "mac-17d8f322-6daf-4cd0-8505-7fc513376965",
-  "first_seen": "2026-11-13T16:36:05Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T16:07:11Z",
-  "last_seen": "2026-11-13T17:35:12Z"
- },
- {
-  "id": "mac-34df1caf-4a23-46c2-b6fd-e5039c0c28f0",
-  "first_seen": "2026-11-13T15:42:20Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T14:56:52Z",
-  "last_seen": "2026-11-13T15:42:20Z"
- },
- {
-  "id": "mac-0dc4d5fa-af5c-4f62-80a2-2347e54eb6da",
-  "first_seen": "2026-11-13T14:48:42Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T14:00:09Z",
-  "last_seen": "2026-11-13T14:48:42Z"
- },
- {
-  "id": "mac-e9639a1a-056c-49fe-9ed3-13bdcabe16b7",
-  "first_seen": "2026-11-13T13:55:17Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T12:58:36Z",
-  "last_seen": "2026-11-13T13:55:17Z"
- },
- {
-  "id": "mac-85753d52-7358-41e9-bc7f-d8d36b56bef5",
-  "first_seen": "2026-11-13T12:39:55Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T12:00:37Z",
-  "last_seen": "2026-11-13T12:39:55Z"
- },
- {
-  "id": "mac-e4e32ecb-f39d-4d82-8dfa-4633ac245ce2",
-  "first_seen": "2026-11-13T11:37:01Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T11:04:50Z",
-  "last_seen": "2026-11-13T11:37:01Z"
- },
- {
-  "id": "mac-f1f7896b-c2ac-49c2-8db7-64b92366b57a",
-  "first_seen": "2026-11-13T10:40:41Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T10:01:07Z",
-  "last_seen": "2026-11-13T10:40:41Z"
- },
- {
-  "id": "mac-1dce833c-1bce-4ca1-9a1d-e441c474d292",
-  "first_seen": "2026-11-13T09:39:33Z",
-  "title": "Microsoft 365 admin center: Service degradation",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T09:14:20Z",
-  "last_seen": "2026-11-13T09:39:33Z"
- },
- {
-  "id": "mac-fbe622ec-6e30-451e-a1ff-22a3e64711d2",
-  "first_seen": "2026-11-13T07:37:24Z",
-  "title": "Users may be unable to connect to multiple Microsoft 365 services",
-  "source": "Microsoft 365 admin center",
-  "link": "https://status.cloud.microsoft/",
-  "start": "2026-11-13T07:29:09Z",
-  "last_seen": "2026-11-13T08:39:37Z"
  }
 ]
