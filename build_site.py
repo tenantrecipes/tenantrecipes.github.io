@@ -35,8 +35,9 @@ import conditional_access_baseline as GCAB
 import m365_email_authentication as GMAIL
 import entra_phishing_resistant_mfa as GPRMFA
 import exchange_online_mta_sts as GMTASTS
+import microsoft_365_dns_records as GM365DNS
 import quick_copilot_license_checks as Q
-GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS]
+GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS]
 import build_cyber as CY
 import build_trust as T
 import build_ux as UX
