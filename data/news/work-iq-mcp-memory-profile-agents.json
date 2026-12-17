@@ -1,0 +1,28 @@
+{
+ "id": "work-iq-mcp-memory-profile-agents",
+ "status": "published",
+ "title": "Work IQ MCP opens user memory profiles to agents",
+ "date": "2026-12-17",
+ "category": "Copilot/AI",
+ "summary": "MC1539004 (published 5 November, updated 16 December 2026) adds a Work IQ MCP path, /memory/me/coreMemories, that gives authorized agents read-only access to the signed-in user's memory profile: Custom Instructions, Saved Memories and memories derived from chat history. Only the fetch tool is supported, memory cannot be written through Work IQ MCP and a user's profile is not shared with other users, and access is controlled by a new memory read policy under Microsoft 365 Admin center > Agents > Tools > Registry > Work IQ MCP > Policies, which is enabled by default like other read policies. If Enhanced personalization is disabled, Copilot Memory is unavailable through the path, and the user's own personalization settings decide which parts are included. Preview runs from mid to late December 2026 and general availability from early to late January 2027.",
+ "why": "Agents that connect to Work IQ MCP can read personalization data about the user, and the control that governs it is on by default. That is a data-governance decision for anyone reviewing agent access to user data.",
+ "todo": [
+  "Review the memory read policy for Work IQ MCP under Agents > Tools > Registry and decide whether agents should read memory profiles.",
+  "Check the Enhanced personalization control and how user personalization settings affect what is exposed.",
+  "Include memory access in agent reviews and data protection impact assessments for custom agents."
+ ],
+ "effective": "2027-01-01",
+ "effective_note": "Public preview mid to late December 2026; GA early to late January 2027 (per the 16 December 2026 update).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1539004",
+  "url": "https://mc.merill.net/message/MC1539004"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1539004: Work IQ expands memory capabilities to agents (updated 16 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1539004",
+   "checked": "2026-12-17"
+  }
+ ],
+ "last_verified": "2026-12-17"
+}

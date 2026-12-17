@@ -53,7 +53,8 @@
    "items": [
     "Backup systems use separate admin accounts with phishing-resistant MFA, not everyday domain accounts.",
     "Deleting backups, shortening retention, or using a feature that permanently deletes content under retention or legal hold (for example priority cleanup in Microsoft Purview) needs approval by a second person, and the approval is recorded.",
-    "Backup failures raise alerts that are followed up the same working day."
+    "Backup failures raise alerts that are followed up the same working day.",
+    "Backup servers and backup management consoles, including consoles used to manage backups for customers or subsidiaries, are patched within the timelines of the patch management policy, and their management interfaces are reachable only from administrative networks."
    ]
   },
   {
@@ -92,9 +93,9 @@
   }
  ],
  "status": "published",
- "last_verified": "2026-11-30",
+ "last_verified": "2026-12-17",
  "created": "2026-10-30",
- "updated": "2026-11-30",
+ "updated": "2026-12-17",
  "order": 70,
  "history": [
   {
@@ -108,6 +109,10 @@
   {
    "date": "2026-11-30",
    "note": "Reviewed. Microsoft 365 Backup recovery windows must be chosen and documented per policy (SharePoint/OneDrive up to 10 years, Exchange up to 2 years, default 1 year; MC1567262)."
+  },
+  {
+   "date": "2026-12-17",
+   "note": "Access and protection: backup servers and management consoles patched promptly and reachable only from administrative networks (exploited Veeam Service Provider Console flaws added to CISA KEV on 16 December 2026)."
   }
  ]
 }

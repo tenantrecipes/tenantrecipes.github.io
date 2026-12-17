@@ -79,7 +79,8 @@
   {
    "h": "Evidence and records",
    "p": [
-    "Preserve logs and affected systems before rebuilding where possible. Keep an incident record with timeline, decisions, impact and notifications for at least the period required by law and contracts."
+    "Preserve logs and affected systems before rebuilding where possible. Keep an incident record with timeline, decisions, impact and notifications for at least the period required by law and contracts.",
+    "For internet-facing appliances and servers (for example VPN gateways, email gateways, virtualization management and web servers), collect logs, configuration exports and, where possible, a snapshot or disk image before patching, upgrading or resetting the device, because patching stops further exploitation but does not remove accounts, files or configuration changes an attacker may already have made."
    ]
   },
   {
@@ -102,9 +103,9 @@
   }
  ],
  "status": "published",
- "last_verified": "2026-11-25",
+ "last_verified": "2026-12-17",
  "created": "2026-10-30",
- "updated": "2026-11-25",
+ "updated": "2026-12-17",
  "order": 60,
  "verified_by": "Pascal",
  "history": [
@@ -123,6 +124,10 @@
   {
    "date": "2026-11-25",
    "note": "Contain phase: pre-approved automatic containment for machine-speed intrusions (prompted by Microsoft Threat Intelligence's 25 November 2026 report on the ARTEX agentic attack framework)."
+  },
+  {
+   "date": "2026-12-17",
+   "note": "Evidence and records: collect appliance logs, configuration and images before patching or resetting exploited internet-facing devices."
   }
  ]
 }

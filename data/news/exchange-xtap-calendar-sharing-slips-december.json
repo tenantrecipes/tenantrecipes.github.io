@@ -4,15 +4,15 @@
  "title": "Cross-tenant calendar sharing via XTAP slips to 4 December",
  "date": "2026-11-23",
  "category": "M365",
- "summary": "Microsoft updated MC1446796 on 23 November 2026: worldwide Calendar Sharing through Microsoft 365 Cross-Tenant Access Policy (XTAP) is now expected to complete by 4 December 2026, previously 23 November. The GCC, GCC High and DoD rollout remains paused. Free/Busy and MailTips via XTAP were already due by 15 September. The EWSEnabled extension still keeps EWS-based sharing alive until the final EWS shutdown on 1 April 2027.",
+ "summary": "Microsoft updated MC1446796 on 23 November 2026: worldwide Calendar Sharing through Microsoft 365 Cross-Tenant Access Policy (XTAP) is now expected to complete by 4 December 2026, previously 23 November. The GCC, GCC High and DoD rollout remains paused. Free/Busy and MailTips via XTAP were already due by 15 September. The EWSEnabled extension still keeps EWS-based sharing alive until the final EWS shutdown on 1 April 2027; in the 15 December 2026 update, MC1446796 now lists the worldwide and GCC rollout as now available, and says the GCC High and DoD rollout has resumed and is expected to complete by mid-January 2027.",
  "why": "This is the second slip for the one piece of the EWS replacement that most partner-heavy tenants need. Anyone who planned to remove Sharing Policies this week has nothing to migrate to yet.",
  "todo": [
   "Do not remove EWS-based Sharing Policies until XTAP calendar sharing is visible in your tenant.",
   "Keep EWSEnabled set for the tenant if partners still rely on shared calendars; the bridge ends 1 April 2027.",
-  "Wait: completion 4 Dec 2026 per Microsoft."
+  "GCC High and DoD: plan the XTAP migration before the rollout completes in mid-January 2027, and keep the EWSEnabled bridge until then if needed."
  ],
  "effective": "2026-12-04",
- "effective_note": "Worldwide completion date per the 23 November 2026 update of MC1446796; Gov clouds paused.",
+ "effective_note": "Worldwide and GCC: now available per the 15 December 2026 update of MC1446796 (previously completion 4 Dec 2026). GCC High and DoD: resumed, expected complete by mid-January 2027.",
  "primary": {
   "title": "Microsoft Learn: Migrate to Microsoft 365 Cross-Tenant Access Policy",
   "url": "https://learn.microsoft.com/exchange/sharing/migrate-to-m365-xtap"
@@ -29,6 +29,11 @@
  ],
  "sources": [
   {
+   "title": "Message Center MC1446796: Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation (updated 15 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1446796",
+   "checked": "2026-12-17"
+  },
+  {
    "title": "MC1446796 as updated 23 November 2026 (reproduced by Modern Workspace Pro)",
    "url": "https://mwpro.co.uk/blog/2026/11/23/mc1446796-exchange-online-pauses-gov-rollout-and-shifts-cross-tenant-sharing-from-ews-to-microsoft-365-cross-tenant-access-policy-2/",
    "checked": "2026-11-23"
@@ -39,5 +44,5 @@
    "checked": "2026-11-23"
   }
  ],
- "last_verified": "2026-11-23"
+ "last_verified": "2026-12-17"
 }

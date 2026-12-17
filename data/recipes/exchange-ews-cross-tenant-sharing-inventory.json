@@ -14,7 +14,7 @@
   "List Sharing Policies with `Get-SharingPolicy | Format-List Name, Enabled, Domains, Default` and note every domain rule with CalendarSharingFreeBusySimple, Detail or Reviewer, plus any Anonymous rule (published calendars).",
   "Count which mailboxes each policy actually applies to: `Get-EXOMailbox -ResultSize Unlimited -RecipientTypeDetails UserMailbox,SharedMailbox -Properties SharingPolicy | Group-Object SharingPolicy | Select-Object Name, Count`.",
   "Record each in-scope partner's Entra tenant ID (ask their admin) and whether they will also migrate — the new policy is inbound-only, so two-way sharing needs a policy in both tenants.",
-  "Hand the inventory to the migration: Free/Busy and MailTips can move to Cross-Tenant Access Policy now; keep calendar-sharing policies until XTAP calendar sharing has reached your tenant (Microsoft's worldwide target is 23 November 2026)."
+  "Hand the inventory to the migration: Free/Busy and MailTips can move to Cross-Tenant Access Policy now; keep calendar-sharing policies until XTAP calendar sharing has reached your tenant. Per MC1446796 (updated 15 December 2026), XTAP calendar sharing is now available worldwide and in GCC, while the GCC High and DoD rollout has resumed and is expected to complete by mid-January 2027."
  ],
  "pitfalls": [
   "Removing a Sharing Policy that still serves an on-premises or hybrid partner: Cross-Tenant Access Policy only covers organizations hosted in Microsoft 365, so that partner loses sharing.",
@@ -37,6 +37,11 @@
    "symptom": "Partners report that your free/busy disappeared before you migrated",
    "cause": "EWS is being gradually disabled in Exchange Online",
    "fix": "Check the EWS deprecation guidance; Microsoft documents keeping EWS enabled (EWSEnabled) as a bridge until the final shutdown on 1 April 2027."
+  },
+  {
+   "symptom": "A GCC High or DoD tenant still has no XTAP calendar sharing to migrate to",
+   "cause": "The government-cloud rollout runs later than worldwide",
+   "fix": "MC1446796 (updated 15 December 2026) says the GCC High and DoD rollout has resumed and is expected to complete by mid-January 2027. Keep the calendar Sharing Policies and, if partners still rely on them, the EWSEnabled bridge, which ends on 1 April 2027."
   }
  ],
  "markers": {
@@ -58,10 +63,21 @@
    "title": "Exchange Team Blog: Cross-tenant Free/Busy, MailTips and Calendar Sharing are moving to Cross-Tenant Access Policy",
    "url": "https://techcommunity.microsoft.com/blog/exchange/cross-tenant-freebusy-mailtips-and-calendar-sharing-are-moving-to-cross-tenant-a/4545169",
    "checked": "2026-11-09"
+  },
+  {
+   "title": "Message Center MC1446796: Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation (updated 15 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1446796",
+   "checked": "2026-12-17"
   }
  ],
- "last_verified": "2026-11-09",
+ "last_verified": "2026-12-17",
  "verified_by": "Pascal",
  "created": "2026-11-09",
- "updated": "2026-11-09"
+ "updated": "2026-12-17",
+ "history": [
+  {
+   "date": "2026-12-17",
+   "note": "Updated the XTAP calendar sharing timeline (worldwide and GCC available; GCC High and DoD by mid-January 2027) and added a troubleshooting entry for government clouds."
+  }
+ ]
 }

@@ -1,0 +1,39 @@
+{
+ "id": "sharepoint-content-editor-web-part-linked-file-sanitization",
+ "status": "published",
+ "title": "SharePoint sanitizes scripts in Content Editor linked files",
+ "date": "2026-12-17",
+ "category": "M365",
+ "summary": "MC1594320 (15 December 2026), following Service Health communication SP1585383, says the classic Content Editor web part in SharePoint Online now sanitizes content loaded through its Content Link property when SharePoint cannot confirm that the linked file is trusted. Sanitization removes script elements, inline event handlers, javascript: URLs and embedded frames or objects before display; HTML and CSS that SharePoint considers safe still render. A linked file counts as trusted only if it is stored in a document library in the same site as the page (not a parent, root or sibling site) and was last saved by a user with the Add and Customize Pages permission while custom script was allowed on the site; content typed directly into the web part and trusted linked files are unchanged. Microsoft describes it as a security change and notes that it is common on sites where custom script is blocked, the default for most sites, and in edit mode affected web parts show a yellow notice that names the cause.",
+ "why": "Classic intranet pages that load JavaScript or jQuery customizations from linked files can silently lose that behaviour. It also matters for the classic page modernization planned for 2027-2028, and the fix involves re-allowing custom script, which is a security decision, not just a repair.",
+ "todo": [
+  "Ask site owners of classic pages to open affected pages in edit mode and look for the yellow notice under Content Editor web parts.",
+  "Review each linked file before restoring it: an untrusted file may have been edited by someone not allowed to add script to the site.",
+  "Move linked files into a document library in the same site as the page where they live elsewhere.",
+  "Plan to replace script-driven classic pages with modern alternatives ahead of the classic page restrictions from 1 March 2027 and 1 October 2028."
+ ],
+ "effective_note": "Announced 15 December 2026; Microsoft says the post may be updated as more details are confirmed.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1594320",
+  "url": "https://mc.merill.net/message/MC1594320"
+ },
+ "related": [
+  {
+   "title": "News: SharePoint blocks classic publishing sites from 1 March 2027",
+   "url": "news/sharepoint-classic-publishing-blocked-march-2027.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1594320: Content Editor web part removes script from linked files (15 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1594320",
+   "checked": "2026-12-17"
+  },
+  {
+   "title": "Message Center MC1464926: Upcoming changes to classic publishing sites, classic user-created pages and custom scripting in SharePoint Online",
+   "url": "https://mc.merill.net/message/MC1464926",
+   "checked": "2026-12-17"
+  }
+ ],
+ "last_verified": "2026-12-17"
+}

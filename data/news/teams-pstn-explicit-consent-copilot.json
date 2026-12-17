@@ -1,0 +1,28 @@
+{
+ "id": "teams-pstn-explicit-consent-copilot",
+ "status": "published",
+ "title": "Teams: PSTN callers must consent to Copilot from January",
+ "date": "2026-12-17",
+ "category": "M365",
+ "summary": "MC1593027 (15 December 2026) extends Explicit Consent in Microsoft Teams to PSTN participants for Copilot, in meetings and 1:1 calls. One consent decision covers recording, transcription and Copilot, including Copilot-only scenarios, and participants are not prompted again if another of these starts in the same meeting or call; when the applicable Explicit Consent policy is enabled, PSTN participants hear an announcement and press 1 to consent or 2 to decline, those who decline stay muted until they consent, and there is no prompt if the policy is disabled. Meetings and calls have separate policies, and rollout starts mid-January 2027 and completes late January 2027 worldwide (mid-February 2027 for GCC, GCC High and DoD). Microsoft says consent information is logged with the existing audit mechanism and that the Teams client experience does not change.",
+ "why": "Copilot in meetings with dial-in participants becomes subject to the same consent gate as recording. Organizations that rely on Copilot notes for calls with external PSTN participants should know that a declined or missing consent keeps the participant muted, and that the behaviour depends on a policy choice.",
+ "todo": [
+  "Review the Explicit Consent policies for meetings and for calls, and decide whether they should be enabled.",
+  "Tell meeting organizers and support staff that PSTN participants press 1 to consent and 2 to decline, and that declining keeps them muted.",
+  "Update support and compliance material that describes consent for recording and transcription only."
+ ],
+ "effective": "2027-01-15",
+ "effective_note": "Rollout mid to late January 2027 worldwide; GCC, GCC High and DoD to mid-February 2027.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1593027",
+  "url": "https://mc.merill.net/message/MC1593027"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1593027: Microsoft Teams: Explicit consent for Copilot for PSTN participants in meetings and 1:1 calls (15 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1593027",
+   "checked": "2026-12-17"
+  }
+ ],
+ "last_verified": "2026-12-17"
+}

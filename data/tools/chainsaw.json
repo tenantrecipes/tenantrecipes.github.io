@@ -1,0 +1,57 @@
+{
+ "id": "chainsaw",
+ "status": "published",
+ "kind": "tool",
+ "name": "Chainsaw",
+ "vendor": "WithSecure (Countercept)",
+ "category": "Detection & DFIR",
+ "what": "A fast, standalone first-response tool written in Rust for Windows forensic artefacts. It hunts through event logs with Sigma rules and its own Chainsaw rules, searches artefacts by string or regular expression, detects gaps in event logs, builds Shimcache execution timelines enriched with Amcache, analyses the SRUM database and dumps raw content from the MFT, registry hives and ESE databases.",
+ "when": "For quick triage of collected Windows artefacts when EDR telemetry is missing or incomplete, for example on servers that were internet-facing while a KEV flaw was unpatched, and when you want Sigma coverage plus artefact searches (keywords, IOCs) in one pass. Complements Hayabusa, which focuses on Sigma timelines of event logs.",
+ "license": "GPL-3.0",
+ "cost": "open source",
+ "cost_note": "GPL-3.0 licensed; check the license before redistributing or embedding it in a product.",
+ "url": "https://github.com/WithSecureLabs/chainsaw",
+ "repo": "https://github.com/WithSecureLabs/chainsaw",
+ "example": [
+  "Download a pre-compiled release from GitHub (v2.18.1, published 29 November 2026, was the latest on 17 December 2026). Since v2 the Sigma rules are not bundled as a submodule; clone the SigmaHQ repository separately, or use the all-in-one release package.",
+  "Hunt with Sigma and Chainsaw rules: `./chainsaw hunt ./logs/ -s sigma/ --mapping mappings/sigma-event-logs-all.yml -r rules/ --csv --output results`. The mapping file tells Chainsaw which event fields correspond to Sigma fields.",
+  "Limit the time window and get JSON with `--from \"2026-12-01T00:00:00\" --to \"2026-12-17T00:00:00\" --json`, or focus on high-severity detections with `--level critical`.",
+  "Search for keywords or IOCs across artefacts: `chainsaw search` takes a pattern, `-e/--regex` for regular expressions, `-i` to ignore case and `--json` for JSON output.",
+  "Check for removed or missing log records with `./chainsaw analyse gaps ./Logs/`, and build an execution timeline with `./chainsaw analyse shimcache ./SYSTEM --amcache ./Amcache.hve --tspair --output ./output.csv`."
+ ],
+ "pitfalls": [
+  "The README warns that EDR or antivirus may flag Chainsaw, usually because bundled example logs or Sigma rules contain strings such as malware tool names; a few engines have also flagged the binary heuristically. Download from the official release and verify before use.",
+  "Detections depend on the logs you collected and the audit settings on the host; missing Sysmon or process creation auditing means fewer matches.",
+  "Sigma mapping files decide which rules can match; use the mapping supplied in the repository for event logs.",
+  "Only analyse systems you own or are authorised to investigate, and treat collected artefacts and results as evidence.",
+  "Commands above follow the upstream README; we have not run them in a lab for this page."
+ ],
+ "sources": [
+  {
+   "title": "Chainsaw README on GitHub (WithSecureLabs/chainsaw)",
+   "url": "https://github.com/WithSecureLabs/chainsaw",
+   "checked": "2026-12-17"
+  },
+  {
+   "title": "Chainsaw releases",
+   "url": "https://github.com/WithSecureLabs/chainsaw/releases",
+   "checked": "2026-12-17"
+  }
+ ],
+ "related": [
+  {
+   "title": "Hayabusa: Windows event log timelines with Sigma rules",
+   "url": "tools/hayabusa.html"
+  }
+ ],
+ "last_verified": "2026-12-17",
+ "created": "2026-12-17",
+ "updated": "2026-12-17",
+ "order": 20,
+ "hashtags": [
+  "DFIR",
+  "ThreatHunting",
+  "CyberSecurity",
+  "InfoSec"
+ ]
+}

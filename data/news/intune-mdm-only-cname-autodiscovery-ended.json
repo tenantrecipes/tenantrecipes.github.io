@@ -1,0 +1,29 @@
+{
+ "id": "intune-mdm-only-cname-autodiscovery-ended",
+ "status": "published",
+ "title": "Intune ends CNAME discovery for MDM-only enrollment",
+ "date": "2026-12-17",
+ "category": "Intune",
+ "summary": "MC1509780 (published 15 October, updated 16 December 2026) says that from 15 December 2026, or soon after, Intune no longer supports DNS CNAME-based auto-discovery for Windows MDM-only enrollment. Enrollments managed through Microsoft Entra ID or other identity platforms are not affected, and neither are devices that are already enrolled. Where an organization relied on an EnterpriseEnrollment CNAME record for MDM-only enrollment, users now have to enter the Microsoft enrollment server URL when prompted: https://enrollment.manage.microsoft.com/enrollmentserver/discovery.svc. Windows MDM-only enrollment itself remains supported; only the CNAME lookup is withdrawn.",
+ "why": "MDM-only enrollment is the path used by non-Entra device management setups and some third-party or scripted onboarding flows. If your enrollment instructions still depend on the CNAME, new enrollments stall at the server prompt and the help desk gets the calls.",
+ "todo": [
+  "Check whether any Windows enrollment flow uses MDM-only enrollment together with an EnterpriseEnrollment CNAME record.",
+  "Update enrollment guides, provisioning instructions and help desk scripts so users are told to enter https://enrollment.manage.microsoft.com/enrollmentserver/discovery.svc when asked for the enrollment server.",
+  "No action for Entra-managed enrollments or devices that are already enrolled.",
+  "Consider whether MDM-only enrollment is still the right path, or whether Entra join or registration fits better."
+ ],
+ "effective": "2026-12-15",
+ "effective_note": "From 15 December 2026 or soon after (MC1509780, updated 15 December 2026).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1509780",
+  "url": "https://mc.merill.net/message/MC1509780"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1509780: Intune ending support for Windows MDM-only enrollment CNAME auto-discovery (updated 16 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1509780",
+   "checked": "2026-12-17"
+  }
+ ],
+ "last_verified": "2026-12-17"
+}

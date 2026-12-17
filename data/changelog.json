@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-17",
+  "kind": "site",
+  "type": "News",
+  "title": "Intune CNAME discovery ends, SharePoint CEWP sanitization, classic Outlook to 2035",
+  "blurb": "Intune ends CNAME auto-discovery for Windows MDM-only enrollment (MC1509780); SharePoint sanitizes scripts in Content Editor linked files (MC1594320); classic Outlook for Windows supported to at least 2035 (MC1594989); Teams PSTN consent for Copilot (MC1593027); hotpatch OOB fix for startup error 0xC0000428 (MC1592379); Work IQ MCP memory profiles for agents (MC1539004). XTAP calendar sharing news updated: GCC High and DoD by mid-January 2027.",
+  "url": "news/index.html",
+  "text": "MC1509780 MC1594320 MC1594989 MC1593027 MC1592379 MC1539004 MC1446796"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "site",
+  "type": "Security",
+  "title": "KEV 15-17 Dec: vCenter, Cisco ASA/FTD, FortiWeb, SAP, Veeam, Barracuda, Drupal",
+  "blurb": "Exploited vCenter Directory Service auth bypass CVE-2026-123903; ONLYOFFICE Workspace CVE-2026-142119; Cisco ASA/FTD VPN web server RCE CVE-2026-131524; FortiWeb CVE-2026-142383; SAP NetWeaver ABAP SAML CVE-2026-120017; Veeam Service Provider Console CVE-2026-58072/58073; Barracuda ESG CVE-2026-151754; Drupal JSON:API CVE-2026-154269; plus 16 mostly older KEV additions from 16 December in one batch page.",
+  "url": "security/index.html",
+  "text": "CVE-2026-123903 CVE-2026-142119 CVE-2026-131524 CVE-2026-142383 CVE-2026-120017 CVE-2026-58072 CVE-2026-58073 CVE-2026-151754 CVE-2026-154269"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "site",
+  "type": "Tools",
+  "title": "Chainsaw and a SharePoint Content Editor check",
+  "blurb": "New tool page for Chainsaw (Windows forensic artefact hunting with Sigma rules) and a method to find classic Content Editor web parts whose linked files were sanitized.",
+  "url": "tools/index.html",
+  "text": "Chainsaw SharePoint Content Editor"
+ },
+ {
   "date": "2026-12-14",
   "kind": "site",
   "type": "News",

@@ -35,6 +35,7 @@ It covers servers, databases, business applications, endpoints holding unique da
 - Backup systems use separate admin accounts with phishing-resistant MFA, not everyday domain accounts.
 - Deleting backups, shortening retention, or using a feature that permanently deletes content under retention or legal hold (for example priority cleanup in Microsoft Purview) needs approval by a second person, and the approval is recorded.
 - Backup failures raise alerts that are followed up the same working day.
+- Backup servers and backup management consoles, including consoles used to manage backups for customers or subsidiaries, are patched within the timelines of the patch management policy, and their management interfaces are reachable only from administrative networks.
 
 ## 5. Testing
 

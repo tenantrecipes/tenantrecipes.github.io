@@ -1,0 +1,33 @@
+{
+ "id": "windows-hotpatch-oob-startup-error-0xc0000428",
+ "status": "published",
+ "title": "Hotpatch OOB update fixes startup error 0xC0000428",
+ "date": "2026-12-17",
+ "category": "Windows",
+ "summary": "MC1592379 (14 December 2026) says Microsoft released an out-of-band, non-security cumulative hotpatch update for enterprise devices enrolled in hotpatching. After the December 2026 Windows hotpatch update, a limited number of enterprise devices failed to start with error 0xC0000428, because on restart Windows could not verify the signatures of certain hotpatched drivers loaded during startup. Microsoft says it has seen this only on a limited number of enterprise devices in its own environment, with no reports outside it, and released the update as a precaution. It installs automatically on hotpatch-enrolled enterprise devices without requiring a restart: KB5144098 for Windows 11 versions 26H2, 25H2 and 24H2, and KB5143994 for Windows Server 2025.",
+ "why": "A startup failure after a hotpatch is easy to misattribute to drivers or hardware. Knowing the signature cause and the OOB fix avoids unnecessary rebuilds, and confirming the OOB update landed is the check that matters.",
+ "todo": [
+  "Check that hotpatch-enrolled Windows 11 and Windows Server 2025 devices received KB5144098 or KB5143994.",
+  "If a hotpatch device fails to start with 0xC0000428, treat this known issue as the first suspect before driver rollback.",
+  "No action for devices that are not enrolled in hotpatching."
+ ],
+ "effective_note": "Out-of-band hotpatch released 14 December 2026.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1592379",
+  "url": "https://mc.merill.net/message/MC1592379"
+ },
+ "related": [
+  {
+   "title": "News: Windows Server 2025 hotpatch known issues, December 2026",
+   "url": "news/windows-server-2025-hotpatch-smis-december-2026.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1592379: Out-of-band hotpatch update released to address potential issue during Windows startup (14 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1592379",
+   "checked": "2026-12-17"
+  }
+ ],
+ "last_verified": "2026-12-17"
+}

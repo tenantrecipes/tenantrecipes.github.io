@@ -1,0 +1,48 @@
+{
+ "id": "sharepoint-content-editor-linked-file-check",
+ "status": "published",
+ "kind": "method",
+ "name": "Find classic Content Editor web parts with sanitized linked files",
+ "category": "Methods",
+ "what": "A short review method for classic SharePoint pages whose Content Editor web part loads content from a linked file. Since the change announced in MC1594320 (15 December 2026), SharePoint sanitizes that content when it cannot confirm the linked file is trusted, which can stop JavaScript or jQuery customizations from running.",
+ "when": "When users report that scripts, widgets or formatting on classic pages stopped working in December 2026, and before modernizing classic pages ahead of the 2027-2028 classic page restrictions. Based on Microsoft's guidance in MC1594320; not tested in a tenant.",
+ "cost": "free",
+ "cost_note": "Uses the SharePoint page editor and site settings you already have.",
+ "url": "https://mc.merill.net/message/MC1594320",
+ "example": [
+  "List classic sites and pages that still use Content Editor web parts; start with intranet pages that load scripts or jQuery from files.",
+  "Open the classic page, select Edit, and look for a notice with a yellow background directly below the web part content. Only page editors see it, and only when sanitization removed something.",
+  "Read the notice text to find the cause: the linked file was last saved without custom script permission (or while custom script was blocked), the file is hosted outside the site collection, or the file's trust could not be confirmed (for example not in a document library).",
+  "Check where the linked file is stored. It is trusted only if it is in a document library in the same site as the page, not a parent, root or sibling site, and was last saved by a user with Add and Customize Pages while custom script was allowed.",
+  "Review the linked file's content and version history before restoring script, because an untrusted file may have been edited by someone not allowed to add script to the site.",
+  "Record each affected web part, the cause and the decision (restore, move the file, or replace with a modern alternative) for the site owner."
+ ],
+ "pitfalls": [
+  "Content typed directly into the web part is not affected; only content loaded through Content Link is.",
+  "Restoring script can mean allowing custom script on the site, which weakens a default protection; treat it as a security decision.",
+  "A file in another site of the same site collection cannot be verified; it must be in the same site, including subsites.",
+  "MC1594320 says it may be updated as more details are confirmed."
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1594320: Content Editor web part removes script from linked files (15 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1594320",
+   "checked": "2026-12-17"
+  }
+ ],
+ "related": [
+  {
+   "title": "News: SharePoint sanitizes scripts in Content Editor linked files",
+   "url": "news/sharepoint-content-editor-web-part-linked-file-sanitization.html"
+  }
+ ],
+ "last_verified": "2026-12-17",
+ "created": "2026-12-17",
+ "updated": "2026-12-17",
+ "order": 420,
+ "hashtags": [
+  "SharePoint",
+  "Microsoft365",
+  "CyberSecurity"
+ ]
+}

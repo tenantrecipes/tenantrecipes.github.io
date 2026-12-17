@@ -52,6 +52,8 @@ It covers any event that threatens the confidentiality, integrity or availabilit
 
 Preserve logs and affected systems before rebuilding where possible. Keep an incident record with timeline, decisions, impact and notifications for at least the period required by law and contracts.
 
+For internet-facing appliances and servers (for example VPN gateways, email gateways, virtualization management and web servers), collect logs, configuration exports and, where possible, a snapshot or disk image before patching, upgrading or resetting the device, because patching stops further exploitation but does not remove accounts, files or configuration changes an attacker may already have made.
+
 ## 8. Exceptions
 
 Exceptions must be requested in writing, explain the business reason and the risk, include compensating measures, and have an end date. {{OWNER}} approves or rejects them and keeps a record.

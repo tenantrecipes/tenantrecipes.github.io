@@ -1,0 +1,29 @@
+{
+ "id": "classic-outlook-windows-support-extended-2035",
+ "status": "published",
+ "title": "Classic Outlook for Windows supported to at least 2035",
+ "date": "2026-12-17",
+ "category": "Retirements",
+ "summary": "MC1594989 (16 December 2026) extends support for classic Outlook for Windows from 2029 to at least 2035, in line with the extended support timeline for Exchange Server on-premises. Microsoft is no longer planning to automatically switch customers to new Outlook in March 2027, previously communicated as the opt-out phase in MC949965, and says administrators keep control of when their organization moves. From January 2027 administrators can configure classic Outlook to replace the existing toggle with a button that launches new Outlook without closing classic Outlook, so both clients can run side by side; the toggle remains an option, existing settings do not change without administrator action, and public blogs and documentation that mention 2029 will be updated from early January 2027.",
+ "why": "Migration plans, add-in roadmaps and user communications that were built around a 2029 end date or a forced March 2027 switch now have more time, but the coexistence button is admin-controlled, so nothing changes unless you configure it.",
+ "todo": [
+  "Update migration plans and internal guidance that cite 2029 or an automatic March 2027 switch.",
+  "Decide per user group, using Microsoft's feature comparison, where new Outlook fits now and where classic Outlook is still needed.",
+  "When the configuration for the new side-by-side button is published, decide whether to replace the toggle for pilot groups.",
+  "Keep add-in, COM and integration dependencies in scope of the plan; the longer timeline does not remove them."
+ ],
+ "effective": "2027-01-31",
+ "effective_note": "Side-by-side launch button rollout in January 2027; classic Outlook supported until at least 2035.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1594989",
+  "url": "https://mc.merill.net/message/MC1594989"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1594989: Microsoft Outlook for Windows: Extended support timeline and migration updates (16 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1594989",
+   "checked": "2026-12-17"
+  }
+ ],
+ "last_verified": "2026-12-17"
+}
