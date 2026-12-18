@@ -276,8 +276,8 @@ def trust_bottom(rel, path, title, item, heading):
                    for s in item["sources"])
     last = item.get("last_verified")
     return (f'<section class="vs" id="verified" aria-labelledby="vs-h"><h2 id="vs-h">{heading}</h2>'
-            f'<p class="fine">Each source below was opened and compared with the steps on this page on the date shown. '
-            + (f'Page last verified <strong>{fmt(last)}</strong>' if last else 'Not yet verified')
+            f'<p class="fine">{esc(item.get("sources_intro", "Each source below was opened and compared with the steps on this page on the date shown."))} '
+            + (f'{esc(item.get("bottom_date_label", "Page last verified"))} <strong>{fmt(last)}</strong>' if last else 'Not yet verified')
             + (f' · last updated {fmt(item["updated"])}' if item.get("updated") else "") + '.</p>'
             f'<ul class="vs-l">{rows}</ul>'
             f'<div class="vs-f"><p>Spotted something wrong or outdated? Corrections are public and logged in the <a href="{rel}changelog/index.html">changelog</a>.</p>'
@@ -716,21 +716,21 @@ def verify_card(rel, item, noun="Microsoft sources"):
     last = item.get("last_verified")
     due = stale(last)
     badge = ('<span class="vc-b vc-due">' + icon("clock") + 'Re-check due</span>') if due else \
-            ('<span class="vc-b vc-ok">' + icon("check") + 'Verified</span>')
+            ('<span class="vc-b vc-ok">' + icon("check") + esc(item.get("verification_badge", "Verified")) + '</span>')
     prim = ""
     if srcs:
         s = srcs[0]
         when = f' · checked on <time datetime="{s["checked"]}">{fmt(s["checked"])}</time>' if s.get("checked") else " · check date not recorded"
         prim = (f'<div class="vc-p"><span class="vc-l">Primary source</span><a href="{E(s["url"])}">{esc(s["title"])}</a>'
                 f'<span class="vc-w">{when.lstrip(" ·")}</span></div>')
-    stats = (f'<dl class="vc-s"><div><dt>Last verified</dt><dd>{fmt(last) if last else "Not yet"}</dd></div>'
+    stats = (f'<dl class="vc-s"><div><dt>{esc(item.get("last_checked_label", "Last verified"))}</dt><dd>{fmt(last) if last else "Not yet"}</dd></div>'
              f'<div><dt>Sources checked</dt><dd><a href="#verified">{len(srcs)} {noun}</a></dd></div>'
              + (f'<div><dt>Last updated</dt><dd>{fmt(item["updated"])}</dd></div>' if item.get("updated") else "")
              + '</dl>')
     warn = (f'<p class="vc-warn">{icon("alert")}This page was last checked more than {C.REVERIFY_DAYS} days ago. '
             'Check the linked sources before you make production changes.</p>') if due else ""
     return (f'<section class="vc{" is-due" if due else ""}" aria-labelledby="vc-h"><div class="vc-h"><span class="vc-i">{icon("shield")}</span>'
-            f'<h2 id="vc-h">Verification</h2>{badge}<a class="vc-m" href="{rel}methodology.html">How we verify {icon("arrow")}</a></div>'
+            f'<h2 id="vc-h">{esc(item.get("verification_heading", "Verification"))}</h2>{badge}<a class="vc-m" href="{rel}methodology.html">{esc(item.get("methodology_link_label", "How we verify"))} {icon("arrow")}</a></div>'
             f'{prim}{stats}{warn}</section>')
 
 

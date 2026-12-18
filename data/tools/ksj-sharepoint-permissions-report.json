@@ -1,0 +1,76 @@
+{
+ "id": "ksj-sharepoint-permissions-report",
+ "status": "published",
+ "kind": "tool",
+ "name": "KSJ SharePoint permissions report",
+ "vendor": "Kaspars Jurjāns, SIA KSJ",
+ "category": "M365 & Entra",
+ "what": "This tool comes from Kaspars Jurjāns of SIA KSJ. Tenant Recipes only describes it and links to the author's page, and does not republish the script. The author describes it as a free, read-only PnP PowerShell script (Get-SharePointPermissionsReport.ps1) that writes the permissions of one or more SharePoint Online sites to a CSV file. According to the author's page, for each named site it reports the site itself and every list and library that is not hidden, marking lists that inherit permissions with Inheritance = Inherited. With -IncludeFoldersAndFiles it also reports folders, files and list items that have unique permissions. Each row is one object, one principal, one permission level and one member, and shows who has access and with which permission level: SharePoint groups (members listed one per row), people, Microsoft Entra security groups, Microsoft 365 groups, Everyone and Everyone except external users. Sharing links appear as GrantedToType SharingLink with the link kind (for example OrganizationEdit) in Note, and guests are flagged in the External column. The console prints a short summary for each site. The author states that the script does not change any permission, group, file, list or setting.",
+ "when": "Before you turn on AI search or an AI assistant, with or without Microsoft 365 Copilot, to find out who can open what: where inheritance is broken, what is open to everyone, which sharing links exist and which guests have access.",
+ "license": "MIT (stated by the author on the source page; the script itself contains no license text)",
+ "cost": "free",
+ "cost_note": "The author's page presents it as a free SharePoint tool and says \"Published under the MIT License\". The script on that page contains no license or copyright text, and we found no separate download or repository for it.",
+ "url": "https://ksj.lv/en/sharepoint-tools/sharepoint-permissions-report/",
+ "example": [
+  "Copy the script from the source page (the Copy button in \"The script\" section), save it as `Get-SharePointPermissionsReport.ps1` and read it before running. It needs PowerShell 7.4 or later (Windows PowerShell 5.1 does not run it) and PnP PowerShell 3.x (written for 3.5.0).",
+  "Warning: the app registration needs the delegated SharePoint permission AllSites.FullControl with admin consent. The AllSites.Read app used by KSJ's other scripts is not enough: the author reports that apps with only AllSites.Read, or with AllSites.Manage, were refused with \"Attempted to perform an unauthorized operation.\" AllSites.FullControl lets the app do everything the signed-in user can do on the sites.",
+  "Register a separate app for this script, as the author suggests. When the command finishes, it shows the Application (client) ID, which the script asks for: `Register-PnPEntraIDAppForInteractiveLogin -ApplicationName \"PnP permissions report\" -Tenant yourtenant.onmicrosoft.com -SharePointDelegatePermissions \"AllSites.FullControl\"`",
+  "Run it as a site owner (Full Control) or, for a complete report, as a site collection administrator. Without -OutputPath the CSV is saved in the current folder as `sharepoint-permissions-report-yyyyMMdd-HHmm.csv`, and an existing file with the same name is replaced: `.\\Get-SharePointPermissionsReport.ps1 -SiteUrls \"https://contoso.sharepoint.com/sites/Contoso\" -ClientId \"00000000-0000-0000-0000-000000000000\"`",
+  "Add `-IncludeFoldersAndFiles` to include folders, files and list items with unique permissions, and `-IncludeLimitedAccess` to keep Limited Access rows, which are left out by default. Check the exit code: 0 means the CSV was written and everything was read, 2 means the CSV was written but the report is not complete, and 1 means nothing could be read or no CSV was written."
+ ],
+ "pitfalls": [
+  "Warning: AllSites.FullControl is a powerful delegated permission. It lets the app do everything you can do on the sites, even though the author states that this script only uses it to read. Use a separate app registration for this script and review the consent before approving it.",
+  "The description of what the script reports and its limitations on this page follows the author's own page and the script published there.",
+  "Subsites are not followed. Run the script again with the subsite URL; direct subsites are listed in the console as not included.",
+  "Members of Microsoft Entra security groups and Microsoft 365 groups are not expanded. Such a grant gets one row with Note \"group members not expanded\".",
+  "Site collection administrators can open everything, but they are not a permission grant, so they are not in the CSV. `Get-PnPSiteCollectionAdmin` lists them.",
+  "SharePoint only returns folders, files and items that the signed-in account can see, so run it as a site collection administrator for a complete report.",
+  "Limited Access rows are left out unless you use -IncludeLimitedAccess. Even with the switch, the console counts of grants to Everyone, of direct user grants and of external users leave them out.",
+  "External is True when the sign-in name shows a guest (#ext# or urn:spo:guest). For members of SharePoint groups the script also checks SharePoint's guest flags, but for a permission granted directly to a person the sign-in name is the only check.",
+  "Telemetry: the author states that in each of the two recorded test sessions, one request went to dc.services.visualstudio.com, an Application Insights address, even though PnP telemetry was turned off with PNPPOWERSHELL_DISABLETELEMETRY. The script does not contain this address, and the author has not traced which module sends it.",
+  "The author tested the script on 2026-12-10 (UTC) on one site in a Microsoft 365 developer tenant, using Connect-PnPOnline -DeviceLogin instead of the script's -Interactive sign-in. Not tested, according to the author: guests and the external user count in a live tenant, Anyone links, lists with more than 5,000 items, throttling on large sites, subsites, several sites in one run, a site owner who is not a site collection administrator, non-English sites, the -Interactive sign-in, and Windows.",
+  "-IncludeFoldersAndFiles reads every item in every visible list and library, so it costs more requests on large libraries.",
+  "Run it only in tenants you administer."
+ ],
+ "sources": [
+  {
+   "title": "KSJ: SharePoint Online permissions report (script page by Kaspars Jurjāns, SIA KSJ)",
+   "url": "https://ksj.lv/en/sharepoint-tools/sharepoint-permissions-report/",
+   "checked": "2026-12-18"
+  },
+  {
+   "title": "KSJ: Start here (PowerShell 7, PnP PowerShell and app registration for the KSJ scripts)",
+   "url": "https://ksj.lv/en/sharepoint-tools/start-here/",
+   "checked": "2026-12-18"
+  },
+  {
+   "title": "Microsoft Learn: Understanding permission levels in SharePoint",
+   "url": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+   "checked": "2026-12-18"
+  }
+ ],
+ "last_verified": "2026-12-18",
+ "created": "2026-12-18",
+ "updated": "2026-12-18",
+ "order": 397,
+ "hashtags": [
+  "SharePoint",
+  "Microsoft365",
+  "PowerShell",
+  "SysAdmin"
+ ],
+ "source_noun": "source",
+ "verification_badge": "Sources listed",
+ "sources_heading": "Sources",
+ "notice": {
+  "title": "Only run this script in tenants you administer or have permission to review.",
+  "text": "According to the author, the script reads SharePoint permissions and saves them to a local CSV file. The app registration still needs AllSites.FullControl, which lets the app do everything the signed-in user can do on the sites."
+ },
+ "sources_card_noun": "sources",
+ "verification_heading": "Sources",
+ "last_checked_label": "Sources checked on",
+ "source_link_label": "Source page",
+ "methodology_link_label": "About our checks",
+ "sources_intro": "Each source below was opened and compared with the text on this page on the date shown.",
+ "bottom_date_label": "Sources checked on"
+}

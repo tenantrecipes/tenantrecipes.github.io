@@ -58,7 +58,12 @@ def load():
     return sorted(out, key=lambda e: (CATEGORIES.index(e["category"]), e.get("order", 0)))
 
 
-def notice():
+def notice(e=None):
+    # Optional per-page wording from the entry's "notice" field. Entries without it keep the shared text.
+    custom = (e or {}).get("notice")
+    if isinstance(custom, dict) and custom.get("title"):
+        return (f'<aside class="tl-perm" role="note">{T.icon("alert")}<span><strong>{T.esc(custom["title"])}</strong> '
+                f'{T.esc(custom.get("text", ""))}</span></aside>')
     return (f'<aside class="tl-perm" role="note">{T.icon("alert")}<span><strong>{NOTICE}</strong> '
             'Scanning or attacking systems without permission can be illegal and can disrupt services. '
             'Get approval in writing, agree the scope, and tell the people who monitor those systems.</span></aside>')
@@ -174,12 +179,12 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME):
                      + (f'<div><dt>Maker</dt><dd>{esc(e["vendor"])}</dd></div>' if e.get("vendor") else "")
                      + f'<div><dt>Cost</dt><dd>{cost_badge(e)}</dd></div>'
                      + (f'<div><dt>License</dt><dd>{esc(e["license"])}</dd></div>' if e.get("license") else "")
-                     + f'<div><dt>Official site</dt><dd><a href="{E(e["url"])}" rel="noopener">{esc(_host(e["url"]))}</a></dd></div>'
+                     + f'<div><dt>{esc(e.get("source_link_label", "Official site"))}</dt><dd><a href="{E(e["url"])}" rel="noopener">{esc(_host(e["url"]))}</a></dd></div>'
                      + (f'<div><dt>Source code</dt><dd><a href="{E(e["repo"])}" rel="noopener">GitHub</a></dd></div>' if e.get("repo") else "")
                      + '</dl>' + (f'<p class="fine">{esc(e["cost_note"])}</p>' if e.get("cost_note") else ""))
             kind = "Method" if ism else "Tool"
             chips = T.chip("layers", esc(e["category"])) + T.chip("list", f'{len(e["example"])} steps') \
-                + T.chip("link", f'{len(e["sources"])} official source{"s" if len(e["sources"]) != 1 else ""}')
+                + T.chip("link", f'{len(e["sources"])} {e.get("source_noun", "official source")}{"s" if len(e["sources"]) != 1 else ""}')
             toc = [("what", "What it does" if not ism else "What it is"), ("when", "When to use it"), ("example", "Step by step"),
                    ("pitfalls", "Pitfalls"), ("verified", "Sources & corrections")]
             rel_items = [(x["name"], f'{rel}tools/{x["id"]}.html') for x in ents if x["category"] == e["category"] and x["id"] != e["id"]][:5] \
@@ -187,14 +192,14 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME):
             return (T.page_hero(rel, T.crumbs_dark(rel, path, [("Home", rel + "index.html"), ("Tools", rel + "tools/index.html"), (e["category"], None)]),
                                 f'{T.icon("shield")}{kind} · {esc(e["category"])}', esc(e["name"]), "", chips, kind="cyber")
                     + '<main class="wrap pg"><div class="pg-grid"><article class="doc">'
-                    + T.verify_card(rel, e, "official sources") + notice()
+                    + T.verify_card(rel, e, e.get("sources_card_noun", "official sources")) + notice(e)
                     + f'<h2 id="what">{"What it is" if ism else "What it does"}</h2><p>{esc(e["what"])}</p>{facts}'
                     f'<h2 id="when">When to use it</h2><p>{esc(e["when"])}</p>'
                     f'<h2 id="example" class="h-ic">{T.icon("list")}Step by step</h2><ol class="steps">'
                     + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["example"]) + '</ol>'
                     + f'<section id="pitfalls" class="co co-warn"><p class="co-h">{T.icon("alert")}Pitfalls</p><ul>'
                     + "".join(f'<li>{step_html(p)}</li>' for p in e["pitfalls"]) + '</ul></section>'
-                    + T.trust_bottom(rel, path, e["name"], e, "Verified against (official sources)") + '</article>'
+                    + T.trust_bottom(rel, path, e["name"], e, e.get("sources_heading", "Verified against (official sources)")) + '</article>'
                     + T.side_nav(rel, toc, rel_items, f'More in {e["category"]}')
                     + '</div>' + signup(rel, "tools-" + e["id"]) + '</main>')
         title = e["name"] if e["kind"] == "method" else tool_title(e)
