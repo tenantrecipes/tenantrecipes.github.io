@@ -300,6 +300,7 @@ def head(title, desc, rel, path, og_type="website", og_auto=True):
     tags.append(f'<link rel="stylesheet" href="{rel}assets/style.css">')
     tags.append(f'<script src="{rel}assets/ui.js" defer></script>')
     tags.append(f'<script src="{rel}assets/search.js" defer></script>')
+    tags.append(f'<script src="{rel}assets/helpful-vote.js" defer></script>')
     if getattr(C, "CHAT_ENDPOINT", "") and getattr(C, "CHAT_SITEKEY", ""):
         tags.append(f'<link rel="stylesheet" href="{rel}assets/tr-chat.css">')
         tags.append(f'<script src="{rel}assets/tr-chat.js" data-endpoint="{esc(C.CHAT_ENDPOINT)}" data-sitekey="{esc(C.CHAT_SITEKEY)}" defer></script>')

@@ -710,10 +710,43 @@ def chip(ic, text):
     return f'<li>{icon(ic)}<span>{text}</span></li>'
 
 
+def helpful_vote():
+    """Article helpfulness widget ('Was this page helpful?') placed at the top of .art-end.
+    No public vote counts (reduces brigading incentive). Interactive behaviour lives in assets/helpful-vote.js."""
+    ep = (getattr(C, "FEEDBACK_ENDPOINT", "") or "").strip().rstrip("/")
+    up = ('<svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" '
+          'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+          '<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4'
+          'a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>')
+    dn = ('<svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" '
+          'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+          '<path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20'
+          'a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>')
+    ep_attr = f' data-feedback-endpoint="{esc(ep)}"' if ep else ""
+    return (f'<div class="hv" data-hv{ep_attr}>'
+            '<div class="hv-row">'
+            '<p class="hv-q" id="hv-q">Was this page helpful?</p>'
+            '<div class="hv-btns" role="group" aria-labelledby="hv-q">'
+            f'<button type="button" class="hv-btn hv-yes" data-hv-vote="up" aria-pressed="false">{up}<span>Yes</span></button>'
+            f'<button type="button" class="hv-btn hv-no" data-hv-vote="down" aria-pressed="false">{dn}<span>No</span></button>'
+            '</div>'
+            '<p class="hv-msg" data-hv-msg role="status" aria-live="polite"></p>'
+            '</div>'
+            '<div class="hv-follow" data-hv-follow hidden>'
+            '<p class="hv-fq" id="hv-fq">What could be improved?</p>'
+            '<div class="hv-chips" role="group" aria-labelledby="hv-fq">'
+            '<button type="button" class="hv-chip" data-hv-reason="outdated" aria-pressed="false">Outdated</button>'
+            '<button type="button" class="hv-chip" data-hv-reason="missing-steps" aria-pressed="false">Missing steps</button>'
+            '<button type="button" class="hv-chip" data-hv-reason="unclear" aria-pressed="false">Unclear</button>'
+            '</div>'
+            '</div>'
+            '</div>')
+
+
 def article_end(inner):
-    """Page facts (dates, category, primary source) and the verification card, placed at the end of the article body,
-    just before version history / sources, so the article opens with the content itself."""
-    return f'<section class="art-end" aria-label="About this page">{inner}</section>' if inner else ""
+    """Helpful vote widget, page facts (dates, category, primary source) and the verification card, placed at the end
+    of the article body, just before version history / sources, so the article opens with the content itself."""
+    return f'<section class="art-end" aria-label="About this page">{helpful_vote()}{inner}</section>' if inner else ""
 
 
 def verify_card(rel, item, noun="Microsoft sources"):
