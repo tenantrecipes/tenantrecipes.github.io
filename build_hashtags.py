@@ -71,6 +71,7 @@ FIXED = {  # pages that are not data items
     "ignite/index.html": ("MSIgnite", "Microsoft365", "Copilot", "CyberSecurity"),
     "ai/readiness-check/index.html": ("AI", "AIGovernance", "Copilot", "CyberSecurity"),
     "newsletter-sample.html": ("Microsoft365", "CyberSecurity", "SysAdmin"),
+    "tools/conditional-access-check/index.html": ("EntraID", "ConditionalAccess", "Microsoft365", "CyberSecurity"),
     "tools/mail-dns-checker.html": ("EmailSecurity", "DMARC", "DNS", "CyberSecurity"),
 }
 LANG = {"powershell": "PowerShell", "kql": "KQL", "bicep": "Bicep", "azurecli": "AzureCLI", "bash": "Bash", "json": "MicrosoftGraph"}

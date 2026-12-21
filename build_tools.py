@@ -105,6 +105,9 @@ INTERACTIVE = [
     ("tools/m365-self-assessment/", "Microsoft 365", "Microsoft 365 security self-assessment",
      "31 yes/no/not-sure questions on identity, devices, email, data and Copilot, and logging: a score per area "
      "and a prioritised action list with guide links.", "Start the assessment", True),
+    ("tools/conditional-access-check/", "Entra ID", "Conditional Access policy check",
+     "Paste or upload Entra ID Conditional Access JSON to check break-glass exclusions, lockout risks and baseline coverage in your browser.",
+     "Check CA policies", True),
     ("tools/mail-dns-checker.html", "Domain &amp; email", "Mail DNS checker",
      "MX, SPF lookups, DMARC, Microsoft 365 DKIM, MTA-STS, TLS-RPT and CAA for a domain, graded in your browser.",
      "Open the checker", False),

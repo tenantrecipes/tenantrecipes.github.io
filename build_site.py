@@ -73,6 +73,7 @@ import build_ai_readiness as AIR
 import build_security_check as SC
 import build_website_check as WSC
 import build_m365_assessment as SAS
+import build_ca_check as CAC
 import build_ignite as IGN
 
 _preview = bool(os.environ.get("TR_PREVIEW"))
@@ -153,6 +154,8 @@ def page_dates(path):
         return WSC.PUBLISHED, WSC.VERIFIED
     if path == SAS.PATH:
         return SAS.PUBLISHED, SAS.VERIFIED
+    if path == CAC.PATH:
+        return CAC.PUBLISHED, CAC.VERIFIED
     if path == IGN.PATH:
         return IGN.BANNER_START.isoformat(), IGN.today_stockholm().isoformat()
     return DATES.get(path, (None, None))
@@ -732,6 +735,7 @@ def build():
     pages += SC.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += WSC.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += SAS.build(page, fmt_date, C.SITE_NAME, preview=_preview)
+    pages += CAC.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += AP.build(page, esc, fmt_date, signup, C.SITE_NAME)
 
     refs = UX.guide_refs(GUIDES)
@@ -819,7 +823,7 @@ def build():
     (DIST / "data").mkdir()
     shutil.copy(ROOT / "data" / "recipes.js", DIST / "data" / "recipes.js")
     idx = BS.build_index(R, CY.load(), GUIDES, Q, CY.AREA, UX.tags_for, json.load(open(ROOT / "data" / "changelog.json")),
-                         TL.search_docs() + PL.search_docs() + NW.search_docs(CY.load()) + CODE.search_docs() + AP.search_docs() + LH.search_docs() + AIH.search_docs() + AIR.search_docs() + SC.search_docs() + WSC.search_docs() + SAS.search_docs() + IGN.search_docs())
+                         TL.search_docs() + PL.search_docs() + NW.search_docs(CY.load()) + CODE.search_docs() + AP.search_docs() + LH.search_docs() + AIH.search_docs() + AIR.search_docs() + SC.search_docs() + WSC.search_docs() + SAS.search_docs() + CAC.search_docs() + IGN.search_docs())
     (DIST / "search").mkdir(exist_ok=True)
     (DIST / "search" / "index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
     print(f"Search index: {len(idx['docs'])} docs, {len(idx['sug'])} suggestions, {len(idx['syn'])} synonym groups, {len(idx['q'])} questions")

@@ -492,6 +492,7 @@
  "tools--burp-suite": "303931d042381409",
  "tools--certipy": "5574aebb56d7b1fa",
  "tools--chainsaw": "a8752f6b51c18e9a",
+ "tools--conditional-access-check--index": "a20c1944cc132db6",
  "tools--copilot-cowork-agent-egress-review": "bbd1d1898eed22d0",
  "tools--crt-sh": "17b5a5d0ab219679",
  "tools--defenderforidentity-powershell": "b891776cd01e3f9c",

@@ -94,6 +94,7 @@ def body(rel, fmt_date, preview=False):
     more = (
         '<section id="more-checks" class="sc-next"><h2>More checks</h2><ul>'
         '<li><a href="' + rel + 'tools/website-security-check/">Website security headers &amp; TLS check</a>: HSTS, CSP, cookies and the http to https redirect of your public website.</li>'
+        '<li><a href="' + rel + 'tools/conditional-access-check/">Conditional Access policy check</a>: paste Entra ID CA policy JSON to check break-glass exclusions, lockout risks and baseline coverage in your browser.</li>'
         '<li><a href="' + rel + 'tools/m365-self-assessment/">Microsoft 365 security self-assessment</a>: 31 questions on identity, devices, email, data and logging, with a prioritised action list. Runs in your browser.</li></ul></section>'
     )
     attrs = f' data-rel="{rel}" data-endpoint="{E(ENDPOINT)}" data-sitekey="{E(SITEKEY)}"' + (' data-email="1"' if EMAIL_ON else "")

@@ -16,7 +16,7 @@ if MODE not in ("soon", "on", "off"):
     sys.exit(f"add_pdf_export: PDF_EMAIL_MODE must be soon, on or off, not {MODE!r}")
 ENDPOINT = (getattr(C, "REPORT_ENDPOINT", "") or "").strip().rstrip("/")
 TOOLS = ["tools/security-check/index.html", "tools/website-security-check/index.html",
-         "tools/m365-self-assessment/index.html", "tools/mail-dns-checker.html"]
+         "tools/m365-self-assessment/index.html", "tools/conditional-access-check/index.html", "tools/mail-dns-checker.html"]
 E = html.escape
 
 def targets():

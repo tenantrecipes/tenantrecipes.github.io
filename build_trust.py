@@ -37,6 +37,7 @@ NAV_CHECKS = [  # interactive checks that run on this site; listed in the menu p
     ("Domain &amp; Microsoft 365 security check", "tools/security-check/"),
     ("Website security headers &amp; TLS check", "tools/website-security-check/"),
     ("Microsoft 365 security self-assessment", "tools/m365-self-assessment/"),
+    ("Conditional Access policy check", "tools/conditional-access-check/"),
     ("Mail DNS checker", "tools/mail-dns-checker.html"),
 ]
 
