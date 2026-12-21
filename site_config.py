@@ -93,4 +93,4 @@ CHAT_ENDPOINT = "https://tr-site-chat.tenantrecipes.workers.dev"
 CHAT_SITEKEY = "0x4AAAAAAGPTvyEf3AhZCeXC"
 
 # Optional article helpfulness feedback Worker (disabled until set).
-FEEDBACK_ENDPOINT = ""
+FEEDBACK_ENDPOINT = "https://tr-contact.tenantrecipes.workers.dev"
