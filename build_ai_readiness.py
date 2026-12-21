@@ -78,7 +78,10 @@ def body(rel, fmt_date, signup, preview=False):
         f'<a href="{rel}guides/enterprise-ai-service-approval.html">Approve and deploy an AI service</a> · '
         f'<a href="{rel}guides/enterprise-ai-governance.html">Enterprise AI governance</a> · '
         f'<a href="{rel}tools/enterprise-ai-approved-inventory.html">Approved-tools inventory</a> · '
-        f'<a href="{rel}recipes/copilot-readiness-checklist.html">Copilot readiness checklist</a></p>'
+        f'<a href="{rel}recipes/copilot-readiness-checklist.html">Copilot readiness checklist</a> · '
+        f'<a href="{rel}tools/m365-self-assessment/">M365 security self-assessment</a> · '
+        f'<a href="{rel}tools/security-check/">Domain &amp; M365 security check</a> · '
+        f'<a href="{rel}tools/website-security-check/">Website security check</a></p>'
     )
     return (
         T.page_hero(rel, T.crumbs_dark(rel, PATH, [

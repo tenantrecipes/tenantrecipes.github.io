@@ -144,7 +144,7 @@ header.sh nav{height:64px}
 footer.sf{background:#0b1430;color:#aab4d4;text-align:left;padding:48px 20px 24px;margin-top:40px;font-size:.9rem}
 .sf-in{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:28px}
 .sf-brand img{filter:brightness(0) invert(1);opacity:.95}.sf-brand p{margin:12px 0 0;max-width:300px;line-height:1.5}
-footer.sf h4{color:#fff;margin:0 0 10px;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+footer.sf .footer-heading,footer.sf h4{color:#fff;margin:0 0 10px;font-size:.82rem;font-weight:700;line-height:1.25;text-transform:uppercase;letter-spacing:.06em}
 footer.sf ul{list-style:none;margin:0;padding:0}footer.sf li{margin:6px 0}footer.sf a{color:#cdd5ee;text-decoration:none}footer.sf a:hover{color:#fff;text-decoration:underline}
 .sf-b{max-width:1100px;margin:32px auto 0;padding-top:18px;border-top:1px solid #ffffff1a;font-size:.78rem;color:#7d88ab}
 .crumb{font-size:.85rem;color:#6b7385;margin:0 0 6px}.crumb a{color:#0f6cbd;text-decoration:none}.crumb a:hover{text-decoration:underline}

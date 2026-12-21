@@ -161,7 +161,7 @@ def footer_cta(rel):
 
 
 def footer(rel, guide_slug, path="", title="", updated=None):
-    col = lambda h, links: (f'<div><h4>{h}</h4><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in links) + '</ul></div>')
+    col = lambda h, links: (f'<div><p class="footer-heading">{h}</p><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in links) + '</ul></div>')
     rep = report_url(path, title or C.SITE_NAME, rel) if path else form_url(rel, topic="error")
     bar = (f'<div class="sf-pg"><span>{icon("clock")}Last updated <time datetime="{updated}">{fmt(updated)}</time></span>'
            f'<a href="{rel}methodology.html">{icon("shield")}Methodology: how we verify</a>'

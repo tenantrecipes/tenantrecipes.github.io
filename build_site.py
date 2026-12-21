@@ -179,6 +179,20 @@ def json_ld(path, title, desc, og_type):
         if mod:
             ld["dateModified"] = mod
             ld.setdefault("datePublished", mod)
+    elif path in (
+        "news/index.html", "tools/index.html", "policies/index.html",
+        "security/index.html", "security/cloud.html", "security/endpoint.html",
+        "security/network.html", "security/server.html", "security/services.html",
+        "security/virtualization.html",
+    ):
+        pub, mod = page_dates(path)
+        ld = {"@context": "https://schema.org", "@type": "CollectionPage",
+              "name": title.split(" | ")[0], "description": desc,
+              "url": canon(path), "inLanguage": "en",
+              "isPartOf": {"@type": "WebSite", "name": C.SITE_NAME, "url": SITE + "/"},
+              "publisher": org}
+        if mod:
+            ld["dateModified"] = mod
     else:
         return ""
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>'
@@ -190,6 +204,66 @@ if _preview:
 if GC and not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,49}", GC):
     sys.exit(f"site_config.GOATCOUNTER_CODE must be just the site code (e.g. 'abc' from abc.goatcounter.com), got {GC!r}")
 
+_SEO_TITLE_MAX = 65
+_SEO_STOP_END = {
+    "a", "an", "the", "and", "or", "but", "for", "of", "to", "in", "on", "at", "by", "from",
+    "with", "without", "as", "into", "onto", "over", "under", "via", "per", "vs", "is",
+    "are", "was", "were", "be", "been", "can", "will", "may", "that", "this", "these",
+    "those", "your", "its", "their", "our", "when", "where", "while", "after", "before",
+    "about", "between", "through", "during", "across", "against", "within", "using",
+}
+
+
+def _trim_title_words(text, limit):
+    words, out = text.split(), []
+    for w in words:
+        if len(" ".join(out + [w])) > limit:
+            break
+        out.append(w)
+    if not out:
+        return text[:limit].rstrip(" -–—:,;(/")
+    while len(out) > 2 and out[-1].lower().rstrip(":,;-–—") in _SEO_STOP_END:
+        out.pop()
+    trimmed = " ".join(out).rstrip(" -–—:,;(/")
+    if trimmed.count("(") > trimmed.count(")"):
+        trimmed = re.sub(r"\s*\([^)]*$", "", trimmed).rstrip(" -–—:,;/")
+    return trimmed
+
+
+def seo_title(title, path=""):
+    if len(title) <= _SEO_TITLE_MAX:
+        return title
+    brand_suffix = f" | {C.SITE_NAME}"
+    if title.endswith(brand_suffix):
+        base, suffix, max_b = title[:-len(brand_suffix)].strip(), brand_suffix, _SEO_TITLE_MAX - len(brand_suffix)
+    else:
+        base, suffix, max_b = title.strip(), "", _SEO_TITLE_MAX
+    base = re.sub(r"\s+for\s+[^:]+:\s*usage and pitfalls$", "", base)
+    base = re.sub(r":\s*usage,\s*examples and pitfalls$", "", base)
+    if len(base) <= max_b:
+        return base + suffix
+    cve_m = re.search(r"\bCVE-\d{4}-\d{4,7}\b", base)
+    if cve_m:
+        cve = cve_m.group(0)
+        cve_tag = f" ({cve})"
+        rest = re.sub(r"\s*\(?" + re.escape(cve) + r"\)?\s*", " ", base).strip(" -–—:,;")
+        avail = max_b - len(cve_tag)
+        if avail >= 12:
+            if ": " in rest and 10 <= len(rest.split(": ", 1)[0]) <= avail:
+                head_part, tail_words = rest.split(": ", 1)
+                return _trim_title_words(f"{head_part.strip()}: {tail_words.strip()}", avail) + cve_tag + suffix
+            return _trim_title_words(rest, avail) + cve_tag + suffix
+    no_paren = re.sub(r"\s*\([^)]*\)\s*$", "", base).strip()
+    if 18 <= len(no_paren) <= max_b:
+        return no_paren + suffix
+    for sep in (" – ", " — "):
+        if sep in base:
+            left = base.split(sep, 1)[0].strip()
+            if 20 <= len(left) <= max_b:
+                return left + suffix
+    return _trim_title_words(base, max_b) + suffix
+
+
 def head(title, desc, rel, path, og_type="website", og_auto=True):
     url = canon(path)
     og, og_alt = UX.og_for(path, RID, title) if og_auto else UX.og_image(path, RID)
@@ -197,7 +271,7 @@ def head(title, desc, rel, path, og_type="website", og_auto=True):
     tags = [
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        f"<title>{esc(title)}</title>",
+        f"<title>{esc(seo_title(title, path))}</title>",
         f'<meta name="description" content="{esc(desc)}">',
         f'<link rel="icon" href="{rel}assets/favicon-32.png" type="image/png" sizes="32x32">',
         f'<link rel="icon" href="{rel}favicon.ico" sizes="any">',

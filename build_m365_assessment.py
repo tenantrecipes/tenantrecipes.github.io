@@ -66,7 +66,7 @@ def body(rel, fmt_date, preview=False):
         "<li>Menu paths and licence requirements change; confirm each action in the linked guide and Microsoft documentation before changing production.</li></ul>"
         '<details class="sa-wt"><summary>Show every question and its weight</summary>' + _weights_table() + "</details>"
         '<p>Related checks: <a href="' + rel + 'tools/security-check/">domain email and Microsoft 365 DNS check</a> and the '
-        '<a href="' + rel + 'tools/website-security-check/">website security headers check</a>.</p></section>'
+        '<a href="' + rel + 'tools/website-security-check/">website security headers check</a>, and the <a href="' + rel + 'ai/readiness-check/">Enterprise AI readiness check</a>.</p></section>'
     )
     return (
         T.page_hero(rel, T.crumbs_dark(rel, PATH, [("Home", rel + "index.html"), ("Tools", rel + "tools/index.html"), ("Microsoft 365 self-assessment", None)]),
