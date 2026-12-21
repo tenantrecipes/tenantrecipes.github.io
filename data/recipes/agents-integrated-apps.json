@@ -37,12 +37,28 @@
    "checked": "2026-10-30"
   }
  ],
- "last_verified": "2026-10-30",
+ "last_verified": "2026-12-21",
  "verified_by": "Pascal",
  "created": "2026-10-12",
- "updated": "2026-10-30",
+ "updated": "2026-12-21",
  "screenshots": [],
  "markers": {
   "steps": "official"
- }
+ },
+ "troubleshooting": [
+  {
+   "symptom": "A user can still install or use an agent even after blocking it in Teams admin center.",
+   "cause": "The agent is deployed via Microsoft 365 admin center > Settings > Integrated apps or available through Microsoft 365 Copilot rather than Teams-only app management.",
+   "fix": "Check both Integrated apps (Deployed apps and Available apps) and Teams admin center > Manage apps, and verify whether the app's enterprise application in Entra ID still allows user assignment."
+  },
+  {
+   "symptom": "Users see an 'Approval required' prompt but requests never appear for admins.",
+   "cause": "The Entra ID admin consent workflow is disabled or has no assigned reviewers.",
+   "fix": "In Entra ID > Enterprise applications > Consent and permissions > Admin consent settings, enable the workflow and assign active reviewers (role or group)."
+  }
+ ],
+ "rollback": [
+  "In Microsoft 365 admin center > Settings > Integrated apps, re-assign a blocked app or agent to the affected pilot group rather than reopening org-wide self-service.",
+  "In Entra ID > Enterprise applications > Consent and permissions, revert User consent settings only if a critical line-of-business onboarding is blocked, and scope any exception with a permission classification instead of allowing unrestricted user consent."
+ ]
 }

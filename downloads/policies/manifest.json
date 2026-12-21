@@ -5,11 +5,11 @@
  "backup-recovery-policy": "d4d1b2eceeea4aea",
  "byod-mobile-device-policy": "23992140ba76f925",
  "incident-response-policy": "c5c694d6c157949c",
- "information-classification-policy": "43409611cb0f01a2",
+ "information-classification-policy": "e5db057f3d1474a4",
  "offboarding-checklist": "53bf96b36d03c2e3",
  "onboarding-checklist": "55762c1a6e512edc",
  "password-mfa-policy": "cf219fab3cee1a98",
  "patch-management-policy": "8cf061b113179160",
- "role-change-checklist": "1acbd3a3b4d4cddb",
+ "role-change-checklist": "c2a8bcc1ea71038c",
  "third-party-security-policy": "bb61b00bf9a9c28e"
 }

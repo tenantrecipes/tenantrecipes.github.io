@@ -1,0 +1,28 @@
+{
+ "id": "dynamics-365-urgent-security-updates-service-disruption",
+ "status": "published",
+ "title": "Dynamics 365: Microsoft deploys urgent security fixes unannounced",
+ "date": "2026-12-21",
+ "category": "Security incidents",
+ "summary": "MC1599509 (19 December 2026) informs tenants that Microsoft deployed critical platform security updates across Dynamics 365 outside scheduled maintenance windows and without advance notice, causing brief service interruptions for some customers. The updates were fully Microsoft-managed and required no customer application changes. Microsoft explicitly states that future critical security fixes will be handled the same way when waiting for standard maintenance windows is not viable, while committing to stronger pre-production validation and faster unhealthy-instance recovery.",
+ "why": "Operations teams running business-critical Dynamics 365 workloads cannot assume all platform security patching will stay inside scheduled maintenance windows or carry advance Message Center notice.",
+ "todo": [
+  "Review recent Dynamics 365 integration or job failures around mid-December 2026 against MC1599509 rather than chasing local root causes.",
+  "Verify that automated integrations, Power Automate flows and middleware calling Dynamics 365 implement retry and backoff for brief transient outages.",
+  "Update internal SLA and change-communication expectations to reflect Microsoft's policy for urgent zero-notice security rollouts."
+ ],
+ "effective": "2026-12-19",
+ "effective_note": "Updates already rolled out; Microsoft confirmed this emergency rollout model applies to future critical security fixes.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1599509",
+  "url": "https://mc.merill.net/message/MC1599509"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1599509: Dynamics 365: Critical security updates and service disruption (19 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1599509",
+   "checked": "2026-12-21"
+  }
+ ],
+ "last_verified": "2026-12-21"
+}

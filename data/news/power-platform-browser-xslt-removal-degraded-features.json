@@ -1,0 +1,29 @@
+{
+ "id": "power-platform-browser-xslt-removal-degraded-features",
+ "status": "published",
+ "title": "Browser XSLT removal breaks legacy Power Platform views",
+ "date": "2026-12-21",
+ "category": "M365",
+ "summary": "MC1592704 (updated 18 December 2026) warns that recent removal of XSLT support in major web browsers breaks several legacy Power Platform and Dynamics 365 experiences, including legacy Advanced Find and Report viewer in Power Apps, and Form Editor and Manage Roles in Dynamics 365 Customer Engagement (on-premises). Affected legacy web client views may render blank or partially. Microsoft is not updating the retiring cloud legacy views and expects all modern replacements by May 2027, with an on-premises Dynamics 365 CE patch planned by March 2027. A Windows registry workaround to temporarily re-enable XSLT in Edge and Chrome is supported only until August 2027.",
+ "why": "Admins and makers who still rely on legacy Advanced Find, Report viewer, Dashboard editor or on-premises Dynamics 365 CE administration screens face broken UIs immediately after browser updates unless they migrate or deploy a temporary browser policy.",
+ "todo": [
+  "Transition Power Apps and Dynamics 365 users to modern Advanced Find, Form Designer and Power Platform Environment Settings.",
+  "Identify workflows that still depend on Dashboard editor, Report viewer or Report wizard where modern replacements are not yet available.",
+  "If temporary continuity is required, deploy the documented Chrome/Edge Windows registry workaround via Intune or GPO and track its August 2027 cutoff.",
+  "For Dynamics 365 Customer Engagement (on-premises), plan to apply the March 2027 patch as soon as it ships."
+ ],
+ "effective": "2027-05-31",
+ "effective_note": "On-prem Dynamics 365 CE patch by March 2027; modern cloud replacements by May 2027; XSLT browser workaround supported until August 2027.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1592704",
+  "url": "https://mc.merill.net/message/MC1592704"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1592704: Power Platform - Information about degraded functionality following removal of support for XSLT in web browsers (updated 18 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1592704",
+   "checked": "2026-12-21"
+  }
+ ],
+ "last_verified": "2026-12-21"
+}

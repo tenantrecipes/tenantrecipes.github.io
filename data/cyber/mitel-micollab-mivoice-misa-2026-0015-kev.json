@@ -1,0 +1,124 @@
+{
+ "id": "mitel-micollab-mivoice-misa-2026-0015-kev",
+ "status": "published",
+ "type": "vulnerability",
+ "last_verified": "2026-12-21",
+ "verified_by": "Pascal",
+ "created": "2026-12-21",
+ "updated": "2026-12-21",
+ "order": 191,
+ "area": "network",
+ "category": "Network",
+ "title": "Mitel MiCollab and MiVB SVI: 8 CVEs exploited (KEV)",
+ "summary": "Mitel advisory MISA-2026-0015 (Rev 3.0, updated 17 December 2026) discloses 15 vulnerabilities in Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), and confirms active exploitation of 8 of them: CVE-2026-146868 (arbitrary file upload, CVSS 9.9), CVE-2026-146888 (unauthenticated AWV command injection, CVSS 9.0), CVE-2026-155112 (AWV command injection, CVSS 8.8), CVE-2026-155111 (AWV insecure default allowing unauthenticated execution of pre-staged content, CVSS 8.1), CVE-2026-155117 (NPM local privilege escalation, CVSS 7.8), CVE-2026-146859 and CVE-2026-146857 (AWV command injection and SQL injection, CVSS 7.2 each), and CVE-2026-146879 (AWV hard-coded service account credentials, CVSS 6.5). CISA added all 8 exploited CVEs to KEV on 18 December 2026 with a 21 December 2026 due date. Mitel warns that chaining these flaws amplifies impact and urges immediate upgrades plus review of its KB000129466 hardening script.",
+ "vendor": "Mitel",
+ "product": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)",
+ "cves": [
+  {
+   "id": "CVE-2026-146868",
+   "cvss": 9.9,
+   "cvss_version": "3.1",
+   "cvss_source": "Mitel PSIRT",
+   "severity": "Critical",
+   "note": "MiCollab Client Service (MiCollab & MiVB SVI) arbitrary file upload leading to web-server code execution. KEV 18 Dec 2026, due 21 Dec."
+  },
+  {
+   "id": "CVE-2026-146888",
+   "cvss": 9.0,
+   "cvss_version": "3.1",
+   "cvss_source": "Mitel PSIRT / NVD",
+   "severity": "Critical",
+   "note": "AWV unauthenticated OS command injection. KEV 18 Dec 2026, due 21 Dec."
+  },
+  {
+   "id": "CVE-2026-155112",
+   "cvss": 8.8,
+   "cvss_version": "3.1",
+   "cvss_source": "Mitel PSIRT",
+   "severity": "High",
+   "note": "AWV authenticated OS command injection. KEV 18 Dec 2026, due 21 Dec."
+  },
+  {
+   "id": "CVE-2026-155111",
+   "cvss": 8.1,
+   "cvss_version": "3.1",
+   "cvss_source": "Mitel PSIRT",
+   "severity": "High",
+   "note": "AWV insecure default web server configuration allowing unauthenticated execution of pre-staged content. KEV 18 Dec 2026, due 21 Dec."
+  },
+  {
+   "id": "CVE-2026-155117",
+   "cvss": 7.8,
+   "cvss_version": "3.1",
+   "cvss_source": "Mitel PSIRT",
+   "severity": "High",
+   "note": "NPM untrusted search path / local privilege escalation. KEV 18 Dec 2026, due 21 Dec."
+  },
+  {
+   "id": "CVE-2026-146859",
+   "cvss": 7.2,
+   "cvss_version": "3.1",
+   "cvss_source": "Mitel PSIRT",
+   "severity": "High",
+   "note": "AWV authenticated admin OS command injection. KEV 18 Dec 2026, due 21 Dec."
+  },
+  {
+   "id": "CVE-2026-146857",
+   "cvss": 7.2,
+   "cvss_version": "3.1",
+   "cvss_source": "Mitel PSIRT",
+   "severity": "High",
+   "note": "AWV authenticated admin SQL injection leading to OS command execution. KEV 18 Dec 2026, due 21 Dec."
+  },
+  {
+   "id": "CVE-2026-146879",
+   "cvss": 6.5,
+   "cvss_version": "3.1",
+   "cvss_source": "Mitel PSIRT",
+   "severity": "Medium",
+   "note": "AWV hard-coded service account credentials allowing unauthenticated conferencing access. KEV 18 Dec 2026, due 21 Dec."
+  }
+ ],
+ "severity": "Critical",
+ "exploited": true,
+ "kev_added": "2026-12-18",
+ "advisory_date": "2026-12-17",
+ "advisory_id": "MISA-2026-0015",
+ "impact": "Unauthenticated and authenticated remote code execution, arbitrary file upload, local privilege escalation and unauthorized conferencing access on internet-facing MiCollab and MiVB SVI deployments.",
+ "action": "Upgrade MiCollab to 10.3 HF1 (10.3.0.105) or later and MiVB SVI to R2.1.0.9-6 or later, and review Mitel KB000129466 hardening measures.",
+ "affected": [
+  "Mitel MiCollab 10.3 (10.3.0.18) and earlier",
+  "Mitel MiVoice Business Solution Virtual Instance (MiVB SVI) R2.1.0.9-5 and earlier"
+ ],
+ "fixed": [
+  "Mitel MiCollab 10.3 HF1 (10.3.0.105) or later (also covers MISA-2026-0012)",
+  "Mitel MiVB SVI R2.1.0.9-6 (R2.1.0.9-06) or later"
+ ],
+ "steps": [
+  "Inventory all MiCollab and MiVB SVI appliances, prioritizing any instances reachable from untrusted networks.",
+  "Upgrade MiCollab to 10.3 HF1 (10.3.0.105) or later and MiVB SVI to R2.1.0.9-6 or later.",
+  "Review Mitel Security Knowledge Base article KB000129466 and apply the hardening script restricting untrusted network access to exposed interfaces where operationally feasible.",
+  "Audit internet-facing MiCollab and MiVB SVI systems for unexpected uploaded files, modified configuration or unauthorized accounts, and rotate credentials if exposure occurred before patching."
+ ],
+ "pitfalls": [
+  "Mitel notes that the KB000129466 hardening measures are service-impacting to MiCollab and MiVB SVI functionality; test and weigh operational impact against external exposure.",
+  "MISA-2026-0015 also fixes 7 additional flaws (including CVSS 10.0 CVE-2026-155121 and CVE-2026-155120) not yet confirmed exploited; upgrading addresses all 15."
+ ],
+ "sources": [
+  {
+   "title": "Mitel Product Security Advisory MISA-2026-0015 (Rev 3.0, 17 Dec 2026)",
+   "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+   "checked": "2026-12-21"
+  },
+  {
+   "title": "NIST NVD: CVE-2026-146888",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+   "checked": "2026-12-21"
+  },
+  {
+   "title": "CISA Known Exploited Vulnerabilities Catalog",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "checked": "2026-12-21"
+  }
+ ]
+}

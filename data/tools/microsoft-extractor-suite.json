@@ -1,0 +1,60 @@
+{
+ "id": "microsoft-extractor-suite",
+ "status": "published",
+ "kind": "tool",
+ "name": "Microsoft Extractor Suite",
+ "vendor": "Invictus Incident Response",
+ "category": "Detection & DFIR",
+ "what": "An open-source PowerShell module built for incident responders to collect forensic telemetry and configuration evidence from Microsoft 365, Entra ID and Azure. It acquires Unified Audit Logs, Admin and Mailbox Audit Logs, Message Trace logs, inbox and transport rules, OAuth application permissions, Entra ID sign-in and audit logs, Azure Activity logs, risky users and MFA status into structured output files.",
+ "when": "During M365 or Entra ID incident triage and post-compromise investigation when you need a repeatable, read-only forensic acquisition across Exchange Online, Entra ID and Azure without clicking through multiple portals or risking log retention roll-off.",
+ "license": "GPL-2.0",
+ "cost": "open source",
+ "cost_note": "GPL-2.0 licensed on GitHub and PowerShell Gallery.",
+ "url": "https://microsoft-365-extractor-suite.readthedocs.io/en/latest/",
+ "repo": "https://github.com/invictus-ir/Microsoft-Extractor-Suite",
+ "example": [
+  "Install from PowerShell Gallery (v4.1.0 was the latest GitHub release on 21 December 2026): `Install-Module -Name Microsoft-Extractor-Suite` and import with `Import-Module Microsoft-Extractor-Suite`.",
+  "Connect with least-privilege read-only roles (such as Global Reader / Security Reader and Exchange View-Only Audit Logs) before collecting evidence: `Connect-M365` and `Connect-Azure` (or `Connect-MgGraph` depending on the cmdlet).",
+  "Export Unified Audit Logs for a targeted window and user with `Get-UAL` (supports time-window splitting to handle high-volume tenants).",
+  "Collect common BEC persistence artefacts in one pass: `Get-MailboxRules`, `Get-TransportRules`, `Get-OAuthPermissions` and Entra sign-in/audit logs (`Get-GraphEntraSignInLogs`, `Get-GraphEntraAuditLogs`).",
+  "Review the Read the Docs reference for exact parameter names and required Graph/Exchange permissions per cmdlet before running against production."
+ ],
+ "pitfalls": [
+  "Large Unified Audit Log exports can hit Exchange Online / Graph throttling or return truncated results if time intervals are too wide; scope time windows and verify completeness.",
+  "Entra ID sign-in and audit log retention depends on licensing (typically 7 days on Entra ID Free vs 30 days on P1/P2) and UAL retention is 180 days by default (longer with Purview Audit Premium); acquire early in an incident.",
+  "Only run acquisition against tenants you own or have explicit written authorization to investigate, and store exported evidence securely since audit logs contain sensitive user and message metadata.",
+  "Commands above follow the upstream documentation; we have not executed them in a live lab for this page."
+ ],
+ "sources": [
+  {
+   "title": "Microsoft Extractor Suite on GitHub (invictus-ir/Microsoft-Extractor-Suite)",
+   "url": "https://github.com/invictus-ir/Microsoft-Extractor-Suite",
+   "checked": "2026-12-21"
+  },
+  {
+   "title": "Microsoft Extractor Suite documentation (Read the Docs)",
+   "url": "https://microsoft-365-extractor-suite.readthedocs.io/en/latest/",
+   "checked": "2026-12-21"
+  }
+ ],
+ "related": [
+  {
+   "title": "Chainsaw: fast Windows forensic artefact hunting",
+   "url": "tools/chainsaw.html"
+  },
+  {
+   "title": "Hayabusa: Windows event log timelines with Sigma rules",
+   "url": "tools/hayabusa.html"
+  }
+ ],
+ "last_verified": "2026-12-21",
+ "created": "2026-12-21",
+ "updated": "2026-12-21",
+ "order": 21,
+ "hashtags": [
+  "DFIR",
+  "Microsoft365",
+  "EntraID",
+  "IncidentResponse"
+ ]
+}

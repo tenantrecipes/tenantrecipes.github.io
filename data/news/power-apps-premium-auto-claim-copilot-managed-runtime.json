@@ -1,0 +1,28 @@
+{
+ "id": "power-apps-premium-auto-claim-copilot-managed-runtime",
+ "status": "published",
+ "title": "Power Apps Premium auto-claim expands to Copilot Managed Runtime",
+ "date": "2026-12-21",
+ "category": "Copilot/AI",
+ "summary": "MC1598761 (18 December 2026) announces that the Power Apps Premium auto-claim policy in the Microsoft 365 admin center will apply to apps running on Copilot Managed Runtime starting 1 February 2027, reaching worldwide GA a few weeks later. When auto-claim is enabled, users who launch an app on Copilot Managed Runtime without a Power Apps Premium license or a Copilot Managed Runtime spending policy will automatically be assigned an available license. Users already covered by a spending policy continue consuming Copilot Credits unless admins enable a new option to assign Power Apps Premium licenses instead.",
+ "why": "Tenants with Power Apps Premium auto-claim enabled can see unexpected license consumption once users open Copilot Managed Runtime apps, or can intentionally shift heavy users off pay-as-you-go Copilot Credits onto pooled Premium licenses.",
+ "todo": [
+  "Check Microsoft 365 admin center > Billing > Licenses > Auto-claim policy to see whether Power Apps Premium auto-claim is enabled and how many licenses sit in the pool.",
+  "Inventory apps running on Copilot Managed Runtime and identify which user groups are covered by Copilot Managed Runtime spending policies.",
+  "Decide before 1 February 2027 whether to keep spending-policy users on Copilot Credits or switch them to available Power Apps Premium licenses once the new toggle appears."
+ ],
+ "effective": "2027-02-01",
+ "effective_note": "Deployment begins 1 February 2027; worldwide GA follows a few weeks later.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1598761",
+  "url": "https://mc.merill.net/message/MC1598761"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1598761: Power Platform - Auto-claim policy for Power Apps Premium will apply to apps running on Copilot Managed Runtime (18 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1598761",
+   "checked": "2026-12-21"
+  }
+ ],
+ "last_verified": "2026-12-21"
+}
