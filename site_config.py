@@ -34,6 +34,12 @@ REPORT_ENDPOINT = _os.environ.get("TR_REPORT_ENDPOINT", "https://tr-contact.tena
 REPORT_SITEKEY = _os.environ.get("TR_REPORT_SITEKEY", "")
 REPORT_EMAIL_ENABLED = _os.environ.get("TR_REPORT_EMAIL_ENABLED", "") == "1"
 
+# PDF export (draft 2026-12-16): "Download as PDF" on every guide and the four interactive checks (tools/add_pdf_export.py).
+# PDF_EMAIL_MODE controls the "Email me the PDF" form: "soon" = shown disabled with a "Coming soon" note (email sending is off),
+# "off" = form hidden, "on" = form submits to the report Worker (only once the Worker sends mail and the privacy text is approved).
+PDF_EXPORT_ENABLED = True
+PDF_EMAIL_MODE = "soon"
+
 # Name of the person responsible for the site (shown in the privacy policy as data controller).
 OWNER_NAME = "Tenant Recipes"
 OWNER_COUNTRY = "Sweden"

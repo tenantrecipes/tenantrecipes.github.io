@@ -2,7 +2,7 @@
 Usage: python3 build.py   (exit code != 0 means: do not deploy)"""
 import subprocess, sys, pathlib
 root = pathlib.Path(__file__).resolve().parent
-for step in (["tools/check_news.py"], ["build_data.py"], ["tools/make_shareables.py"], ["build_site.py"], ["tools/make_page_og.py"], ["tools/security_meta.py"], ["tools/check_links.py"], ["tools/check_meta.py"]):
+for step in (["tools/check_news.py"], ["build_data.py"], ["tools/make_shareables.py"], ["build_site.py"], ["tools/make_page_og.py"], ["tools/add_pdf_export.py"], ["tools/security_meta.py"], ["tools/check_links.py"], ["tools/check_meta.py"]):
     print(f"== {' '.join(step)}", flush=True)
     rc = subprocess.call([sys.executable, *step], cwd=root)
     if rc == 3 and step[0] == "tools/make_page_og.py":   # new per-page OG cards: rebuild so og:image points to them

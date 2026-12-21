@@ -1322,3 +1322,56 @@ background:linear-gradient(120deg,#ffe3f1 0%,#fff1d6 45%,#dff8ff 100%);box-shado
 /* 2026-12-18: homepage count tiles (58 Recipes, 45 Guides, ...) had lost the .wrap side padding because
    .hm-dest sets padding:0, so on phones they ran edge to edge. Restore the same side padding as .wrap. */
 @media (max-width:1100px){.hm-dest{padding:0 20px}}
+
+/* ===== PDF export + "Email me the PDF" (draft 2026-12-16, tools/add_pdf_export.py) ===== */
+.tr-pdfh{display:none}
+.tr-pdf{margin:28px auto}
+.tr-pdf-in{display:grid;grid-template-columns:1fr 1fr;gap:18px;border:1px solid var(--line,#d9deea);border-radius:14px;padding:18px 20px;background:var(--card,#fff)}
+.tr-pdf-in:not(:has(.tr-pdf-mail)){grid-template-columns:1fr}
+.tr-pdf h2,.tr-pdf h3{margin:0 0 6px;font-size:1.15rem}
+.tr-pdf .fine{margin:4px 0 10px}
+.tr-pdf-status{min-height:1.2em;margin:8px 0 0;font-size:.9rem}
+.tr-pdf-mail{border-left:1px solid var(--line,#d9deea);padding-left:18px}
+.tr-pdf-mail label{display:block;font-weight:600;margin:6px 0 4px}
+.tr-pdf-mail input[type=email]{width:100%;max-width:360px;padding:8px 10px;border:1px solid var(--line,#c9d0e0);border-radius:8px;font:inherit}
+.tr-pdf-mail .tr-pdf-check{font-weight:400;display:flex;gap:8px;align-items:flex-start}
+.tr-pdf-mail .tr-pdf-check input{margin-top:4px;flex:none}
+.tr-pdf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tr-pdf-soon{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;background:#eef2fb;color:#2a4a8a;vertical-align:middle;margin-left:6px}
+.tr-pdf-mail-soon input,.tr-pdf-mail-soon button{opacity:.6;cursor:not-allowed}
+@media (max-width:760px){.tr-pdf-in{grid-template-columns:1fr}.tr-pdf-mail{border-left:0;border-top:1px solid var(--line,#d9deea);padding-left:0;padding-top:14px}}
+@media print{
+  body.tr-pdf-page{background:#fff!important;color:#000}
+  body.tr-pdf-page header,body.tr-pdf-page footer,body.tr-pdf-page nav,body.tr-pdf-page .tr-pdf,body.tr-pdf-page .shr,body.tr-pdf-page .news,body.tr-pdf-page .btt,body.tr-pdf-page .rp,body.tr-pdf-page .gd-toc,body.tr-pdf-page .gd-ck-btns,body.tr-pdf-page .hx-cta,body.tr-pdf-page .mdc-bar,body.tr-pdf-page .sc-actions,body.tr-pdf-page #sc-form,body.tr-pdf-page .sa-form .sa-actions,body.tr-pdf-page .trc,body.tr-pdf-page [id^=tr-chat],body.tr-pdf-page .sponsor-slot,body.tr-pdf-page .cp{display:none!important}
+  body.tr-pdf-page .tr-pdfh{display:flex;align-items:center;gap:14px;padding:10px 16px;margin:0 0 16px;border-radius:10px;background:#0f2f6b!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.tr-pdf-page .tr-pdfh img{width:44px;height:44px;flex:none}
+  body.tr-pdf-page .tr-pdfh p{margin:0;color:#fff!important}
+  body.tr-pdf-page .tr-pdfh-b{flex:1}
+  body.tr-pdf-page .tr-pdfh-w{font:800 16pt/1.1 Inter,system-ui,sans-serif}
+  body.tr-pdf-page .tr-pdfh-w b{color:#9fd0ff!important}
+  body.tr-pdf-page .tr-pdfh-t{font-size:9.5pt;color:#dbe6ff!important;margin-top:3px!important}
+  body.tr-pdf-page .tr-pdfh-m{flex:none;max-width:34%;text-align:right;font-size:8pt;color:#cfd8f0!important;overflow-wrap:anywhere}
+  body.tr-pdf-page .tr-pdfh-m p{color:#cfd8f0!important}
+  body.tr-pdf-page .gd-hero{display:block!important;background:#fff!important;color:#000!important;padding:0 0 8px!important}
+  body.tr-pdf-page .gd-hero .crumb,body.tr-pdf-page .gd-hero .gd-strip{display:none!important}
+  body.tr-pdf-page .gd-hero h1,body.tr-pdf-page .gd-hero p{color:#000!important}
+  body.tr-pdf-page .gd-hero .hx-bg{display:none!important}
+  body.tr-pdf-page .gd-hero .hx-stats dd{color:#0f2f6b!important}
+  body.tr-pdf-page .gd-hero .hx-stats dt{color:#3d4457!important}
+  body.tr-pdf-page .gd-hero .hx-stats div{border-left-color:#c9d0e0!important}
+  body.tr-pdf-page .gd-hero .hx-badge{color:#1b2233!important;border-color:#c9d0e0!important;background:#f4f6fb!important}
+  body.tr-pdf-page .ph{background:#fff!important;color:#000!important}
+  body.tr-pdf-page .ph h1,body.tr-pdf-page .ph p,body.tr-pdf-page .ph li,body.tr-pdf-page .ph span,body.tr-pdf-page .ph .crumb,body.tr-pdf-page .ph .crumb a{color:#000!important}
+  body.tr-pdf-page .ph .hx-bg{display:none!important}
+  body.tr-pdf-page .ph{overflow:visible!important;padding-bottom:26px!important}
+  body.tr-pdf-page .ph .ph-k{color:#1b2233!important;border-color:#c9d0e0!important;background:#f4f6fb!important}
+  body.tr-pdf-page .ph .crumb{display:none!important}
+  body.tr-pdf-page .ph .ph-chips li{color:#1b2233!important;border-color:#c9d0e0!important;background:#f4f6fb!important}
+  body.tr-pdf-page a{color:#000!important;text-decoration:underline}
+  body.tr-pdf-page pre,body.tr-pdf-page code{white-space:pre-wrap!important;word-break:break-word}
+  body.tr-pdf-page .gd-phase,body.tr-pdf-page section,body.tr-pdf-page .mdc-c{break-inside:auto}
+  body.tr-pdf-page h2,body.tr-pdf-page h3{break-after:avoid}
+  body.tr-pdf-page.tr-pdf-has-result #sa-form,body.tr-pdf-page.tr-pdf-has-result #mdc-form{display:none!important}
+  body.tr-pdf-page{page:trpdf}
+}
+@page trpdf{size:A4;margin:14mm 14mm 16mm;@bottom-left{content:"Tenant Recipes · tenantrecipes.com";font:8pt Inter,system-ui,sans-serif;color:#5d667c}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Inter,system-ui,sans-serif;color:#5d667c}@top-right{content:""}}
