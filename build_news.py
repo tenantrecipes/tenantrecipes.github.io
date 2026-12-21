@@ -148,11 +148,11 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME, CY):
             return (T.page_hero(rel, T.crumbs_dark(rel, path, [("Home", rel + "index.html"), ("News", rel + "news/index.html"), (e["category"], None)]),
                                 f'{T.icon("clock")}News · {esc(e["category"])}', esc(e["title"]), "",
                                 T.chip("clock", f'Published {fmt_date(e["date"])}') + (T.chip("alert", f'Effective {fmt_date(e["effective"])}') if e.get("effective") else ""), kind="cyber")
-                    + '<main class="wrap pg"><div class="pg-grid"><article class="doc">' + T.verify_card(rel, e, "official sources")
-                    + f'<h2 id="what">What\'s changing</h2><p>{esc(e["summary"])}</p>{facts}'
+                    + '<main class="wrap pg"><div class="pg-grid"><article class="doc">' + f'<h2 id="what">What\'s changing</h2><p>{esc(e["summary"])}</p>'
                     + f'<h2 id="why">Why it matters</h2><p>{esc(e["why"])}</p>'
                     + f'<h2 id="todo" class="h-ic">{T.icon("list")}What to do</h2><ol class="steps">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["todo"]) + '</ol>'
                     + f'<h2 id="related">Related</h2><ul>{rel_links}</ul>'
+                    + T.article_end(facts + T.verify_card(rel, e, "official sources"))
                     + T.trust_bottom(rel, path, e["title"], e, "Verified against (official sources)") + '</article>'
                     + T.side_nav(rel, toc, others, "More news") + '</div>' + signup(rel, "news-" + e["id"]) + '</main>')
         desc = e["summary"]  # page() trims to <=158 chars, preferring a sentence end

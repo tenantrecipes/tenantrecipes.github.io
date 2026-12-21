@@ -311,11 +311,12 @@ def build(page, R, esc, step_html, signup, fmt_date, E, SITE_NAME):
             return (T.page_hero(rel, T.crumbs_dark(rel, path, [("Home", rel + "index.html"), ("Security", rel + "security/index.html"), (at, rel + f'security/{e["area"]}.html'), (kind, None)]),
                                 f'{T.icon("shield")}{kind} · {esc(at)}', esc(e["title"]), "", chips, kind="cyber")
                     + '<main class="wrap pg"><div class="pg-grid"><article class="doc">'
-                    + T.verify_card(rel, e, "official sources") + disclaimer()
+                    + disclaimer()
                     + f'<h2 id="what">{"What it is" if isv else "Why it matters"}</h2><p>{esc(e["summary"])}</p>{facts}'
                     f'<h2 id="todo" class="h-ic">{T.icon("list")}{"What to do" if isv else "Steps"}</h2><ol class="steps">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["steps"]) + '</ol>'
                     + (f'<section id="pitfalls" class="co co-warn"><p class="co-h">{T.icon("alert")}Pitfalls</p><ul>' + "".join(f'<li>{step_html(p)}</li>' for p in e["pitfalls"]) + '</ul></section>' if e["pitfalls"] else "")
                     + _rel_recipes(rel, e)
+                    + T.article_end(T.verify_card(rel, e, "official sources"))
                     + T.trust_bottom(rel, path, e["title"], e, "Verified against (vendor &amp; official sources)") + '</article>'
                     + T.side_nav(rel, toc, rel_items, f'More in {at}')
                     + '</div>' + signup(rel, "security-" + e["id"]) + '</main>')

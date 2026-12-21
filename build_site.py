@@ -610,7 +610,7 @@ def guide_page(g):
             f'<ol class="gd-strip">{strip}</ol></div></section>'
             f'<div class="wrap gd-grid"><aside class="gd-toc" aria-label="Table of contents"><p>On this page</p><ol>{toc}'
             f'<li><a href="#checklist">Printable checklist</a></li><li><a href="#related">Related guides</a></li></ol></aside>'
-            f'<div class="gd-body">{HI.dates_bar(g.PUBLISHED, getattr(g, "UPDATED", None) or g.VERIFIED, g.VERIFIED)}{T.guide_verify_card(rel, g)}{T.author_box(rel)}{notice}<div class="gd-intro">{intro}<p class="meta">{esc(g.NAMING)} {esc(getattr(g, "TIME_NOTE", "Time estimates are our planning figures for a mid-size tenant, not Microsoft numbers."))}</p></div>'
+            f'<div class="gd-body">{T.author_box(rel)}{notice}<div class="gd-intro">{intro}<p class="meta">{esc(g.NAMING)} {esc(getattr(g, "TIME_NOTE", "Time estimates are our planning figures for a mid-size tenant, not Microsoft numbers."))}</p></div>'
             f'{HI.guide_sources(g)}{problem}{phases}'
             f'<section class="gd-check" id="checklist" aria-labelledby="ck-h"><div class="gd-ph-h"><span class="gd-num">Checklist</span><h2 id="ck-h">The printable checklist</h2></div>'
             f'<p>Tick items as you go (saved in this browser only), then print or save as PDF for your change board.</p>'
@@ -621,6 +621,7 @@ def guide_page(g):
             f'<ol class="gd-ck">{check}</ol><p class="fine">{esc(g.TITLE)} · {C.SITE_NAME} · verified {g.VERIFIED} · {SITE}/guides/{g.SLUG}.html</p></section>'
             + (f'<section class="nx" id="related" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2>'
                f'<div class="grid nx-g">{UX.related_guide_cards(rel, related)}</div></section>' if related else "")
+            + T.article_end(HI.dates_bar(g.PUBLISHED, getattr(g, "UPDATED", None) or g.VERIFIED, g.VERIFIED) + T.guide_verify_card(rel, g))
             + HI.history_html(f"guides/{g.SLUG}.html", g.PUBLISHED, getattr(g, "UPDATED", None) or g.VERIFIED, g.VERIFIED, getattr(g, "HISTORY", ())) +
             f'<section class="vs" id="verified"><h2>Verification &amp; corrections</h2><p class="fine">Every step above lists the {SL.lower()} it was checked against '
             f'(open “{SL}” under each step). Guide last verified <strong>{fmt_date(g.VERIFIED)}</strong>. '
@@ -835,8 +836,6 @@ def build():
             return (T.page_hero(rel, T.crumbs_dark(rel, path, [("Home", rel + "index.html"), ("Recipes", rel + "index.html#library"), (r["category"], None)]),
                                 f'{TR.badge(rel, "recipe")} {T.icon("layers")}{esc(r["category"])}', esc(r["title"]), "", chips, kind="recipe")
                     + '<main class="wrap pg"><div class="pg-grid"><article class="doc">'
-                    + HI.dates_bar(r.get("created"), r.get("updated"), r.get("last_verified"))
-                    + T.verify_card(rel, r, "Microsoft sources")
                     + UX.back_to_guide(rel, r, refs, pg)
                     + MK.notice_html(r, step_html, T.icon)
                     + f'<section id="problem" class="co co-info"><p class="co-h">{T.icon("target")}The problem</p><p>{esc(r["problem"])}</p></section>'
@@ -855,6 +854,7 @@ def build():
                     + (f'<p class="tgs"><span class="fine">Topics:</span> {tags}</p>' if tags else "")
                     + f'<div class="grid nx-g">{UX.related_cards(rel, rel_items)}</div>'
                     + BL.cluster_box(rel, r, R, {x["id"] for x in rel_items}, NEWS, esc) + f'{UX.back_to_guide(rel, r, refs, pg)}</section>'
+                    + T.article_end(HI.dates_bar(r.get("created"), r.get("updated"), r.get("last_verified")) + T.verify_card(rel, r, "Microsoft sources"))
                     + HI.history_html(path, r.get("created"), r.get("updated"), r.get("last_verified"), [(h["date"], h["note"]) for h in r.get("history") or []])
                     + T.trust_bottom(rel, path, r["title"], r, "Verified against") + '</article>'
                     + T.side_nav(rel, toc, [(x["title"], f'{rel}recipes/{x["id"]}.html') for x in same], f'More in {r["category"]}', promo)

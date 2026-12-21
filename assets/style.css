@@ -1375,3 +1375,4 @@ background:linear-gradient(120deg,#ffe3f1 0%,#fff1d6 45%,#dff8ff 100%);box-shado
   body.tr-pdf-page{page:trpdf}
 }
 @page trpdf{size:A4;margin:14mm 14mm 16mm;@bottom-left{content:"Tenant Recipes · tenantrecipes.com";font:8pt Inter,system-ui,sans-serif;color:#5d667c}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Inter,system-ui,sans-serif;color:#5d667c}@top-right{content:""}}
+.art-end{margin:36px 0 8px;padding-top:22px;border-top:1px solid #e6e8ef}.art-end>.vc{margin:16px 0 0}.art-end>.cy-facts{margin:0}.art-end>:first-child{margin-top:0}

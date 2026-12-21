@@ -195,13 +195,14 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME):
             return (T.page_hero(rel, T.crumbs_dark(rel, path, [("Home", rel + "index.html"), ("Tools", rel + "tools/index.html"), (e["category"], None)]),
                                 f'{T.icon("shield")}{kind} · {esc(e["category"])}', esc(e["name"]), "", chips, kind="cyber")
                     + '<main class="wrap pg"><div class="pg-grid"><article class="doc">'
-                    + T.verify_card(rel, e, e.get("sources_card_noun", "official sources")) + notice(e)
+                    + notice(e)
                     + f'<h2 id="what">{"What it is" if ism else "What it does"}</h2><p>{esc(e["what"])}</p>{facts}'
                     f'<h2 id="when">When to use it</h2><p>{esc(e["when"])}</p>'
                     f'<h2 id="example" class="h-ic">{T.icon("list")}Step by step</h2><ol class="steps">'
                     + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["example"]) + '</ol>'
                     + f'<section id="pitfalls" class="co co-warn"><p class="co-h">{T.icon("alert")}Pitfalls</p><ul>'
                     + "".join(f'<li>{step_html(p)}</li>' for p in e["pitfalls"]) + '</ul></section>'
+                    + T.article_end(T.verify_card(rel, e, e.get("sources_card_noun", "official sources")))
                     + T.trust_bottom(rel, path, e["name"], e, e.get("sources_heading", "Verified against (official sources)")) + '</article>'
                     + T.side_nav(rel, toc, rel_items, f'More in {e["category"]}')
                     + '</div>' + signup(rel, "tools-" + e["id"]) + '</main>')

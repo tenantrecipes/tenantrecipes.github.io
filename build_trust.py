@@ -710,6 +710,12 @@ def chip(ic, text):
     return f'<li>{icon(ic)}<span>{text}</span></li>'
 
 
+def article_end(inner):
+    """Page facts (dates, category, primary source) and the verification card, placed at the end of the article body,
+    just before version history / sources, so the article opens with the content itself."""
+    return f'<section class="art-end" aria-label="About this page">{inner}</section>' if inner else ""
+
+
 def verify_card(rel, item, noun="Microsoft sources"):
     """Prominent verification summary under the title. Only shows values present in the data."""
     srcs = item.get("sources", [])
