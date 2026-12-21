@@ -1,0 +1,79 @@
+{
+ "id": "openhack",
+ "status": "published",
+ "kind": "tool",
+ "name": "OpenHack",
+ "vendor": "OpenHack (open source)",
+ "category": "Web apps",
+ "what": "OpenHack is an open-source, locally run AI security scanner and web application testing harness published by OpenHack on GitHub. Tenant Recipes only describes the project based on its public repository documentation and announcement, and has not run it or verified its detection or benchmark claims. According to the project's README, OpenHack v2.1.0 runs a local browser dashboard on loopback (127.0.0.1:6969) and a terminal interface, and supports two distinct workflows: a source-code review mode that maps a codebase, assigns AI-assisted reviews and produces proof-of-concept write-ups from source without executing them; and a Docker-sandboxed pentest mode that tests a running web app from the outside through a scoped egress proxy and attempts to validate findings with a proof of concept. On X, the project states that its focus has been exclusively modern web frameworks and claims benchmark gains on Pentestbench; Tenant Recipes has not verified those benchmark claims. Scan history, findings, notes and configuration stay in a local workspace (~/.openhack), while source excerpts and requests are processed by the AI provider you connect.",
+ "when": "When you are evaluating open-source AI-assisted code review or web application security testing tools for modern web frameworks that your team builds and owns. Because OpenHack states that its focus is exclusively modern web frameworks, it is primarily relevant to custom web applications rather than Microsoft 365, Entra ID or Intune tenant administration.",
+ "license": "AGPL-3.0-only (v2.0.0 and earlier revisions remain MIT)",
+ "cost": "open source",
+ "cost_note": "The repository is open source under AGPL-3.0-only, but scans and pentests require an AI model provider (API key, supported CLI subscription or custom OpenAI-compatible endpoint). The dashboard also links to a separate commercial OpenHack Pro product; those Pro features are not enabled in the local scanner.",
+ "url": "https://openhack.com/",
+ "repo": "https://github.com/openhackai/OpenHack",
+ "example": [
+  "Confirm authorization and scope first: only evaluate codebases and running web applications that you own or have written permission to test. According to the README, each pentest engagement records who authorized it and asks for confirmation again when the target or scope changes.",
+  "Check the license before adopting or modifying the project: current code is licensed under GNU Affero General Public License v3 only (AGPL-3.0-only), which includes source-sharing obligations for distribution and modified versions used over a network. The README notes that v2.0.0 and earlier revisions retain their original MIT license.",
+  "Review data-handling and provider terms in the repository README: source-code scans send required source excerpts and file paths to your selected AI provider (scanning is not offline unless you configure a local OpenAI-compatible model server). Saved API keys are stored locally in plaintext in credentials.json with owner-only file permissions where supported; environment variables take precedence over saved keys.",
+  "Check which providers and prerequisites apply to each mode: the README lists OpenAI API, Anthropic API, Morph, custom OpenAI-compatible endpoints, Codex CLI and Claude Code CLI for scanning, whereas the Pentests section states that pentests require Docker and a model from OpenAI, Morph or a custom OpenAI-compatible endpoint. Standalone v2.1.0 releases are currently published for macOS (Apple Silicon and Intel) and glibc Linux (ARM64 and x64); Alpine/musl is not supported and Windows downloads are deferred.",
+  "Review telemetry, update checks and optional account settings in the README: OpenHack sends an anonymous install and update event to telemetry.openhack.com and checks GitHub for newer releases several times a day (both can be turned off in Settings or via environment variables). An optional OpenHack sign-in feature for receive-only inbox.openhack.com test addresses is off by default."
+ ],
+ "pitfalls": [
+  "Announcement vs README on exploit verification: in its X thread, OpenHack says its harness \"finds, chains and verifies with a fully working exploit.\" In the README's Data and source handling section, however, the project clarifies that source-code scan findings are AI source reviews rather than proof of a successful runtime exploit, and that OpenHack does not run the proof of concept written from source; runtime proof requires the separate Docker-sandboxed Pentests mode against a running app.",
+  "Announcement vs README on pentest providers: the X announcement mentions running pentests with any provider including Claude Code or Codex subscriptions, while the README's Pentests section states that pentests need Docker plus a model from OpenAI, Morph or a custom OpenAI-compatible endpoint.",
+  "Limited Microsoft 365 relevance: the project states on X that its focus has been exclusively modern web frameworks. It is not a Microsoft 365, Entra ID or SharePoint tenant configuration auditing tool.",
+  "Source code leaves your machine when using cloud AI providers: required source excerpts and paths are sent to the connected AI provider, and provider usage and retention policies apply (the README notes that OpenAI API requests use store: false, and recommends adding sensitive paths to .openhackignore before scanning).",
+  "Local plaintext API keys: according to the README, API keys saved in Settings are stored in plaintext in ~/.openhack/credentials.json (with owner-only file permissions where supported). Using environment variables avoids saving keys to that file.",
+  "Telemetry and update checks: OpenHack sends one anonymous event to telemetry.openhack.com on install and on each update (version, OS, CPU architecture, random install ID) and checks GitHub for newer releases several times a day. Both can be disabled in Settings or via environment variables.",
+  "Optional hosted email feature: if explicitly enabled (off by default) and signed in to an OpenHack account, receive-only addresses at inbox.openhack.com receive test mail on OpenHack's servers and delete it after seven days.",
+  "Platform and license caveats: v2.1.0 standalone builds target macOS and glibc Linux only (Alpine/musl is not supported and Windows builds are deferred). Current code is AGPL-3.0-only; only v2.0.0 and earlier revisions are MIT.",
+  "Unverified vendor benchmarks: claims on X and openhack.com/benchmarks about outperforming Strix and ARTEX on Pentestbench are the vendor's own claims and have not been independently verified by Tenant Recipes."
+ ],
+ "sources": [
+  {
+   "title": "OpenHack on GitHub (README: v2.1.0 modes, providers, data handling, telemetry and license)",
+   "url": "https://github.com/openhackai/OpenHack",
+   "checked": "2026-12-18"
+  },
+  {
+   "title": "OpenHack LICENSE (GNU Affero General Public License v3)",
+   "url": "https://github.com/openhackai/OpenHack/blob/main/LICENSE",
+   "checked": "2026-12-18"
+  },
+  {
+   "title": "OpenHack announcement thread on X (open-source release, modern web framework focus and benchmark claims)",
+   "url": "https://x.com/openhack/status/2133924673519800465",
+   "checked": "2026-12-18"
+  },
+  {
+   "title": "OpenHack project website",
+   "url": "https://openhack.com/",
+   "checked": "2026-12-18"
+  }
+ ],
+ "last_verified": "2026-12-18",
+ "created": "2026-12-18",
+ "updated": "2026-12-18",
+ "order": 320,
+ "hashtags": [
+  "AppSec",
+  "WebSecurity",
+  "AISecurity",
+  "OpenSource"
+ ],
+ "source_noun": "source",
+ "verification_badge": "Sources listed",
+ "sources_heading": "Sources",
+ "notice": {
+  "title": "Only test systems and codebases you own or have written permission to test.",
+  "text": "OpenHack describes both a source-code review mode that sends source excerpts to a chosen AI provider and a Docker-sandboxed pentest mode that tests running web apps from the outside. Get written approval, agree the scope, and review data-handling and license terms before evaluating it."
+ },
+ "sources_card_noun": "sources",
+ "verification_heading": "Sources",
+ "last_checked_label": "Sources checked on",
+ "source_link_label": "Project site",
+ "methodology_link_label": "About our checks",
+ "sources_intro": "Each source below was opened and compared with the text on this page on the date shown. Tenant Recipes has not run OpenHack or independently verified its benchmark or detection claims.",
+ "bottom_date_label": "Sources checked on"
+}

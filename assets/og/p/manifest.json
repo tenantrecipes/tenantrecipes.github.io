@@ -524,6 +524,7 @@
  "tools--netexec": "1ae4c2fbf4a38a7d",
  "tools--nmap": "6ba235381d055ae4",
  "tools--nuclei": "20d3f29d2b48bb31",
+ "tools--openhack": "eb0ff09441c7fa03",
  "tools--orca": "e615c121376218d8",
  "tools--pingcastle": "4ce93e54174bed3b",
  "tools--pnp-onedrive-overquota-report": "7b4ca171676d508f",
