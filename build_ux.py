@@ -452,10 +452,39 @@ def home_front(rel, R, guides, quick, CYL, tools, pols, last_verified):
         f'{NW.latest_panel(rel, esc, T.fmt, CYL, 5)}'
         f'{latest_guides_panel(rel, guides, 5)}'
         f'</div></div></section>'
-        + free_checks("") + new_guides("", guides)
+        + home_whats_new("") + free_checks("") + new_guides("", guides)
         + f'<div class="wrap hm-dest hm-dest-below" role="navigation" aria-label="Site sections">{dest}</div>'
     )
 
+
+
+# ---------------------------------------------------------------- homepage: "New on Tenant Recipes" (draft 2026-12-24)
+HOME_WN_N = 4   # changelog entries shown in the homepage strip
+
+
+def home_whats_new(rel):
+    """Homepage strip 'New on Tenant Recipes': the newest HOME_WN_N entries of data/changelog.json, the same source as
+    the header What's new bar, /changelog/ and the search index. Adding an entry at the top of data/changelog.json
+    therefore updates the header, /changelog/ and the homepage together at the next build."""
+    items = T._changelog_sorted()[:HOME_WN_N]
+    if not items:
+        return ""
+    lis = ""
+    for x in items:
+        ty = (x.get("type") or "Site").strip()
+        k = ty.lower() if ty.lower() in T.WN_TYPES else "site"
+        when = T.fmt(x["date"]).rsplit(" ", 1)[0]
+        href = rel + (x.get("url") or f'changelog/index.html#d-{x["date"]}')
+        lis += (f'<li><a class="hn-a" href="{esc(href)}"><span class="hn-m">'
+                f'<time datetime="{T._wn_iso(x["date"], x.get("time"))}">{esc(when)}</time>'
+                f'<span class="wn-k wn-{k}">{esc(ty)}</span></span>'
+                f'<b>{esc(T._wn_title(x))}</b><span class="hn-d">{esc(T._wn_blurb(x))}</span>'
+                f'<span class="hn-go">Open {T.icon("arrow")}</span></a></li>')
+    return (f'<section class="wrap hn" id="new-on-site" aria-labelledby="hn-h">'
+            f'<div class="nw-sh-row hn-sh"><div><p class="sec-k">{T.icon("clock")}What\'s new</p>'
+            f'<h2 id="hn-h">New on Tenant Recipes</h2></div>'
+            f'<a href="{rel}changelog/index.html">All updates and the full changelog →</a></div>'
+            f'<ol class="hn-l">{lis}</ol></section>')
 
 
 # ---------------------------------------------------------------- homepage: free checks + new guides (draft 2026-12-14)
@@ -476,6 +505,36 @@ FREE_CHECKS = [
 ]
 
 
+# Homepage: browser-only admin tools added 24 Dec 2026 (path, short name). Shown as compact links under the free checks.
+ADMIN_TOOLS = [
+    ("tools/config-generator.html", "Configuration Generator &amp; CA Policy Builder"),
+    ("tools/security-checker.html", "Security Configuration Checker"),
+    ("tools/graph-permissions.html", "Graph Permission Explorer"),
+    ("tools/azure-naming.html", "Azure Resource Naming Generator"),
+    ("tools/json-formatter.html", "JSON Formatter"),
+    ("tools/json-diff.html", "JSON Diff"),
+    ("tools/jwt-decoder.html", "JWT, Base64 &amp; GUID Inspector"),
+    ("tools/powershell-builder.html", "PowerShell &amp; Graph Builder"),
+    ("tools/license-calculator.html", "M365 License Calculator"),
+]
+ADMIN_MORE = [
+    ("roadmap/index.html", "Roadmap &amp; deadlines"),
+    ("recipes/index.html", "Recipes overview"),
+    ("saved.html", "Saved articles"),
+]
+
+
+def admin_tools(rel):
+    """Compact row of links to the browser-only admin tools, plus Roadmap, Recipes overview and Saved."""
+    pills = "".join(f'<li><a class="fc-pill" href="{rel}{p}">{n}</a></li>' for p, n in ADMIN_TOOLS)
+    return (f'<div class="fc-admin" id="admin-tools"><div class="fc-admin-h">'
+            f'<h3>{T.icon("monitor")}New admin tools <span class="fc-new">New</span></h3>'
+            f'<p>Generators, checkers and inspectors for Microsoft 365 and Azure admins. They run only in your browser: nothing you type is sent anywhere.</p></div>'
+            f'<ul class="fc-pills">{pills}</ul>'
+            f'<p class="fc-more"><span>Also new:</span>{ "".join(f'<a href="{rel}{p}">{n} →</a>' for p, n in ADMIN_MORE) }'
+            f'<a class="fc-more-all" href="{rel}tools/#interactive">All tools →</a></p></div>')
+
+
 def free_checks(rel):
     """Homepage section: the interactive checks that run on the site itself. No mention of email reports (feature is off)."""
     cards = []
@@ -488,9 +547,10 @@ def free_checks(rel):
             f'<a class="btn p fc-btn" href="{rel}{path}">{btn} {T.icon("arrow")}</a></article>')
     return (f'<section class="wrap fc" id="free-checks" aria-labelledby="fc-h">'
             f'<div class="nw-sh-row fc-sh"><div><p class="sec-k">Free checks · run on this site</p>'
-            f'<h2 id="fc-h">Check your domain, website and Microsoft 365 security</h2></div>'
+            f'<h2 id="fc-h">Check your domain, website and Microsoft 365 security, or use the new admin tools</h2></div>'
             f'<a href="{rel}tools/#interactive">All interactive tools →</a></div>'
-            f'<div class="fc-grid">{ "".join(cards)}</div></section>')
+            f'<div class="fc-grid">{ "".join(cards)}</div>'
+            + admin_tools(rel) + '</section>')
 
 
 def new_guides(rel, guides):
