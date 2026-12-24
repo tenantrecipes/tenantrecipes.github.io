@@ -58,6 +58,7 @@ import build_trust as T
 import build_ux as UX
 import build_search as BS
 import build_tools as TL
+import build_pack3 as P3
 import build_links as BL
 import build_policies as PL
 import build_news as NW
@@ -615,7 +616,8 @@ def guide_page(g, prev_g=None, next_g=None):
             f'<div class="wrap gd-grid"><aside class="gd-toc" aria-label="Table of contents"><p>On this page</p><ol>{toc}'
             f'<li><a href="#checklist">Printable checklist</a></li><li><a href="#related">Related guides</a></li></ol></aside>'
             f'<div class="gd-body">{T.author_box(rel)}{notice}<div class="gd-intro">{intro}<p class="meta">{esc(g.NAMING)} {esc(getattr(g, "TIME_NOTE", "Time estimates are our planning figures for a mid-size tenant, not Microsoft numbers."))}</p></div>'
-            f'{HI.guide_sources(g)}{problem}{phases}'
+            f'{HI.guide_sources(g)}{problem}'
+            + (P3.diagram_html(g.SLUG) + '<script src="' + rel + 'assets/diagram.js" defer></script>' if g.SLUG in P3.DIAGRAMS else "") + f'{phases}'
             f'<section class="gd-check" id="checklist" aria-labelledby="ck-h"><div class="gd-ph-h"><span class="gd-num">Checklist</span><h2 id="ck-h">The printable checklist</h2></div>'
             f'<p>Tick items as you go (saved in this browser only), then print or save as PDF for your change board.</p>'
             f'<p class="gd-ck-btns"><button class="btn p" type="button" id="ck-print">Print checklist</button> '
@@ -819,6 +821,7 @@ def build():
     pages += WSC.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += SAS.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += AP.build(page, esc, fmt_date, signup, C.SITE_NAME)
+    pages += P3.build(page, fmt_date, signup, C.SITE_NAME)
 
     refs = UX.guide_refs(GUIDES)
     BL.check(R)
@@ -859,7 +862,7 @@ def build():
                     + f'<section id="problem" class="co co-info"><p class="co-h">{T.icon("target")}The problem</p><p>{esc(r["problem"])}</p></section>'
                     + HI.recipe_sources(r)
                     + UX.toolbar(rel, r) + ad_slot("recipe-after-intro")
-                    + f'<h2 id="steps" class="h-ic">{T.icon("list")}Steps{MK.section_badge(rel, r, "steps", fmt_date)}</h2><ol class="steps" data-step-check="recipe:{r["id"]}">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in r["steps"]) + '</ol>'
+                    + f'<h2 id="steps" class="h-ic">{T.icon("list")}Steps{MK.section_badge(rel, r, "steps", fmt_date)}</h2><ol class="steps" data-step-check="recipe:{r["id"]}">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in r["steps"]) + '</ol>' + (P3.recipe_switcher(r["id"]) + '<script src="' + rel + 'assets/code-switcher.js" defer></script>' if r["id"] in P3.SWITCHERS else "")
                     + MK.notes_html(rel, r, step_html, fmt_date)
                     + UX.screenshots(r, rel)
                     + UX.done_when(r, step_html)
@@ -913,7 +916,7 @@ def build():
     (DIST / "data").mkdir()
     shutil.copy(ROOT / "data" / "recipes.js", DIST / "data" / "recipes.js")
     idx = BS.build_index(R, CY.load(), GUIDES, Q, CY.AREA, UX.tags_for, json.load(open(ROOT / "data" / "changelog.json")),
-                         TL.search_docs() + PL.search_docs() + NW.search_docs(CY.load()) + CODE.search_docs() + AP.search_docs() + LH.search_docs() + AIH.search_docs() + AIR.search_docs() + SC.search_docs() + WSC.search_docs() + SAS.search_docs() + IGN.search_docs())
+                         TL.search_docs() + PL.search_docs() + NW.search_docs(CY.load()) + CODE.search_docs() + AP.search_docs() + P3.search_docs() + LH.search_docs() + AIH.search_docs() + AIR.search_docs() + SC.search_docs() + WSC.search_docs() + SAS.search_docs() + IGN.search_docs())
     (DIST / "search").mkdir(exist_ok=True)
     (DIST / "search" / "index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
     print(f"Search index: {len(idx['docs'])} docs, {len(idx['sug'])} suggestions, {len(idx['syn'])} synonym groups, {len(idx['q'])} questions")

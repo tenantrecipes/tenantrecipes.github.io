@@ -111,6 +111,16 @@ INTERACTIVE = [
     ("tools/mail-dns-checker.html", "Domain &amp; email", "Mail DNS checker",
      "MX, SPF lookups, DMARC, Microsoft 365 DKIM, MTA-STS, TLS-RPT and CAA for a domain, graded in your browser.",
      "Open the checker", False),
+    # UX Pack 3: fully client-side admin tools (build_pack3.py)
+    ("tools/json-formatter.html", "Microsoft 365 admin", "JSON Formatter &amp; Validator",
+     "Format, minify, validate and sort JSON for Conditional Access, Intune and Microsoft Graph, with exact line and column errors. "
+     "Runs 100% locally in your browser.", "Open the formatter", True),
+    ("tools/jwt-decoder.html", "Microsoft Entra ID", "JWT, Base64 &amp; GUID Inspector",
+     "Decode Entra ID tokens with claim explanations and expiry status, convert Base64 and generate random GUIDs. "
+     "Runs 100% locally in your browser.", "Open the inspector", True),
+    ("tools/powershell-builder.html", "PowerShell &amp; Graph", "PowerShell &amp; Graph Snippet Builder",
+     "Build ready-to-review Microsoft Graph PowerShell scripts with the right scopes, filters and CSV export. "
+     "Runs 100% locally in your browser.", "Open the builder", True),
 ]
 
 
