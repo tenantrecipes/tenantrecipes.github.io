@@ -779,11 +779,11 @@ def share_bar(path, title, where="top", tags=None):
 
 
 _SHARE_RULES = [  # (path regex, top-insert regex (insert AFTER match), bottom-insert regex (insert BEFORE match))
-    (r"^recipes/[^/]+\.html$", r'id="rx-steps">.*?</script></div>', r'<section class="vs" id="verified"'),
+    (r"^recipes/(?!index)[^/]+\.html$", r'id="rx-steps">.*?</script></div>', r'<section class="vs" id="verified"'),
     (r"^guides/copilot-license-checks\.html$", r'data-print="1">.*?</button></div>', r'<section class="vs" id="verified"'),
     (r"^guides/(?!index)[^/]+\.html$", r'<div class="gd-body">', r'<section class="vs" id="verified"'),
     (r"^security/[a-z0-9-]+-[a-z0-9-]+\.html$", r'<article class="doc">', r'<section class="vs" id="verified"'),
-    (r"^(code/(?!index)[^/]+|tools/(mail-dns-checker|json-formatter|jwt-decoder|powershell-builder))\.html$", r'<article class="doc[^"]*"><p class="pd">.*?</p>', r'</article>'),
+    (r"^(code/(?!index)[^/]+|tools/(mail-dns-checker|json-formatter|jwt-decoder|powershell-builder|config-generator|security-checker|graph-permissions|azure-naming|json-diff|license-calculator))\.html$", r'<article class="doc[^"]*"><p class="pd">.*?</p>', r'</article>'),
     (r"^newsletter-sample\.html$", r'<article class="doc nl">', r'</article></main>'),
     # news, security tools and policy templates: same layout as the security pages (verification card first, sources last)
     (r"^(news|tools|policies)/(?!index)[^/]+\.html$", r'<article class="doc">', r'<section class="vs" id="verified"'),

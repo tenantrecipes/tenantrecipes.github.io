@@ -111,6 +111,25 @@ INTERACTIVE = [
     ("tools/mail-dns-checker.html", "Domain &amp; email", "Mail DNS checker",
      "MX, SPF lookups, DMARC, Microsoft 365 DKIM, MTA-STS, TLS-RPT and CAA for a domain, graded in your browser.",
      "Open the checker", False),
+    # UX Pack 4: more fully client-side admin tools and checks (build_pack4.py)
+    ("tools/config-generator.html", "Conditional Access", "Configuration Generator &amp; CA Policy Builder",
+     "Build a Conditional Access policy from a form and get ready-to-review Graph JSON, YAML or PowerShell, with presets, break-glass exclusion and report-only mode. "
+     "Runs 100% locally in your browser.", "Open the generator", True),
+    ("tools/security-checker.html", "Microsoft 365 security", "Security Configuration Checker",
+     "Interactive checklist across the security baseline, Entra ID, Conditional Access, PIM and authentication methods, with a readiness score and Markdown/JSON export. "
+     "Runs 100% locally in your browser.", "Start the checker", True),
+    ("tools/graph-permissions.html", "Microsoft Graph", "Microsoft Graph Permission Explorer",
+     "Search and filter verified Microsoft Graph permissions by delegated or application type, admin consent and workload, with least-privilege guidance. "
+     "Runs 100% locally in your browser.", "Explore permissions", True),
+    ("tools/azure-naming.html", "Azure", "Azure Resource Naming Generator",
+     "Generate Azure resource names with Cloud Adoption Framework abbreviations and check them against the Azure naming rules, for a whole workload at once. "
+     "Runs 100% locally in your browser.", "Generate names", True),
+    ("tools/json-diff.html", "Microsoft 365 admin", "JSON Comparison / Diff Tool",
+     "Compare two JSON documents such as Conditional Access or Intune policy exports: added, removed and changed paths with old and new values. "
+     "Runs 100% locally in your browser.", "Compare JSON", True),
+    ("tools/license-calculator.html", "Licensing", "Microsoft 365 License &amp; Capability Calculator",
+     "Estimate monthly and annual license cost with your own editable seat prices, and compare which security capabilities each plan includes. "
+     "Runs 100% locally in your browser.", "Open the calculator", True),
     # UX Pack 3: fully client-side admin tools (build_pack3.py)
     ("tools/json-formatter.html", "Microsoft 365 admin", "JSON Formatter &amp; Validator",
      "Format, minify, validate and sort JSON for Conditional Access, Intune and Microsoft Graph, with exact line and column errors. "
