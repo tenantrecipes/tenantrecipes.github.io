@@ -297,6 +297,7 @@ def head(title, desc, rel, path, og_type="website", og_auto=True):
         tags.append('<meta name="robots" content="noindex, nofollow">')
     tags.append(json_ld(path, title, desc, og_type))
     tags.append(f'<link rel="alternate" type="application/atom+xml" title="{esc(C.SITE_NAME)}" href="{rel}feed.xml">')
+    tags.append(f'<script src="{rel}assets/theme-init.js"></script>')
     tags.append(f'<link rel="stylesheet" href="{rel}assets/style.css">')
     tags.append(f'<script src="{rel}assets/ui.js" defer></script>')
     tags.append(f'<script src="{rel}assets/search.js" defer></script>')
@@ -803,6 +804,9 @@ def build():
     pages += PL.build(page, esc, signup, fmt_date, E, C.SITE_NAME)
     pages += BST.build(page, esc, E, C.SITE_NAME, DIST)
     pages += NW.build(page, esc, step_html, signup, fmt_date, E, C.SITE_NAME, CY.load())
+    pages.append(page("saved.html", f"Saved articles | {C.SITE_NAME}",
+                      "Your bookmarked Tenant Recipes guides, recipes, Microsoft 365 news, security advisories and tools, stored locally in your browser.",
+                      UX.saved_page_body))
     pages += CODE.build(page, esc, fmt_date, signup, C.SITE_NAME, set(RID), {g.SLUG for g in GUIDES + [Q]})
     pages += LH.build(page, esc, signup, C.SITE_NAME)
     pages += AIH.build(page, C.SITE_NAME)
@@ -917,6 +921,9 @@ def build():
     if SITE:
         (DIST / "feed.xml").write_text(T.atom(R, CY.load(), GUIDES))
         (DIST / "news" / "feed.xml").write_text(NW.feed(SITE, C.SITE_NAME, CY.load()))
+    _ics_items = NW.deadline_items(TODAY)
+    (DIST / "deadlines.ics").write_bytes(NW.deadlines_ics(SITE, TODAY).encode("utf-8"))
+    print(f"Deadlines calendar: {len(_ics_items)} upcoming events -> dist/deadlines.ics")
     shutil.copy(ROOT / "favicon.ico", DIST / "favicon.ico")
     (DIST / ".nojekyll").write_text("")  # GitHub Pages: serve files as-is
     if SITE:  # RFC 9116 security.txt (needs include-hidden-files in the Pages workflow for /.well-known/)

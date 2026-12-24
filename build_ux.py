@@ -1270,4 +1270,106 @@ def enhance_page_html(html_str, path, og_type="website"):
                     stat_html = f'<div><dt>Reading time</dt><dd>{mins} min read</dd></div>'
                     html_str = html_str[:m_stats.end(2)] + stat_html + html_str[m_stats.end(2):]
 
+
+    # 4. Bookmark / Save button (UX Pack 2) on article, tool and code pages
+    _is_bm_page = (
+        og_type == "article"
+        or (path.startswith(("tools/", "code/")) and path not in ("tools/index.html", "code/index.html")
+            and (not path.endswith("/index.html") or path in (
+                "tools/security-check/index.html",
+                "tools/website-security-check/index.html",
+                "tools/m365-self-assessment/index.html",
+            )))
+        or path == "ai/readiness-check/index.html"
+    )
+    if _is_bm_page and 'data-bm-btn' not in html_str:
+        bm_title, bm_cat, bm_type = _bookmark_meta(html_str, path)
+        bm_btn = (
+            f'<button type="button" class="bm-btn" data-bm-btn '
+            f'data-bm-url="{esc(path)}" data-bm-title="{esc(bm_title)}" '
+            f'data-bm-cat="{esc(bm_cat)}" data-bm-type="{esc(bm_type)}" aria-pressed="false">'
+            f'{T.icon("bookmark")}<span class="bm-lbl">Save</span></button>'
+        )
+        m_chips = re.search(r'(<ul class="ph-chips">)(.*?)(</ul>)', html_str, re.S)
+        if m_chips:
+            html_str = html_str[:m_chips.end(2)] + f'<li class="ph-bm-li">{bm_btn}</li>' + html_str[m_chips.end(2):]
+        else:
+            m_stats = re.search(r'(<dl class="hx-stats">.*?</dl>)', html_str, re.S)
+            if m_stats:
+                html_str = html_str[:m_stats.end(1)] + f'<div class="gd-bm-row">{bm_btn}</div>' + html_str[m_stats.end(1):]
+            else:
+                m_doc = re.search(r'(<article class="doc"[^>]*>)', html_str)
+                if m_doc:
+                    html_str = html_str[:m_doc.end(1)] + f'<div class="doc-bm-row">{bm_btn}</div>' + html_str[m_doc.end(1):]
+
     return html_str
+
+
+def _bookmark_meta(html_str, path):
+    import html as _html
+    m_h1 = re.search(r'<h1[^>]*>(.*?)</h1>', html_str, re.S)
+    title = _html.unescape(re.sub(r'<[^>]+>', ' ', m_h1.group(1))) if m_h1 else path
+    title = " ".join(title.split())
+    if path.startswith("recipes/"):
+        typ = "Recipe"
+    elif path.startswith("guides/"):
+        typ = "Guide"
+    elif path.startswith("news/"):
+        typ = "News"
+    elif path.startswith("security/"):
+        typ = "Security"
+    elif path.startswith("tools/") or path == "ai/readiness-check/index.html":
+        typ = "Tool"
+    elif path.startswith("code/"):
+        typ = "Code"
+    elif path.startswith("policies/"):
+        typ = "Policy"
+    else:
+        typ = "Article"
+    cat = typ
+    m_k = re.search(r'<p class="ph-k"[^>]*>(.*?)</p>', html_str, re.S)
+    if m_k:
+        ktxt = " ".join(_html.unescape(re.sub(r'<[^>]+>', ' ', m_k.group(1))).split())
+        if "·" in ktxt:
+            cat = ktxt.split("·", 1)[1].strip() or typ
+        elif ktxt:
+            cat = ktxt
+    return title, cat, typ
+
+
+def saved_page_body(rel):
+    """Client-side Saved / Bookmarks view (/saved.html). Stored in localStorage (tr:bookmarks); no account needed."""
+    crumb = T.crumbs_dark(rel, "saved.html", [("Home", rel + "index.html"), ("Saved", None)])
+    hero = T.page_hero(
+        rel, crumb, f'{T.icon("bookmark")}Bookmarks · Stored locally',
+        "Saved articles",
+        "Your bookmarked recipes, guides, news, security advisories and tools. Saved in this browser only — no account or tracking.",
+    )
+    return (
+        hero
+        + '<main id="main-content" class="wrap pg"><article class="doc prose bm-page">'
+        + f'<div id="bm-app" data-bm-app data-rel="{esc(rel)}">'
+        + '<div class="bm-head">'
+        + '<p class="bm-summary" data-bm-summary role="status" aria-live="polite">Loading saved articles…</p>'
+        + '<div class="bm-head-acts">'
+        + '<button type="button" class="bm-clear" data-bm-clear hidden>Clear all</button>'
+        + '<span class="bm-confirm" data-bm-confirm hidden>'
+        + '<span>Remove all saved items?</span> '
+        + '<button type="button" class="bm-yes" data-bm-clear-yes>Yes, clear</button> '
+        + '<button type="button" class="bm-no" data-bm-clear-no>Cancel</button>'
+        + '</span></div></div>'
+        + '<div class="chips bm-filters" data-bm-filters role="group" aria-label="Filter saved items by type" hidden></div>'
+        + '<ol class="bm-list" data-bm-list></ol>'
+        + '<section class="bm-empty" data-bm-empty hidden>'
+        + f'<div class="bm-empty-ic" aria-hidden="true">{T.icon("bookmark")}</div>'
+        + '<h2>No saved articles yet</h2>'
+        + '<p>Click <strong>Save</strong> at the top of any recipe, guide, news item, security advisory or tool to keep it here for quick access.</p>'
+        + '<div class="bm-empty-links">'
+        + f'<a class="btn p" href="{rel}index.html#library">Browse recipes</a>'
+        + f'<a class="btn" href="{rel}guides/index.html">Guides</a>'
+        + f'<a class="btn" href="{rel}news/index.html">News &amp; deadlines</a>'
+        + f'<a class="btn" href="{rel}tools/index.html">Tools</a>'
+        + '</div></section>'
+        + '<noscript><p class="fine">Enable JavaScript to view and manage bookmarks saved in your browser.</p></noscript>'
+        + '</div></article></main>'
+    )
