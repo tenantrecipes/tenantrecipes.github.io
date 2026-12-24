@@ -4,8 +4,14 @@ if(window.top!==window.self){document.documentElement.style.display="none";try{w
 document.addEventListener("DOMContentLoaded",function(){
 function copy(t,b,lab){function ok(){b.classList.add("ok");var s=b.querySelector("span")||b;var o=s.textContent;s.textContent="Copied";setTimeout(function(){s.textContent=lab||o;b.classList.remove("ok")},1600)}
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){})}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}}
-document.querySelectorAll("pre.cb").forEach(function(p){var b=document.createElement("button");b.type="button";b.className="cp";b.textContent="Copy";b.setAttribute("aria-label","Copy command to clipboard");
-b.addEventListener("click",function(){copy(p.querySelector("code").innerText,b,"Copy")});p.appendChild(b)});
+document.querySelectorAll("pre.cb").forEach(function(p){var bar=document.createElement("div");bar.className="cb-act";
+var lang=p.getAttribute("data-lang-label");if(lang){var sp=document.createElement("span");sp.className="cb-lang";sp.textContent=lang;bar.appendChild(sp);p.classList.add("has-lang")}
+var b=document.createElement("button");b.type="button";b.className="cp";b.textContent="Copy";b.setAttribute("aria-label","Copy command to clipboard");
+b.addEventListener("click",function(){var cd=p.querySelector("code");copy(cd?cd.innerText:p.innerText,b,"Copy")});bar.appendChild(b);p.appendChild(bar)});
+document.querySelectorAll("[data-copy-md]").forEach(function(b){var cache=null;var lab=(b.querySelector("span")||b).textContent;
+b.addEventListener("click",function(){if(cache!==null){copy(cache,b,lab);return}
+var url=b.getAttribute("data-copy-md");if(!url)return;
+fetch(url,{credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(txt){cache=txt;copy(txt,b,lab)}).catch(function(){var s=b.querySelector("span")||b;s.textContent="Failed";setTimeout(function(){s.textContent=lab},1600)})})});
 document.querySelectorAll("[data-copy]").forEach(function(b){var src=document.getElementById(b.dataset.copy);if(!src)return;var lab=(b.querySelector("span")||b).textContent;
 b.addEventListener("click",function(){copy(src.textContent,b,lab)})});
 document.querySelectorAll("[data-share-copy]").forEach(function(b){b.addEventListener("click",function(){copy(b.dataset.shareCopy,b)})});
@@ -61,11 +67,21 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pn.hidden)
 document.addEventListener("click",function(e){if(pn.hidden)return;var t=e.target;if(t.closest&&(t.closest("#nv-menu")||t.closest(".nv-mb")))return;set(false)});
 pn.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(a&&a.hash&&a.pathname===location.pathname)setTimeout(function(){set(false)},0)});
 window.addEventListener("pageshow",function(){set(false)});})();
-/* Back to top: appears after ~600px, smooth (instant with reduced motion), focus moves to the header */
-(function(){var b=document.createElement("button");b.type="button";b.className="btt";b.setAttribute("aria-label","Back to top");b.title="Back to top";
-b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';document.body.appendChild(b);
-var on=false;function upd(){var s=(window.scrollY||document.documentElement.scrollTop)>600;if(s!==on){on=s;b.classList.toggle("on",s);b.tabIndex=s?0:-1}}
-b.tabIndex=-1;window.addEventListener("scroll",upd,{passive:true});upd();
+/* Back to top with circular SVG progress ring + Reading progress bar on article pages */
+(function(){var C=128.81;var b=document.createElement("button");b.type="button";b.className="btt";b.setAttribute("aria-label","Back to top");b.title="Back to top";
+b.innerHTML='<svg class="btt-ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="btt-track" cx="23" cy="23" r="20.5"/><circle class="btt-prog" cx="23" cy="23" r="20.5" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg><svg class="btt-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+document.body.appendChild(b);
+var ring=b.querySelector(".btt-prog"),bar=null;
+if(document.body&&document.body.getAttribute("data-article")==="1"){bar=document.createElement("progress");bar.className="rp-bar";bar.max=100;bar.value=0;bar.setAttribute("aria-hidden","true");document.body.insertBefore(bar,document.body.firstChild)}
+var on=false,raf=0;
+function calc(){raf=0;var y=window.scrollY||document.documentElement.scrollTop||0;
+var max=Math.max(0,(document.documentElement.scrollHeight||0)-window.innerHeight);
+var pct=max>0?Math.min(1,Math.max(0,y/max)):0;
+var s=y>600;if(s!==on){on=s;b.classList.toggle("on",s);b.tabIndex=s?0:-1}
+if(ring)ring.setAttribute("stroke-dashoffset",(C*(1-pct)).toFixed(2));
+if(bar){bar.value=Math.round(pct*1000)/10;bar.classList.toggle("on",y>20)}}
+function sched(){if(!raf)raf=requestAnimationFrame(calc)}
+b.tabIndex=-1;window.addEventListener("scroll",sched,{passive:true});window.addEventListener("resize",sched,{passive:true});calc();
 b.addEventListener("click",function(){var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:rm?"auto":"smooth"});
  var t=document.getElementById("top");if(t)t.focus({preventScroll:true})});})();
 /* What's new bar under the header: toggle the dropdown list; Escape, outside click or following a link closes it. */
@@ -75,3 +91,54 @@ b.addEventListener("click",function(e){e.stopPropagation();set(!w.classList.cont
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&w.classList.contains("open")){set(false);b.focus()}});
 document.addEventListener("click",function(e){if(w.classList.contains("open")&&!(e.target.closest&&e.target.closest("#wn")))set(false)});
 window.addEventListener("pageshow",function(){set(false)});})();
+
+/* UX Pack 1: Scrollspy for "On this page" (.ps-toc and .gd-toc) */
+(function(){function init(){var links=[].slice.call(document.querySelectorAll('.ps-toc a[href^="#"], .gd-toc a[href^="#"]'));if(!links.length)return;
+var items=[];links.forEach(function(a){var id=a.getAttribute("href").slice(1);var el=id&&document.getElementById(id);if(el)items.push({a:a,el:el})});if(!items.length)return;
+var cur=null,raf=0;
+function setActive(a){if(cur===a)return;if(cur){cur.removeAttribute("aria-current");cur.classList.remove("is-active")}cur=a;if(cur){cur.setAttribute("aria-current","location");cur.classList.add("is-active")}}
+function upd(){raf=0;var y=window.scrollY||document.documentElement.scrollTop||0;
+var atBottom=(y+window.innerHeight)>=(document.documentElement.scrollHeight-40);
+var hit=items[0].a;
+if(atBottom){hit=items[items.length-1].a}else{for(var i=0;i<items.length;i++){if(items[i].el.getBoundingClientRect().top<=120)hit=items[i].a;else break}}
+setActive(hit)}
+function sched(){if(!raf)raf=requestAnimationFrame(upd)}
+window.addEventListener("scroll",sched,{passive:true});window.addEventListener("resize",sched,{passive:true});window.addEventListener("hashchange",sched);upd()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
+/* UX Pack 1: Clickable heading anchor links (#) with clipboard copy */
+(function(){function init(){if(!document.body||document.body.getAttribute("data-article")!=="1")return;
+var heads=document.querySelectorAll("article.doc h2[id], article.doc h3[id], .gd-body h2[id], .gd-body h3[id]");
+heads.forEach(function(h){if(h.classList.contains("sr")||h.closest(".vc-h")||h.closest(".hv")||h.querySelector(".h-anc"))return;
+var id=h.id;if(!id)return;var label=(h.textContent||"").trim();
+var btn=document.createElement("button");btn.type="button";btn.className="h-anc";btn.textContent="#";
+btn.setAttribute("aria-label","Copy link to section: "+label);btn.title="Copy link to section";
+btn.addEventListener("click",function(e){e.preventDefault();var url=location.origin+location.pathname+"#"+id;
+try{history.replaceState(null,"","#"+id)}catch(err){}
+function ok(){btn.classList.add("ok");btn.textContent="Copied";setTimeout(function(){btn.textContent="#";btn.classList.remove("ok")},1600)}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(ok,function(){})}else{var a=document.createElement("textarea");a.value=url;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(err){}a.remove()}});
+h.classList.add("has-anc");h.appendChild(btn)})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
+/* UX Pack 1: Interactive implementation steps checklist (localStorage) for recipes, news & security */
+(function(){function init(){document.querySelectorAll("ol.steps[data-step-check]").forEach(function(ol){
+var key="tr:steps:"+ol.getAttribute("data-step-check");
+var lis=[].slice.call(ol.children).filter(function(el){return el.tagName==="LI"});if(!lis.length)return;
+ol.classList.add("is-ck");
+var saved={};try{var raw=localStorage.getItem(key);if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr))arr.forEach(function(i){saved[i]=true})}}catch(e){}
+var bar=document.createElement("div");bar.className="st-bar";
+var prog=document.createElement("span");prog.className="st-prog";prog.setAttribute("role","status");prog.setAttribute("aria-live","polite");
+var meter=document.createElement("progress");meter.className="st-meter";meter.max=lis.length;meter.value=0;meter.setAttribute("aria-hidden","true");
+var rst=document.createElement("button");rst.type="button";rst.className="st-rst";rst.textContent="Reset";rst.hidden=true;
+bar.appendChild(prog);bar.appendChild(meter);bar.appendChild(rst);ol.parentNode.insertBefore(bar,ol);
+var boxes=[];
+function sync(){var done=[],n=0;boxes.forEach(function(cb,idx){var on=cb.checked;lis[idx].classList.toggle("is-done",on);if(on){done.push(idx);n++}});
+prog.textContent=n+" of "+lis.length+" done";meter.value=n;rst.hidden=(n===0);
+try{if(done.length)localStorage.setItem(key,JSON.stringify(done));else localStorage.removeItem(key)}catch(e){}}
+lis.forEach(function(li,idx){var num=idx+1;var lab=document.createElement("label");lab.className="st-ck";lab.title="Mark step "+num+" as done";
+var cb=document.createElement("input");cb.type="checkbox";cb.className="st-in";cb.checked=!!saved[idx];cb.setAttribute("aria-label","Mark step "+num+" done");
+var box=document.createElement("span");box.className="st-box";box.setAttribute("aria-hidden","true");
+box.innerHTML='<span class="st-num">'+num+'</span><svg class="st-chk" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.8"/></svg>';
+lab.appendChild(cb);lab.appendChild(box);li.insertBefore(lab,li.firstChild);boxes.push(cb);
+cb.addEventListener("change",sync)});
+rst.addEventListener("click",function(){boxes.forEach(function(cb){cb.checked=false});sync()});
+sync()})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();

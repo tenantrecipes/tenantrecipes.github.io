@@ -440,6 +440,7 @@ def page(path, title, desc, body, og_type="website"):
     html = (f'<!doctype html><html lang="en"><head>{head(title, desc, rel, path, og_type)}</head><body>\n'
             f'{nav(rel)}{body(rel)}\n{footer(rel, path, title.split(" | ")[0], page_updated(path))}</body></html>\n')
     html = UX.add_share(html, path, title.split(" | ")[0])
+    html = UX.enhance_page_html(html, path, og_type)
     out = DIST / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
@@ -514,7 +515,7 @@ def _txt(s):
     return step_html(s)
 
 
-def guide_page(g):
+def guide_page(g, prev_g=None, next_g=None):
     RID = {r["id"]: r for r in R}
     SEC = {e["id"]: e for e in CY.load()}
     TOOLS = {e["id"]: e for e in TL.load()}
@@ -605,7 +606,8 @@ def guide_page(g):
             f'<h1>{esc(g.TITLE)}</h1><p class="hx-lead">{esc(g.DESC)}</p>'
             f'<div class="hx-cta"><a class="btn hx-p" href="#phase-1-{g.PHASES[0]["id"]}">Start with phase 1 →</a>'
             f'<a class="btn hx-g" href="#checklist">Printable checklist</a>'
-            f'<a class="btn hx-g" href="{rel}downloads/{g.SLUG}-checklist.pdf" download>Checklist PDF</a></div>'
+            f'<a class="btn hx-g" href="{rel}downloads/{g.SLUG}-checklist.pdf" download>Checklist PDF</a>'
+            f'<button class="btn hx-g" type="button" data-copy-md="{rel}guides/checklists/{g.SLUG}.md">Copy Markdown</button></div>'
             f'<dl class="hx-stats"><div><dt>Phases</dt><dd>{len(g.PHASES)}</dd></div><div><dt>Steps</dt><dd>{nsteps}</dd></div>'
             f'<div><dt>Linked recipes</dt><dd>{nrec}</dd></div><div><dt>{SL}</dt><dd>{nsrc}</dd></div></dl>'
             f'<ol class="gd-strip">{strip}</ol></div></section>'
@@ -618,6 +620,7 @@ def guide_page(g):
             f'<p class="gd-ck-btns"><button class="btn p" type="button" id="ck-print">Print checklist</button> '
             f'<a class="btn" href="{rel}downloads/{g.SLUG}-checklist.pdf" download>Download PDF</a> '
             f'<a class="btn" href="{rel}guides/checklists/{g.SLUG}.md" download="{g.SLUG}-checklist.md">Markdown (.md)</a> '
+            f'<button class="btn" type="button" data-copy-md="{rel}guides/checklists/{g.SLUG}.md">Copy Markdown</button> '
             f'<button class="btn" type="button" id="ck-reset">Clear ticks</button> <span id="ck-n" class="fine"></span></p>'
             f'<ol class="gd-ck">{check}</ol><p class="fine">{esc(g.TITLE)} · {C.SITE_NAME} · verified {g.VERIFIED} · {SITE}/guides/{g.SLUG}.html</p></section>'
             + (f'<section class="nx" id="related" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2>'
@@ -628,7 +631,8 @@ def guide_page(g):
             f'(open “{SL}” under each step). Guide last verified <strong>{fmt_date(g.VERIFIED)}</strong>. '
             f'<a href="{rel}methodology.html">How we verify</a> · <a href="{rel}changelog/index.html">Changelog</a></p>'
             f'<div class="vs-f"><p>Spotted something wrong or outdated?</p>{T.report_link(f"guides/{g.SLUG}.html", g.TITLE, "rp btn", rel)}</div></section>'
-            f'{signup(rel, "guide-" + g.SLUG)}</div></div>'
+            + UX.prev_next_nav((prev_g.SHORT, f"{rel}guides/{prev_g.SLUG}.html", TR.label(TR.guide_tier(prev_g))) if prev_g else None, (next_g.SHORT, f"{rel}guides/{next_g.SLUG}.html", TR.label(TR.guide_tier(next_g))) if next_g else None, "Adjacent guides")
+            + f'{signup(rel, "guide-" + g.SLUG)}</div></div>'
             '<script>(function(){var b=document.querySelectorAll(".gd-ck input"),n=document.getElementById("ck-n");'
             'function u(){var c=0;b.forEach(function(x){if(x.checked)c++});n.textContent=c+" of "+b.length+" done"}'
             'b.forEach(function(x){try{x.checked=localStorage.getItem(x.dataset.k)==="1"}catch(e){}x.addEventListener("change",function(){try{localStorage.setItem(x.dataset.k,x.checked?"1":"0")}catch(e){}u()})});u();'
@@ -789,8 +793,10 @@ def build():
         '<h2>External links</h2><p>Recipes link to Microsoft Learn and other sites, which have their own privacy policies.</p>'
         '<h2>Changes</h2><p>If this policy changes, the date above is updated.</p></article></main>')))
 
-    for g in GUIDES:
-        pages.append(guide_page(g))
+    _g_tiers = TR.by_tier(GUIDES)
+    _g_ord = [g for k in ("pillar", "deep", "guide", "quick") for g in _g_tiers.get(k, [])] + [g for g in GUIDES if not any(g in _g_tiers.get(k, []) for k in ("pillar", "deep", "guide", "quick"))]
+    for _gi, g in enumerate(_g_ord):
+        pages.append(guide_page(g, _g_ord[_gi - 1] if _gi > 0 else None, _g_ord[_gi + 1] if _gi + 1 < len(_g_ord) else None))
     pages.append(guides_index())
     pages += CY.build(page, R, esc, step_html, signup, fmt_date, E, C.SITE_NAME)
     pages += TL.build(page, esc, step_html, signup, fmt_date, E, C.SITE_NAME)
@@ -813,8 +819,15 @@ def build():
     refs = UX.guide_refs(GUIDES)
     BL.check(R)
     NEWS = NW.load_curated()
+    _r_by_cat = {}
+    for _rx in R:
+        _r_by_cat.setdefault(_rx["category"], []).append(_rx)
     for r in R:
-        def body(rel, r=r):
+        _cat_list = _r_by_cat[r["category"]]
+        _ri = _cat_list.index(r)
+        _r_prev = _cat_list[_ri - 1] if _ri > 0 else None
+        _r_next = _cat_list[_ri + 1] if _ri + 1 < len(_cat_list) else None
+        def body(rel, r=r, _r_prev=_r_prev, _r_next=_r_next):
             path = f'recipes/{r["id"]}.html'
             same = [x for x in R if x["category"] == r["category"] and x["id"] != r["id"]][:5]
             chips = (T.chip("list", f'{len(r["steps"])} steps') + (T.chip("alert", f'{len(r["pitfalls"])} pitfall{"s" if len(r["pitfalls"]) != 1 else ""}') if r["pitfalls"] else "")
@@ -842,7 +855,7 @@ def build():
                     + f'<section id="problem" class="co co-info"><p class="co-h">{T.icon("target")}The problem</p><p>{esc(r["problem"])}</p></section>'
                     + HI.recipe_sources(r)
                     + UX.toolbar(rel, r) + ad_slot("recipe-after-intro")
-                    + f'<h2 id="steps" class="h-ic">{T.icon("list")}Steps{MK.section_badge(rel, r, "steps", fmt_date)}</h2><ol class="steps">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in r["steps"]) + '</ol>'
+                    + f'<h2 id="steps" class="h-ic">{T.icon("list")}Steps{MK.section_badge(rel, r, "steps", fmt_date)}</h2><ol class="steps" data-step-check="recipe:{r["id"]}">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in r["steps"]) + '</ol>'
                     + MK.notes_html(rel, r, step_html, fmt_date)
                     + UX.screenshots(r, rel)
                     + UX.done_when(r, step_html)
@@ -857,7 +870,9 @@ def build():
                     + BL.cluster_box(rel, r, R, {x["id"] for x in rel_items}, NEWS, esc) + f'{UX.back_to_guide(rel, r, refs, pg)}</section>'
                     + T.article_end(HI.dates_bar(r.get("created"), r.get("updated"), r.get("last_verified")) + T.verify_card(rel, r, "Microsoft sources"))
                     + HI.history_html(path, r.get("created"), r.get("updated"), r.get("last_verified"), [(h["date"], h["note"]) for h in r.get("history") or []])
-                    + T.trust_bottom(rel, path, r["title"], r, "Verified against") + '</article>'
+                    + T.trust_bottom(rel, path, r["title"], r, "Verified against")
+                    + UX.prev_next_nav((_r_prev["title"], f'{rel}recipes/{_r_prev["id"]}.html', r["category"]) if _r_prev else None, (_r_next["title"], f'{rel}recipes/{_r_next["id"]}.html', r["category"]) if _r_next else None, f'More in {r["category"]}')
+                    + '</article>'
                     + T.side_nav(rel, toc, [(x["title"], f'{rel}recipes/{x["id"]}.html') for x in same], f'More in {r["category"]}', promo)
                     + '</div>' + signup(rel, "recipe-" + r["id"]) + '</main>')
         pages.append(page(f'recipes/{r["id"]}.html', f'{r["title"]} | {C.SITE_NAME}', recipe_desc(r), body, "article"))

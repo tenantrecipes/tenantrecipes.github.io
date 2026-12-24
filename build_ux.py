@@ -311,6 +311,7 @@ def toolbar(rel, r):
     """Copy steps / Download checklist / Print. Text is pre-rendered at build time; ui.js only copies it."""
     return (f'<div class="rx" role="group" aria-label="Use this recipe">'
             f'<button class="btn rx-b" type="button" data-copy="rx-steps">{T.icon("list")}<span>Copy steps</span></button>'
+            f'<button class="btn rx-b" type="button" data-copy-md="{rel}recipes/checklists/{r["id"]}.md">{T.icon("copy")}<span>Copy Markdown</span></button>'
             f'<a class="btn rx-b" href="{rel}recipes/checklists/{r["id"]}.md" download="{r["id"]}-checklist.md">{T.icon("check")}<span>Download checklist (.md)</span></a>'
             f'<button class="btn rx-b" type="button" data-print="1">{T.icon("book")}<span>Print / save as PDF</span></button>'
             f'<script type="text/plain" id="rx-steps">{_script_text(steps_text(r))}</script></div>')
@@ -988,3 +989,285 @@ def infra_track(rel, CYL, tools, pols):
             + (f'<p class="t2-new fine">Latest exploited: {latest}</p>' if latest else "") +
             f'</div><ul class="t2-l">{L("security/index.html#watch", "Vulnerability watch", expl)}{L("security/index.html#hardening", "Hardening recipes", hard)}'
             f'{L("tools/index.html", "Security &amp; pentest tools", len(tools))}{L("policies/index.html", "Policy templates", len(pols))}</ul></div></section>')
+
+
+# ---------------------------------------------------------------- UX Pack 1: code lang, heading IDs, reading time, skip target, prev/next
+_LANG_DISPLAY = {
+    "powershell": "PowerShell",
+    "ps": "PowerShell",
+    "ps1": "PowerShell",
+    "pwsh": "PowerShell",
+    "kql": "KQL",
+    "json": "JSON",
+    "yaml": "YAML",
+    "yml": "YAML",
+    "azurecli": "Azure CLI",
+    "azcli": "Azure CLI",
+    "az": "Azure CLI",
+    "bash": "Bash",
+    "sh": "Bash",
+    "shell": "Bash",
+    "zsh": "Bash",
+    "http": "HTTP",
+    "xml": "XML",
+    "sql": "SQL",
+    "cmd": "CMD",
+    "bat": "CMD",
+    "dns": "DNS",
+    "reg": "Registry",
+    "bicep": "Bicep",
+    "terraform": "Terraform",
+    "hcl": "Terraform",
+    "python": "Python",
+    "py": "Python",
+    "javascript": "JavaScript",
+    "js": "JavaScript",
+    "csharp": "C#",
+    "c#": "C#",
+    "ini": "INI",
+    "txt": "",
+    "text": "",
+    "plaintext": "",
+}
+
+
+def normalize_code_lang(lang):
+    if not lang:
+        return ""
+    k = lang.strip().lower()
+    return _LANG_DISPLAY.get(k, lang.strip())
+
+
+def detect_code_lang(code, label=""):
+    """Conservative language detection for <pre class="cb"> blocks. Returns '' rather than guessing on plain text."""
+    import html as _html
+    txt = _html.unescape(code or "").strip()
+    if not txt:
+        return ""
+    lab = _html.unescape(label or "").strip().lower()
+    if lab:
+        for pat, disp in (
+            (r"\bkql\b|kusto|hunting query", "KQL"),
+            (r"\bpowershell\b|\bgraph sdk\b|\bexchange online\b|\bmggraph\b|\bps1\b", "PowerShell"),
+            (r"\bazure cli\b|\baz cli\b", "Azure CLI"),
+            (r"\bjson\b", "JSON"),
+            (r"\byaml\b|\byml\b", "YAML"),
+            (r"\bhttp\b|\brest\b|\bgraph request\b", "HTTP"),
+            (r"\bbash\b|\bshell\b|\blinux\b|\bmacos\b|\bterminal\b|\bcurl\b|\bopenssl\b", "Bash"),
+            (r"\bdns\b|\bspf\b|\bdkim\b|\bdmarc\b|\bmta-sts\b|\bcaa\b", "DNS"),
+            (r"\bxml\b", "XML"),
+            (r"\bsql\b", "SQL"),
+            (r"\bcmd\b|\bcommand prompt\b|\bbatch\b", "CMD"),
+            (r"\bregistry\b|\.reg\b", "Registry"),
+            (r"\bbicep\b", "Bicep"),
+            (r"\bterraform\b", "Terraform"),
+        ):
+            if re.search(pat, lab):
+                return disp
+
+    # 1. JSON
+    if (txt.startswith("{") and txt.endswith("}")) or (txt.startswith("[") and txt.endswith("]")):
+        try:
+            json.loads(txt)
+            return "JSON"
+        except Exception:
+            if re.search(r'"[A-Za-z0-9_@.-]+"\s*:', txt):
+                return "JSON"
+
+    # 2. HTTP request
+    if re.match(r"^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+(https?://|/\S+)", txt):
+        return "HTTP"
+
+    # 3. KQL
+    if re.search(r"\|\s*(where|project|summarize|extend|join|order by|sort by|take|top|distinct|mv-expand|parse|render)\b", txt) and (
+        re.search(r"\b(SigninLogs|AuditLogs|DeviceEvents|DeviceProcessEvents|DeviceNetworkEvents|EmailEvents|EmailAttachmentInfo|SecurityAlert|SecurityIncident|CloudAppEvents|IdentityLogonEvents|AADNonInteractiveUserSignInLogs|OfficeActivity|AlertEvidence|UrlClickEvents)\b", txt)
+        or re.search(r"\bago\(\d+[dhms]\)|\bhas_any\b|\bcontains\b|\bstartswith\b", txt)
+    ):
+        return "KQL"
+
+    # 4. PowerShell
+    if re.search(r"\b(Connect-MgGraph|Connect-ExchangeOnline|Connect-AzAccount|Connect-IPPSSession|Connect-MicrosoftTeams|Connect-SPOService|Connect-PnPOnline|Invoke-MgGraphRequest|Invoke-RestMethod|Search-UnifiedAuditLog|Get-|Set-|New-|Remove-|Update-|Enable-|Disable-|Test-|Import-Module|Install-Module|Add-|Start-|Stop-|Export-|Register-|Grant-|Revoke-|Write-Output|Write-Host|Select-Object|Where-Object|ForEach-Object|Format-Table|ConvertTo-Json|ConvertFrom-Json|Resolve-DnsName|Get-AD[A-Z]|Set-AD[A-Z]|Get-Cs[A-Z]|Get-Exo[A-Z]|Get-Mg[A-Z]|New-Mg[A-Z]|Update-Mg[A-Z]|Remove-Mg[A-Z]|Get-AzureAD|Set-OrganizationConfig|Set-TransportConfig|Set-Mailbox|Set-AdminAuditLogConfig|Get-AdminAuditLogConfig|Set-SPOTenant|Get-SPOTenant|Set-DkimSigningConfig|New-DkimSigningConfig)[A-Za-z0-9]*\b", txt):
+        return "PowerShell"
+    if re.search(r"\$[A-Za-z_][A-Za-z0-9_]*\s*=", txt) and re.search(r"-(eq|ne|gt|lt|like|match|in|notmatch|and|or)\b|\|\s*(Where|Select|ForEach|Sort|Group|Measure)", txt):
+        return "PowerShell"
+
+    # 5. Azure CLI
+    if re.search(r"(^|[\n;&|]\s*)az\s+(login|account|ad|group|vm|storage|keyvault|network|monitor|role|policy|connectedmachine|arcdata|extension|rest|resource|aks|webapp|functionapp|config|feature|provider)\b", txt):
+        return "Azure CLI"
+
+    # 6. XML
+    if txt.startswith("<?xml") or (txt.startswith("<") and txt.endswith(">") and re.search(r"</[A-Za-z][A-Za-z0-9:_-]*>$", txt)):
+        return "XML"
+
+    # 7. DNS records
+    if re.search(r"\bIN\s+(TXT|MX|CNAME|A|AAAA|CAA|NS|SRV|TLSA)\b", txt) or re.match(r"^(v=spf1|v=DMARC1|v=DKIM1|v=STSv1|v=TLSRPTv1)\b", txt):
+        return "DNS"
+
+    # 8. Registry
+    if re.search(r"\b(HKLM|HKEY_LOCAL_MACHINE|HKCU|HKEY_CURRENT_USER)\\", txt) or re.match(r"^Windows Registry Editor Version", txt):
+        return "Registry"
+
+    # 9. CMD / Windows CLI
+    if re.search(r"(^|[\n]\s*)(netsh|certutil|dcdiag|repadmin|nltest|icacls|gpupdate|gpresult|dsregcmd|w32tm|dism|sc\.exe|reg\s+(add|query|delete)|wevtutil|auditpol|vssadmin|bcdedit|net\s+(user|group|localgroup))\b", txt, re.I):
+        return "CMD"
+
+    # 10. Bash / Shell
+    if txt.startswith("#!/bin/") or re.search(r"(^|[\n;&|]\s*)(sudo|apt|apt-get|dnf|yum|systemctl|journalctl|curl\s+-|wget\s+-|openssl\s+|dig\s+|nmap\s+|ssh\s+|scp\s+|chmod\s+|chown\s+|docker\s+|kubectl\s+|git\s+|brew\s+|defaults\s+(read|write)|profiles\s+|fdesetup\s+|spctl\s+)\S*", txt):
+        return "Bash"
+
+    # 11. YAML (multi-line key: value without leading braces)
+    lines_y = [ln for ln in txt.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    if len(lines_y) >= 3 and not txt.startswith(("{", "[")) and sum(1 for ln in lines_y if re.match(r"^\s*-?\s*[A-Za-z0-9_.-]+:\s*", ln)) >= len(lines_y) * 0.7:
+        return "YAML"
+
+    return ""
+
+
+def prev_next_nav(prev_item, next_item, label="Adjacent pages"):
+    """Previous / Next navigation placed cleanly at the bottom of an article.
+    Each item is (title, href, meta_label) or None."""
+    if not prev_item and not next_item:
+        return ""
+    parts = []
+    if prev_item:
+        t, href, meta = prev_item
+        parts.append(
+            f'<a class="pn-link pn-prev" href="{href}">'
+            f'<span class="pn-dir">← Previous{(" · " + esc(meta)) if meta else ""}</span>'
+            f'<span class="pn-t">{esc(t)}</span></a>'
+        )
+    else:
+        parts.append('<span class="pn-empty" aria-hidden="true"></span>')
+    if next_item:
+        t, href, meta = next_item
+        parts.append(
+            f'<a class="pn-link pn-next" href="{href}">'
+            f'<span class="pn-dir">{(esc(meta) + " · ") if meta else ""}Next →</span>'
+            f'<span class="pn-t">{esc(t)}</span></a>'
+        )
+    else:
+        parts.append('<span class="pn-empty" aria-hidden="true"></span>')
+    return f'<nav class="pn-nav" aria-label="{esc(label)}">{"".join(parts)}</nav>'
+
+
+_PRE_CB_RE = re.compile(
+    r'(?:(<h4[^>]*>(.*?)</h4>)\s*)?<pre(\s+[^>]*class="[^"]*\bcb\b[^"]*"[^>]*)>(<code[^>]*>)(.*?)(</code>)</pre>',
+    re.S | re.I,
+)
+_HEADING_RE = re.compile(r'<(h[23])(\s[^>]*)?>(.*?)</\1>', re.S | re.I)
+
+
+def _slugify(text):
+    import html as _html
+    t = _html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
+    t = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+    return (t[:60].rstrip("-")) or "section"
+
+
+def _add_heading_ids(html_str):
+    """Ensure every h2 and h3 inside article.doc or .gd-body has a unique id without altering existing ids."""
+    used = set(re.findall(r'\bid="([^"]+)"', html_str))
+
+    def ensure_ids(segment):
+        def repl(m):
+            tag, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
+            if re.search(r'\bid\s*=', attrs, re.I):
+                return m.group(0)
+            if re.search(r'class="[^"]*\bsr\b', attrs, re.I):
+                return m.group(0)
+            base = _slugify(inner)
+            cand = base
+            n = 2
+            while cand in used:
+                cand = f"{base}-{n}"
+                n += 1
+            used.add(cand)
+            return f'<{tag}{attrs} id="{cand}">{inner}</{tag}>'
+        return _HEADING_RE.sub(repl, segment)
+
+    # Target <article ...>...</article>
+    m_art = re.search(r'(<article\b[^>]*>)(.*?)(</article>)', html_str, re.S)
+    if m_art:
+        return html_str[:m_art.start(2)] + ensure_ids(m_art.group(2)) + html_str[m_art.end(2):]
+    # Target guides (<div class="gd-body">...</div></div>)
+    m_gd = re.search(r'(<div class="gd-body">)(.*?)(<section class="news"|<footer\b)', html_str, re.S)
+    if m_gd:
+        return html_str[:m_gd.start(2)] + ensure_ids(m_gd.group(2)) + html_str[m_gd.end(2):]
+    return html_str
+
+
+def _estimate_reading_minutes(html_str):
+    """Estimate reading time (~200 wpm, min 1) from main article content."""
+    m_art = re.search(r'<article\b[^>]*>(.*?)</article>', html_str, re.S)
+    if m_art:
+        body = m_art.group(1)
+    else:
+        m_gd = re.search(r'<div class="gd-body">(.*?)(?:<section class="news"|<footer\b)', html_str, re.S)
+        body = m_gd.group(1) if m_gd else html_str
+    # Drop scripts, styles, verification footer & prev/next nav from word count
+    body = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', ' ', body, flags=re.S | re.I)
+    body = re.sub(r'<section class="(?:art-end|vs|nx)"[^>]*>.*?</section>', ' ', body, flags=re.S | re.I)
+    body = re.sub(r'<nav class="pn-nav"[^>]*>.*?</nav>', ' ', body, flags=re.S | re.I)
+    text = re.sub(r'<[^>]+>', ' ', body)
+    words = len(re.findall(r'\b\w+\b', text))
+    return max(1, round(words / 200))
+
+
+def enhance_page_html(html_str, path, og_type="website"):
+    """Post-process built HTML for UX Pack 1:
+    - Ensure #main-content target exists for the Skip to main content link
+    - Add data-lang-label to <pre class="cb"> code blocks
+    - For article pages: set data-article="1" on <body>, ensure unique h2/h3 ids, and inject reading time if missing.
+    """
+    # 1. Skip-link target #main-content
+    if 'id="main-content"' not in html_str:
+        m_main = re.search(r'<main\b([^>]*)>', html_str)
+        if m_main:
+            attrs = m_main.group(1)
+            if re.search(r'\bid\s*=', attrs):
+                html_str = html_str[:m_main.end()] + '<span id="main-content" class="sr" tabindex="-1"></span>' + html_str[m_main.end():]
+            else:
+                html_str = html_str[:m_main.start()] + f'<main id="main-content"{attrs}>' + html_str[m_main.end():]
+        elif '<div class="wrap gd-grid">' in html_str:
+            html_str = html_str.replace('<div class="wrap gd-grid">', '<div class="wrap gd-grid" id="main-content">', 1)
+        else:
+            m_hdr = re.search(r'</header>', html_str)
+            if m_hdr:
+                html_str = html_str[:m_hdr.end()] + '<span id="main-content" class="sr" tabindex="-1"></span>' + html_str[m_hdr.end():]
+
+    # 2. Code block language labels (preserve existing data-lang for code library filters)
+    def _cb_repl(m):
+        h4_full, h4_inner, pre_attrs, code_open, code_body, code_close = m.groups()
+        if 'data-lang-label=' in pre_attrs:
+            return m.group(0)
+        m_dl = re.search(r'data-lang="([^"]+)"', pre_attrs)
+        if m_dl:
+            disp = normalize_code_lang(m_dl.group(1))
+        else:
+            disp = detect_code_lang(code_body, h4_inner or "")
+        if not disp:
+            return m.group(0)
+        prefix = (h4_full if h4_full else "")
+        between = m.group(0)[len(h4_full):m.group(0).index("<pre")] if h4_full else ""
+        return f'{prefix}{between}<pre{pre_attrs} data-lang-label="{esc(disp)}">{code_open}{code_body}{code_close}</pre>'
+
+    html_str = _PRE_CB_RE.sub(_cb_repl, html_str)
+
+    # 3. Article-only enhancements
+    if og_type == "article":
+        html_str = html_str.replace("<body>", '<body data-article="1">', 1)
+        html_str = _add_heading_ids(html_str)
+        # Reading time (only when not already displayed)
+        if "min read" not in html_str.lower() and "reading time" not in html_str.lower():
+            mins = _estimate_reading_minutes(html_str)
+            m_chips = re.search(r'(<ul class="ph-chips">)(.*?)(</ul>)', html_str, re.S)
+            if m_chips:
+                chip_html = T.chip("clock", f"{mins} min read")
+                html_str = html_str[:m_chips.end(2)] + chip_html + html_str[m_chips.end(2):]
+            else:
+                m_stats = re.search(r'(<dl class="hx-stats">)(.*?)(</dl>)', html_str, re.S)
+                if m_stats:
+                    stat_html = f'<div><dt>Reading time</dt><dd>{mins} min read</dd></div>'
+                    html_str = html_str[:m_stats.end(2)] + stat_html + html_str[m_stats.end(2):]
+
+    return html_str

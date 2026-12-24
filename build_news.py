@@ -133,8 +133,12 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME, CY):
     pages.append(page("news/index.html", f"Microsoft 365 news, retirements & exploited vulnerabilities | {SITE_NAME}",
                       "Microsoft 365, Entra, Defender and Copilot changes and retirements with dates, why they matter and what to do, plus exploited vulnerabilities.", landing))
 
-    for e in [x for x in its if x["kind"] == "news"]:
-        def body(rel, e=e):
+    import build_ux as UX
+    _news_only = [x for x in its if x["kind"] == "news"]
+    for _ni, e in enumerate(_news_only):
+        _n_prev = _news_only[_ni - 1] if _ni > 0 else None
+        _n_next = _news_only[_ni + 1] if _ni + 1 < len(_news_only) else None
+        def body(rel, e=e, _n_prev=_n_prev, _n_next=_n_next):
             path = e["u"]
             eff = (f'<div><dt>Effective</dt><dd>{fmt_date(e["effective"])}' + (f' <span class="fine">({esc(e["effective_note"])})</span>' if e.get("effective_note") else "") + '</dd></div>') if e.get("effective") \
                 else (f'<div><dt>Timing</dt><dd>{esc(e["effective_note"])}</dd></div>' if e.get("effective_note") else "")
@@ -150,10 +154,12 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME, CY):
                                 T.chip("clock", f'Published {fmt_date(e["date"])}') + (T.chip("alert", f'Effective {fmt_date(e["effective"])}') if e.get("effective") else ""), kind="cyber")
                     + '<main class="wrap pg"><div class="pg-grid"><article class="doc">' + f'<h2 id="what">What\'s changing</h2><p>{esc(e["summary"])}</p>'
                     + f'<h2 id="why">Why it matters</h2><p>{esc(e["why"])}</p>'
-                    + f'<h2 id="todo" class="h-ic">{T.icon("list")}What to do</h2><ol class="steps">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["todo"]) + '</ol>'
+                    + f'<h2 id="todo" class="h-ic">{T.icon("list")}What to do</h2><ol class="steps" data-step-check="news:{e["id"]}">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["todo"]) + '</ol>'
                     + f'<h2 id="related">Related</h2><ul>{rel_links}</ul>'
                     + T.article_end(facts + T.verify_card(rel, e, "official sources"))
-                    + T.trust_bottom(rel, path, e["title"], e, "Verified against (official sources)") + '</article>'
+                    + T.trust_bottom(rel, path, e["title"], e, "Verified against (official sources)")
+                    + UX.prev_next_nav((_n_prev["title"], rel + _n_prev["u"], _n_prev["category"]) if _n_prev else None, (_n_next["title"], rel + _n_next["u"], _n_next["category"]) if _n_next else None, "Adjacent news")
+                    + '</article>'
                     + T.side_nav(rel, toc, others, "More news") + '</div>' + signup(rel, "news-" + e["id"]) + '</main>')
         desc = e["summary"]  # page() trims to <=158 chars, preferring a sentence end
         pages.append(page(e["u"], f'{e["title"]} | {SITE_NAME}', desc, body, "article"))

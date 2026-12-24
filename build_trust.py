@@ -61,11 +61,11 @@ def nav(rel):
     The menu panel sits in normal flow under the nav (no fixed positioning, no backdrop-filter ancestor: iOS Safari hit-testing); assets/ui.js toggles it."""
     links = _nav_anchors(rel, NAV_PRIMARY + NAV_TRUST)
     menu = _nav_menu(rel)
-    return (f'<header class="sh" id="top" tabindex="-1"><nav aria-label="Main">'
+    return (f'<a class="skip-link" href="#main-content">Skip to main content</a><header class="sh" id="top" tabindex="-1"><nav aria-label="Main">'
             f'<a class="logo" href="{rel}index.html" aria-label="Tenant Recipes, home"><img class="logo-m" src="{rel}assets/mark-64.png" srcset="{rel}assets/mark-128.png 2x" alt="" width="32" height="32">'
             f'<span class="logo-w">Tenant <b>Recipes</b></span></a>'
             f'<div class="nv"><div class="nv-l">{links}</div>'
-            f'<a class="nv-sb" href="{rel}search/index.html" data-sx-open aria-label="Search" title="Search (press /)">{icon("search")}<span class="nv-sbl">Search</span><kbd>/</kbd></a>'
+            f'<a class="nv-sb" href="{rel}search/index.html" data-sx-open aria-label="Search" title="Search (press / or Ctrl+K)">{icon("search")}<span class="nv-sbl">Search</span><kbd data-sx-kbd>Ctrl K</kbd></a>'
             f'<a class="nv-cta" href="{rel}newsletter.html">Newsletter</a>'
             f'<button type="button" class="nv-mb" aria-expanded="false" aria-controls="nv-menu" aria-label="Menu">'
             f'<svg class="ic ic-o" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
@@ -688,6 +688,7 @@ _P = {  # inline SVG icon paths (24x24, stroke icons)
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "search": '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.4-6 8-6s6.8 1.8 8 6"/>',
+    "copy": '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',
 }
 
 
