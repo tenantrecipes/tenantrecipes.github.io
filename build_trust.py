@@ -68,6 +68,7 @@ def nav(rel):
             f'<a class="nv-sb" href="{rel}search/index.html" data-sx-open aria-label="Search" title="Search (press / or Ctrl+K)">{icon("search")}<span class="nv-sbl">Search</span><kbd data-sx-kbd>Ctrl K</kbd></a>'
             f'<a class="nv-saved" href="{rel}saved.html" data-bm-nav aria-label="Saved articles" title="Saved articles">{icon("bookmark")}<span class="nv-bm-n" data-bm-count hidden>0</span></a>'
             f'<button type="button" class="nv-th" data-theme-toggle aria-label="Theme: System" title="Switch theme (System / Dark / Light)">{icon("monitor", "ic th-i th-sys")}{icon("sun", "ic th-i th-sun")}{icon("moon", "ic th-i th-moon")}</button>'
+            f'<button type="button" class="nv-xm" data-xmas-toggle aria-pressed="false" aria-label="Christmas theme" title="Christmas theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l4 5h-2.2l3.4 4.5h-2.4l3.7 5H5.5l3.7-5H6.8l3.4-4.5H8z"/><path d="M12 17v4.5"/><path class="xm-off" d="M4 4l16 16"/></svg></button>'
             f'<a class="nv-cta" href="{rel}newsletter.html">Newsletter</a>'
             f'<button type="button" class="nv-mb" aria-expanded="false" aria-controls="nv-menu" aria-label="Menu">'
             f'<svg class="ic ic-o" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
