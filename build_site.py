@@ -59,6 +59,7 @@ import build_ux as UX
 import build_search as BS
 import build_tools as TL
 import build_pack3 as P3
+import build_pack4 as P4
 import build_links as BL
 import build_policies as PL
 import build_news as NW
@@ -443,6 +444,7 @@ def page(path, title, desc, body, og_type="website"):
             f'{nav(rel)}{body(rel)}\n{footer(rel, path, title.split(" | ")[0], page_updated(path))}</body></html>\n')
     html = UX.add_share(html, path, title.split(" | ")[0])
     html = UX.enhance_page_html(html, path, og_type)
+    html = P4.enhance_levels(html, path, RID, {g.SLUG: g for g in GUIDES})  # UX Pack 4: level + implementation time badges
     out = DIST / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
@@ -737,7 +739,7 @@ def build():
         + UX.finder(rel, R, GUIDES, Q, len(CY.load()))
         + hero(rel)[hero(rel).index('<section class="sec wrap" aria-labelledby="sec-title">'):]
         + UX.infra_track(rel, CY.load(), TL.load(), PL.load()) +
-        f'<main class="wrap" id="library">{ad_slot("index-top")}<h2 class="lib-h">The recipe library</h2><p class="lib-hint fine">Filter by topic, or use the search at the top to search everything.</p><div id="chips" class="chips" role="group" aria-label="Filter recipes by topic"></div>'
+        f'<main class="wrap" id="library">{ad_slot("index-top")}<h2 class="lib-h">The recipe library</h2><p class="lib-hint fine">Filter by topic, or use the search at the top to search everything. <a href="recipes/index.html">Essential and recently updated recipes →</a></p><div id="chips" class="chips" role="group" aria-label="Filter recipes by topic"></div>'
         f'<p id="count" class="fine" aria-live="polite"></p><div class="grid" id="grid"></div>'
         f'<noscript><ul>' + "".join(f'<li><a href="recipes/{r["id"]}.html">{esc(r["title"])}</a></li>' for r in R) + '</ul></noscript>'
         f'{ad_slot("index-bottom")}{signup(rel, "index")}</main>'
@@ -857,6 +859,7 @@ def build():
     pages += SAS.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += AP.build(page, esc, fmt_date, signup, C.SITE_NAME)
     pages += P3.build(page, fmt_date, signup, C.SITE_NAME)
+    pages += P4.build(page, fmt_date, signup, C.SITE_NAME, R, NW, TODAY)
 
     refs = UX.guide_refs(GUIDES)
     BL.check(R)
@@ -951,7 +954,7 @@ def build():
     (DIST / "data").mkdir()
     shutil.copy(ROOT / "data" / "recipes.js", DIST / "data" / "recipes.js")
     idx = BS.build_index(R, CY.load(), GUIDES, Q, CY.AREA, UX.tags_for, json.load(open(ROOT / "data" / "changelog.json")),
-                         TL.search_docs() + PL.search_docs() + NW.search_docs(CY.load()) + CODE.search_docs() + AP.search_docs() + P3.search_docs() + LH.search_docs() + AIH.search_docs() + AIR.search_docs() + SC.search_docs() + WSC.search_docs() + SAS.search_docs() + IGN.search_docs())
+                         TL.search_docs() + PL.search_docs() + NW.search_docs(CY.load()) + CODE.search_docs() + AP.search_docs() + P3.search_docs() + P4.search_docs() + LH.search_docs() + AIH.search_docs() + AIR.search_docs() + SC.search_docs() + WSC.search_docs() + SAS.search_docs() + IGN.search_docs())
     (DIST / "search").mkdir(exist_ok=True)
     (DIST / "search" / "index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
     print(f"Search index: {len(idx['docs'])} docs, {len(idx['sug'])} suggestions, {len(idx['syn'])} synonym groups, {len(idx['q'])} questions")

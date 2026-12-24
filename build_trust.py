@@ -29,7 +29,7 @@ NAV_PRIMARY = [("Recipes", "index.html#library"), ("Guides", "guides/index.html"
                ("Security", "security/index.html"), ("Tools", "tools/index.html"), ("Code", "code/index.html"),
                ("Policies", "policies/index.html")]
 NAV_TRUST = [("About", "about.html"), ("Contact", "contact/index.html")]
-NAV_MENU_EXTRA = [("Saved", "saved.html"), ("Links", "links/index.html"), ("What's new", "changelog/index.html"),
+NAV_MENU_EXTRA = [("Saved", "saved.html"), ("Roadmap &amp; deadlines", "roadmap/index.html"), ("Recipes overview", "recipes/index.html"), ("Links", "links/index.html"), ("What's new", "changelog/index.html"),
                   ("Status", "status/index.html"), ("Newsletter", "newsletter.html")]
 
 

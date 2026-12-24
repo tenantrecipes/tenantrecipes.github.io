@@ -129,7 +129,7 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME, CY):
                 f'<main class="wrap"><div class="nw-ics-bar" role="region" aria-label="Calendar subscription">'
                 f'<div class="nw-ics-txt">{T.icon("calendar")}<div><strong>Upcoming M365 deadlines in your calendar</strong>'
                 f'<span>{len(deadline_items())} scheduled retirements, enforcements and default-on changes — works in Outlook, Apple Calendar and Google Calendar.</span></div></div>'
-                f'<a class="btn nw-ics-btn" href="{rel}deadlines.ics">Subscribe to deadlines (.ics)</a></div>'
+                f'<div class="nw-ics-btns"><a class="btn nw-ics-btn" href="{rel}roadmap/index.html">Roadmap &amp; deadlines tracker</a> <a class="btn nw-ics-btn" href="{rel}deadlines.ics">Subscribe to deadlines (.ics)</a></div></div>'
                 f'<section class="sec" id="news" aria-labelledby="nw-h"><h2 id="nw-h" class="sr">All news</h2>{filt}'
                 f'<ol class="nw-list">{"".join(card(rel, esc, fmt_date, e) for e in its)}</ol></section>'
                 '<p class="fine">Summaries are written by us and fact-checked on the date shown. Rollout dates can move; always check the linked source. '
