@@ -2076,3 +2076,39 @@ html[data-theme="dark"] .rm-soon{color:#ff9d93}
 /* UX Pack 4: .rm-item sets display:grid, which would override the hidden attribute used by the roadmap filters */
 .rm-item[hidden],.rm-group[hidden]{display:none}
 .sc-score-box .p4-progress{display:block}
+
+/* ---- homepage: "New on Tenant Recipes" strip + admin tools row (draft 2026-12-24) ---- */
+.hn{margin-top:26px}
+.hn-sh .sec-k{display:flex;align-items:center;gap:6px;margin:0 0 4px}
+.hn-sh .sec-k .ic{width:14px;height:14px}
+.hn h2{margin:0;font-size:1.45rem;letter-spacing:-.02em;color:var(--brand-ink)}
+.hn-l{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hn-l>li{min-width:0;display:flex}
+.hn-a{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;padding:14px 16px;border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:var(--r-l);background:var(--surface);box-shadow:var(--sh-1);text-decoration:none;color:var(--ink)}
+.hn-a:hover{border-color:var(--brand);border-top-color:var(--brand)}
+.hn-m{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hn-m time{color:var(--ink-3);font-size:.76rem;font-weight:650;font-variant-numeric:tabular-nums}
+.hn-a b{font-size:.98rem;line-height:1.3;color:var(--brand-ink);overflow-wrap:anywhere}
+.hn-a:hover b{color:var(--brand)}
+.hn-d{font-size:.86rem;line-height:1.45;color:var(--ink-2);flex:1;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.hn-go{display:inline-flex;align-items:center;gap:4px;font-size:.84rem;font-weight:700;color:var(--brand)}
+.hn-go .ic{width:14px;height:14px}
+.fc-admin{margin-top:16px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);box-shadow:var(--sh-1)}
+.fc-admin-h h3{display:flex;align-items:center;gap:8px;margin:0;font-size:1.1rem;color:var(--brand-ink)}
+.fc-admin-h h3 .ic{width:18px;height:18px;color:var(--brand)}
+.fc-admin-h h3 .fc-new{margin-left:2px}
+.fc-admin-h p{margin:4px 0 0;font-size:.9rem;color:var(--ink-2)}
+.fc-pills{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.fc-pill{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--brand-ink);font-size:.9rem;font-weight:600;text-decoration:none}
+.fc-pill:hover{border-color:var(--brand);color:var(--brand)}
+.fc-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:12px 0 0;font-size:.9rem}
+.fc-more span{color:var(--ink-3);font-weight:650}
+.fc-more a{font-weight:650;color:var(--brand);text-decoration:none}
+.fc-more a:hover{text-decoration:underline}
+.fc-more-all{margin-left:auto}
+@media (max-width:1100px){.hn-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.hn h2{font-size:1.25rem}.hn-l{grid-template-columns:1fr;gap:10px}.hn-d{-webkit-line-clamp:3}.fc-admin{padding:14px}.fc-more-all{margin-left:0}}
+html[data-theme="dark"] .hn-a,html[data-theme="dark"] .fc-admin{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .hn-a{border-top-color:var(--brand)}
+html[data-theme="dark"] .fc-pill{background:#0b1120;border-color:var(--line);color:var(--brand-ink)}
+html[data-theme="dark"] .fc-pill:hover{border-color:var(--brand)}

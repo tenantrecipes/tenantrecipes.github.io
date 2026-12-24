@@ -98,7 +98,9 @@ Do not invent a parallel feed. Schema per entry:
 When you publish something new, **append an entry at the top** of `data/changelog.json` with the Stockholm
 date and the real publish time (or leave `time` out if you only know the day). Prefer the committer time of
 the publishing commit for `time` — never invent a clock. The build sorts by `(date, time)` descending and
-renders the bar + `/changelog/` automatically.
+renders the bar, `/changelog/` and the homepage section **New on Tenant Recipes** (`#new-on-site`,
+the newest 4 entries) automatically. Every release that adds pages, tools or features must add its entry here,
+so the homepage and What's new always show what is new.
 
 ## Analytics (cookie-free, GoatCounter)
 

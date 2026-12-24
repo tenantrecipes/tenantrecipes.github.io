@@ -1,5 +1,55 @@
 [
  {
+  "date": "2026-12-24",
+  "time": "13:00",
+  "kind": "site",
+  "type": "Tool",
+  "title": "9 new browser-only admin tools for Microsoft 365 and Azure",
+  "blurb": "Configuration Generator & CA Policy Builder, Security Configuration Checker, Graph Permission Explorer, Azure Resource Naming Generator, JSON Formatter, JSON Diff, JWT/Base64/GUID Inspector, PowerShell & Graph Builder and M365 License Calculator. Everything runs locally in your browser.",
+  "url": "tools/index.html",
+  "text": "Nine new interactive admin tools that run entirely in your browser: Configuration Generator & CA Policy Builder, Security Configuration Checker, Microsoft Graph Permission Explorer, Azure Resource Naming Generator, JSON Formatter & Validator, JSON Comparison / Diff Tool, JWT, Base64 & GUID Inspector, PowerShell & Graph Snippet Builder, and Microsoft 365 License & Capability Calculator."
+ },
+ {
+  "date": "2026-12-24",
+  "time": "13:00",
+  "kind": "site",
+  "type": "Site",
+  "title": "New: Microsoft 365 Roadmap & Deadlines Tracker",
+  "blurb": "A filterable timeline of dated Microsoft 365 changes and retirements, with product and time-window filters, search and a subscribable deadlines.ics calendar feed.",
+  "url": "roadmap/index.html",
+  "text": "New Microsoft 365 Roadmap & Deadlines Tracker (/roadmap/): dated Microsoft changes and retirements in one filterable timeline, with product and time-window filters, search and the subscribable deadlines.ics calendar feed."
+ },
+ {
+  "date": "2026-12-24",
+  "time": "13:00",
+  "kind": "site",
+  "type": "Recipe",
+  "title": "Recipes overview, level badges, dark mode, bookmarks and reading tools",
+  "blurb": "New /recipes/ overview with Essential and Recently updated recipes, level and implementation-time badges on recipes and guides, dark mode, bookmarks (/saved.html), Code Switcher tabs, interactive diagrams, step checkboxes and Copy Markdown.",
+  "url": "recipes/index.html",
+  "text": "New recipes overview (/recipes/) with Essential recipes and Recently updated; Beginner/Intermediate/Advanced level and implementation-time badges on recipes and guides; dark mode; bookmarks saved in your browser (/saved.html); Code Switcher tabs (Portal / PowerShell / Graph); interactive architecture diagrams; checkable steps; Copy Markdown; and reading progress, heading links and previous/next navigation."
+ },
+ {
+  "date": "2026-12-24",
+  "time": "11:27",
+  "kind": "site",
+  "type": "Site",
+  "title": "Christmas theme for the holidays",
+  "blurb": "A festive homepage banner with snow and a Christmas greeting, with an on/off toggle in the header. On by default 24-26 December.",
+  "url": "index.html",
+  "text": "Christmas theme: a festive homepage banner with snow and a Christmas greeting, and an on/off toggle in the header. On by default 24-26 December."
+ },
+ {
+  "date": "2026-12-21",
+  "time": "23:29",
+  "kind": "site",
+  "type": "Site",
+  "title": "Article layout: page facts moved to the end, and 'Was this page helpful?'",
+  "blurb": "Page facts and the Verification card now sit at the end of news, security, tool, recipe and guide pages, followed by a 'Was this page helpful?' vote.",
+  "url": "changelog/index.html#d-2026-12-21",
+  "text": "Article layout: page facts and the Verification card moved to the end of the article on news, security, tool, recipe and guide pages, and a 'Was this page helpful?' vote added below them."
+ },
+ {
   "date": "2026-12-17",
   "kind": "site",
   "type": "News",
