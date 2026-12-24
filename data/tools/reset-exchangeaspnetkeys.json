@@ -1,0 +1,62 @@
+{
+ "id": "reset-exchangeaspnetkeys",
+ "status": "published",
+ "kind": "tool",
+ "name": "Reset-ExchangeAspNetKeys",
+ "vendor": "Microsoft (CSS-Exchange)",
+ "category": "Detection & DFIR",
+ "what": "A Microsoft script that replaces the ASP.NET keys Exchange Server web applications use to protect data such as ViewState. It rotates the machine-wide key and, where Exchange uses them, the ASP.NET Data Protection keys, in one planned IIS outage with checks before and after.",
+ "when": "After you have patched an Exchange server whose registry or files may have been readable by an attacker. A security update closes the vulnerability, but copied keys stay valid until they are replaced.",
+ "license": null,
+ "cost": "free",
+ "cost_note": "Published by Microsoft in the CSS-Exchange repository on GitHub.",
+ "url": "https://microsoft.github.io/CSS-Exchange/Security/Reset-ExchangeAspNetKeys/",
+ "repo": "https://github.com/microsoft/CSS-Exchange",
+ "example": [
+  "Install the latest cumulative update and security update first, then take one Mailbox server out of client traffic. Exchange web protocols are down while IIS is stopped.",
+  "Open 64-bit Windows PowerShell as administrator (not PowerShell 7) and read the current state without changing anything: `.\\Reset-ExchangeAspNetKeys.ps1 -Check`. Exit code 4 is expected before the first reset.",
+  "Replace the keys: `.\\Reset-ExchangeAspNetKeys.ps1`. The script asks for confirmation before it changes anything.",
+  "If you need a way back, use `.\\Reset-ExchangeAspNetKeys.ps1 -BackupOldKeys`. It saves the old keys and then replaces them in the same run.",
+  "Run `-Check` again. Exit code 0 means verified; exit code 2 means a new Data Protection key has not been created yet, so check again later.",
+  "Validate server health, return the server to traffic and continue with the next Mailbox server. Edge Transport servers and management-tools-only servers do not need it."
+ ],
+ "pitfalls": [
+  "Key rotation does not remove an attacker who already has access. If you suspect a compromise, investigate the server as well.",
+  "The script stops with exit code 3 if an Exchange application has explicit keys in web.config. Set them back to AutoGenerate,IsolateApps and run it again.",
+  "A backup contains the old keys, and they become valid again if you restore them. Delete the backup when you no longer need it.",
+  "Microsoft wrote and tested it for Exchange Server SE. It runs on Exchange 2016 and 2019 with a warning, but both are out of support and untested.",
+  "Exchange updates replace web.config files, so run `-Check` after every cumulative or security update.",
+  "Commands follow Microsoft's documentation; we have not run them in a lab for this page. Use the script only on servers you administer."
+ ],
+ "sources": [
+  {
+   "title": "Exchange Team Blog: Resetting ASP.NET keys on Exchange servers (15 Dec 2026)",
+   "url": "https://techcommunity.microsoft.com/blog/exchange/resetting-asp-net-keys-on-exchange-servers/4581608",
+   "checked": "2026-12-24"
+  },
+  {
+   "title": "CSS-Exchange documentation: Reset-ExchangeAspNetKeys",
+   "url": "https://microsoft.github.io/CSS-Exchange/Security/Reset-ExchangeAspNetKeys/",
+   "checked": "2026-12-24"
+  }
+ ],
+ "related": [
+  {
+   "title": "Exchange OWA cross-site scripting CVE-2026-145693 (KEV)",
+   "url": "security/exchange-owa-xss-cve-2026-145693-kev.html"
+  },
+  {
+   "title": "Microsoft Extractor Suite: Microsoft 365 evidence collection",
+   "url": "tools/microsoft-extractor-suite.html"
+  }
+ ],
+ "last_verified": "2026-12-24",
+ "created": "2026-12-24",
+ "updated": "2026-12-24",
+ "order": 22,
+ "hashtags": [
+  "ExchangeServer",
+  "DFIR",
+  "IncidentResponse"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "defender-endpoint-ios-27-connectivity-assist-web-protection",
+ "status": "published",
+ "title": "iOS 27 Connectivity Assist can bypass Defender web protection",
+ "date": "2026-12-24",
+ "category": "Defender",
+ "summary": "MC1603750 (23 December 2026) warns that sites blocked by Microsoft Defender for Endpoint Web Protection can still open on iOS 27. Apple's Connectivity Assist can move a request from Wi-Fi to mobile data, and the page then loads even though Defender reports it as blocked. Apple has confirmed it is working on a fix, with no date given.",
+ "why": "The block event in Defender is not proof that the page was stopped on these devices, which matters when you triage phishing clicks. The workaround is a setting that users change on the device, so it needs communication rather than a policy push.",
+ "todo": [
+  "Identify iPhones on iOS 27 that rely on Defender Web Protection and have both Wi-Fi and mobile data.",
+  "Tell users to turn off Connectivity Assist under Settings > Wi-Fi, and again under the info button for each Wi-Fi network.",
+  "Keep Web Protection enabled, and treat blocked-URL events from iOS 27 devices as possible visits until Apple ships a fix.",
+  "Follow MC1603750 for the fix."
+ ],
+ "effective_note": "Ongoing issue on iOS 27; no fix date from Apple as of 23 December 2026.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1603750",
+  "url": "https://mc.merill.net/message/MC1603750"
+ },
+ "related": [
+  {
+   "title": "iOS and iPadOS 27.3.1 fix an exploited vulnerability",
+   "url": "security/apple-ios-27-3-1-mobilebackup-cve-2026-145459-kev.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1603750: iOS 27: Blocked websites may remain accessible in Microsoft Defender for Endpoint (23 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1603750",
+   "checked": "2026-12-24"
+  }
+ ],
+ "last_verified": "2026-12-24"
+}

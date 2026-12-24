@@ -48,7 +48,8 @@
     "Reset the password so cached credentials stop working.",
     "Revoke all sign-in sessions and refresh tokens (in the admin center or with Revoke-MgUserSignInSession).",
     "Remove or disable the user's registered MFA methods, passkeys and Temporary Access Passes.",
-    "Disable or remove VPN, remote access and any accounts outside Entra single sign-on."
+    "Disable or remove VPN, remote access and any accounts outside Entra single sign-on.",
+    "End sessions inside critical applications as well: an access token that is already issued can work for about an hour, and an application's own session is controlled by that application, not by Entra ID."
    ],
    "links": [
     {
@@ -71,6 +72,7 @@
     "With the manager's or HR's written approval, convert the mailbox to a shared mailbox and give access to the agreed person; or set up forwarding or an auto-reply for a limited period.",
     "Before removing the licence, check the shared mailbox is under the size limit for unlicensed shared mailboxes or keep a licence.",
     "Transfer or give access to OneDrive content; the manager gets access by default when the user is deleted, but files are removed after the retention period.",
+    "If the leaver has no manager set in Microsoft Entra ID, name a secondary OneDrive owner before the account is deleted, so that someone gets access.",
     "Make sure legal holds or retention policies are in place before deleting anything."
    ],
    "links": [
@@ -153,10 +155,14 @@
   }
  ],
  "status": "published",
- "last_verified": "2026-11-23",
+ "last_verified": "2026-12-24",
  "created": "2026-10-30",
- "updated": "2026-11-23",
+ "updated": "2026-12-24",
  "history": [
+  {
+   "date": "2026-12-24",
+   "note": "Reviewed against Microsoft's guidance on revoking access, former employees, shared mailboxes and OneDrive retention. Added application sessions and a secondary OneDrive owner."
+  },
   {
    "date": "2026-11-23",
    "note": "Reviewed against NIST SP 800-53 PS-4 and CIS Control 5/6. Added revocation of OAuth and device authorizations for developer and AI tools, and rotation of secrets the leaver could read (key vaults, API gateways, CI/CD)."

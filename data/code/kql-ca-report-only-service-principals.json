@@ -1,0 +1,39 @@
+{
+ "id": "kql-ca-report-only-service-principals",
+ "status": "published",
+ "title": "What would a report-only policy block for service principals?",
+ "lang": "kql",
+ "tags": [
+  "Conditional Access",
+  "Sign-in logs"
+ ],
+ "summary": "Lists service principals whose token requests a report-only Conditional Access policy would have blocked. Useful before the Microsoft-managed policy Block high-risk service principals turns on in the week of 21 January 2027.",
+ "code": "// Service principal sign-ins; ConditionalAccessPolicies is a string column in this table\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(30d)\n| mv-expand CAP = parse_json(ConditionalAccessPolicies)\n| extend Policy = tostring(CAP.displayName), Result = tostring(CAP.result)\n| where Result == \"reportOnlyFailure\"\n| summarize Requests = count(), LastSeen = max(TimeGenerated), Resources = make_set(ResourceDisplayName, 10), IPs = make_set(IPAddress, 10)\n    by Policy, ServicePrincipalName, ServicePrincipalId, AppId\n| order by Requests desc",
+ "notes": [
+  "Needs the ServicePrincipalSignInLogs category sent to a Log Analytics workspace (diagnostic settings).",
+  "For a block policy, reportOnlyFailure means the token request would have been blocked.",
+  "An empty result only covers the period and the risk levels seen so far: a service principal that becomes high risk later is still blocked once the policy is on.",
+  "Written from the table and result-value references below; not run in a lab tenant."
+ ],
+ "source": {
+  "kind": "recipe",
+  "id": "ca-report-only-first",
+  "label": "Roll out AI-related Conditional Access policies in report-only mode"
+ },
+ "refs": [
+  {
+   "title": "AADServicePrincipalSignInLogs table reference",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs"
+  },
+  {
+   "title": "appliedConditionalAccessPolicy resource (result values)",
+   "url": "https://learn.microsoft.com/en-us/graph/api/resources/appliedconditionalaccesspolicy?view=graph-rest-1.0"
+  },
+  {
+   "title": "Microsoft-managed Conditional Access policies",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies"
+  }
+ ],
+ "created": "2026-12-24",
+ "last_verified": "2026-12-24"
+}

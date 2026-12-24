@@ -301,7 +301,7 @@
    "area": "email",
    "w": 2,
    "q": "Have you inventoried and replaced Basic authentication for SMTP AUTH (printers, scanners, apps, old scripts)?",
-   "why": "Microsoft is retiring Basic authentication for SMTP AUTH in Exchange Online: from the end of December 2026 it is disabled by default for existing tenants (administrators can still switch it on), and a final removal date is to be announced in the second half of 2027 (Exchange Team, 27 January 2026). Devices and scripts that depend on it stop sending once it is off.",
+   "why": "Microsoft is retiring Basic authentication for SMTP AUTH in Exchange Online: from late January 2027 it is gradually disabled by default, and admins can exempt up to 50 mailboxes until 31 March 2027 (Exchange Team, 16 December 2026). A final removal date is to be announced in the second half of 2027. Devices and scripts that depend on it stop sending once it is off.",
    "fix": "Find which accounts use SMTP AUTH, move them to OAuth, a connector or a supported relay, then turn Basic authentication off.",
    "how": "Exchange admin center > Settings > Mail flow; the SMTP AUTH sign-in report in the Entra sign-in logs.",
    "links": [
@@ -310,8 +310,8 @@
      "u": "guides/smtp-auth-basic-retirement.html"
     },
     {
-     "t": "Microsoft: Updated SMTP AUTH Basic authentication deprecation timeline",
-     "u": "https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835"
+     "t": "Microsoft: Reminder about SMTP AUTH Basic authentication (16 December 2026)",
+     "u": "https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078"
     }
    ]
   },

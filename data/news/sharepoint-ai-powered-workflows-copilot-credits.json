@@ -1,0 +1,28 @@
+{
+ "id": "sharepoint-ai-powered-workflows-copilot-credits",
+ "status": "published",
+ "title": "SharePoint AI-powered workflows arrive in January and use Copilot Credits",
+ "date": "2026-12-24",
+ "category": "Copilot/AI",
+ "summary": "MC1603746 (23 December 2026) announces general availability of AI-powered workflows in SharePoint, rolling out worldwide from early to late January 2027. Users describe a process in natural language and add AI steps that summarise, extract, classify or review content, run by a trigger or a schedule. The AI steps run on Copilot Studio and consume Copilot Credits, while existing workflows without AI steps are unchanged.",
+ "why": "A workflow triggered by every upload to a busy library can turn into recurring credit consumption that nobody planned. AI steps work with what the running user can already read, so oversharing in a site carries over to the workflow's output.",
+ "todo": [
+  "Review Copilot Studio billing, available Copilot Credits and spending policies before the rollout.",
+  "Decide who owns approval of scheduled and upload-triggered AI workflows in high-volume libraries.",
+  "Check permissions and sensitivity labels on the sites where such workflows are likely to be built first.",
+  "Tell site owners that AI steps consume credits."
+ ],
+ "effective_note": "General availability worldwide from early January 2027, expected to complete by late January 2027.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1603746",
+  "url": "https://mc.merill.net/message/MC1603746"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1603746: AI-powered workflows in SharePoint (23 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1603746",
+   "checked": "2026-12-24"
+  }
+ ],
+ "last_verified": "2026-12-24"
+}

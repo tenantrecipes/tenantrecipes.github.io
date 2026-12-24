@@ -1,0 +1,54 @@
+{
+ "id": "entra-managed-ca-block-high-risk-service-principals",
+ "status": "published",
+ "title": "Microsoft-managed CA policy will block high-risk service principals",
+ "date": "2026-12-24",
+ "category": "Entra",
+ "summary": "MC1602078 (21 December 2026) announces a new Microsoft-managed Conditional Access policy, Block high-risk service principals. It is created in report-only mode in the week of 22 December 2026 and switches itself to On in the week of 21 January 2027 unless an admin sets it to On or Off first. When it is on, token requests from in-scope single-tenant service principals that Entra ID Protection rates as high risk are blocked. Multitenant service principals, managed identities, Microsoft applications and user accounts are out of scope.",
+ "why": "This is an enforcement change for unattended workloads: a pipeline, sync job or line-of-business integration whose service principal reaches high risk loses new tokens with no user around to notice. The holiday period uses up a good part of the 30-day evaluation window, and exclusions in your own Conditional Access policies do not carry over to this one.",
+ "todo": [
+  "Find the policy under Entra ID > Conditional Access > Policies (Created by: Microsoft) and record its state and exclusions.",
+  "Review Entra ID > Monitoring & health > Sign-in logs > Service principal sign-ins and the Report-only tab to see which requests the policy would block.",
+  "Check ID Protection > Risky workload identities and work through every high-risk entry with the application owner before the policy turns on.",
+  "Decide on purpose before 21 January 2027: turn it On early, let it turn on, or set it to Off with a documented reason. Add service principal exclusions only with an owner and an end date."
+ ],
+ "effective": "2027-01-21",
+ "effective_note": "Automatically enforced in the week of 21 January 2027 if no admin has set the policy to On or Off; report-only from the week of 22 December 2026.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1602078",
+  "url": "https://mc.merill.net/message/MC1602078"
+ },
+ "related": [
+  {
+   "title": "Recipe: Roll out Conditional Access in report-only mode",
+   "url": "recipes/ca-report-only-first.html"
+  },
+  {
+   "title": "Recipe: Conditional Access mistakes that cause production lockouts",
+   "url": "recipes/ca-production-lockout-mistakes.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1602078: Microsoft-managed CA policy coming to your tenant: Block high-risk service principals (21 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1602078",
+   "checked": "2026-12-24"
+  },
+  {
+   "title": "Microsoft Learn: Microsoft-managed Conditional Access policies",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies",
+   "checked": "2026-12-24"
+  },
+  {
+   "title": "Microsoft Learn: Conditional Access for workload identities",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity",
+   "checked": "2026-12-24"
+  },
+  {
+   "title": "Microsoft Learn: Securing workload identities with ID Protection",
+   "url": "https://learn.microsoft.com/en-us/entra/id-protection/concept-workload-identity-risk",
+   "checked": "2026-12-24"
+  }
+ ],
+ "last_verified": "2026-12-24"
+}

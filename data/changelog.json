@@ -1,6 +1,36 @@
 [
  {
   "date": "2026-12-24",
+  "time": "21:30",
+  "kind": "site",
+  "type": "Tools",
+  "title": "Reset Exchange ASP.NET keys, and a KQL check for service principals",
+  "blurb": "New tool page for Microsoft's Reset-ExchangeAspNetKeys script, plus a query that shows which service principals a report-only Conditional Access policy would block.",
+  "url": "tools/reset-exchangeaspnetkeys.html",
+  "text": "Reset-ExchangeAspNetKeys CSS-Exchange ASP.NET machine key rotation; KQL AADServicePrincipalSignInLogs report-only service principals MC1602078"
+ },
+ {
+  "date": "2026-12-24",
+  "time": "21:30",
+  "kind": "site",
+  "type": "Security",
+  "title": "KEV 22-23 Dec: Movable Type, ServiceNow, Apple iOS, Quantum CatDV",
+  "blurb": "Also Node.js 26 JSON.parse, SonicWall SMA 1000, VMSA-2026-0012 and the Citrix NetScaler December bulletin.",
+  "url": "security/index.html",
+  "text": "CVE-2026-139968 CVE-2026-125615 CVE-2026-144980 CVE-2026-138442 CVE-2026-145459 CVE-2026-156441 CVE-2026-156442 CVE-2026-143945 CVE-2026-152654 CVE-2026-149556 CVE-2026-141110"
+ },
+ {
+  "date": "2026-12-24",
+  "time": "21:30",
+  "kind": "site",
+  "type": "News",
+  "title": "Managed CA policy for service principals, SMTP AUTH moved to late January",
+  "blurb": "Block high-risk service principals turns on in the week of 21 January (MC1602078); SMTP AUTH Basic auth exemptions until 31 March (MC1603745); iOS 27 and Defender web protection (MC1603750); SharePoint AI workflows (MC1603746). The SMTP AUTH guide has the new timeline.",
+  "url": "news/index.html",
+  "text": "MC1602078 MC1603745 MC1603750 MC1603746"
+ },
+ {
+  "date": "2026-12-24",
   "time": "13:00",
   "kind": "site",
   "type": "Tool",

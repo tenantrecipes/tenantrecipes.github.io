@@ -9,12 +9,14 @@
  "steps": [
   "Create the policy with state 'Report-only'.",
   "Wait 1–2 weeks and review the policy impact view (no Log Analytics needed) or the Conditional Access insights and reporting workbook.",
+  "For policies that target service principals, use the Report-only tab under Service principal sign-ins instead. Policy impact covers interactive user sign-ins only.",
   "Use the What If tool for edge cases (guests, service accounts).",
   "Switch to On during a maintenance window."
  ],
  "pitfalls": [
   "The insights and reporting workbook needs sign-in logs streamed to a Log Analytics workspace.",
-  "Report-only policies that require a compliant device can prompt users on macOS, iOS and Android to pick a device certificate — exclude those platforms from report-only device compliance policies."
+  "Report-only policies that require a compliant device can prompt users on macOS, iOS and Android to pick a device certificate — exclude those platforms from report-only device compliance policies.",
+  "Microsoft-managed policies can leave report-only without you: if nobody sets the state, Microsoft turns them on according to the schedule sent to your tenant."
  ],
  "done_when": [
   "The policy has run in Report-only for at least 1–2 weeks and you have reviewed its impact.",
@@ -25,24 +27,58 @@
   {
    "title": "Conditional Access report-only mode",
    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only",
-   "checked": "2026-10-30"
+   "checked": "2026-12-24"
   },
   {
    "title": "Conditional Access insights and reporting workbook",
    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting",
    "checked": "2026-10-30"
+  },
+  {
+   "title": "Microsoft-managed Conditional Access policies",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies",
+   "checked": "2026-12-24"
+  },
+  {
+   "title": "Conditional Access for workload identities",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity",
+   "checked": "2026-12-24"
   }
  ],
- "last_verified": "2026-10-30",
+ "last_verified": "2026-12-24",
  "verified_by": "Pascal",
  "created": "2026-10-12",
- "updated": "2026-10-30",
+ "updated": "2026-12-24",
  "screenshots": [],
  "markers": {
-  "steps": "official"
+  "steps": "official",
+  "troubleshooting": "practical",
+  "rollback": "practical"
  },
  "related": [
   "ca-production-lockout-mistakes",
   "ca-break-glass"
+ ],
+ "troubleshooting": [
+  {
+   "symptom": "The Report-only tab shows 'Report-only: Not applied' for every sign-in.",
+   "cause": "Not all policy conditions were met, for example because the user is excluded or the sign-in came from a trusted location.",
+   "fix": "Check assignments, target resources and conditions against one sign-in that you expected to match, then repeat the check with What If."
+  },
+  {
+   "symptom": "The Report-only tab shows 'Report-only: User action required'.",
+   "cause": "The conditions matched, but the user would have to do something, such as complete MFA or accept terms of use.",
+   "fix": "Count these users as people who will be prompted after the switch, not as failures, and confirm that they have registered a method first."
+  },
+  {
+   "symptom": "The policy impact view shows nothing for an automation account.",
+   "cause": "The view covers interactive sign-ins only.",
+   "fix": "Review the service principal or non-interactive sign-in logs, or query them in Log Analytics."
+  }
+ ],
+ "rollback": [
+  "Set the policy back to Report-only. It keeps logging results without enforcing anything.",
+  "If report-only itself causes device certificate prompts on macOS, iOS or Android, exclude those platforms or set the policy to Off.",
+  "Repeat a test sign-in and confirm in the sign-in log that the policy shows a Report-only result, or no longer applies."
  ]
 }
