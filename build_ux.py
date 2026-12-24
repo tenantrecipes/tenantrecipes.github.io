@@ -531,7 +531,7 @@ def admin_tools(rel):
             f'<h3>{T.icon("monitor")}New admin tools <span class="fc-new">New</span></h3>'
             f'<p>Generators, checkers and inspectors for Microsoft 365 and Azure admins. They run only in your browser: nothing you type is sent anywhere.</p></div>'
             f'<ul class="fc-pills">{pills}</ul>'
-            f'<p class="fc-more"><span>Also new:</span>{ "".join(f'<a href="{rel}{p}">{n} →</a>' for p, n in ADMIN_MORE) }'
+            f'<p class="fc-more"><span>Also new:</span>' + "".join('<a href="' + rel + p + '">' + n + ' →</a>' for p, n in ADMIN_MORE) +
             f'<a class="fc-more-all" href="{rel}tools/#interactive">All tools →</a></p></div>')
 
 
