@@ -467,6 +467,40 @@ def fmt_date(iso):
     return f"{d.day} {d.strftime('%b %Y')}"
 
 
+
+def christmas_banner():
+    """Homepage Christmas banner (draft 2026-12-24). Always in the HTML but hidden by CSS unless
+    <html data-christmas="on">, which assets/theme-init.js sets before first paint: on by default
+    24-26 December (local date), and the header toggle (assets/ui.js) can switch it off or on."""
+    flakes = "".join('<i class="xm-f%d"></i>' % i for i in range(1, 15))
+    tree = ('<svg class="xm-tree" viewBox="0 0 120 150" aria-hidden="true" focusable="false">'
+            '<path class="xm-trunk" d="M54 124h12v18H54z"/>'
+            '<path class="xm-t1" d="M60 8l26 36H72l24 34H78l26 38H16l26-38H24l24-34H34z"/>'
+            '<path class="xm-star" d="M60 0l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L60 13.4l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/>'
+            '<circle class="xm-o1" cx="48" cy="58" r="3.2"/><circle class="xm-o2" cx="72" cy="76" r="3.2"/>'
+            '<circle class="xm-o3" cx="42" cy="98" r="3.2"/><circle class="xm-o1" cx="66" cy="104" r="3.2"/>'
+            '<circle class="xm-o2" cx="80" cy="100" r="3"/><circle class="xm-o3" cx="58" cy="82" r="3"/></svg>')
+    gift = ('<svg class="xm-gift" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+            '<rect class="xm-g1" x="8" y="26" width="48" height="32" rx="3"/><rect class="xm-g2" x="5" y="18" width="54" height="11" rx="2"/>'
+            '<rect class="xm-rib" x="28" y="18" width="8" height="40"/>'
+            '<path class="xm-bow" d="M32 18c-8-12-20-4-12 0h12zm0 0c8-12 20-4 12 0H32z"/></svg>')
+    snow = ('<svg class="xm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5'
+            'M3.3 7l3.4-.9M3.3 7l.9 3.4M20.7 17l-3.4.9M20.7 17l-.9-3.4M3.3 17l.9-3.4M3.3 17l3.4.9M20.7 7l-.9 3.4M20.7 7l-3.4-.9"/></svg>')
+    return (
+        '<section class="xm-banner" aria-labelledby="xm-title">'
+        '<div class="xm-bg" aria-hidden="true"><span class="xm-glow"></span><span class="xm-flakes">' + flakes + '</span></div>'
+        '<div class="wrap xm-in"><div class="xm-copy">'
+        '<p class="xm-pill">' + snow + '<span>Season\'s greetings \u00b7 24\u201326 December</span></p>'
+        '<h2 id="xm-title" class="xm-h">Merry Christmas <span class="xm-from">from Tenant Recipes</span></h2>'
+        '<p class="xm-lead">Thank you for reading, testing and sharing feedback this year. '
+        'Wishing every Microsoft 365 admin a calm, safe and restful holiday.</p>'
+        '</div><div class="xm-art" aria-hidden="true">' + gift + tree + '</div></div>'
+        '<div class="xm-trim" aria-hidden="true"></div>'
+        '</section>'
+    )
+
+
 def hero(rel):
     """Homepage hero. Every number is computed from data/recipes.json at build time — nothing invented."""
     n = len(R)
@@ -692,7 +726,8 @@ def build():
 
     pages.append(page("index.html", f"{C.SITE_NAME}: Microsoft Cloud & Modern Workplace playbooks for admins",
                       "Fact-checked playbooks for Microsoft 365 admins: Conditional Access, PIM, Intune, Autopilot, Copilot and Purview, plus a Cybersecurity & Infrastructure track.", lambda rel: (
-        UX.home_front(rel, R, GUIDES, Q, CY.load(), TL.load(), PL.load(),
+        christmas_banner()
+        + UX.home_front(rel, R, GUIDES, Q, CY.load(), TL.load(), PL.load(),
                       max(r["last_verified"] for r in R if r.get("last_verified")))
         + IGN.home_banner(rel, fmt_date)
         + UX.carousel(rel, UX.featured(R, CY.load(), GUIDES, Q), len(R), max(r["last_verified"] for r in R if r.get("last_verified")),

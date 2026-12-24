@@ -407,3 +407,36 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* Christmas theme toggle (draft 2026-12-24): header button, visible only 24-26 December (html[data-xmas-season]).
+   Choice is stored per year in localStorage "tr:xmas:<year>" so it never carries over to next year. */
+(function(){
+  function now(){return new Date()}
+  function season(d){return d.getMonth()===11&&d.getDate()>=24&&d.getDate()<=26}
+  function key(d){return "tr:xmas:"+d.getFullYear()}
+  function pref(d){try{return localStorage.getItem(key(d))}catch(e){return null}}
+  function isOn(){var d=now();return season(d)&&pref(d)!=="off"}
+  function apply(){
+    var d=now(),root=document.documentElement,on=isOn();
+    if(season(d))root.setAttribute("data-xmas-season","1");else root.removeAttribute("data-xmas-season");
+    root.setAttribute("data-christmas",on?"on":"off");
+    document.querySelectorAll("[data-xmas-toggle]").forEach(function(btn){
+      btn.setAttribute("aria-pressed",on?"true":"false");
+      btn.setAttribute("aria-label",on?"Christmas theme: on. Turn off":"Christmas theme: off. Turn on");
+      btn.setAttribute("title",on?"Christmas theme: on (click to turn off)":"Christmas theme: off (click to turn on)");
+    });
+  }
+  function init(){
+    apply();
+    document.querySelectorAll("[data-xmas-toggle]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var d=now();if(!season(d))return;
+        var next=isOn()?"off":"on";
+        try{localStorage.setItem(key(d),next)}catch(e){}
+        apply();
+      });
+    });
+    window.addEventListener("storage",function(ev){if(!ev.key||ev.key.indexOf("tr:xmas:")===0)apply()});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
