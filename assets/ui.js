@@ -142,3 +142,268 @@ cb.addEventListener("change",sync)});
 rst.addEventListener("click",function(){boxes.forEach(function(cb){cb.checked=false});sync()});
 sync()})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
+
+/* UX Pack 2: Theme switcher (System / Dark / Light) */
+(function(){
+  var KEY="tr:theme",MODES=["system","dark","light"],LABELS={system:"System",dark:"Dark",light:"Light"};
+  var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+  function getMode(){try{var s=localStorage.getItem(KEY);if(s==="light"||s==="dark"||s==="system")return s}catch(e){}return "system"}
+  function apply(mode){
+    var dark=mode==="dark"||(mode==="system"&&mq&&mq.matches);
+    var root=document.documentElement;
+    root.setAttribute("data-theme",dark?"dark":"light");
+    root.setAttribute("data-theme-mode",mode);
+    var tc=document.querySelector('meta[name="theme-color"]');
+    if(tc)tc.setAttribute("content",dark?"#0b1120":"#0f2f6b");
+    var next=MODES[(MODES.indexOf(mode)+1)%MODES.length];
+    document.querySelectorAll("[data-theme-toggle]").forEach(function(btn){
+      btn.setAttribute("aria-label","Theme: "+LABELS[mode]+". Switch to "+LABELS[next]);
+      btn.setAttribute("title","Theme: "+LABELS[mode]+" (click for "+LABELS[next]+")");
+    });
+  }
+  function init(){
+    apply(getMode());
+    document.querySelectorAll("[data-theme-toggle]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var cur=getMode(),next=MODES[(MODES.indexOf(cur)+1)%MODES.length];
+        try{if(next==="system")localStorage.removeItem(KEY);else localStorage.setItem(KEY,next)}catch(e){}
+        apply(next);
+      });
+    });
+    if(mq){
+      var onChange=function(){if(getMode()==="system")apply("system")};
+      if(mq.addEventListener)mq.addEventListener("change",onChange);
+      else if(mq.addListener)mq.addListener(onChange);
+    }
+    window.addEventListener("storage",function(ev){if(ev.key===KEY)apply(getMode())});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+
+/* UX Pack 2: Bookmarks / Favorites (localStorage tr:bookmarks) + /saved.html view */
+(function(){
+  var KEY="tr:bookmarks";
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(!raw)return[];
+      var arr=JSON.parse(raw);
+      return Array.isArray(arr)?arr.filter(function(x){return x&&typeof x.url==="string"&&typeof x.title==="string"}):[];
+    }catch(e){return[]}
+  }
+  function save(arr){
+    try{
+      if(arr.length)localStorage.setItem(KEY,JSON.stringify(arr));
+      else localStorage.removeItem(KEY);
+    }catch(e){}
+  }
+  function hasUrl(arr,url){return arr.some(function(x){return x.url===url})}
+  function fmtSaved(iso){
+    if(!iso)return"";
+    try{
+      var d=new Date(iso);
+      if(isNaN(d.getTime()))return"";
+      return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+    }catch(e){return""}
+  }
+  var activeFilter="";
+  function syncNav(arr){
+    var n=arr.length;
+    document.querySelectorAll("[data-bm-count]").forEach(function(el){
+      el.textContent=String(n);
+      el.hidden=n===0;
+    });
+    document.querySelectorAll("[data-bm-nav]").forEach(function(a){
+      a.setAttribute("aria-label",n?("Saved articles ("+n+")"):"Saved articles");
+      a.classList.toggle("has-bm",n>0);
+    });
+  }
+  function syncButtons(arr){
+    document.querySelectorAll("[data-bm-btn]").forEach(function(btn){
+      var u=btn.getAttribute("data-bm-url");
+      var on=hasUrl(arr,u);
+      btn.setAttribute("aria-pressed",on?"true":"false");
+      btn.classList.toggle("is-saved",on);
+      var lbl=btn.querySelector(".bm-lbl");
+      if(lbl)lbl.textContent=on?"Saved":"Save";
+      btn.setAttribute("title",on?"Remove from Saved":"Save article for later");
+    });
+  }
+  function renderSaved(arr){
+    var app=document.querySelector("[data-bm-app]");
+    if(!app)return;
+    var rel=app.getAttribute("data-rel")||"";
+    var sum=app.querySelector("[data-bm-summary]");
+    var clr=app.querySelector("[data-bm-clear]");
+    var cnf=app.querySelector("[data-bm-confirm]");
+    var flt=app.querySelector("[data-bm-filters]");
+    var list=app.querySelector("[data-bm-list]");
+    var emp=app.querySelector("[data-bm-empty]");
+    if(cnf)cnf.hidden=true;
+    if(!arr.length){
+      if(sum)sum.textContent="0 saved articles";
+      if(clr)clr.hidden=true;
+      if(flt)flt.hidden=true;
+      if(list)list.innerHTML="";
+      if(emp)emp.hidden=false;
+      activeFilter="";
+      return;
+    }
+    if(emp)emp.hidden=true;
+    if(clr)clr.hidden=false;
+    var sorted=arr.slice().sort(function(a,b){return String(b.savedAt||"").localeCompare(String(a.savedAt||""))});
+    var types={};
+    sorted.forEach(function(x){var t=x.type||"Article";types[t]=(types[t]||0)+1});
+    var typeKeys=Object.keys(types).sort();
+    if(activeFilter&&!types[activeFilter])activeFilter="";
+    if(flt){
+      if(typeKeys.length>1){
+        flt.hidden=false;
+        flt.innerHTML="";
+        var mkChip=function(val,label,count){
+          var b=document.createElement("button");
+          b.type="button";
+          b.className="chip"+(activeFilter===val?" on":"");
+          b.setAttribute("aria-pressed",activeFilter===val?"true":"false");
+          b.setAttribute("data-bm-f",val);
+          b.textContent=label+" ";
+          var sp=document.createElement("span");
+          sp.textContent=String(count);
+          b.appendChild(sp);
+          flt.appendChild(b);
+        };
+        mkChip("","All",sorted.length);
+        typeKeys.forEach(function(t){mkChip(t,t,types[t])});
+      }else{
+        flt.hidden=true;
+        flt.innerHTML="";
+      }
+    }
+    var shown=activeFilter?sorted.filter(function(x){return (x.type||"Article")===activeFilter}):sorted;
+    if(sum){
+      sum.textContent=shown.length+" saved "+(shown.length===1?"article":"articles")+(activeFilter?(" in "+activeFilter):"");
+    }
+    if(list){
+      list.innerHTML="";
+      shown.forEach(function(item){
+        var li=document.createElement("li");
+        li.className="bm-item";
+        var card=document.createElement("article");
+        card.className="bm-card";
+        var meta=document.createElement("p");
+        meta.className="bm-meta";
+        var tb=document.createElement("span");
+        tb.className="bm-type";
+        tb.textContent=item.type||"Article";
+        meta.appendChild(tb);
+        if(item.category&&item.category!==item.type){
+          var cb=document.createElement("span");
+          cb.className="bm-cat";
+          cb.textContent=item.category;
+          meta.appendChild(cb);
+        }
+        var dt=fmtSaved(item.savedAt);
+        if(dt){
+          var tm=document.createElement("time");
+          tm.setAttribute("datetime",item.savedAt);
+          tm.textContent="Saved "+dt;
+          meta.appendChild(tm);
+        }
+        var h=document.createElement("h2");
+        h.className="bm-title";
+        var a=document.createElement("a");
+        a.href=rel+item.url.replace(/^\//,"");
+        a.textContent=item.title;
+        h.appendChild(a);
+        var acts=document.createElement("div");
+        acts.className="bm-acts";
+        var openA=document.createElement("a");
+        openA.className="bm-open";
+        openA.href=a.href;
+        openA.textContent="Open →";
+        var rm=document.createElement("button");
+        rm.type="button";
+        rm.className="bm-rm";
+        rm.setAttribute("data-bm-rm",item.url);
+        rm.setAttribute("aria-label","Remove "+item.title+" from saved");
+        rm.textContent="Remove";
+        acts.appendChild(openA);
+        acts.appendChild(rm);
+        card.appendChild(meta);
+        card.appendChild(h);
+        card.appendChild(acts);
+        li.appendChild(card);
+        list.appendChild(li);
+      });
+    }
+  }
+  function syncAll(){
+    var arr=load();
+    syncNav(arr);
+    syncButtons(arr);
+    renderSaved(arr);
+  }
+  function init(){
+    syncAll();
+    document.addEventListener("click",function(ev){
+      var btn=ev.target.closest("[data-bm-btn]");
+      if(btn){
+        var url=btn.getAttribute("data-bm-url");
+        if(!url)return;
+        var arr=load();
+        if(hasUrl(arr,url)){
+          arr=arr.filter(function(x){return x.url!==url});
+        }else{
+          arr.unshift({
+            url:url,
+            title:btn.getAttribute("data-bm-title")||document.title.split(" | ")[0],
+            category:btn.getAttribute("data-bm-cat")||"",
+            type:btn.getAttribute("data-bm-type")||"Article",
+            savedAt:new Date().toISOString()
+          });
+        }
+        save(arr);
+        syncAll();
+        return;
+      }
+      var rm=ev.target.closest("[data-bm-rm]");
+      if(rm){
+        var u=rm.getAttribute("data-bm-rm");
+        save(load().filter(function(x){return x.url!==u}));
+        syncAll();
+        return;
+      }
+      var fb=ev.target.closest("[data-bm-f]");
+      if(fb){
+        activeFilter=fb.getAttribute("data-bm-f")||"";
+        renderSaved(load());
+        return;
+      }
+      if(ev.target.closest("[data-bm-clear]")){
+        var app=document.querySelector("[data-bm-app]");
+        if(app){
+          var c=app.querySelector("[data-bm-confirm]");
+          var b=app.querySelector("[data-bm-clear]");
+          if(c&&b){b.hidden=true;c.hidden=false;}
+        }
+        return;
+      }
+      if(ev.target.closest("[data-bm-clear-no]")){
+        var app2=document.querySelector("[data-bm-app]");
+        if(app2){
+          var c2=app2.querySelector("[data-bm-confirm]");
+          var b2=app2.querySelector("[data-bm-clear]");
+          if(c2&&b2){c2.hidden=true;b2.hidden=false;}
+        }
+        return;
+      }
+      if(ev.target.closest("[data-bm-clear-yes]")){
+        save([]);
+        activeFilter="";
+        syncAll();
+      }
+    });
+    window.addEventListener("storage",function(ev){if(ev.key===KEY)syncAll()});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();

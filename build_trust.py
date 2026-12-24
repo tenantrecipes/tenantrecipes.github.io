@@ -29,7 +29,7 @@ NAV_PRIMARY = [("Recipes", "index.html#library"), ("Guides", "guides/index.html"
                ("Security", "security/index.html"), ("Tools", "tools/index.html"), ("Code", "code/index.html"),
                ("Policies", "policies/index.html")]
 NAV_TRUST = [("About", "about.html"), ("Contact", "contact/index.html")]
-NAV_MENU_EXTRA = [("Links", "links/index.html"), ("What's new", "changelog/index.html"),
+NAV_MENU_EXTRA = [("Saved", "saved.html"), ("Links", "links/index.html"), ("What's new", "changelog/index.html"),
                   ("Status", "status/index.html"), ("Newsletter", "newsletter.html")]
 
 
@@ -66,6 +66,8 @@ def nav(rel):
             f'<span class="logo-w">Tenant <b>Recipes</b></span></a>'
             f'<div class="nv"><div class="nv-l">{links}</div>'
             f'<a class="nv-sb" href="{rel}search/index.html" data-sx-open aria-label="Search" title="Search (press / or Ctrl+K)">{icon("search")}<span class="nv-sbl">Search</span><kbd data-sx-kbd>Ctrl K</kbd></a>'
+            f'<a class="nv-saved" href="{rel}saved.html" data-bm-nav aria-label="Saved articles" title="Saved articles">{icon("bookmark")}<span class="nv-bm-n" data-bm-count hidden>0</span></a>'
+            f'<button type="button" class="nv-th" data-theme-toggle aria-label="Theme: System" title="Switch theme (System / Dark / Light)">{icon("monitor", "ic th-i th-sys")}{icon("sun", "ic th-i th-sun")}{icon("moon", "ic th-i th-moon")}</button>'
             f'<a class="nv-cta" href="{rel}newsletter.html">Newsletter</a>'
             f'<button type="button" class="nv-mb" aria-expanded="false" aria-controls="nv-menu" aria-label="Menu">'
             f'<svg class="ic ic-o" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
@@ -689,6 +691,11 @@ _P = {  # inline SVG icon paths (24x24, stroke icons)
     "search": '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.4-6 8-6s6.8 1.8 8 6"/>',
     "copy": '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',
+    "bookmark": '<path d="M6 4h12a1 1 0 011 1v16l-7-4-7 4V5a1 1 0 011-1z"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+    "moon": '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>',
+    "monitor": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
 }
 
 
