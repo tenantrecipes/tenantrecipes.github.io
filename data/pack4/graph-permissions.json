@@ -1,0 +1,1348 @@
+{
+ "source": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+ "checked": "2026-12-24",
+ "permissions": [
+  {
+   "name": "AccessReview.Read.All",
+   "workloads": [
+    "Users",
+    "Audit"
+   ],
+   "types": {
+    "application": {
+     "id": "d07a8cc0-3d51-4b77-b3b0-32704d1f69fa",
+     "adminConsent": true,
+     "display": "Read all access reviews"
+    },
+    "delegated": {
+     "id": "ebfcd32b-babb-40f4-a14b-42706e83bd28",
+     "adminConsent": true,
+     "display": "Read all access reviews that user can access"
+    }
+   },
+   "note": "Read access reviews, reviewers and decisions.",
+   "prefer": ""
+  },
+  {
+   "name": "Agreement.Read.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "2f3e6f8c-093b-4c57-a58b-ba5ce494a169",
+     "adminConsent": true,
+     "display": "Read all terms of use agreements"
+    },
+    "delegated": {
+     "id": "af2819c9-df71-4dd3-ade7-4d7c9dc653b7",
+     "adminConsent": true,
+     "display": "Read all terms of use agreements"
+    }
+   },
+   "note": "Read terms of use agreements.",
+   "prefer": ""
+  },
+  {
+   "name": "Application.Read.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "9a5d68dd-52b0-4cc2-bd40-abcf44ac3a30",
+     "adminConsent": true,
+     "display": "Read all applications"
+    },
+    "delegated": {
+     "id": "c79f8feb-a9db-4090-85f9-90d820caa0eb",
+     "adminConsent": true,
+     "display": "Read applications"
+    }
+   },
+   "note": "Read app registrations and service principals, for app consent reviews.",
+   "prefer": ""
+  },
+  {
+   "name": "Application.ReadWrite.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "1bfefb4e-e0b5-418b-a88f-73c46d2cc8e9",
+     "adminConsent": true,
+     "display": "Read and write all applications"
+    },
+    "delegated": {
+     "id": "bdfbf15f-ee85-4955-8675-146e8e5296b5",
+     "adminConsent": true,
+     "display": "Read and write applications"
+    }
+   },
+   "note": "Create and change apps, including credentials. High privilege.",
+   "prefer": "Application.Read.All"
+  },
+  {
+   "name": "AppRoleAssignment.ReadWrite.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "06b708a9-e830-4db3-a914-8e69da51d44f",
+     "adminConsent": true,
+     "display": "Manage app permission grants and app role assignments"
+    },
+    "delegated": {
+     "id": "84bccea3-f856-4a8a-967b-dbe0a3d53a64",
+     "adminConsent": true,
+     "display": "Manage app permission grants and app role assignments"
+    }
+   },
+   "note": "Grant app roles and application permissions to apps. Very high privilege.",
+   "prefer": ""
+  },
+  {
+   "name": "AuditLog.Read.All",
+   "workloads": [
+    "Audit"
+   ],
+   "types": {
+    "application": {
+     "id": "b0afded3-3588-46d8-8b3d-9842eff778da",
+     "adminConsent": true,
+     "display": "Read all audit log data"
+    },
+    "delegated": {
+     "id": "e4c9e354-4dc5-45b8-9e7c-e1393b0b1a20",
+     "adminConsent": true,
+     "display": "Read audit log data"
+    }
+   },
+   "note": "Read sign-in logs and directory audit logs.",
+   "prefer": ""
+  },
+  {
+   "name": "BitlockerKey.Read.All",
+   "workloads": [
+    "Devices"
+   ],
+   "types": {
+    "application": {
+     "id": "57f1cf28-c0c4-4ec3-9a30-19a2eaaf2f6e",
+     "adminConsent": true,
+     "display": "Read all BitLocker keys"
+    },
+    "delegated": {
+     "id": "b27a61ec-b99c-4d6a-b126-c4375d08ae30",
+     "adminConsent": true,
+     "display": "Read BitLocker keys"
+    }
+   },
+   "note": "Read BitLocker recovery keys, including the key itself. Highly sensitive.",
+   "prefer": "BitlockerKey.ReadBasic.All"
+  },
+  {
+   "name": "BitlockerKey.ReadBasic.All",
+   "workloads": [
+    "Devices"
+   ],
+   "types": {
+    "application": {
+     "id": "f690d423-6b29-4d04-98c6-694c42282419",
+     "adminConsent": true,
+     "display": "Read all BitLocker keys basic information"
+    },
+    "delegated": {
+     "id": "5a107bfc-4f00-4e1a-b67e-66451267bc68",
+     "adminConsent": true,
+     "display": "Read BitLocker keys basic information"
+    }
+   },
+   "note": "Read BitLocker key metadata without the recovery key. Prefer this for inventories.",
+   "prefer": ""
+  },
+  {
+   "name": "CrossTenantInformation.ReadBasic.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "cac88765-0581-4025-9725-5ebc13f729ee",
+     "adminConsent": true,
+     "display": "Read cross-tenant basic information"
+    },
+    "delegated": {
+     "id": "81594d25-e88e-49cf-ac8c-fecbff49f994",
+     "adminConsent": true,
+     "display": "Read cross-tenant basic information"
+    }
+   },
+   "note": "Look up basic tenant information for another tenant.",
+   "prefer": ""
+  },
+  {
+   "name": "DelegatedPermissionGrant.Read.All",
+   "workloads": [
+    "Users",
+    "Audit"
+   ],
+   "types": {
+    "application": {
+     "id": "81b4724a-58aa-41c1-8a55-84ef97466587",
+     "adminConsent": true,
+     "display": "Read all delegated permission grants"
+    },
+    "delegated": {
+     "id": "a197cdc4-a8e8-4d49-9d35-4ca7c83887b4",
+     "adminConsent": true,
+     "display": "Read delegated permission grants"
+    }
+   },
+   "note": "Read delegated permission grants (OAuth2 permission grants) for consent reviews.",
+   "prefer": ""
+  },
+  {
+   "name": "Device.Read.All",
+   "workloads": [
+    "Devices"
+   ],
+   "types": {
+    "application": {
+     "id": "7438b122-aefc-4978-80ed-43db9fcc7715",
+     "adminConsent": true,
+     "display": "Read all devices"
+    },
+    "delegated": {
+     "id": "951183d1-1a61-466f-a6d1-1fde911bfd95",
+     "adminConsent": true,
+     "display": "Read all devices"
+    }
+   },
+   "note": "Read Microsoft Entra ID device objects.",
+   "prefer": ""
+  },
+  {
+   "name": "DeviceManagementApps.Read.All",
+   "workloads": [
+    "Intune"
+   ],
+   "types": {
+    "application": {
+     "id": "7a6ee1e7-141e-4cec-ae74-d9db155731ff",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune apps"
+    },
+    "delegated": {
+     "id": "4edf5f54-4666-44af-9de9-0144fb4b6e8c",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune apps"
+    }
+   },
+   "note": "Read Intune app management data.",
+   "prefer": ""
+  },
+  {
+   "name": "DeviceManagementApps.ReadWrite.All",
+   "workloads": [
+    "Intune"
+   ],
+   "types": {
+    "application": {
+     "id": "78145de6-330d-4800-a6ce-494ff2d33d07",
+     "adminConsent": true,
+     "display": "Read and write Microsoft Intune apps"
+    },
+    "delegated": {
+     "id": "7b3f05d5-f68c-4b8d-8c59-a2ecd12f24af",
+     "adminConsent": true,
+     "display": "Read and write Microsoft Intune apps"
+    }
+   },
+   "note": "Create and change Intune apps and app assignments.",
+   "prefer": "DeviceManagementApps.Read.All"
+  },
+  {
+   "name": "DeviceManagementConfiguration.Read.All",
+   "workloads": [
+    "Intune"
+   ],
+   "types": {
+    "application": {
+     "id": "dc377aa6-52d8-4e23-b271-2a7ae04cedf3",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune device configuration and policies"
+    },
+    "delegated": {
+     "id": "f1493658-876a-4c87-8fa7-edb559b3476a",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune Device Configuration and Policies"
+    }
+   },
+   "note": "Read Intune device configuration and compliance policies.",
+   "prefer": ""
+  },
+  {
+   "name": "DeviceManagementConfiguration.ReadWrite.All",
+   "workloads": [
+    "Intune"
+   ],
+   "types": {
+    "application": {
+     "id": "9241abd9-d0e6-425a-bd4f-47ba86e767a4",
+     "adminConsent": true,
+     "display": "Read and write Microsoft Intune device configuration and policies"
+    },
+    "delegated": {
+     "id": "0883f392-0a7a-443d-8c76-16a6d39c7b63",
+     "adminConsent": true,
+     "display": "Read and write Microsoft Intune Device Configuration and Policies"
+    }
+   },
+   "note": "Create and change Intune configuration and compliance policies.",
+   "prefer": "DeviceManagementConfiguration.Read.All"
+  },
+  {
+   "name": "DeviceManagementManagedDevices.PrivilegedOperations.All",
+   "workloads": [
+    "Intune",
+    "Devices"
+   ],
+   "types": {
+    "application": {
+     "id": "5b07b0dd-2377-4e44-a38d-703f09a0dc3c",
+     "adminConsent": true,
+     "display": "Perform user-impacting remote actions on Microsoft Intune devices"
+    },
+    "delegated": {
+     "id": "3404d2bf-2b13-457e-a330-c24615765193",
+     "adminConsent": true,
+     "display": "Perform user-impacting remote actions on Microsoft Intune devices"
+    }
+   },
+   "note": "Remote actions such as wipe, retire or reset passcode. High impact: grant only to trusted automation.",
+   "prefer": ""
+  },
+  {
+   "name": "DeviceManagementManagedDevices.Read.All",
+   "workloads": [
+    "Intune",
+    "Devices"
+   ],
+   "types": {
+    "application": {
+     "id": "2f51be20-0bb4-4fed-bf7b-db946066c75e",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune devices"
+    },
+    "delegated": {
+     "id": "314874da-47d6-4978-88dc-cf0d37f0bb82",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune devices"
+    }
+   },
+   "note": "Read Intune managed devices, for example compliance state inventories.",
+   "prefer": ""
+  },
+  {
+   "name": "DeviceManagementManagedDevices.ReadWrite.All",
+   "workloads": [
+    "Intune",
+    "Devices"
+   ],
+   "types": {
+    "application": {
+     "id": "243333ab-4d21-40cb-a475-36241daa0842",
+     "adminConsent": true,
+     "display": "Read and write Microsoft Intune devices"
+    },
+    "delegated": {
+     "id": "44642bfe-8385-4adc-8fc6-fe3cb2c375c3",
+     "adminConsent": true,
+     "display": "Read and write Microsoft Intune devices"
+    }
+   },
+   "note": "Change Intune managed device records.",
+   "prefer": "DeviceManagementManagedDevices.Read.All"
+  },
+  {
+   "name": "DeviceManagementRBAC.Read.All",
+   "workloads": [
+    "Intune"
+   ],
+   "types": {
+    "application": {
+     "id": "58ca0d9a-1575-47e1-a3cb-007ef2e4583b",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune RBAC settings"
+    },
+    "delegated": {
+     "id": "49f0cc30-024c-4dfd-ab3e-82e137ee5431",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune RBAC settings"
+    }
+   },
+   "note": "Read Intune role-based access control settings.",
+   "prefer": ""
+  },
+  {
+   "name": "DeviceManagementScripts.Read.All",
+   "workloads": [
+    "Intune"
+   ],
+   "types": {
+    "application": {
+     "id": "c7a5be92-2b3d-4540-8a67-c96dcaae8b43",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune Scripts"
+    },
+    "delegated": {
+     "id": "d32381d8-ee89-4220-9c83-b672aa68d404",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune Scripts"
+    }
+   },
+   "note": "Read Intune PowerShell scripts and their run results.",
+   "prefer": ""
+  },
+  {
+   "name": "DeviceManagementServiceConfig.Read.All",
+   "workloads": [
+    "Intune"
+   ],
+   "types": {
+    "application": {
+     "id": "06a5fe6d-c49d-46a7-b082-56b1b14103c7",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune configuration"
+    },
+    "delegated": {
+     "id": "8696daa5-bce5-4b2e-83f9-51b6defc4e1e",
+     "adminConsent": true,
+     "display": "Read Microsoft Intune configuration"
+    }
+   },
+   "note": "Read Intune service configuration, including Windows Autopilot device identities.",
+   "prefer": ""
+  },
+  {
+   "name": "DeviceManagementServiceConfig.ReadWrite.All",
+   "workloads": [
+    "Intune"
+   ],
+   "types": {
+    "application": {
+     "id": "5ac13192-7ace-4fcf-b828-1a26f28068ee",
+     "adminConsent": true,
+     "display": "Read and write Microsoft Intune configuration"
+    },
+    "delegated": {
+     "id": "662ed50a-ac44-4eef-ad86-62eed9be2a29",
+     "adminConsent": true,
+     "display": "Read and write Microsoft Intune configuration"
+    }
+   },
+   "note": "Change Intune service configuration, including importing Autopilot devices and corporate identifiers.",
+   "prefer": "DeviceManagementServiceConfig.Read.All"
+  },
+  {
+   "name": "Directory.Read.All",
+   "workloads": [
+    "Users",
+    "Groups"
+   ],
+   "types": {
+    "application": {
+     "id": "7ab1d382-f21e-4acd-a863-ba3e13f7da61",
+     "adminConsent": true,
+     "display": "Read directory data"
+    },
+    "delegated": {
+     "id": "06da0dbc-49e2-44d2-8312-53f166ab848a",
+     "adminConsent": true,
+     "display": "Read directory data"
+    }
+   },
+   "note": "Broad read access to directory objects. Prefer resource-specific read permissions when one exists.",
+   "prefer": ""
+  },
+  {
+   "name": "Directory.ReadWrite.All",
+   "workloads": [
+    "Users",
+    "Groups"
+   ],
+   "types": {
+    "application": {
+     "id": "19dbc75e-c2e2-444c-a770-ec69d8559fc7",
+     "adminConsent": true,
+     "display": "Read and write directory data"
+    },
+    "delegated": {
+     "id": "c5366453-9fb0-48a5-a156-24f0c49a4b84",
+     "adminConsent": true,
+     "display": "Read and write directory data"
+    }
+   },
+   "note": "Very broad write access to directory data. Avoid unless no narrower permission covers the task.",
+   "prefer": ""
+  },
+  {
+   "name": "Domain.Read.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "dbb9058a-0e50-45d7-ae91-66909b5d4664",
+     "adminConsent": true,
+     "display": "Read domains"
+    },
+    "delegated": {
+     "id": "2f9ee017-59c1-4f1d-9472-bd5529a7b311",
+     "adminConsent": true,
+     "display": "Read domains."
+    }
+   },
+   "note": "Read domain settings.",
+   "prefer": ""
+  },
+  {
+   "name": "Files.Read.All",
+   "workloads": [
+    "Sites"
+   ],
+   "types": {
+    "application": {
+     "id": "01d4889c-1287-42c6-ac1f-5d1e02578ef6",
+     "adminConsent": true,
+     "display": "Read files in all site collections"
+    },
+    "delegated": {
+     "id": "df85f4d6-205c-4ac5-a5ea-6bf408dba283",
+     "adminConsent": false,
+     "display": "Read all files that user can access"
+    }
+   },
+   "note": "Application permission reads files in all site collections; delegated reads files the signed-in user can access.",
+   "prefer": ""
+  },
+  {
+   "name": "Group.Read.All",
+   "workloads": [
+    "Groups"
+   ],
+   "types": {
+    "application": {
+     "id": "5b567255-7703-4780-807c-7be8301ae99b",
+     "adminConsent": true,
+     "display": "Read all groups"
+    },
+    "delegated": {
+     "id": "5f8c59db-677d-491f-a6b8-5f174b11ec1d",
+     "adminConsent": true,
+     "display": "Read all groups"
+    }
+   },
+   "note": "Read all groups and their properties, for example for group inventories.",
+   "prefer": ""
+  },
+  {
+   "name": "Group.ReadWrite.All",
+   "workloads": [
+    "Groups"
+   ],
+   "types": {
+    "application": {
+     "id": "62a82d76-70ea-41e2-9197-370581804d09",
+     "adminConsent": true,
+     "display": "Read and write all groups"
+    },
+    "delegated": {
+     "id": "4e46008b-f24c-477d-8fff-7bb4ec7aafe0",
+     "adminConsent": true,
+     "display": "Read and write all groups"
+    }
+   },
+   "note": "Create, update and delete groups. Use only for automation that manages groups.",
+   "prefer": "Group.Read.All"
+  },
+  {
+   "name": "GroupMember.Read.All",
+   "workloads": [
+    "Groups"
+   ],
+   "types": {
+    "application": {
+     "id": "98830695-27a2-44f7-8c18-0c3ebc9698f6",
+     "adminConsent": true,
+     "display": "Read all group memberships"
+    },
+    "delegated": {
+     "id": "bc024368-1153-4739-b217-4326f2e966d0",
+     "adminConsent": true,
+     "display": "Read group memberships"
+    }
+   },
+   "note": "Read group memberships, for example to resolve exclusions in Conditional Access policies.",
+   "prefer": ""
+  },
+  {
+   "name": "GroupMember.ReadWrite.All",
+   "workloads": [
+    "Groups"
+   ],
+   "types": {
+    "application": {
+     "id": "dbaae8cf-10b5-4b86-a4a1-f871c94c6695",
+     "adminConsent": true,
+     "display": "Read and write all group memberships"
+    },
+    "delegated": {
+     "id": "f81125ac-d3b7-4573-a3b2-7099cc39df9e",
+     "adminConsent": true,
+     "display": "Read and write group memberships"
+    }
+   },
+   "note": "Add and remove group members. Scope automation to specific groups where possible.",
+   "prefer": "GroupMember.Read.All"
+  },
+  {
+   "name": "IdentityProvider.Read.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "e321f0bb-e7f7-481e-bb28-e3b0b32d4bd0",
+     "adminConsent": true,
+     "display": "Read identity providers"
+    },
+    "delegated": {
+     "id": "43781733-b5a7-4d1b-98f4-e8edff23e1a9",
+     "adminConsent": true,
+     "display": "Read identity providers"
+    }
+   },
+   "note": "Read identity providers configured in the tenant.",
+   "prefer": ""
+  },
+  {
+   "name": "IdentityRiskEvent.Read.All",
+   "workloads": [
+    "Audit",
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "6e472fd1-ad78-48da-a0f0-97ab2c6b769e",
+     "adminConsent": true,
+     "display": "Read all identity risk event information"
+    },
+    "delegated": {
+     "id": "8f6a01e7-0391-4ee5-aa22-a3af122cef27",
+     "adminConsent": true,
+     "display": "Read identity risk event information"
+    }
+   },
+   "note": "Read risk detections from Microsoft Entra ID Protection (P2).",
+   "prefer": ""
+  },
+  {
+   "name": "IdentityRiskyServicePrincipal.Read.All",
+   "workloads": [
+    "Audit"
+   ],
+   "types": {
+    "application": {
+     "id": "607c7344-0eed-41e5-823a-9695ebe1b7b0",
+     "adminConsent": true,
+     "display": "Read all identity risky service principal information"
+    },
+    "delegated": {
+     "id": "ea5c4ab0-5a73-4f35-8272-5d5337884e5d",
+     "adminConsent": true,
+     "display": "Read all identity risky service principal information"
+    }
+   },
+   "note": "Read risky service principal information from ID Protection.",
+   "prefer": ""
+  },
+  {
+   "name": "IdentityRiskyUser.Read.All",
+   "workloads": [
+    "Audit",
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "dc5007c0-2d7d-4c42-879c-2dab87571379",
+     "adminConsent": true,
+     "display": "Read all identity risky user information"
+    },
+    "delegated": {
+     "id": "d04bb851-cb7c-4146-97c7-ca3e71baf56c",
+     "adminConsent": true,
+     "display": "Read identity risky user information"
+    }
+   },
+   "note": "Read risky user information from Microsoft Entra ID Protection (P2).",
+   "prefer": ""
+  },
+  {
+   "name": "InformationProtectionPolicy.Read.All",
+   "workloads": [
+    "Sites"
+   ],
+   "types": {
+    "application": {
+     "id": "19da66cb-0fb0-4390-b071-ebc76a349482",
+     "adminConsent": true,
+     "display": "Read all published labels and label policies for an organization."
+    }
+   },
+   "note": "Application-only permission to read published sensitivity labels and label policies for a user.",
+   "prefer": ""
+  },
+  {
+   "name": "Mail.Read",
+   "workloads": [
+    "Mail"
+   ],
+   "types": {
+    "application": {
+     "id": "810c84a8-4a9e-49e6-bf7d-12d183f40d01",
+     "adminConsent": true,
+     "display": "Read mail in all mailboxes"
+    },
+    "delegated": {
+     "id": "570282fd-fa5c-430d-a7fd-fc8dc98a9dca",
+     "adminConsent": false,
+     "display": "Read user mail"
+    }
+   },
+   "note": "Application permission reads mail in all mailboxes; delegated reads the signed-in user's mail. Consider Exchange RBAC for Applications to limit app access to specific mailboxes.",
+   "prefer": ""
+  },
+  {
+   "name": "Mail.Send",
+   "workloads": [
+    "Mail"
+   ],
+   "types": {
+    "application": {
+     "id": "b633e1c5-b582-4048-a93e-9f11b44c7e96",
+     "adminConsent": true,
+     "display": "Send mail as any user"
+    },
+    "delegated": {
+     "id": "e383f46e-2787-4529-855e-0e479a3ffac0",
+     "adminConsent": false,
+     "display": "Send mail as a user"
+    }
+   },
+   "note": "Application permission can send mail as any user. Limit with Exchange RBAC for Applications where possible.",
+   "prefer": ""
+  },
+  {
+   "name": "MailboxSettings.Read",
+   "workloads": [
+    "Mail"
+   ],
+   "types": {
+    "application": {
+     "id": "40f97065-369a-49f4-947c-6a255697ae91",
+     "adminConsent": true,
+     "display": "Read all user mailbox settings"
+    },
+    "delegated": {
+     "id": "87f447af-9fa4-4c32-9dfa-4a57a73d18ce",
+     "adminConsent": false,
+     "display": "Read user mailbox settings"
+    }
+   },
+   "note": "Read mailbox settings such as automatic replies and time zone.",
+   "prefer": ""
+  },
+  {
+   "name": "Organization.Read.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "498476ce-e0fe-48b0-b801-37ba7e2685c6",
+     "adminConsent": true,
+     "display": "Read organization information"
+    },
+    "delegated": {
+     "id": "4908d5b9-3fb2-4b1e-9336-1888b7937185",
+     "adminConsent": true,
+     "display": "Read organization information"
+    }
+   },
+   "note": "Read organization information such as subscribed SKUs and verified domains.",
+   "prefer": ""
+  },
+  {
+   "name": "Policy.Read.All",
+   "workloads": [
+    "Conditional Access"
+   ],
+   "types": {
+    "application": {
+     "id": "246dd0d5-5bd0-4def-940b-0421030a5b68",
+     "adminConsent": true,
+     "display": "Read your organization's policies"
+    },
+    "delegated": {
+     "id": "572fea84-0151-49b2-9301-11cb16974376",
+     "adminConsent": true,
+     "display": "Read your organization's policies"
+    }
+   },
+   "note": "Read tenant policies such as Conditional Access and authorization policies. Good default for read-only audits.",
+   "prefer": ""
+  },
+  {
+   "name": "Policy.Read.AuthenticationMethod",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "8e3bc81b-d2f3-4b7b-838c-32c88218d2f0",
+     "adminConsent": true,
+     "display": "Read authentication method policies"
+    },
+    "delegated": {
+     "id": "a6ff13ac-1851-4993-8ca9-a671d70de2d5",
+     "adminConsent": true,
+     "display": "Read authentication method policies"
+    }
+   },
+   "note": "Read the authentication methods policy.",
+   "prefer": ""
+  },
+  {
+   "name": "Policy.Read.ConditionalAccess",
+   "workloads": [
+    "Conditional Access"
+   ],
+   "types": {
+    "application": {
+     "id": "37730810-e9ba-4e46-b07e-8ca78d182097",
+     "adminConsent": true,
+     "display": "Read your organization's conditional access policies"
+    },
+    "delegated": {
+     "id": "633e0fce-8c58-4cfb-9495-12bbd5a24f7c",
+     "adminConsent": false,
+     "display": "Read your organization's conditional access policies"
+    }
+   },
+   "note": "Read-only access limited to Conditional Access policies and named locations.",
+   "prefer": ""
+  },
+  {
+   "name": "Policy.ReadWrite.AuthenticationMethod",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "29c18626-4985-4dcd-85c0-193eef327366",
+     "adminConsent": true,
+     "display": "Read and write all authentication method policies"
+    },
+    "delegated": {
+     "id": "7e823077-d88e-468f-a337-e18f1f0e6c7c",
+     "adminConsent": true,
+     "display": "Read and write authentication method policies"
+    }
+   },
+   "note": "Change which authentication methods users can register and use.",
+   "prefer": "Policy.Read.AuthenticationMethod"
+  },
+  {
+   "name": "Policy.ReadWrite.Authorization",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "fb221be6-99f2-473f-bd32-01c6a0e9ca3b",
+     "adminConsent": true,
+     "display": "Read and write your organization's authorization policy"
+    },
+    "delegated": {
+     "id": "edd3c878-b384-41fd-95ad-e7407dd775be",
+     "adminConsent": true,
+     "display": "Read and write your organization's authorization policy"
+    }
+   },
+   "note": "Change the authorization policy, for example user consent settings.",
+   "prefer": "Policy.Read.All"
+  },
+  {
+   "name": "Policy.ReadWrite.ConditionalAccess",
+   "workloads": [
+    "Conditional Access"
+   ],
+   "types": {
+    "application": {
+     "id": "01c0a623-fc9b-48e9-b794-0756f8e8f067",
+     "adminConsent": true,
+     "display": "Read and write your organization's conditional access policies"
+    },
+    "delegated": {
+     "id": "ad902697-1014-4ef5-81ef-2b4301988e8c",
+     "adminConsent": true,
+     "display": "Read and write your organization's conditional access policies"
+    }
+   },
+   "note": "Create and change Conditional Access policies. Creating a policy also needs Policy.Read.All (or Application.Read.All) according to the API reference.",
+   "prefer": "Policy.Read.ConditionalAccess"
+  },
+  {
+   "name": "Policy.ReadWrite.CrossTenantAccess",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "338163d7-f101-4c92-94ba-ca46fe52447c",
+     "adminConsent": true,
+     "display": "Read and write your organization's cross tenant access policies"
+    },
+    "delegated": {
+     "id": "014b43d0-6ed4-4fc6-84dc-4b6f7bae7d85",
+     "adminConsent": true,
+     "display": "Read and write your organization's cross tenant access policies"
+    }
+   },
+   "note": "Change cross-tenant access settings for B2B collaboration.",
+   "prefer": ""
+  },
+  {
+   "name": "Policy.ReadWrite.DeviceConfiguration",
+   "workloads": [
+    "Devices",
+    "Intune"
+   ],
+   "types": {
+    "application": {
+     "id": "230fb2d5-aa21-49c1-bfa7-ae1be179d867",
+     "adminConsent": true,
+     "display": "Read and write your organization's device configuration policies"
+    },
+    "delegated": {
+     "id": "40b534c3-9552-4550-901b-23879c90bcf9",
+     "adminConsent": true,
+     "display": "Read and write your organization's device configuration policies"
+    }
+   },
+   "note": "Change device configuration policies stored in Microsoft Entra ID.",
+   "prefer": ""
+  },
+  {
+   "name": "Policy.ReadWrite.PermissionGrant",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "a402ca1c-2696-4531-972d-6e5ee4aa11ea",
+     "adminConsent": true,
+     "display": "Manage consent and permission grant policies"
+    },
+    "delegated": {
+     "id": "2672f8bb-fd5e-42e0-85e1-ec764dd2614e",
+     "adminConsent": true,
+     "display": "Manage consent and permission grant policies"
+    }
+   },
+   "note": "Manage permission grant policies that control app consent.",
+   "prefer": ""
+  },
+  {
+   "name": "PrivilegedAccess.Read.AzureAD",
+   "workloads": [
+    "Audit",
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "4cdc2547-9148-4295-8d11-be0db1391d6b",
+     "adminConsent": true,
+     "display": "Read privileged access to Azure AD roles"
+    },
+    "delegated": {
+     "id": "b3a539c9-59cb-4ad5-825a-041ddbdc2bdb",
+     "adminConsent": true,
+     "display": "Read privileged access to Azure AD"
+    }
+   },
+   "note": "Read privileged access information for Microsoft Entra roles (legacy PIM permission).",
+   "prefer": ""
+  },
+  {
+   "name": "Reports.Read.All",
+   "workloads": [
+    "Audit"
+   ],
+   "types": {
+    "application": {
+     "id": "230c1aed-a721-4c5d-9cb4-a90514e508ef",
+     "adminConsent": true,
+     "display": "Read all usage reports"
+    },
+    "delegated": {
+     "id": "02e97553-ed7b-43d0-ab3c-f8bace0d040c",
+     "adminConsent": true,
+     "display": "Read all usage reports"
+    }
+   },
+   "note": "Read usage reports such as Microsoft 365 and Copilot usage reports. Report-reading roles may also be required for delegated use.",
+   "prefer": ""
+  },
+  {
+   "name": "RoleAssignmentSchedule.Read.Directory",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "d5fe8ce8-684c-4c83-a52c-46e882ce4be1",
+     "adminConsent": true,
+     "display": "Read all active role assignments and role schedules for your company's directory"
+    },
+    "delegated": {
+     "id": "344a729c-0285-42c6-9014-f12b9b8d6129",
+     "adminConsent": true,
+     "display": "Read all active role assignments for your company's directory"
+    }
+   },
+   "note": "Read active role assignments and PIM role assignment schedules.",
+   "prefer": ""
+  },
+  {
+   "name": "RoleManagement.Read.Directory",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "483bed4a-2ad3-4361-a73b-c83ccdbdc53c",
+     "adminConsent": true,
+     "display": "Read all directory RBAC settings"
+    },
+    "delegated": {
+     "id": "741c54c3-0c1e-44a1-818b-3f97ab4e8c83",
+     "adminConsent": true,
+     "display": "Read directory RBAC settings"
+    }
+   },
+   "note": "Read directory role definitions and assignments, for admin role inventories.",
+   "prefer": ""
+  },
+  {
+   "name": "RoleManagement.ReadWrite.Directory",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "9e3f62cf-ca93-4989-b6ce-bf83c28f9fe8",
+     "adminConsent": true,
+     "display": "Read and write all directory RBAC settings"
+    },
+    "delegated": {
+     "id": "d01b97e9-cbc0-49fe-810a-750afd5527a3",
+     "adminConsent": true,
+     "display": "Read and write directory RBAC settings"
+    }
+   },
+   "note": "Create and change directory role assignments. Very high privilege.",
+   "prefer": "RoleManagement.Read.Directory"
+  },
+  {
+   "name": "SecurityAlert.Read.All",
+   "workloads": [
+    "Audit"
+   ],
+   "types": {
+    "application": {
+     "id": "472e4a4d-bb4a-4026-98d1-0b0d74cb74a5",
+     "adminConsent": true,
+     "display": "Read all security alerts"
+    },
+    "delegated": {
+     "id": "bc257fb8-46b4-4b15-8713-01e91bfbe4ea",
+     "adminConsent": true,
+     "display": "Read all security alerts"
+    }
+   },
+   "note": "Read security alerts.",
+   "prefer": ""
+  },
+  {
+   "name": "SecurityEvents.Read.All",
+   "workloads": [
+    "Audit"
+   ],
+   "types": {
+    "application": {
+     "id": "bf394140-e372-4bf9-a898-299cfc7564e5",
+     "adminConsent": true,
+     "display": "Read your organization's security events"
+    },
+    "delegated": {
+     "id": "64733abd-851e-478a-bffb-e47a14b18235",
+     "adminConsent": true,
+     "display": "Read your organization's security events"
+    }
+   },
+   "note": "Read security events from the Microsoft Graph Security API (legacy secureScore and alerts).",
+   "prefer": ""
+  },
+  {
+   "name": "SecurityIdentitiesHealth.Read.All",
+   "workloads": [
+    "Audit"
+   ],
+   "types": {
+    "application": {
+     "id": "f8dcd971-5d83-4e1e-aa95-ef44611ad351",
+     "adminConsent": true,
+     "display": "Read all identity security health issues"
+    },
+    "delegated": {
+     "id": "a0d0da43-a6df-4416-b63d-99c79991aae8",
+     "adminConsent": true,
+     "display": "Read identity security health issues"
+    }
+   },
+   "note": "Read Microsoft Defender for Identity health issues.",
+   "prefer": ""
+  },
+  {
+   "name": "SecurityIncident.Read.All",
+   "workloads": [
+    "Audit"
+   ],
+   "types": {
+    "application": {
+     "id": "45cc0394-e837-488b-a098-1918f48d186c",
+     "adminConsent": true,
+     "display": "Read all security incidents"
+    },
+    "delegated": {
+     "id": "b9abcc4f-94fc-4457-9141-d20ce80ec952",
+     "adminConsent": true,
+     "display": "Read incidents"
+    }
+   },
+   "note": "Read security incidents.",
+   "prefer": ""
+  },
+  {
+   "name": "Sites.Read.All",
+   "workloads": [
+    "Sites"
+   ],
+   "types": {
+    "application": {
+     "id": "332a536c-c7ef-4017-ab91-336970924f0d",
+     "adminConsent": true,
+     "display": "Read items in all site collections"
+    },
+    "delegated": {
+     "id": "205e70e5-aba6-4c52-a976-6d2d46c48043",
+     "adminConsent": false,
+     "display": "Read items in all site collections"
+    }
+   },
+   "note": "Read items in all SharePoint site collections.",
+   "prefer": ""
+  },
+  {
+   "name": "Sites.ReadWrite.All",
+   "workloads": [
+    "Sites"
+   ],
+   "types": {
+    "application": {
+     "id": "9492366f-7969-46a4-8d15-ed1a20078fff",
+     "adminConsent": true,
+     "display": "Read and write items in all site collections"
+    },
+    "delegated": {
+     "id": "89fe6a52-be36-487e-b7d8-d061c450a026",
+     "adminConsent": false,
+     "display": "Edit or delete items in all site collections"
+    }
+   },
+   "note": "Read and write items in all site collections. Consider Sites.Selected for narrower access.",
+   "prefer": "Sites.Read.All"
+  },
+  {
+   "name": "ThreatHunting.Read.All",
+   "workloads": [
+    "Audit"
+   ],
+   "types": {
+    "application": {
+     "id": "dd98c7f5-2d42-42d3-a0e4-633161547251",
+     "adminConsent": true,
+     "display": "Run hunting queries and read schemas, shared queries, and functions"
+    },
+    "delegated": {
+     "id": "b152eca8-ea73-4a48-8c98-1a6742673d99",
+     "adminConsent": true,
+     "display": "Run hunting queries and read schemas, saved queries, and functions"
+    }
+   },
+   "note": "Run advanced hunting queries.",
+   "prefer": ""
+  },
+  {
+   "name": "User.Read",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "delegated": {
+     "id": "e1fe6dd8-ba31-4d61-89e7-88639da4683d",
+     "adminConsent": false,
+     "display": "Sign in and read user profile"
+    }
+   },
+   "note": "Baseline sign-in permission for delegated apps. It only reads the signed-in user's own profile.",
+   "prefer": ""
+  },
+  {
+   "name": "User.Read.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "df021288-bdef-4463-88db-98f22de89214",
+     "adminConsent": true,
+     "display": "Read all users' full profiles"
+    },
+    "delegated": {
+     "id": "a154be20-db9c-4678-8ab7-66f6cc099a59",
+     "adminConsent": true,
+     "display": "Read all users' full profiles"
+    }
+   },
+   "note": "Use for inventory scripts that read every user's profile. Prefer User.ReadBasic.All if you only need names.",
+   "prefer": "User.ReadBasic.All"
+  },
+  {
+   "name": "User.ReadBasic.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "97235f07-e226-4f63-ace3-39588e11d3a1",
+     "adminConsent": true,
+     "display": "Read all users' basic profiles"
+    },
+    "delegated": {
+     "id": "b340eb25-3456-403f-be2f-af7a0d370277",
+     "adminConsent": false,
+     "display": "Read all users' basic profiles"
+    }
+   },
+   "note": "Least-privilege choice when an app only needs basic profile data such as display name and photo.",
+   "prefer": ""
+  },
+  {
+   "name": "User.ReadWrite.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "741f803b-c850-494e-b5df-cde7c675a1ca",
+     "adminConsent": true,
+     "display": "Read and write all users' full profiles"
+    },
+    "delegated": {
+     "id": "204e0828-b5ca-4ad8-b9f3-f32a958e7cc4",
+     "adminConsent": true,
+     "display": "Read and write all users' full profiles"
+    }
+   },
+   "note": "Write access to all users, including resetting passwords of non-admin users. Grant only to apps that must change users.",
+   "prefer": "User.Read.All"
+  },
+  {
+   "name": "UserAuthenticationMethod.Read.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "38d9df27-64da-44fd-b7c5-a6fbac20248f",
+     "adminConsent": true,
+     "display": "Read all users' authentication methods"
+    },
+    "delegated": {
+     "id": "aec28ec7-4d02-4e8c-b864-50163aea77eb",
+     "adminConsent": true,
+     "display": "Read all users' authentication methods"
+    }
+   },
+   "note": "Read which authentication methods users have registered, for MFA registration reports.",
+   "prefer": ""
+  },
+  {
+   "name": "UserAuthenticationMethod.ReadWrite.All",
+   "workloads": [
+    "Users"
+   ],
+   "types": {
+    "application": {
+     "id": "50483e42-d915-4231-9639-7fdb7fd190e5",
+     "adminConsent": true,
+     "display": "Read and write all users' authentication methods"
+    },
+    "delegated": {
+     "id": "b7887744-6746-4312-813d-72daeaee7e2d",
+     "adminConsent": true,
+     "display": "Read and write all users' authentication methods"
+    }
+   },
+   "note": "Add or remove users' authentication methods. High impact.",
+   "prefer": "UserAuthenticationMethod.Read.All"
+  },
+  {
+   "name": "WindowsUpdates.ReadWrite.All",
+   "workloads": [
+    "Intune",
+    "Devices"
+   ],
+   "types": {
+    "application": {
+     "id": "7dd1be58-6e76-4401-bf8d-31d1e8180d5b",
+     "adminConsent": true,
+     "display": "Read and write all Windows update deployment settings"
+    },
+    "delegated": {
+     "id": "11776c0c-6138-4db3-a668-ee621bea2555",
+     "adminConsent": true,
+     "display": "Read and write all Windows update deployment settings"
+    }
+   },
+   "note": "Manage Windows update deployment settings, for example Windows Autopatch policies.",
+   "prefer": ""
+  }
+ ]
+}

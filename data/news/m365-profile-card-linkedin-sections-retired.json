@@ -1,0 +1,27 @@
+{
+ "id": "m365-profile-card-linkedin-sections-retired",
+ "status": "published",
+ "title": "LinkedIn sections retired from Microsoft 365 profile cards",
+ "date": "2026-12-21",
+ "category": "Retirements",
+ "summary": "MC1597155 (17 December 2026) confirms that Microsoft retired the LinkedIn sections, including the LinkedIn tab, from the Microsoft 365 profile card across Outlook, Teams and other Microsoft 365 apps on 17 December 2026. Microsoft cites an issue identified within an underlying service. The removal applies to both users' own profile cards and other people's cards; all other profile card information remains available.",
+ "why": "Because the retirement took effect immediately on the announcement date, service desks may receive tickets reporting a missing LinkedIn tab in Outlook or Teams as a broken tenant integration.",
+ "todo": [
+  "Brief helpdesk staff that the missing LinkedIn tab on Microsoft 365 profile cards is an intentional retirement (MC1597155), not a tenant misconfiguration.",
+  "Update internal user guides or onboarding material that reference viewing LinkedIn profiles inside Outlook or Teams profile cards."
+ ],
+ "effective": "2026-12-17",
+ "effective_note": "Completed 17 December 2026 across Outlook, Teams and Microsoft 365 apps.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1597155",
+  "url": "https://mc.merill.net/message/MC1597155"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1597155: Retiring the LinkedIn sections from the Microsoft 365 profile card (17 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1597155",
+   "checked": "2026-12-21"
+  }
+ ],
+ "last_verified": "2026-12-21"
+}

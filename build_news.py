@@ -125,16 +125,24 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME, CY):
                 f'<p class="hx-badge"><span class="dot" aria-hidden="true"></span>Every item links to its primary source · newest first</p>'
                 '<h1>News &amp; retirements.<br><span class="grad">What changes, when, and what to do.</span></h1>'
                 '<p class="hx-lead">Microsoft 365, Entra, Defender and Copilot changes that need an admin\'s attention, plus vulnerabilities that are being exploited right now. '
-                f'Subscribe with the <a href="{rel}news/feed.xml">news feed (Atom)</a>.</p></div></section>'
-                f'<main class="wrap"><section class="sec" id="news" aria-labelledby="nw-h"><h2 id="nw-h" class="sr">All news</h2>{filt}'
+                f'Subscribe with the <a href="{rel}news/feed.xml">news feed (Atom)</a> or add upcoming deadlines to your calendar (<a href="{rel}deadlines.ics">.ics</a>).</p></div></section>'
+                f'<main class="wrap"><div class="nw-ics-bar" role="region" aria-label="Calendar subscription">'
+                f'<div class="nw-ics-txt">{T.icon("calendar")}<div><strong>Upcoming M365 deadlines in your calendar</strong>'
+                f'<span>{len(deadline_items())} scheduled retirements, enforcements and default-on changes — works in Outlook, Apple Calendar and Google Calendar.</span></div></div>'
+                f'<div class="nw-ics-btns"><a class="btn nw-ics-btn" href="{rel}roadmap/index.html">Roadmap &amp; deadlines tracker</a> <a class="btn nw-ics-btn" href="{rel}deadlines.ics">Subscribe to deadlines (.ics)</a></div></div>'
+                f'<section class="sec" id="news" aria-labelledby="nw-h"><h2 id="nw-h" class="sr">All news</h2>{filt}'
                 f'<ol class="nw-list">{"".join(card(rel, esc, fmt_date, e) for e in its)}</ol></section>'
                 '<p class="fine">Summaries are written by us and fact-checked on the date shown. Rollout dates can move; always check the linked source. '
                 'Independent and not affiliated with Microsoft.</p>' + signup(rel, "news-index") + '</main>')
     pages.append(page("news/index.html", f"Microsoft 365 news, retirements & exploited vulnerabilities | {SITE_NAME}",
                       "Microsoft 365, Entra, Defender and Copilot changes and retirements with dates, why they matter and what to do, plus exploited vulnerabilities.", landing))
 
-    for e in [x for x in its if x["kind"] == "news"]:
-        def body(rel, e=e):
+    import build_ux as UX
+    _news_only = [x for x in its if x["kind"] == "news"]
+    for _ni, e in enumerate(_news_only):
+        _n_prev = _news_only[_ni - 1] if _ni > 0 else None
+        _n_next = _news_only[_ni + 1] if _ni + 1 < len(_news_only) else None
+        def body(rel, e=e, _n_prev=_n_prev, _n_next=_n_next):
             path = e["u"]
             eff = (f'<div><dt>Effective</dt><dd>{fmt_date(e["effective"])}' + (f' <span class="fine">({esc(e["effective_note"])})</span>' if e.get("effective_note") else "") + '</dd></div>') if e.get("effective") \
                 else (f'<div><dt>Timing</dt><dd>{esc(e["effective_note"])}</dd></div>' if e.get("effective_note") else "")
@@ -148,12 +156,14 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME, CY):
             return (T.page_hero(rel, T.crumbs_dark(rel, path, [("Home", rel + "index.html"), ("News", rel + "news/index.html"), (e["category"], None)]),
                                 f'{T.icon("clock")}News · {esc(e["category"])}', esc(e["title"]), "",
                                 T.chip("clock", f'Published {fmt_date(e["date"])}') + (T.chip("alert", f'Effective {fmt_date(e["effective"])}') if e.get("effective") else ""), kind="cyber")
-                    + '<main class="wrap pg"><div class="pg-grid"><article class="doc">' + T.verify_card(rel, e, "official sources")
-                    + f'<h2 id="what">What\'s changing</h2><p>{esc(e["summary"])}</p>{facts}'
+                    + '<main class="wrap pg"><div class="pg-grid"><article class="doc">' + f'<h2 id="what">What\'s changing</h2><p>{esc(e["summary"])}</p>'
                     + f'<h2 id="why">Why it matters</h2><p>{esc(e["why"])}</p>'
-                    + f'<h2 id="todo" class="h-ic">{T.icon("list")}What to do</h2><ol class="steps">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["todo"]) + '</ol>'
+                    + f'<h2 id="todo" class="h-ic">{T.icon("list")}What to do</h2><ol class="steps" data-step-check="news:{e["id"]}">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["todo"]) + '</ol>'
                     + f'<h2 id="related">Related</h2><ul>{rel_links}</ul>'
-                    + T.trust_bottom(rel, path, e["title"], e, "Verified against (official sources)") + '</article>'
+                    + T.article_end(facts + T.verify_card(rel, e, "official sources"))
+                    + T.trust_bottom(rel, path, e["title"], e, "Verified against (official sources)")
+                    + UX.prev_next_nav((_n_prev["title"], rel + _n_prev["u"], _n_prev["category"]) if _n_prev else None, (_n_next["title"], rel + _n_next["u"], _n_next["category"]) if _n_next else None, "Adjacent news")
+                    + '</article>'
                     + T.side_nav(rel, toc, others, "More news") + '</div>' + signup(rel, "news-" + e["id"]) + '</main>')
         desc = e["summary"]  # page() trims to <=158 chars, preferring a sentence end
         pages.append(page(e["u"], f'{e["title"]} | {SITE_NAME}', desc, body, "article"))
@@ -177,3 +187,104 @@ def search_docs(CY):
     for e in load_curated():
         out.append({"t": e["title"], "k": "News", "c": e["category"], "s": e["summary"][:220], "x": (e["why"] + " " + " ".join(e["todo"]))[:360], "u": e["u"], "d": e["date"]})
     return out
+
+
+# ---------------------------------------------------------------- Deadlines calendar (.ics, RFC 5545)
+_DEADLINE_EXCLUDE_IDS = {
+    "classic-outlook-windows-support-extended-2035",
+    "entra-byot-telephony-provider-ga",
+}
+_DEADLINE_INCLUDE_RE = re.compile(
+    r"\b(retir\w*|deprecat\w*|end of support|lose free updates|lose file access|stop working|stops covering|"
+    r"block\w*|enforc\w*|opt-out|price increase|goes up \$|certificate rotation|expir\w*|removal|breaks|"
+    r"require signing|must consent|on by default|turns on by default|default-on|auto-claim|"
+    r"policy counts may shift|domain transition|moves to onedrive\.cloud\.microsoft)\b",
+    re.I,
+)
+_DEADLINE_EXCLUDE_RE = re.compile(r"\b(ga slips|slipped to|supported to at least)\b", re.I)
+
+
+def deadline_items(today=None):
+    """Conservatively select curated news items that represent a genuine upcoming M365 deadline,
+    retirement, enforcement, breaking change or default-on admin change."""
+    import datetime as _dt
+    cutoff = today or _dt.date.today().isoformat()
+    out = []
+    for e in load_curated():
+        eff = e.get("effective")
+        if not eff or eff < cutoff:
+            continue
+        if e.get("category") == "Security incidents" or e["id"] in _DEADLINE_EXCLUDE_IDS:
+            continue
+        hay = f'{e["title"]} {e.get("effective_note") or ""}'
+        if _DEADLINE_EXCLUDE_RE.search(hay):
+            continue
+        if e.get("category") == "Retirements" or _DEADLINE_INCLUDE_RE.search(hay):
+            out.append(e)
+    return sorted(out, key=lambda x: (x["effective"], x["id"]))
+
+
+def _ics_escape(s):
+    s = str(s or "").replace("\r\n", "\n").replace("\r", "\n")
+    s = s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    return s
+
+
+def _ics_fold(line):
+    """Fold an iCalendar content line to <=75 UTF-8 octets per RFC 5545 §3.1."""
+    raw = line.encode("utf-8")
+    if len(raw) <= 75:
+        return line
+    parts, cur, cur_len = [], [], 0
+    limit = 75
+    for ch in line:
+        b = len(ch.encode("utf-8"))
+        if cur_len + b > limit and cur:
+            parts.append("".join(cur))
+            cur, cur_len = [ch], b
+            limit = 74  # leading space on continuation line takes 1 octet
+        else:
+            cur.append(ch)
+            cur_len += b
+    if cur:
+        parts.append("".join(cur))
+    return "\r\n ".join(parts)
+
+
+def deadlines_ics(site_url, today=None):
+    """Generate RFC 5545 iCalendar (dist/deadlines.ics) with CRLF line endings."""
+    import datetime as _dt
+    base = (site_url or "https://tenantrecipes.com").rstrip("/")
+    evts = deadline_items(today)
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Tenant Recipes//M365 Deadlines//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Tenant Recipes — M365 Deadlines",
+        "X-WR-CALDESC:Upcoming Microsoft 365 retirements, enforcements and admin deadlines from Tenant Recipes.",
+    ]
+    for e in evts:
+        d0 = _dt.date.fromisoformat(e["effective"])
+        d1 = d0 + _dt.timedelta(days=1)
+        stamp = (e.get("last_verified") or e["date"]).replace("-", "") + "T000000Z"
+        url = f'{base}/{e["u"]}'
+        desc_parts = [e["summary"]]
+        if e.get("effective_note"):
+            desc_parts.append(f'Timing: {e["effective_note"]}')
+        desc_parts.append(f"Details: {url}")
+        lines += [
+            "BEGIN:VEVENT",
+            f'UID:tr-deadline-{e["id"]}@tenantrecipes.com',
+            f"DTSTAMP:{stamp}",
+            f'DTSTART;VALUE=DATE:{d0.strftime("%Y%m%d")}',
+            f'DTEND;VALUE=DATE:{d1.strftime("%Y%m%d")}',
+            "SUMMARY:" + _ics_escape(f"[{e['category']}] {e['title']}"),
+            "DESCRIPTION:" + _ics_escape("\n\n".join(desc_parts)),
+            f"URL:{url}",
+            f'CATEGORIES:{_ics_escape(e["category"])}',
+            "END:VEVENT",
+        ]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(_ics_fold(l) for l in lines) + "\r\n"

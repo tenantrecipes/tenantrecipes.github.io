@@ -108,9 +108,41 @@ INTERACTIVE = [
     ("tools/conditional-access-check/", "Entra ID", "Conditional Access policy check",
      "Paste or upload Entra ID Conditional Access JSON to check break-glass exclusions, lockout risks and baseline coverage in your browser.",
      "Check CA policies", True),
+    ("ai/readiness-check/", "AI &amp; Copilot", "Enterprise AI readiness check",
+     "Interactive, in-browser governance checklist from your answers on tools, data, identity, DLP and approval. "
+     "Nothing is sent to us.", "Start the check", True),
     ("tools/mail-dns-checker.html", "Domain &amp; email", "Mail DNS checker",
      "MX, SPF lookups, DMARC, Microsoft 365 DKIM, MTA-STS, TLS-RPT and CAA for a domain, graded in your browser.",
      "Open the checker", False),
+    # UX Pack 4: more fully client-side admin tools and checks (build_pack4.py)
+    ("tools/config-generator.html", "Conditional Access", "Configuration Generator &amp; CA Policy Builder",
+     "Build a Conditional Access policy from a form and get ready-to-review Graph JSON, YAML or PowerShell, with presets, break-glass exclusion and report-only mode. "
+     "Runs 100% locally in your browser.", "Open the generator", True),
+    ("tools/security-checker.html", "Microsoft 365 security", "Security Configuration Checker",
+     "Interactive checklist across the security baseline, Entra ID, Conditional Access, PIM and authentication methods, with a readiness score and Markdown/JSON export. "
+     "Runs 100% locally in your browser.", "Start the checker", True),
+    ("tools/graph-permissions.html", "Microsoft Graph", "Microsoft Graph Permission Explorer",
+     "Search and filter verified Microsoft Graph permissions by delegated or application type, admin consent and workload, with least-privilege guidance. "
+     "Runs 100% locally in your browser.", "Explore permissions", True),
+    ("tools/azure-naming.html", "Azure", "Azure Resource Naming Generator",
+     "Generate Azure resource names with Cloud Adoption Framework abbreviations and check them against the Azure naming rules, for a whole workload at once. "
+     "Runs 100% locally in your browser.", "Generate names", True),
+    ("tools/json-diff.html", "Microsoft 365 admin", "JSON Comparison / Diff Tool",
+     "Compare two JSON documents such as Conditional Access or Intune policy exports: added, removed and changed paths with old and new values. "
+     "Runs 100% locally in your browser.", "Compare JSON", True),
+    ("tools/license-calculator.html", "Licensing", "Microsoft 365 License &amp; Capability Calculator",
+     "Estimate monthly and annual license cost with your own editable seat prices, and compare which security capabilities each plan includes. "
+     "Runs 100% locally in your browser.", "Open the calculator", True),
+    # UX Pack 3: fully client-side admin tools (build_pack3.py)
+    ("tools/json-formatter.html", "Microsoft 365 admin", "JSON Formatter &amp; Validator",
+     "Format, minify, validate and sort JSON for Conditional Access, Intune and Microsoft Graph, with exact line and column errors. "
+     "Runs 100% locally in your browser.", "Open the formatter", True),
+    ("tools/jwt-decoder.html", "Microsoft Entra ID", "JWT, Base64 &amp; GUID Inspector",
+     "Decode Entra ID tokens with claim explanations and expiry status, convert Base64 and generate random GUIDs. "
+     "Runs 100% locally in your browser.", "Open the inspector", True),
+    ("tools/powershell-builder.html", "PowerShell &amp; Graph", "PowerShell &amp; Graph Snippet Builder",
+     "Build ready-to-review Microsoft Graph PowerShell scripts with the right scopes, filters and CSV export. "
+     "Runs 100% locally in your browser.", "Open the builder", True),
 ]
 
 
@@ -195,13 +227,14 @@ def build(page, esc, step_html, signup, fmt_date, E, SITE_NAME):
             return (T.page_hero(rel, T.crumbs_dark(rel, path, [("Home", rel + "index.html"), ("Tools", rel + "tools/index.html"), (e["category"], None)]),
                                 f'{T.icon("shield")}{kind} · {esc(e["category"])}', esc(e["name"]), "", chips, kind="cyber")
                     + '<main class="wrap pg"><div class="pg-grid"><article class="doc">'
-                    + T.verify_card(rel, e, e.get("sources_card_noun", "official sources")) + notice(e)
+                    + notice(e)
                     + f'<h2 id="what">{"What it is" if ism else "What it does"}</h2><p>{esc(e["what"])}</p>{facts}'
                     f'<h2 id="when">When to use it</h2><p>{esc(e["when"])}</p>'
                     f'<h2 id="example" class="h-ic">{T.icon("list")}Step by step</h2><ol class="steps">'
                     + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["example"]) + '</ol>'
                     + f'<section id="pitfalls" class="co co-warn"><p class="co-h">{T.icon("alert")}Pitfalls</p><ul>'
                     + "".join(f'<li>{step_html(p)}</li>' for p in e["pitfalls"]) + '</ul></section>'
+                    + T.article_end(T.verify_card(rel, e, e.get("sources_card_noun", "official sources")))
                     + T.trust_bottom(rel, path, e["name"], e, e.get("sources_heading", "Verified against (official sources)")) + '</article>'
                     + T.side_nav(rel, toc, rel_items, f'More in {e["category"]}')
                     + '</div>' + signup(rel, "tools-" + e["id"]) + '</main>')

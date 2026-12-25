@@ -58,6 +58,8 @@ import build_trust as T
 import build_ux as UX
 import build_search as BS
 import build_tools as TL
+import build_pack3 as P3
+import build_pack4 as P4
 import build_links as BL
 import build_policies as PL
 import build_news as NW
@@ -182,6 +184,20 @@ def json_ld(path, title, desc, og_type):
         if mod:
             ld["dateModified"] = mod
             ld.setdefault("datePublished", mod)
+    elif path in (
+        "news/index.html", "tools/index.html", "policies/index.html",
+        "security/index.html", "security/cloud.html", "security/endpoint.html",
+        "security/network.html", "security/server.html", "security/services.html",
+        "security/virtualization.html",
+    ):
+        pub, mod = page_dates(path)
+        ld = {"@context": "https://schema.org", "@type": "CollectionPage",
+              "name": title.split(" | ")[0], "description": desc,
+              "url": canon(path), "inLanguage": "en",
+              "isPartOf": {"@type": "WebSite", "name": C.SITE_NAME, "url": SITE + "/"},
+              "publisher": org}
+        if mod:
+            ld["dateModified"] = mod
     else:
         return ""
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>'
@@ -193,6 +209,66 @@ if _preview:
 if GC and not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,49}", GC):
     sys.exit(f"site_config.GOATCOUNTER_CODE must be just the site code (e.g. 'abc' from abc.goatcounter.com), got {GC!r}")
 
+_SEO_TITLE_MAX = 65
+_SEO_STOP_END = {
+    "a", "an", "the", "and", "or", "but", "for", "of", "to", "in", "on", "at", "by", "from",
+    "with", "without", "as", "into", "onto", "over", "under", "via", "per", "vs", "is",
+    "are", "was", "were", "be", "been", "can", "will", "may", "that", "this", "these",
+    "those", "your", "its", "their", "our", "when", "where", "while", "after", "before",
+    "about", "between", "through", "during", "across", "against", "within", "using",
+}
+
+
+def _trim_title_words(text, limit):
+    words, out = text.split(), []
+    for w in words:
+        if len(" ".join(out + [w])) > limit:
+            break
+        out.append(w)
+    if not out:
+        return text[:limit].rstrip(" -–—:,;(/")
+    while len(out) > 2 and out[-1].lower().rstrip(":,;-–—") in _SEO_STOP_END:
+        out.pop()
+    trimmed = " ".join(out).rstrip(" -–—:,;(/")
+    if trimmed.count("(") > trimmed.count(")"):
+        trimmed = re.sub(r"\s*\([^)]*$", "", trimmed).rstrip(" -–—:,;/")
+    return trimmed
+
+
+def seo_title(title, path=""):
+    if len(title) <= _SEO_TITLE_MAX:
+        return title
+    brand_suffix = f" | {C.SITE_NAME}"
+    if title.endswith(brand_suffix):
+        base, suffix, max_b = title[:-len(brand_suffix)].strip(), brand_suffix, _SEO_TITLE_MAX - len(brand_suffix)
+    else:
+        base, suffix, max_b = title.strip(), "", _SEO_TITLE_MAX
+    base = re.sub(r"\s+for\s+[^:]+:\s*usage and pitfalls$", "", base)
+    base = re.sub(r":\s*usage,\s*examples and pitfalls$", "", base)
+    if len(base) <= max_b:
+        return base + suffix
+    cve_m = re.search(r"\bCVE-\d{4}-\d{4,7}\b", base)
+    if cve_m:
+        cve = cve_m.group(0)
+        cve_tag = f" ({cve})"
+        rest = re.sub(r"\s*\(?" + re.escape(cve) + r"\)?\s*", " ", base).strip(" -–—:,;")
+        avail = max_b - len(cve_tag)
+        if avail >= 12:
+            if ": " in rest and 10 <= len(rest.split(": ", 1)[0]) <= avail:
+                head_part, tail_words = rest.split(": ", 1)
+                return _trim_title_words(f"{head_part.strip()}: {tail_words.strip()}", avail) + cve_tag + suffix
+            return _trim_title_words(rest, avail) + cve_tag + suffix
+    no_paren = re.sub(r"\s*\([^)]*\)\s*$", "", base).strip()
+    if 18 <= len(no_paren) <= max_b:
+        return no_paren + suffix
+    for sep in (" – ", " — "):
+        if sep in base:
+            left = base.split(sep, 1)[0].strip()
+            if 20 <= len(left) <= max_b:
+                return left + suffix
+    return _trim_title_words(base, max_b) + suffix
+
+
 def head(title, desc, rel, path, og_type="website", og_auto=True):
     url = canon(path)
     og, og_alt = UX.og_for(path, RID, title) if og_auto else UX.og_image(path, RID)
@@ -200,7 +276,7 @@ def head(title, desc, rel, path, og_type="website", og_auto=True):
     tags = [
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        f"<title>{esc(title)}</title>",
+        f"<title>{esc(seo_title(title, path))}</title>",
         f'<meta name="description" content="{esc(desc)}">',
         f'<link rel="icon" href="{rel}assets/favicon-32.png" type="image/png" sizes="32x32">',
         f'<link rel="icon" href="{rel}favicon.ico" sizes="any">',
@@ -226,9 +302,11 @@ def head(title, desc, rel, path, og_type="website", og_auto=True):
         tags.append('<meta name="robots" content="noindex, nofollow">')
     tags.append(json_ld(path, title, desc, og_type))
     tags.append(f'<link rel="alternate" type="application/atom+xml" title="{esc(C.SITE_NAME)}" href="{rel}feed.xml">')
+    tags.append(f'<script src="{rel}assets/theme-init.js"></script>')
     tags.append(f'<link rel="stylesheet" href="{rel}assets/style.css">')
     tags.append(f'<script src="{rel}assets/ui.js" defer></script>')
     tags.append(f'<script src="{rel}assets/search.js" defer></script>')
+    tags.append(f'<script src="{rel}assets/helpful-vote.js" defer></script>')
     if getattr(C, "CHAT_ENDPOINT", "") and getattr(C, "CHAT_SITEKEY", ""):
         tags.append(f'<link rel="stylesheet" href="{rel}assets/tr-chat.css">')
         tags.append(f'<script src="{rel}assets/tr-chat.js" data-endpoint="{esc(C.CHAT_ENDPOINT)}" data-sitekey="{esc(C.CHAT_SITEKEY)}" defer></script>')
@@ -368,6 +446,8 @@ def page(path, title, desc, body, og_type="website"):
     html = (f'<!doctype html><html lang="en"><head>{head(title, desc, rel, path, og_type)}</head><body>\n'
             f'{nav(rel)}{body(rel)}\n{footer(rel, path, title.split(" | ")[0], page_updated(path))}</body></html>\n')
     html = UX.add_share(html, path, title.split(" | ")[0])
+    html = UX.enhance_page_html(html, path, og_type)
+    html = P4.enhance_levels(html, path, RID, {g.SLUG: g for g in GUIDES})  # UX Pack 4: level + implementation time badges
     out = DIST / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
@@ -390,6 +470,40 @@ SECURITY_TRACK = [  # (category, headline, blurb, preferred first recipe id) —
 def fmt_date(iso):
     d = datetime.date.fromisoformat(iso)
     return f"{d.day} {d.strftime('%b %Y')}"
+
+
+
+def christmas_banner():
+    """Homepage Christmas banner (draft 2026-12-24). Always in the HTML but hidden by CSS unless
+    <html data-christmas="on">, which assets/theme-init.js sets before first paint: on by default
+    24-26 December (local date), and the header toggle (assets/ui.js) can switch it off or on."""
+    flakes = "".join('<i class="xm-f%d"></i>' % i for i in range(1, 15))
+    tree = ('<svg class="xm-tree" viewBox="0 0 120 150" aria-hidden="true" focusable="false">'
+            '<path class="xm-trunk" d="M54 124h12v18H54z"/>'
+            '<path class="xm-t1" d="M60 8l26 36H72l24 34H78l26 38H16l26-38H24l24-34H34z"/>'
+            '<path class="xm-star" d="M60 0l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L60 13.4l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/>'
+            '<circle class="xm-o1" cx="48" cy="58" r="3.2"/><circle class="xm-o2" cx="72" cy="76" r="3.2"/>'
+            '<circle class="xm-o3" cx="42" cy="98" r="3.2"/><circle class="xm-o1" cx="66" cy="104" r="3.2"/>'
+            '<circle class="xm-o2" cx="80" cy="100" r="3"/><circle class="xm-o3" cx="58" cy="82" r="3"/></svg>')
+    gift = ('<svg class="xm-gift" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+            '<rect class="xm-g1" x="8" y="26" width="48" height="32" rx="3"/><rect class="xm-g2" x="5" y="18" width="54" height="11" rx="2"/>'
+            '<rect class="xm-rib" x="28" y="18" width="8" height="40"/>'
+            '<path class="xm-bow" d="M32 18c-8-12-20-4-12 0h12zm0 0c8-12 20-4 12 0H32z"/></svg>')
+    snow = ('<svg class="xm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5'
+            'M3.3 7l3.4-.9M3.3 7l.9 3.4M20.7 17l-3.4.9M20.7 17l-.9-3.4M3.3 17l.9-3.4M3.3 17l3.4.9M20.7 7l-.9 3.4M20.7 7l-3.4-.9"/></svg>')
+    return (
+        '<section class="xm-banner" aria-labelledby="xm-title">'
+        '<div class="xm-bg" aria-hidden="true"><span class="xm-glow"></span><span class="xm-flakes">' + flakes + '</span></div>'
+        '<div class="wrap xm-in"><div class="xm-copy">'
+        '<p class="xm-pill">' + snow + '<span>Season\'s greetings \u00b7 24\u201326 December</span></p>'
+        '<h2 id="xm-title" class="xm-h">Merry Christmas <span class="xm-from">from Tenant Recipes</span></h2>'
+        '<p class="xm-lead">Thank you for reading, testing and sharing feedback this year. '
+        'Wishing every Microsoft 365 admin a calm, safe and restful holiday.</p>'
+        '</div><div class="xm-art" aria-hidden="true">' + gift + tree + '</div></div>'
+        '<div class="xm-trim" aria-hidden="true"></div>'
+        '</section>'
+    )
 
 
 def hero(rel):
@@ -442,7 +556,7 @@ def _txt(s):
     return step_html(s)
 
 
-def guide_page(g):
+def guide_page(g, prev_g=None, next_g=None):
     RID = {r["id"]: r for r in R}
     SEC = {e["id"]: e for e in CY.load()}
     TOOLS = {e["id"]: e for e in TL.load()}
@@ -533,29 +647,34 @@ def guide_page(g):
             f'<h1>{esc(g.TITLE)}</h1><p class="hx-lead">{esc(g.DESC)}</p>'
             f'<div class="hx-cta"><a class="btn hx-p" href="#phase-1-{g.PHASES[0]["id"]}">Start with phase 1 →</a>'
             f'<a class="btn hx-g" href="#checklist">Printable checklist</a>'
-            f'<a class="btn hx-g" href="{rel}downloads/{g.SLUG}-checklist.pdf" download>Checklist PDF</a></div>'
+            f'<a class="btn hx-g" href="{rel}downloads/{g.SLUG}-checklist.pdf" download>Checklist PDF</a>'
+            f'<button class="btn hx-g" type="button" data-copy-md="{rel}guides/checklists/{g.SLUG}.md">Copy Markdown</button></div>'
             f'<dl class="hx-stats"><div><dt>Phases</dt><dd>{len(g.PHASES)}</dd></div><div><dt>Steps</dt><dd>{nsteps}</dd></div>'
             f'<div><dt>Linked recipes</dt><dd>{nrec}</dd></div><div><dt>{SL}</dt><dd>{nsrc}</dd></div></dl>'
             f'<ol class="gd-strip">{strip}</ol></div></section>'
             f'<div class="wrap gd-grid"><aside class="gd-toc" aria-label="Table of contents"><p>On this page</p><ol>{toc}'
             f'<li><a href="#checklist">Printable checklist</a></li><li><a href="#related">Related guides</a></li></ol></aside>'
-            f'<div class="gd-body">{HI.dates_bar(g.PUBLISHED, getattr(g, "UPDATED", None) or g.VERIFIED, g.VERIFIED)}{T.guide_verify_card(rel, g)}{T.author_box(rel)}{notice}<div class="gd-intro">{intro}<p class="meta">{esc(g.NAMING)} {esc(getattr(g, "TIME_NOTE", "Time estimates are our planning figures for a mid-size tenant, not Microsoft numbers."))}</p></div>'
-            f'{HI.guide_sources(g)}{problem}{phases}'
+            f'<div class="gd-body">{T.author_box(rel)}{notice}<div class="gd-intro">{intro}<p class="meta">{esc(g.NAMING)} {esc(getattr(g, "TIME_NOTE", "Time estimates are our planning figures for a mid-size tenant, not Microsoft numbers."))}</p></div>'
+            f'{HI.guide_sources(g)}{problem}'
+            + (P3.diagram_html(g.SLUG) + '<script src="' + rel + 'assets/diagram.js" defer></script>' if g.SLUG in P3.DIAGRAMS else "") + f'{phases}'
             f'<section class="gd-check" id="checklist" aria-labelledby="ck-h"><div class="gd-ph-h"><span class="gd-num">Checklist</span><h2 id="ck-h">The printable checklist</h2></div>'
             f'<p>Tick items as you go (saved in this browser only), then print or save as PDF for your change board.</p>'
             f'<p class="gd-ck-btns"><button class="btn p" type="button" id="ck-print">Print checklist</button> '
             f'<a class="btn" href="{rel}downloads/{g.SLUG}-checklist.pdf" download>Download PDF</a> '
             f'<a class="btn" href="{rel}guides/checklists/{g.SLUG}.md" download="{g.SLUG}-checklist.md">Markdown (.md)</a> '
+            f'<button class="btn" type="button" data-copy-md="{rel}guides/checklists/{g.SLUG}.md">Copy Markdown</button> '
             f'<button class="btn" type="button" id="ck-reset">Clear ticks</button> <span id="ck-n" class="fine"></span></p>'
             f'<ol class="gd-ck">{check}</ol><p class="fine">{esc(g.TITLE)} · {C.SITE_NAME} · verified {g.VERIFIED} · {SITE}/guides/{g.SLUG}.html</p></section>'
             + (f'<section class="nx" id="related" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2>'
                f'<div class="grid nx-g">{UX.related_guide_cards(rel, related)}</div></section>' if related else "")
+            + T.article_end(HI.dates_bar(g.PUBLISHED, getattr(g, "UPDATED", None) or g.VERIFIED, g.VERIFIED) + T.guide_verify_card(rel, g))
             + HI.history_html(f"guides/{g.SLUG}.html", g.PUBLISHED, getattr(g, "UPDATED", None) or g.VERIFIED, g.VERIFIED, getattr(g, "HISTORY", ())) +
             f'<section class="vs" id="verified"><h2>Verification &amp; corrections</h2><p class="fine">Every step above lists the {SL.lower()} it was checked against '
             f'(open “{SL}” under each step). Guide last verified <strong>{fmt_date(g.VERIFIED)}</strong>. '
             f'<a href="{rel}methodology.html">How we verify</a> · <a href="{rel}changelog/index.html">Changelog</a></p>'
             f'<div class="vs-f"><p>Spotted something wrong or outdated?</p>{T.report_link(f"guides/{g.SLUG}.html", g.TITLE, "rp btn", rel)}</div></section>'
-            f'{signup(rel, "guide-" + g.SLUG)}</div></div>'
+            + UX.prev_next_nav((prev_g.SHORT, f"{rel}guides/{prev_g.SLUG}.html", TR.label(TR.guide_tier(prev_g))) if prev_g else None, (next_g.SHORT, f"{rel}guides/{next_g.SLUG}.html", TR.label(TR.guide_tier(next_g))) if next_g else None, "Adjacent guides")
+            + f'{signup(rel, "guide-" + g.SLUG)}</div></div>'
             '<script>(function(){var b=document.querySelectorAll(".gd-ck input"),n=document.getElementById("ck-n");'
             'function u(){var c=0;b.forEach(function(x){if(x.checked)c++});n.textContent=c+" of "+b.length+" done"}'
             'b.forEach(function(x){try{x.checked=localStorage.getItem(x.dataset.k)==="1"}catch(e){}x.addEventListener("change",function(){try{localStorage.setItem(x.dataset.k,x.checked?"1":"0")}catch(e){}u()})});u();'
@@ -612,7 +731,8 @@ def build():
 
     pages.append(page("index.html", f"{C.SITE_NAME}: Microsoft Cloud & Modern Workplace playbooks for admins",
                       "Fact-checked playbooks for Microsoft 365 admins: Conditional Access, PIM, Intune, Autopilot, Copilot and Purview, plus a Cybersecurity & Infrastructure track.", lambda rel: (
-        UX.home_front(rel, R, GUIDES, Q, CY.load(), TL.load(), PL.load(),
+        christmas_banner()
+        + UX.home_front(rel, R, GUIDES, Q, CY.load(), TL.load(), PL.load(),
                       max(r["last_verified"] for r in R if r.get("last_verified")))
         + IGN.home_banner(rel, fmt_date)
         + UX.carousel(rel, UX.featured(R, CY.load(), GUIDES, Q), len(R), max(r["last_verified"] for r in R if r.get("last_verified")),
@@ -622,7 +742,7 @@ def build():
         + UX.finder(rel, R, GUIDES, Q, len(CY.load()))
         + hero(rel)[hero(rel).index('<section class="sec wrap" aria-labelledby="sec-title">'):]
         + UX.infra_track(rel, CY.load(), TL.load(), PL.load()) +
-        f'<main class="wrap" id="library">{ad_slot("index-top")}<h2 class="lib-h">The recipe library</h2><p class="lib-hint fine">Filter by topic, or use the search at the top to search everything.</p><div id="chips" class="chips" role="group" aria-label="Filter recipes by topic"></div>'
+        f'<main class="wrap" id="library">{ad_slot("index-top")}<h2 class="lib-h">The recipe library</h2><p class="lib-hint fine">Filter by topic, or use the search at the top to search everything. <a href="recipes/index.html">Essential and recently updated recipes →</a></p><div id="chips" class="chips" role="group" aria-label="Filter recipes by topic"></div>'
         f'<p id="count" class="fine" aria-live="polite"></p><div class="grid" id="grid"></div>'
         f'<noscript><ul>' + "".join(f'<li><a href="recipes/{r["id"]}.html">{esc(r["title"])}</a></li>' for r in R) + '</ul></noscript>'
         f'{ad_slot("index-bottom")}{signup(rel, "index")}</main>'
@@ -716,14 +836,19 @@ def build():
         '<h2>External links</h2><p>Recipes link to Microsoft Learn and other sites, which have their own privacy policies.</p>'
         '<h2>Changes</h2><p>If this policy changes, the date above is updated.</p></article></main>')))
 
-    for g in GUIDES:
-        pages.append(guide_page(g))
+    _g_tiers = TR.by_tier(GUIDES)
+    _g_ord = [g for k in ("pillar", "deep", "guide", "quick") for g in _g_tiers.get(k, [])] + [g for g in GUIDES if not any(g in _g_tiers.get(k, []) for k in ("pillar", "deep", "guide", "quick"))]
+    for _gi, g in enumerate(_g_ord):
+        pages.append(guide_page(g, _g_ord[_gi - 1] if _gi > 0 else None, _g_ord[_gi + 1] if _gi + 1 < len(_g_ord) else None))
     pages.append(guides_index())
     pages += CY.build(page, R, esc, step_html, signup, fmt_date, E, C.SITE_NAME)
     pages += TL.build(page, esc, step_html, signup, fmt_date, E, C.SITE_NAME)
     pages += PL.build(page, esc, signup, fmt_date, E, C.SITE_NAME)
     pages += BST.build(page, esc, E, C.SITE_NAME, DIST)
     pages += NW.build(page, esc, step_html, signup, fmt_date, E, C.SITE_NAME, CY.load())
+    pages.append(page("saved.html", f"Saved articles | {C.SITE_NAME}",
+                      "Your bookmarked Tenant Recipes guides, recipes, Microsoft 365 news, security advisories and tools, stored locally in your browser.",
+                      UX.saved_page_body))
     pages += CODE.build(page, esc, fmt_date, signup, C.SITE_NAME, set(RID), {g.SLUG for g in GUIDES + [Q]})
     pages += LH.build(page, esc, signup, C.SITE_NAME)
     pages += AIH.build(page, C.SITE_NAME)
@@ -737,12 +862,21 @@ def build():
     pages += SAS.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += CAC.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += AP.build(page, esc, fmt_date, signup, C.SITE_NAME)
+    pages += P3.build(page, fmt_date, signup, C.SITE_NAME)
+    pages += P4.build(page, fmt_date, signup, C.SITE_NAME, R, NW, TODAY)
 
     refs = UX.guide_refs(GUIDES)
     BL.check(R)
     NEWS = NW.load_curated()
+    _r_by_cat = {}
+    for _rx in R:
+        _r_by_cat.setdefault(_rx["category"], []).append(_rx)
     for r in R:
-        def body(rel, r=r):
+        _cat_list = _r_by_cat[r["category"]]
+        _ri = _cat_list.index(r)
+        _r_prev = _cat_list[_ri - 1] if _ri > 0 else None
+        _r_next = _cat_list[_ri + 1] if _ri + 1 < len(_cat_list) else None
+        def body(rel, r=r, _r_prev=_r_prev, _r_next=_r_next):
             path = f'recipes/{r["id"]}.html'
             same = [x for x in R if x["category"] == r["category"] and x["id"] != r["id"]][:5]
             chips = (T.chip("list", f'{len(r["steps"])} steps') + (T.chip("alert", f'{len(r["pitfalls"])} pitfall{"s" if len(r["pitfalls"]) != 1 else ""}') if r["pitfalls"] else "")
@@ -765,14 +899,12 @@ def build():
             return (T.page_hero(rel, T.crumbs_dark(rel, path, [("Home", rel + "index.html"), ("Recipes", rel + "index.html#library"), (r["category"], None)]),
                                 f'{TR.badge(rel, "recipe")} {T.icon("layers")}{esc(r["category"])}', esc(r["title"]), "", chips, kind="recipe")
                     + '<main class="wrap pg"><div class="pg-grid"><article class="doc">'
-                    + HI.dates_bar(r.get("created"), r.get("updated"), r.get("last_verified"))
-                    + T.verify_card(rel, r, "Microsoft sources")
                     + UX.back_to_guide(rel, r, refs, pg)
                     + MK.notice_html(r, step_html, T.icon)
                     + f'<section id="problem" class="co co-info"><p class="co-h">{T.icon("target")}The problem</p><p>{esc(r["problem"])}</p></section>'
                     + HI.recipe_sources(r)
                     + UX.toolbar(rel, r) + ad_slot("recipe-after-intro")
-                    + f'<h2 id="steps" class="h-ic">{T.icon("list")}Steps{MK.section_badge(rel, r, "steps", fmt_date)}</h2><ol class="steps">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in r["steps"]) + '</ol>'
+                    + f'<h2 id="steps" class="h-ic">{T.icon("list")}Steps{MK.section_badge(rel, r, "steps", fmt_date)}</h2><ol class="steps" data-step-check="recipe:{r["id"]}">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in r["steps"]) + '</ol>' + (P3.recipe_switcher(r["id"]) + '<script src="' + rel + 'assets/code-switcher.js" defer></script>' if r["id"] in P3.SWITCHERS else "")
                     + MK.notes_html(rel, r, step_html, fmt_date)
                     + UX.screenshots(r, rel)
                     + UX.done_when(r, step_html)
@@ -785,8 +917,11 @@ def build():
                     + (f'<p class="tgs"><span class="fine">Topics:</span> {tags}</p>' if tags else "")
                     + f'<div class="grid nx-g">{UX.related_cards(rel, rel_items)}</div>'
                     + BL.cluster_box(rel, r, R, {x["id"] for x in rel_items}, NEWS, esc) + f'{UX.back_to_guide(rel, r, refs, pg)}</section>'
+                    + T.article_end(HI.dates_bar(r.get("created"), r.get("updated"), r.get("last_verified")) + T.verify_card(rel, r, "Microsoft sources"))
                     + HI.history_html(path, r.get("created"), r.get("updated"), r.get("last_verified"), [(h["date"], h["note"]) for h in r.get("history") or []])
-                    + T.trust_bottom(rel, path, r["title"], r, "Verified against") + '</article>'
+                    + T.trust_bottom(rel, path, r["title"], r, "Verified against")
+                    + UX.prev_next_nav((_r_prev["title"], f'{rel}recipes/{_r_prev["id"]}.html', r["category"]) if _r_prev else None, (_r_next["title"], f'{rel}recipes/{_r_next["id"]}.html', r["category"]) if _r_next else None, f'More in {r["category"]}')
+                    + '</article>'
                     + T.side_nav(rel, toc, [(x["title"], f'{rel}recipes/{x["id"]}.html') for x in same], f'More in {r["category"]}', promo)
                     + '</div>' + signup(rel, "recipe-" + r["id"]) + '</main>')
         pages.append(page(f'recipes/{r["id"]}.html', f'{r["title"]} | {C.SITE_NAME}', recipe_desc(r), body, "article"))
@@ -823,7 +958,7 @@ def build():
     (DIST / "data").mkdir()
     shutil.copy(ROOT / "data" / "recipes.js", DIST / "data" / "recipes.js")
     idx = BS.build_index(R, CY.load(), GUIDES, Q, CY.AREA, UX.tags_for, json.load(open(ROOT / "data" / "changelog.json")),
-                         TL.search_docs() + PL.search_docs() + NW.search_docs(CY.load()) + CODE.search_docs() + AP.search_docs() + LH.search_docs() + AIH.search_docs() + AIR.search_docs() + SC.search_docs() + WSC.search_docs() + SAS.search_docs() + CAC.search_docs() + IGN.search_docs())
+                         TL.search_docs() + PL.search_docs() + NW.search_docs(CY.load()) + CODE.search_docs() + AP.search_docs() + P3.search_docs() + P4.search_docs() + LH.search_docs() + AIH.search_docs() + AIR.search_docs() + SC.search_docs() + WSC.search_docs() + SAS.search_docs() + CAC.search_docs() + IGN.search_docs())
     (DIST / "search").mkdir(exist_ok=True)
     (DIST / "search" / "index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
     print(f"Search index: {len(idx['docs'])} docs, {len(idx['sug'])} suggestions, {len(idx['syn'])} synonym groups, {len(idx['q'])} questions")
@@ -831,6 +966,9 @@ def build():
     if SITE:
         (DIST / "feed.xml").write_text(T.atom(R, CY.load(), GUIDES))
         (DIST / "news" / "feed.xml").write_text(NW.feed(SITE, C.SITE_NAME, CY.load()))
+    _ics_items = NW.deadline_items(TODAY)
+    (DIST / "deadlines.ics").write_bytes(NW.deadlines_ics(SITE, TODAY).encode("utf-8"))
+    print(f"Deadlines calendar: {len(_ics_items)} upcoming events -> dist/deadlines.ics")
     shutil.copy(ROOT / "favicon.ico", DIST / "favicon.ico")
     (DIST / ".nojekyll").write_text("")  # GitHub Pages: serve files as-is
     if SITE:  # RFC 9116 security.txt (needs include-hidden-files in the Pages workflow for /.well-known/)

@@ -1,5 +1,94 @@
 [
  {
+  "date": "2026-12-25",
+  "kind": "site",
+  "type": "Tool",
+  "title": "Conditional Access policy check",
+  "blurb": "Paste or upload exported Entra ID Conditional Access policy JSON to check break-glass exclusions, lockout risks and baseline coverage. Runs in your browser: nothing is sent.",
+  "url": "tools/conditional-access-check/",
+  "text": "Conditional Access policy check JSON break-glass emergency access lockout legacy authentication phishing-resistant MFA device code flow baseline"
+ },
+ {
+  "date": "2026-12-24",
+  "time": "21:30",
+  "kind": "site",
+  "type": "Tools",
+  "title": "Reset Exchange ASP.NET keys, and a KQL check for service principals",
+  "blurb": "New tool page for Microsoft's Reset-ExchangeAspNetKeys script, plus a query that shows which service principals a report-only Conditional Access policy would block.",
+  "url": "tools/reset-exchangeaspnetkeys.html",
+  "text": "Reset-ExchangeAspNetKeys CSS-Exchange ASP.NET machine key rotation; KQL AADServicePrincipalSignInLogs report-only service principals MC1602078"
+ },
+ {
+  "date": "2026-12-24",
+  "time": "21:30",
+  "kind": "site",
+  "type": "Security",
+  "title": "KEV 22-23 Dec: Movable Type, ServiceNow, Apple iOS, Quantum CatDV",
+  "blurb": "Also Node.js 26 JSON.parse, SonicWall SMA 1000, VMSA-2026-0012 and the Citrix NetScaler December bulletin.",
+  "url": "security/index.html",
+  "text": "CVE-2026-139968 CVE-2026-125615 CVE-2026-144980 CVE-2026-138442 CVE-2026-145459 CVE-2026-156441 CVE-2026-156442 CVE-2026-143945 CVE-2026-152654 CVE-2026-149556 CVE-2026-141110"
+ },
+ {
+  "date": "2026-12-24",
+  "time": "21:30",
+  "kind": "site",
+  "type": "News",
+  "title": "Managed CA policy for service principals, SMTP AUTH moved to late January",
+  "blurb": "Block high-risk service principals turns on in the week of 21 January (MC1602078); SMTP AUTH Basic auth exemptions until 31 March (MC1603745); iOS 27 and Defender web protection (MC1603750); SharePoint AI workflows (MC1603746). The SMTP AUTH guide has the new timeline.",
+  "url": "news/index.html",
+  "text": "MC1602078 MC1603745 MC1603750 MC1603746"
+ },
+ {
+  "date": "2026-12-24",
+  "time": "13:00",
+  "kind": "site",
+  "type": "Tool",
+  "title": "9 new browser-only admin tools for Microsoft 365 and Azure",
+  "blurb": "Configuration Generator & CA Policy Builder, Security Configuration Checker, Graph Permission Explorer, Azure Resource Naming Generator, JSON Formatter, JSON Diff, JWT/Base64/GUID Inspector, PowerShell & Graph Builder and M365 License Calculator. Everything runs locally in your browser.",
+  "url": "tools/index.html",
+  "text": "Nine new interactive admin tools that run entirely in your browser: Configuration Generator & CA Policy Builder, Security Configuration Checker, Microsoft Graph Permission Explorer, Azure Resource Naming Generator, JSON Formatter & Validator, JSON Comparison / Diff Tool, JWT, Base64 & GUID Inspector, PowerShell & Graph Snippet Builder, and Microsoft 365 License & Capability Calculator."
+ },
+ {
+  "date": "2026-12-24",
+  "time": "13:00",
+  "kind": "site",
+  "type": "Site",
+  "title": "New: Microsoft 365 Roadmap & Deadlines Tracker",
+  "blurb": "A filterable timeline of dated Microsoft 365 changes and retirements, with product and time-window filters, search and a subscribable deadlines.ics calendar feed.",
+  "url": "roadmap/index.html",
+  "text": "New Microsoft 365 Roadmap & Deadlines Tracker (/roadmap/): dated Microsoft changes and retirements in one filterable timeline, with product and time-window filters, search and the subscribable deadlines.ics calendar feed."
+ },
+ {
+  "date": "2026-12-24",
+  "time": "13:00",
+  "kind": "site",
+  "type": "Recipe",
+  "title": "Recipes overview, level badges, dark mode, bookmarks and reading tools",
+  "blurb": "New /recipes/ overview with Essential and Recently updated recipes, level and implementation-time badges on recipes and guides, dark mode, bookmarks (/saved.html), Code Switcher tabs, interactive diagrams, step checkboxes and Copy Markdown.",
+  "url": "recipes/index.html",
+  "text": "New recipes overview (/recipes/) with Essential recipes and Recently updated; Beginner/Intermediate/Advanced level and implementation-time badges on recipes and guides; dark mode; bookmarks saved in your browser (/saved.html); Code Switcher tabs (Portal / PowerShell / Graph); interactive architecture diagrams; checkable steps; Copy Markdown; and reading progress, heading links and previous/next navigation."
+ },
+ {
+  "date": "2026-12-24",
+  "time": "11:27",
+  "kind": "site",
+  "type": "Site",
+  "title": "Christmas theme for the holidays",
+  "blurb": "A festive homepage banner with snow and a Christmas greeting, with an on/off toggle in the header. On by default 24-26 December.",
+  "url": "index.html",
+  "text": "Christmas theme: a festive homepage banner with snow and a Christmas greeting, and an on/off toggle in the header. On by default 24-26 December."
+ },
+ {
+  "date": "2026-12-21",
+  "time": "23:29",
+  "kind": "site",
+  "type": "Site",
+  "title": "Article layout: page facts moved to the end, and 'Was this page helpful?'",
+  "blurb": "Page facts and the Verification card now sit at the end of news, security, tool, recipe and guide pages, followed by a 'Was this page helpful?' vote.",
+  "url": "changelog/index.html#d-2026-12-21",
+  "text": "Article layout: page facts and the Verification card moved to the end of the article on news, security, tool, recipe and guide pages, and a 'Was this page helpful?' vote added below them."
+ },
+ {
   "date": "2026-12-17",
   "kind": "site",
   "type": "News",

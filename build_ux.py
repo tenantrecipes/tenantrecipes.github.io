@@ -311,6 +311,7 @@ def toolbar(rel, r):
     """Copy steps / Download checklist / Print. Text is pre-rendered at build time; ui.js only copies it."""
     return (f'<div class="rx" role="group" aria-label="Use this recipe">'
             f'<button class="btn rx-b" type="button" data-copy="rx-steps">{T.icon("list")}<span>Copy steps</span></button>'
+            f'<button class="btn rx-b" type="button" data-copy-md="{rel}recipes/checklists/{r["id"]}.md">{T.icon("copy")}<span>Copy Markdown</span></button>'
             f'<a class="btn rx-b" href="{rel}recipes/checklists/{r["id"]}.md" download="{r["id"]}-checklist.md">{T.icon("check")}<span>Download checklist (.md)</span></a>'
             f'<button class="btn rx-b" type="button" data-print="1">{T.icon("book")}<span>Print / save as PDF</span></button>'
             f'<script type="text/plain" id="rx-steps">{_script_text(steps_text(r))}</script></div>')
@@ -451,10 +452,39 @@ def home_front(rel, R, guides, quick, CYL, tools, pols, last_verified):
         f'{NW.latest_panel(rel, esc, T.fmt, CYL, 5)}'
         f'{latest_guides_panel(rel, guides, 5)}'
         f'</div></div></section>'
-        + free_checks("") + new_guides("", guides)
+        + home_whats_new("") + free_checks("") + new_guides("", guides)
         + f'<div class="wrap hm-dest hm-dest-below" role="navigation" aria-label="Site sections">{dest}</div>'
     )
 
+
+
+# ---------------------------------------------------------------- homepage: "New on Tenant Recipes" (draft 2026-12-24)
+HOME_WN_N = 4   # changelog entries shown in the homepage strip
+
+
+def home_whats_new(rel):
+    """Homepage strip 'New on Tenant Recipes': the newest HOME_WN_N entries of data/changelog.json, the same source as
+    the header What's new bar, /changelog/ and the search index. Adding an entry at the top of data/changelog.json
+    therefore updates the header, /changelog/ and the homepage together at the next build."""
+    items = T._changelog_sorted()[:HOME_WN_N]
+    if not items:
+        return ""
+    lis = ""
+    for x in items:
+        ty = (x.get("type") or "Site").strip()
+        k = ty.lower() if ty.lower() in T.WN_TYPES else "site"
+        when = T.fmt(x["date"]).rsplit(" ", 1)[0]
+        href = rel + (x.get("url") or f'changelog/index.html#d-{x["date"]}')
+        lis += (f'<li><a class="hn-a" href="{esc(href)}"><span class="hn-m">'
+                f'<time datetime="{T._wn_iso(x["date"], x.get("time"))}">{esc(when)}</time>'
+                f'<span class="wn-k wn-{k}">{esc(ty)}</span></span>'
+                f'<b>{esc(T._wn_title(x))}</b><span class="hn-d">{esc(T._wn_blurb(x))}</span>'
+                f'<span class="hn-go">Open {T.icon("arrow")}</span></a></li>')
+    return (f'<section class="wrap hn" id="new-on-site" aria-labelledby="hn-h">'
+            f'<div class="nw-sh-row hn-sh"><div><p class="sec-k">{T.icon("clock")}What\'s new</p>'
+            f'<h2 id="hn-h">New on Tenant Recipes</h2></div>'
+            f'<a href="{rel}changelog/index.html">All updates and the full changelog →</a></div>'
+            f'<ol class="hn-l">{lis}</ol></section>')
 
 
 # ---------------------------------------------------------------- homepage: free checks + new guides (draft 2026-12-14)
@@ -475,6 +505,37 @@ FREE_CHECKS = [
 ]
 
 
+# Homepage: browser-only admin tools added 24 Dec 2026 (path, short name). Shown as compact links under the free checks.
+ADMIN_TOOLS = [
+    ("tools/conditional-access-check/", "Conditional Access policy check"),
+    ("tools/config-generator.html", "Configuration Generator &amp; CA Policy Builder"),
+    ("tools/security-checker.html", "Security Configuration Checker"),
+    ("tools/graph-permissions.html", "Graph Permission Explorer"),
+    ("tools/azure-naming.html", "Azure Resource Naming Generator"),
+    ("tools/json-formatter.html", "JSON Formatter"),
+    ("tools/json-diff.html", "JSON Diff"),
+    ("tools/jwt-decoder.html", "JWT, Base64 &amp; GUID Inspector"),
+    ("tools/powershell-builder.html", "PowerShell &amp; Graph Builder"),
+    ("tools/license-calculator.html", "M365 License Calculator"),
+]
+ADMIN_MORE = [
+    ("roadmap/index.html", "Roadmap &amp; deadlines"),
+    ("recipes/index.html", "Recipes overview"),
+    ("saved.html", "Saved articles"),
+]
+
+
+def admin_tools(rel):
+    """Compact row of links to the browser-only admin tools, plus Roadmap, Recipes overview and Saved."""
+    pills = "".join(f'<li><a class="fc-pill" href="{rel}{p}">{n}</a></li>' for p, n in ADMIN_TOOLS)
+    return (f'<div class="fc-admin" id="admin-tools"><div class="fc-admin-h">'
+            f'<h3>{T.icon("monitor")}New admin tools <span class="fc-new">New</span></h3>'
+            f'<p>Generators, checkers and inspectors for Microsoft 365 and Azure admins. They run only in your browser: nothing you type is sent anywhere.</p></div>'
+            f'<ul class="fc-pills">{pills}</ul>'
+            f'<p class="fc-more"><span>Also new:</span>' + "".join('<a href="' + rel + p + '">' + n + ' →</a>' for p, n in ADMIN_MORE) +
+            f'<a class="fc-more-all" href="{rel}tools/#interactive">All tools →</a></p></div>')
+
+
 def free_checks(rel):
     """Homepage section: the interactive checks that run on the site itself. No mention of email reports (feature is off)."""
     cards = []
@@ -487,9 +548,10 @@ def free_checks(rel):
             f'<a class="btn p fc-btn" href="{rel}{path}">{btn} {T.icon("arrow")}</a></article>')
     return (f'<section class="wrap fc" id="free-checks" aria-labelledby="fc-h">'
             f'<div class="nw-sh-row fc-sh"><div><p class="sec-k">Free checks · run on this site</p>'
-            f'<h2 id="fc-h">Check your domain, website and Microsoft 365 security</h2></div>'
+            f'<h2 id="fc-h">Check your domain, website and Microsoft 365 security, or use the new admin tools</h2></div>'
             f'<a href="{rel}tools/#interactive">All interactive tools →</a></div>'
-            f'<div class="fc-grid">{ "".join(cards)}</div></section>')
+            f'<div class="fc-grid">{ "".join(cards)}</div>'
+            + admin_tools(rel) + '</section>')
 
 
 def new_guides(rel, guides):
@@ -535,13 +597,13 @@ def quick_body(rel, Q, RID, page_signup):
                         "and to our hands-on recipe.",
                         T.chip("check", f"Verified {T.fmt(Q.VERIFIED)}") + T.chip("link", f"{len(allsrc)} Microsoft sources") + T.chip("list", "Printable PDF"), kind="page")
             + f'<main class="wrap pg"><article class="doc qg">'
-            + HI.dates_bar(Q.PUBLISHED, getattr(Q, "UPDATED", None) or Q.VERIFIED, Q.VERIFIED)
             + HI.sources_top([(Q.S[k][0], Q.S[k][1], "") for k in allsrc], "Sources", note="Every check below was compared with these Microsoft Learn pages.") +
             f'<div class="rx"><a class="btn p rx-b" href="{pdf}" download>{T.icon("book")}<span>Download the 1-page PDF</span></a>'
             f'<button class="btn rx-b" type="button" data-print="1">{T.icon("list")}<span>Print</span></button></div>'
             f'<ol class="qg-l">{items}</ol>'
             f'<section class="co co-info"><p class="co-h">{T.icon("arrow")}{esc(th["t"])}</p><p>{esc(th["text"])}</p><div class="gd-recs">{recs(th["rec"])}</div></section>'
             + news_mid(rel, "quick-" + Q.SLUG) + T.author_box(rel)
+            + T.article_end(HI.dates_bar(Q.PUBLISHED, getattr(Q, "UPDATED", None) or Q.VERIFIED, Q.VERIFIED))
             + HI.history_html(f"guides/{Q.SLUG}.html", Q.PUBLISHED, getattr(Q, "UPDATED", None) or Q.VERIFIED, Q.VERIFIED, getattr(Q, "HISTORY", ())) +
             f'<section class="vs" id="verified"><h2>Verification &amp; corrections</h2><p class="fine">Every item was checked against these Microsoft Learn pages on '
             f'<strong>{T.fmt(Q.VERIFIED)}</strong>. The wording is ours: always confirm against the source before you act.</p>'
@@ -778,11 +840,11 @@ def share_bar(path, title, where="top", tags=None):
 
 
 _SHARE_RULES = [  # (path regex, top-insert regex (insert AFTER match), bottom-insert regex (insert BEFORE match))
-    (r"^recipes/[^/]+\.html$", r'id="rx-steps">.*?</script></div>', r'<section class="vs" id="verified"'),
+    (r"^recipes/(?!index)[^/]+\.html$", r'id="rx-steps">.*?</script></div>', r'<section class="vs" id="verified"'),
     (r"^guides/copilot-license-checks\.html$", r'data-print="1">.*?</button></div>', r'<section class="vs" id="verified"'),
     (r"^guides/(?!index)[^/]+\.html$", r'<div class="gd-body">', r'<section class="vs" id="verified"'),
     (r"^security/[a-z0-9-]+-[a-z0-9-]+\.html$", r'<article class="doc">', r'<section class="vs" id="verified"'),
-    (r"^(code/(?!index)[^/]+|tools/mail-dns-checker)\.html$", r'<article class="doc[^"]*"><p class="pd">.*?</p>', r'</article>'),
+    (r"^(code/(?!index)[^/]+|tools/(mail-dns-checker|json-formatter|jwt-decoder|powershell-builder|config-generator|security-checker|graph-permissions|azure-naming|json-diff|license-calculator))\.html$", r'<article class="doc[^"]*"><p class="pd">.*?</p>', r'</article>'),
     (r"^newsletter-sample\.html$", r'<article class="doc nl">', r'</article></main>'),
     # news, security tools and policy templates: same layout as the security pages (verification card first, sources last)
     (r"^(news|tools|policies)/(?!index)[^/]+\.html$", r'<article class="doc">', r'<section class="vs" id="verified"'),
@@ -988,3 +1050,387 @@ def infra_track(rel, CYL, tools, pols):
             + (f'<p class="t2-new fine">Latest exploited: {latest}</p>' if latest else "") +
             f'</div><ul class="t2-l">{L("security/index.html#watch", "Vulnerability watch", expl)}{L("security/index.html#hardening", "Hardening recipes", hard)}'
             f'{L("tools/index.html", "Security &amp; pentest tools", len(tools))}{L("policies/index.html", "Policy templates", len(pols))}</ul></div></section>')
+
+
+# ---------------------------------------------------------------- UX Pack 1: code lang, heading IDs, reading time, skip target, prev/next
+_LANG_DISPLAY = {
+    "powershell": "PowerShell",
+    "ps": "PowerShell",
+    "ps1": "PowerShell",
+    "pwsh": "PowerShell",
+    "kql": "KQL",
+    "json": "JSON",
+    "yaml": "YAML",
+    "yml": "YAML",
+    "azurecli": "Azure CLI",
+    "azcli": "Azure CLI",
+    "az": "Azure CLI",
+    "bash": "Bash",
+    "sh": "Bash",
+    "shell": "Bash",
+    "zsh": "Bash",
+    "http": "HTTP",
+    "xml": "XML",
+    "sql": "SQL",
+    "cmd": "CMD",
+    "bat": "CMD",
+    "dns": "DNS",
+    "reg": "Registry",
+    "bicep": "Bicep",
+    "terraform": "Terraform",
+    "hcl": "Terraform",
+    "python": "Python",
+    "py": "Python",
+    "javascript": "JavaScript",
+    "js": "JavaScript",
+    "csharp": "C#",
+    "c#": "C#",
+    "ini": "INI",
+    "txt": "",
+    "text": "",
+    "plaintext": "",
+}
+
+
+def normalize_code_lang(lang):
+    if not lang:
+        return ""
+    k = lang.strip().lower()
+    return _LANG_DISPLAY.get(k, lang.strip())
+
+
+def detect_code_lang(code, label=""):
+    """Conservative language detection for <pre class="cb"> blocks. Returns '' rather than guessing on plain text."""
+    import html as _html
+    txt = _html.unescape(code or "").strip()
+    if not txt:
+        return ""
+    lab = _html.unescape(label or "").strip().lower()
+    if lab:
+        for pat, disp in (
+            (r"\bkql\b|kusto|hunting query", "KQL"),
+            (r"\bpowershell\b|\bgraph sdk\b|\bexchange online\b|\bmggraph\b|\bps1\b", "PowerShell"),
+            (r"\bazure cli\b|\baz cli\b", "Azure CLI"),
+            (r"\bjson\b", "JSON"),
+            (r"\byaml\b|\byml\b", "YAML"),
+            (r"\bhttp\b|\brest\b|\bgraph request\b", "HTTP"),
+            (r"\bbash\b|\bshell\b|\blinux\b|\bmacos\b|\bterminal\b|\bcurl\b|\bopenssl\b", "Bash"),
+            (r"\bdns\b|\bspf\b|\bdkim\b|\bdmarc\b|\bmta-sts\b|\bcaa\b", "DNS"),
+            (r"\bxml\b", "XML"),
+            (r"\bsql\b", "SQL"),
+            (r"\bcmd\b|\bcommand prompt\b|\bbatch\b", "CMD"),
+            (r"\bregistry\b|\.reg\b", "Registry"),
+            (r"\bbicep\b", "Bicep"),
+            (r"\bterraform\b", "Terraform"),
+        ):
+            if re.search(pat, lab):
+                return disp
+
+    # 1. JSON
+    if (txt.startswith("{") and txt.endswith("}")) or (txt.startswith("[") and txt.endswith("]")):
+        try:
+            json.loads(txt)
+            return "JSON"
+        except Exception:
+            if re.search(r'"[A-Za-z0-9_@.-]+"\s*:', txt):
+                return "JSON"
+
+    # 2. HTTP request
+    if re.match(r"^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+(https?://|/\S+)", txt):
+        return "HTTP"
+
+    # 3. KQL
+    if re.search(r"\|\s*(where|project|summarize|extend|join|order by|sort by|take|top|distinct|mv-expand|parse|render)\b", txt) and (
+        re.search(r"\b(SigninLogs|AuditLogs|DeviceEvents|DeviceProcessEvents|DeviceNetworkEvents|EmailEvents|EmailAttachmentInfo|SecurityAlert|SecurityIncident|CloudAppEvents|IdentityLogonEvents|AADNonInteractiveUserSignInLogs|OfficeActivity|AlertEvidence|UrlClickEvents)\b", txt)
+        or re.search(r"\bago\(\d+[dhms]\)|\bhas_any\b|\bcontains\b|\bstartswith\b", txt)
+    ):
+        return "KQL"
+
+    # 4. PowerShell
+    if re.search(r"\b(Connect-MgGraph|Connect-ExchangeOnline|Connect-AzAccount|Connect-IPPSSession|Connect-MicrosoftTeams|Connect-SPOService|Connect-PnPOnline|Invoke-MgGraphRequest|Invoke-RestMethod|Search-UnifiedAuditLog|Get-|Set-|New-|Remove-|Update-|Enable-|Disable-|Test-|Import-Module|Install-Module|Add-|Start-|Stop-|Export-|Register-|Grant-|Revoke-|Write-Output|Write-Host|Select-Object|Where-Object|ForEach-Object|Format-Table|ConvertTo-Json|ConvertFrom-Json|Resolve-DnsName|Get-AD[A-Z]|Set-AD[A-Z]|Get-Cs[A-Z]|Get-Exo[A-Z]|Get-Mg[A-Z]|New-Mg[A-Z]|Update-Mg[A-Z]|Remove-Mg[A-Z]|Get-AzureAD|Set-OrganizationConfig|Set-TransportConfig|Set-Mailbox|Set-AdminAuditLogConfig|Get-AdminAuditLogConfig|Set-SPOTenant|Get-SPOTenant|Set-DkimSigningConfig|New-DkimSigningConfig)[A-Za-z0-9]*\b", txt):
+        return "PowerShell"
+    if re.search(r"\$[A-Za-z_][A-Za-z0-9_]*\s*=", txt) and re.search(r"-(eq|ne|gt|lt|like|match|in|notmatch|and|or)\b|\|\s*(Where|Select|ForEach|Sort|Group|Measure)", txt):
+        return "PowerShell"
+
+    # 5. Azure CLI
+    if re.search(r"(^|[\n;&|]\s*)az\s+(login|account|ad|group|vm|storage|keyvault|network|monitor|role|policy|connectedmachine|arcdata|extension|rest|resource|aks|webapp|functionapp|config|feature|provider)\b", txt):
+        return "Azure CLI"
+
+    # 6. XML
+    if txt.startswith("<?xml") or (txt.startswith("<") and txt.endswith(">") and re.search(r"</[A-Za-z][A-Za-z0-9:_-]*>$", txt)):
+        return "XML"
+
+    # 7. DNS records
+    if re.search(r"\bIN\s+(TXT|MX|CNAME|A|AAAA|CAA|NS|SRV|TLSA)\b", txt) or re.match(r"^(v=spf1|v=DMARC1|v=DKIM1|v=STSv1|v=TLSRPTv1)\b", txt):
+        return "DNS"
+
+    # 8. Registry
+    if re.search(r"\b(HKLM|HKEY_LOCAL_MACHINE|HKCU|HKEY_CURRENT_USER)\\", txt) or re.match(r"^Windows Registry Editor Version", txt):
+        return "Registry"
+
+    # 9. CMD / Windows CLI
+    if re.search(r"(^|[\n]\s*)(netsh|certutil|dcdiag|repadmin|nltest|icacls|gpupdate|gpresult|dsregcmd|w32tm|dism|sc\.exe|reg\s+(add|query|delete)|wevtutil|auditpol|vssadmin|bcdedit|net\s+(user|group|localgroup))\b", txt, re.I):
+        return "CMD"
+
+    # 10. Bash / Shell
+    if txt.startswith("#!/bin/") or re.search(r"(^|[\n;&|]\s*)(sudo|apt|apt-get|dnf|yum|systemctl|journalctl|curl\s+-|wget\s+-|openssl\s+|dig\s+|nmap\s+|ssh\s+|scp\s+|chmod\s+|chown\s+|docker\s+|kubectl\s+|git\s+|brew\s+|defaults\s+(read|write)|profiles\s+|fdesetup\s+|spctl\s+)\S*", txt):
+        return "Bash"
+
+    # 11. YAML (multi-line key: value without leading braces)
+    lines_y = [ln for ln in txt.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    if len(lines_y) >= 3 and not txt.startswith(("{", "[")) and sum(1 for ln in lines_y if re.match(r"^\s*-?\s*[A-Za-z0-9_.-]+:\s*", ln)) >= len(lines_y) * 0.7:
+        return "YAML"
+
+    return ""
+
+
+def prev_next_nav(prev_item, next_item, label="Adjacent pages"):
+    """Previous / Next navigation placed cleanly at the bottom of an article.
+    Each item is (title, href, meta_label) or None."""
+    if not prev_item and not next_item:
+        return ""
+    parts = []
+    if prev_item:
+        t, href, meta = prev_item
+        parts.append(
+            f'<a class="pn-link pn-prev" href="{href}">'
+            f'<span class="pn-dir">← Previous{(" · " + esc(meta)) if meta else ""}</span>'
+            f'<span class="pn-t">{esc(t)}</span></a>'
+        )
+    else:
+        parts.append('<span class="pn-empty" aria-hidden="true"></span>')
+    if next_item:
+        t, href, meta = next_item
+        parts.append(
+            f'<a class="pn-link pn-next" href="{href}">'
+            f'<span class="pn-dir">{(esc(meta) + " · ") if meta else ""}Next →</span>'
+            f'<span class="pn-t">{esc(t)}</span></a>'
+        )
+    else:
+        parts.append('<span class="pn-empty" aria-hidden="true"></span>')
+    return f'<nav class="pn-nav" aria-label="{esc(label)}">{"".join(parts)}</nav>'
+
+
+_PRE_CB_RE = re.compile(
+    r'(?:(<h4[^>]*>(.*?)</h4>)\s*)?<pre(\s+[^>]*class="[^"]*\bcb\b[^"]*"[^>]*)>(<code[^>]*>)(.*?)(</code>)</pre>',
+    re.S | re.I,
+)
+_HEADING_RE = re.compile(r'<(h[23])(\s[^>]*)?>(.*?)</\1>', re.S | re.I)
+
+
+def _slugify(text):
+    import html as _html
+    t = _html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
+    t = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+    return (t[:60].rstrip("-")) or "section"
+
+
+def _add_heading_ids(html_str):
+    """Ensure every h2 and h3 inside article.doc or .gd-body has a unique id without altering existing ids."""
+    used = set(re.findall(r'\bid="([^"]+)"', html_str))
+
+    def ensure_ids(segment):
+        def repl(m):
+            tag, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
+            if re.search(r'\bid\s*=', attrs, re.I):
+                return m.group(0)
+            if re.search(r'class="[^"]*\bsr\b', attrs, re.I):
+                return m.group(0)
+            base = _slugify(inner)
+            cand = base
+            n = 2
+            while cand in used:
+                cand = f"{base}-{n}"
+                n += 1
+            used.add(cand)
+            return f'<{tag}{attrs} id="{cand}">{inner}</{tag}>'
+        return _HEADING_RE.sub(repl, segment)
+
+    # Target <article ...>...</article>
+    m_art = re.search(r'(<article\b[^>]*>)(.*?)(</article>)', html_str, re.S)
+    if m_art:
+        return html_str[:m_art.start(2)] + ensure_ids(m_art.group(2)) + html_str[m_art.end(2):]
+    # Target guides (<div class="gd-body">...</div></div>)
+    m_gd = re.search(r'(<div class="gd-body">)(.*?)(<section class="news"|<footer\b)', html_str, re.S)
+    if m_gd:
+        return html_str[:m_gd.start(2)] + ensure_ids(m_gd.group(2)) + html_str[m_gd.end(2):]
+    return html_str
+
+
+def _estimate_reading_minutes(html_str):
+    """Estimate reading time (~200 wpm, min 1) from main article content."""
+    m_art = re.search(r'<article\b[^>]*>(.*?)</article>', html_str, re.S)
+    if m_art:
+        body = m_art.group(1)
+    else:
+        m_gd = re.search(r'<div class="gd-body">(.*?)(?:<section class="news"|<footer\b)', html_str, re.S)
+        body = m_gd.group(1) if m_gd else html_str
+    # Drop scripts, styles, verification footer & prev/next nav from word count
+    body = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', ' ', body, flags=re.S | re.I)
+    body = re.sub(r'<section class="(?:art-end|vs|nx)"[^>]*>.*?</section>', ' ', body, flags=re.S | re.I)
+    body = re.sub(r'<nav class="pn-nav"[^>]*>.*?</nav>', ' ', body, flags=re.S | re.I)
+    text = re.sub(r'<[^>]+>', ' ', body)
+    words = len(re.findall(r'\b\w+\b', text))
+    return max(1, round(words / 200))
+
+
+def enhance_page_html(html_str, path, og_type="website"):
+    """Post-process built HTML for UX Pack 1:
+    - Ensure #main-content target exists for the Skip to main content link
+    - Add data-lang-label to <pre class="cb"> code blocks
+    - For article pages: set data-article="1" on <body>, ensure unique h2/h3 ids, and inject reading time if missing.
+    """
+    # 1. Skip-link target #main-content
+    if 'id="main-content"' not in html_str:
+        m_main = re.search(r'<main\b([^>]*)>', html_str)
+        if m_main:
+            attrs = m_main.group(1)
+            if re.search(r'\bid\s*=', attrs):
+                html_str = html_str[:m_main.end()] + '<span id="main-content" class="sr" tabindex="-1"></span>' + html_str[m_main.end():]
+            else:
+                html_str = html_str[:m_main.start()] + f'<main id="main-content"{attrs}>' + html_str[m_main.end():]
+        elif '<div class="wrap gd-grid">' in html_str:
+            html_str = html_str.replace('<div class="wrap gd-grid">', '<div class="wrap gd-grid" id="main-content">', 1)
+        else:
+            m_hdr = re.search(r'</header>', html_str)
+            if m_hdr:
+                html_str = html_str[:m_hdr.end()] + '<span id="main-content" class="sr" tabindex="-1"></span>' + html_str[m_hdr.end():]
+
+    # 2. Code block language labels (preserve existing data-lang for code library filters)
+    def _cb_repl(m):
+        h4_full, h4_inner, pre_attrs, code_open, code_body, code_close = m.groups()
+        if 'data-lang-label=' in pre_attrs:
+            return m.group(0)
+        m_dl = re.search(r'data-lang="([^"]+)"', pre_attrs)
+        if m_dl:
+            disp = normalize_code_lang(m_dl.group(1))
+        else:
+            disp = detect_code_lang(code_body, h4_inner or "")
+        if not disp:
+            return m.group(0)
+        prefix = (h4_full if h4_full else "")
+        between = m.group(0)[len(h4_full):m.group(0).index("<pre")] if h4_full else ""
+        return f'{prefix}{between}<pre{pre_attrs} data-lang-label="{esc(disp)}">{code_open}{code_body}{code_close}</pre>'
+
+    html_str = _PRE_CB_RE.sub(_cb_repl, html_str)
+
+    # 3. Article-only enhancements
+    if og_type == "article":
+        html_str = html_str.replace("<body>", '<body data-article="1">', 1)
+        html_str = _add_heading_ids(html_str)
+        # Reading time (only when not already displayed)
+        if "min read" not in html_str.lower() and "reading time" not in html_str.lower():
+            mins = _estimate_reading_minutes(html_str)
+            m_chips = re.search(r'(<ul class="ph-chips">)(.*?)(</ul>)', html_str, re.S)
+            if m_chips:
+                chip_html = T.chip("clock", f"{mins} min read")
+                html_str = html_str[:m_chips.end(2)] + chip_html + html_str[m_chips.end(2):]
+            else:
+                m_stats = re.search(r'(<dl class="hx-stats">)(.*?)(</dl>)', html_str, re.S)
+                if m_stats:
+                    stat_html = f'<div><dt>Reading time</dt><dd>{mins} min read</dd></div>'
+                    html_str = html_str[:m_stats.end(2)] + stat_html + html_str[m_stats.end(2):]
+
+
+    # 4. Bookmark / Save button (UX Pack 2) on article, tool and code pages
+    _is_bm_page = (
+        og_type == "article"
+        or (path.startswith(("tools/", "code/")) and path not in ("tools/index.html", "code/index.html")
+            and (not path.endswith("/index.html") or path in (
+                "tools/security-check/index.html",
+                "tools/website-security-check/index.html",
+                "tools/m365-self-assessment/index.html",
+            )))
+        or path == "ai/readiness-check/index.html"
+    )
+    if _is_bm_page and 'data-bm-btn' not in html_str:
+        bm_title, bm_cat, bm_type = _bookmark_meta(html_str, path)
+        bm_btn = (
+            f'<button type="button" class="bm-btn" data-bm-btn '
+            f'data-bm-url="{esc(path)}" data-bm-title="{esc(bm_title)}" '
+            f'data-bm-cat="{esc(bm_cat)}" data-bm-type="{esc(bm_type)}" aria-pressed="false">'
+            f'{T.icon("bookmark")}<span class="bm-lbl">Save</span></button>'
+        )
+        m_chips = re.search(r'(<ul class="ph-chips">)(.*?)(</ul>)', html_str, re.S)
+        if m_chips:
+            html_str = html_str[:m_chips.end(2)] + f'<li class="ph-bm-li">{bm_btn}</li>' + html_str[m_chips.end(2):]
+        else:
+            m_stats = re.search(r'(<dl class="hx-stats">.*?</dl>)', html_str, re.S)
+            if m_stats:
+                html_str = html_str[:m_stats.end(1)] + f'<div class="gd-bm-row">{bm_btn}</div>' + html_str[m_stats.end(1):]
+            else:
+                m_doc = re.search(r'(<article class="doc"[^>]*>)', html_str)
+                if m_doc:
+                    html_str = html_str[:m_doc.end(1)] + f'<div class="doc-bm-row">{bm_btn}</div>' + html_str[m_doc.end(1):]
+
+    return html_str
+
+
+def _bookmark_meta(html_str, path):
+    import html as _html
+    m_h1 = re.search(r'<h1[^>]*>(.*?)</h1>', html_str, re.S)
+    title = _html.unescape(re.sub(r'<[^>]+>', ' ', m_h1.group(1))) if m_h1 else path
+    title = " ".join(title.split())
+    if path.startswith("recipes/"):
+        typ = "Recipe"
+    elif path.startswith("guides/"):
+        typ = "Guide"
+    elif path.startswith("news/"):
+        typ = "News"
+    elif path.startswith("security/"):
+        typ = "Security"
+    elif path.startswith("tools/") or path == "ai/readiness-check/index.html":
+        typ = "Tool"
+    elif path.startswith("code/"):
+        typ = "Code"
+    elif path.startswith("policies/"):
+        typ = "Policy"
+    else:
+        typ = "Article"
+    cat = typ
+    m_k = re.search(r'<p class="ph-k"[^>]*>(.*?)</p>', html_str, re.S)
+    if m_k:
+        ktxt = " ".join(_html.unescape(re.sub(r'<[^>]+>', ' ', m_k.group(1))).split())
+        if "·" in ktxt:
+            cat = ktxt.split("·", 1)[1].strip() or typ
+        elif ktxt:
+            cat = ktxt
+    return title, cat, typ
+
+
+def saved_page_body(rel):
+    """Client-side Saved / Bookmarks view (/saved.html). Stored in localStorage (tr:bookmarks); no account needed."""
+    crumb = T.crumbs_dark(rel, "saved.html", [("Home", rel + "index.html"), ("Saved", None)])
+    hero = T.page_hero(
+        rel, crumb, f'{T.icon("bookmark")}Bookmarks · Stored locally',
+        "Saved articles",
+        "Your bookmarked recipes, guides, news, security advisories and tools. Saved in this browser only — no account or tracking.",
+    )
+    return (
+        hero
+        + '<main id="main-content" class="wrap pg"><article class="doc prose bm-page">'
+        + f'<div id="bm-app" data-bm-app data-rel="{esc(rel)}">'
+        + '<div class="bm-head">'
+        + '<p class="bm-summary" data-bm-summary role="status" aria-live="polite">Loading saved articles…</p>'
+        + '<div class="bm-head-acts">'
+        + '<button type="button" class="bm-clear" data-bm-clear hidden>Clear all</button>'
+        + '<span class="bm-confirm" data-bm-confirm hidden>'
+        + '<span>Remove all saved items?</span> '
+        + '<button type="button" class="bm-yes" data-bm-clear-yes>Yes, clear</button> '
+        + '<button type="button" class="bm-no" data-bm-clear-no>Cancel</button>'
+        + '</span></div></div>'
+        + '<div class="chips bm-filters" data-bm-filters role="group" aria-label="Filter saved items by type" hidden></div>'
+        + '<ol class="bm-list" data-bm-list></ol>'
+        + '<section class="bm-empty" data-bm-empty hidden>'
+        + f'<div class="bm-empty-ic" aria-hidden="true">{T.icon("bookmark")}</div>'
+        + '<h2>No saved articles yet</h2>'
+        + '<p>Click <strong>Save</strong> at the top of any recipe, guide, news item, security advisory or tool to keep it here for quick access.</p>'
+        + '<div class="bm-empty-links">'
+        + f'<a class="btn p" href="{rel}index.html#library">Browse recipes</a>'
+        + f'<a class="btn" href="{rel}guides/index.html">Guides</a>'
+        + f'<a class="btn" href="{rel}news/index.html">News &amp; deadlines</a>'
+        + f'<a class="btn" href="{rel}tools/index.html">Tools</a>'
+        + '</div></section>'
+        + '<noscript><p class="fine">Enable JavaScript to view and manage bookmarks saved in your browser.</p></noscript>'
+        + '</div></article></main>'
+    )

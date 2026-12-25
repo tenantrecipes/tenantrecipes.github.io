@@ -1,0 +1,114 @@
+{
+ "id": "vmware-vmsa-2026-0012-esx-vcenter-workstation",
+ "status": "published",
+ "type": "vulnerability",
+ "last_verified": "2026-12-24",
+ "verified_by": "Pascal",
+ "created": "2026-12-24",
+ "updated": "2026-12-24",
+ "order": 200,
+ "area": "virtualization",
+ "category": "Virtualization",
+ "title": "VMSA-2026-0012: critical ESX, Workstation and Fusion flaws",
+ "summary": "Broadcom's VMSA-2026-0012 (17 December 2026, updated 18 December) fixes 13 vulnerabilities in ESX, vCenter, Workstation, Fusion and Remote Console. The highest rated for ESX is CVE-2026-149556: an administrator inside a virtual machine with 3D acceleration enabled may run code on the host. vCenter gets three fixes, including server-side request forgery without authentication (CVE-2026-149567). There are no workarounds, and none of the 13 CVEs is in CISA KEV as of 24 December 2026.",
+ "vendor": "Broadcom",
+ "product": "VMware ESX, vCenter, Workstation, Fusion and Remote Console",
+ "cves": [
+  {
+   "id": "CVE-2026-149556",
+   "cvss": 9.3,
+   "cvss_version": "3.1",
+   "cvss_source": "Broadcom",
+   "severity": "Critical",
+   "note": "SVGA out-of-bounds memory access: ESX, Workstation, Fusion."
+  },
+  {
+   "id": "CVE-2026-149557",
+   "cvss": 9.3,
+   "cvss_version": "3.1",
+   "cvss_source": "Broadcom",
+   "severity": "Critical",
+   "note": "9PFS heap overflow in shared folders: Workstation, Fusion."
+  },
+  {
+   "id": "CVE-2026-149558",
+   "cvss": 9.3,
+   "cvss_version": "3.1",
+   "cvss_source": "Broadcom",
+   "severity": "Critical",
+   "note": "VMXNET3 out-of-bounds write: Workstation, Fusion."
+  },
+  {
+   "id": "CVE-2026-149565",
+   "cvss": 8.8,
+   "cvss_version": "3.1",
+   "cvss_source": "Broadcom",
+   "severity": "Important",
+   "note": "vCenter command injection in the SMB workflow."
+  },
+  {
+   "id": "CVE-2026-149566",
+   "cvss": 7.2,
+   "cvss_version": "3.1",
+   "cvss_source": "Broadcom",
+   "severity": "Important",
+   "note": "vCenter authenticated command injection in the sendmail workflow."
+  },
+  {
+   "id": "CVE-2026-149567",
+   "cvss": 7.2,
+   "cvss_version": "3.1",
+   "cvss_source": "Broadcom",
+   "severity": "Important",
+   "note": "vCenter API Gateway server-side request forgery without authentication."
+  }
+ ],
+ "severity": "Critical",
+ "exploited": false,
+ "kev_added": null,
+ "advisory_date": "2026-12-17",
+ "advisory_id": "VMSA-2026-0012.1",
+ "impact": "Guest-to-host code execution, and access to internal vCenter services from the network.",
+ "action": "Patch vCenter to 9.1.2.0100, 9.0.2.0400 or 8.0 U3n, check that ESX is at the fixed builds, and move Workstation and Fusion to 26H2.",
+ "affected": [
+  "ESX 9.1.x, 9.0.x and 8.0 before the fixed builds",
+  "vCenter 9.1.x, 9.0.x and 8.0 before the fixed versions",
+  "Workstation and Fusion 26H1 and 26H1u1",
+  "Remote Console 13.x before 13.1.2",
+  "Cloud Foundation, vSphere Foundation, Telco Cloud Platform and Telco Cloud Infrastructure (see the advisory)"
+ ],
+ "fixed": [
+  "ESX: ESXi-9.1.2.0-25946735, ESXi-9.0.2.0200-25953133, ESXi80U3m-25926933",
+  "vCenter: 9.1.2.0100, 9.0.2.0400, 8.0 U3n",
+  "Workstation and Fusion 26H2; Remote Console 13.1.2",
+  "Cloud Foundation 5.x: ESX in 5.2.5, vCenter through the async patch to 8.0 U3n"
+ ],
+ "steps": [
+  "Compare ESX build numbers with the response matrix.",
+  "Update vCenter separately; a vCenter that you patched for CVE-2026-123903 with 8.0 U3m still needs 8.0 U3n.",
+  "List virtual machines with 3D acceleration, for example VDI hosts, and patch their ESX hosts first.",
+  "Update Workstation, Fusion and Remote Console on admin and developer machines.",
+  "Keep vCenter reachable only from management networks."
+ ],
+ "pitfalls": [
+  "Hosts and vCenter have different fixed levels in the same advisory.",
+  "Workstation and Fusion are easy to miss when only the server estate is in the patch process."
+ ],
+ "sources": [
+  {
+   "title": "Broadcom VMSA-2026-0012",
+   "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+   "checked": "2026-12-24"
+  },
+  {
+   "title": "CVE record: CVE-2026-149556",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-149556",
+   "checked": "2026-12-24"
+  },
+  {
+   "title": "CVE record: CVE-2026-149567",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-149567",
+   "checked": "2026-12-24"
+  }
+ ]
+}

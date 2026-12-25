@@ -35,6 +35,8 @@ def policy(scripts, styles, connect="", contact_page=False):
     gc_conn = f" https://{GC}.goatcounter.com" if GC else ""
     chat = (getattr(C, "CHAT_ENDPOINT", "") or "").strip().rstrip("/")
     chat_conn = f" {chat}" if chat else ""
+    feedback = (getattr(C, "FEEDBACK_ENDPOINT", "") or "").strip().rstrip("/")
+    feedback_conn = f" {feedback}" if feedback else ""
     # Turnstile is loaded only if the visitor opens the site chat (see assets/tr-chat.js).
     contact = (getattr(C, "CONTACT_ENDPOINT", "") or "").strip().rstrip("/") if getattr(C, "CONTACT_SITEKEY", "") else ""
     # The contact form (only on /contact/) posts to its own Worker and lazy-loads Turnstile when the visitor starts typing.
@@ -50,7 +52,7 @@ def policy(scripts, styles, connect="", contact_page=False):
         "script-src 'self'" + turnstile + "".join(" " + x for x in scripts),  # GoatCounter count.js is self-hosted (assets/goatcounter.js)
         "style-src 'self'" + "".join(" " + x for x in styles),
         "img-src 'self' data:" + gc_conn,
-        "connect-src 'self'" + ((" " + connect) if connect else "") + gc_conn + chat_conn + contact_conn + report_conn,
+        "connect-src 'self'" + ((" " + connect) if connect else "") + gc_conn + chat_conn + feedback_conn + contact_conn + report_conn,
         "font-src 'self'",
         "manifest-src 'self'",
         "object-src 'none'",

@@ -33,11 +33,12 @@ INTRO = [
     "client submission. A client that authenticates with OAuth (XOAUTH2) to the same "
     "endpoints, mail sent through an inbound connector, Direct Send to your MX, High Volume "
     "Email, or Microsoft Graph sendMail are different paths and are not the same retirement.",
-    "As of the Exchange Team update of 27 January 2026 (revised 29 January 2026), Basic auth "
-    "for SMTP AUTH stays unchanged through December 2026, is disabled by default for existing "
-    "tenants at the end of December 2026 (admins can re-enable), is unavailable by default for "
-    "new tenants after that, and a final removal date will be announced in the second half of "
-    "2027. Treat re-enable as borrowed time, not a destination. This guide inventories senders, "
+    "The Exchange Team reminder of 16 December 2026 moves the default change from the end of "
+    "December 2026 to a gradual rollout that starts in late January 2027 and, per MC1603745, "
+    "should finish by mid-March 2027. A self-service diagnostic can exempt up to 50 mailboxes "
+    "until 31 March 2027. The January 2026 post still says that the final removal date will be "
+    "announced in the second half of 2027. Treat an exemption as borrowed time, not a "
+    "destination. This guide inventories senders, "
     "picks a path, and hardens before the default flips.",
 ]
 
@@ -61,6 +62,7 @@ NOTICE = {
 }
 
 HISTORY = [
+    ("2026-12-24", "Timeline updated from the Exchange Team reminder of 16 December 2026 and MC1603745: rollout from late January to mid-March 2027, self-service exemption for up to 50 mailboxes until 31 March 2027. Added exemption steps and troubleshooting."),
     ("2026-11-09", "Published technical guide: SMTP AUTH Basic retirement timeline, inventory, alternatives and checklist; documentation verified, not lab-tested."),
 ]
 
@@ -73,6 +75,14 @@ L = {
     "exo_timeline": (
         "Exchange Team: Updated SMTP AUTH Basic Authentication Deprecation Timeline (27 Jan 2026)",
         "https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835",
+    ),
+    "exo_reminder": (
+        "Exchange Team: Reminder: SMTP AUTH Basic Authentication Will Be Disabled by Default Soon (16 Dec 2026)",
+        "https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078",
+    ),
+    "mc_reminder": (
+        "Message Center MC1603745: SMTP AUTH Basic authentication disabled by default from late January 2027 (23 Dec 2026)",
+        "https://mc.merill.net/message/MC1603745",
     ),
     "exo_retire": (
         "Exchange Team: Retire Basic auth for Client Submission (SMTP AUTH) — superseded timeline",
@@ -142,25 +152,26 @@ PHASES = [
         "title": "Confirm what is retiring — and what is not",
         "time": "30–60 minutes",
         "deep": True,
-        "goal": "Everyone planning the change quotes the January 2026 timeline, not the superseded March/April 2026 dates, and knows OAuth SMTP AUTH is a different path.",
+        "goal": "Everyone planning the change quotes the December 2026 reminder, not the superseded March/April 2026 or end of December 2026 dates, and knows OAuth SMTP AUTH is a different path.",
         "lead": "Wrong dates cause either panic or complacency. Start from the Exchange Team update.",
         "steps": [
             {
                 "t": "Lock the current timeline from the Exchange Team post",
-                "check": "Change record cites the 27 Jan 2026 update (revised 29 Jan 2026) with the four milestones below",
+                "check": "Change record cites the 16 Dec 2026 reminder and MC1603745 with the milestones below",
                 "do": [
-                    "Now to December 2026: SMTP AUTH Basic Authentication behaviour remains unchanged (Exchange Team).",
-                    "End of December 2026: SMTP AUTH Basic Authentication disabled by default for existing tenants; administrators can still enable it if needed.",
+                    "Late January 2027: Exchange Online starts disabling Basic authentication for SMTP AUTH by default, tenant by tenant (Exchange Team, 16 December 2026). This replaces the end of December 2026 date in the January 2026 post.",
+                    "Mid-March 2027: expected end of the rollout, worldwide and in GCC, GCC High and DoD (MC1603745).",
+                    "31 March 2027: mailbox exemptions from the self-service diagnostic end.",
                     "New tenants created after December 2026: SMTP AUTH Basic Authentication unavailable by default; OAuth is the supported authentication method.",
                     "Second half of 2027: Microsoft will announce the final removal date for SMTP AUTH Basic Authentication.",
                     "Superseded: the earlier gradual rejection from 1 March 2026 to 100% on 30 April 2026 in the 2024 post — that post now points to the January 2026 update.",
                     "After permanent disable, Basic clients receive: 550 5.7.30 Basic authentication is not supported for Client Submission.",
                 ],
                 "pit": [
-                    "Re-enabling after the December 2026 default flip only buys time until the still-unannounced final removal.",
+                    "An exemption only buys time until 31 March 2027. Setting SmtpClientAuthenticationDisabled to $false does not exempt a mailbox from this change (Exchange Team, 16 December 2026).",
                     "Do not plan cutovers from secondary blogs alone — re-read the Exchange Team post before you freeze a project date.",
                 ],
-                "src": S("exo_timeline", "exo_retire", "learn_deprec"),
+                "src": S("exo_reminder", "mc_reminder", "exo_timeline", "exo_retire", "learn_deprec"),
                 "rec": [],
                 "tools": [],
                 "marker": "practical",
@@ -437,8 +448,8 @@ PHASES = [
     },
     {
         "id": "harden",
-        "title": "Best practices before the December 2026 default flip",
-        "time": "Ongoing through December 2026",
+        "title": "Best practices before the default changes in January 2027",
+        "time": "Ongoing until the rollout reaches your tenant",
         "deep": False,
         "goal": "SMTP AUTH surface is least-privilege, monitored, and ready for Basic to be off by default.",
         "steps": [
@@ -450,13 +461,14 @@ PHASES = [
                     "Replace shared passwords with OAuth or relay; rotate any password that was stored on devices.",
                     "Where Basic must remain briefly: dedicated mailbox, no privileged roles, strong unique password, block interactive sign-in if possible, Conditional Access limiting legacy clients / locations as your licence allows, short retention on that mailbox.",
                     "Continue exporting the SMTP AUTH clients report weekly until Basic volume is zero.",
-                    "Plan cutovers before end of December 2026; treat any post-disable re-enable as an exception with an expiry date — final removal date still TBA in H2 2027.",
+                    "Plan cutovers before late January 2027. For mailboxes that cannot make it, run https://aka.ms/SMTPBasicAuthDiag as Global or Exchange admin: up to 10 mailboxes per run, 50 in total, valid until 31 March 2027.",
+                    "Run the same diagnostic again to list current exemptions, and record an owner and a migration date for each.",
                 ],
                 "pit": [
                     "Turning Security defaults off solely to keep Basic SMTP AUTH working increases overall tenant risk.",
                     "App passwords are Basic auth artifacts — expect them to die with Basic SMTP AUTH.",
                 ],
-                "src": S("learn_smtp_auth", "exo_timeline", "learn_smtp_report"),
+                "src": S("exo_reminder", "learn_smtp_auth", "exo_timeline", "learn_smtp_report"),
                 "rec": [],
                 "tools": [],
                 "marker": "practical",
@@ -475,11 +487,12 @@ PHASES = [
                 "check": "Runbook lists 550 5.7.30, 535 5.7.3, 550 5.7.68, connector/SPF failures and the matching fix or rollback",
                 "do": [
                     "550 5.7.30 Basic authentication is not supported for Client Submission — Basic retired or blocked; move to OAuth or another path.",
+                    "Mail stops although SmtpClientAuthenticationDisabled is $false: that setting does not exempt the mailbox. Check for an exemption in the diagnostic and request one if needed. Microsoft says blocked mail after the rollout is by design and cannot be raised as an urgent escalation.",
                     "535 5.7.3 Authentication unsuccessful on OAuth SMTP — check token scope, enterprise Object ID, service principal, mailbox permission, SMTP AUTH mailbox flag, clock skew.",
                     "550 5.7.68 Direct Send not allowed — RejectDirectSend is on; use connector relay or authenticated path.",
                     "HVE Account status Not active — assign valid billing policy; confirm PAYG Azure subscription.",
-                    "Rollback: keep previous connector / HVE / Graph config disabled but documented; temporary re-enable of Basic SMTP AUTH on one mailbox only with owner + expiry; never re-open org-wide Basic as the steady state.",
-                    "After rollback, file the exception and continue the migration — December 2026 default and H2 2027 final removal still apply.",
+                    "Rollback: keep previous connector / HVE / Graph config disabled but documented; a temporary exemption for one mailbox only, with owner and expiry; never re-open org-wide Basic as the steady state.",
+                    "After rollback, file the exception and continue the migration — the 31 March 2027 exemption end and the later final removal still apply.",
                 ],
                 "pit": [
                     "Silent “success” to internal recipients only may mean you accidentally landed on Direct Send.",

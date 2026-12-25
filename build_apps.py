@@ -101,9 +101,9 @@ def ca_body(rel, fmt_date, signup):
              f'<p class="ap-k">Before you run it {MK.badge(rel, "practical")}</p><ul id="cag-notes"></ul>'
              '<p class="cag-valid" id="cag-valid"></p></section>')
     out = ('<section class="ap-out" aria-label="Generated policy">'
-           '<h2 id="ps">PowerShell (Microsoft Graph SDK)</h2><pre class="cb"><code id="cag-ps"></code></pre>'
-           '<h2 id="json">Graph JSON body</h2><pre class="cb"><code id="cag-json"></code></pre>'
-           '<h2 id="http">Graph HTTP request</h2><pre class="cb"><code id="cag-http"></code></pre></section>')
+           '<h2 id="ps">PowerShell (Microsoft Graph SDK)</h2><pre class="cb" data-lang-label="PowerShell"><code id="cag-ps"></code></pre>'
+           '<h2 id="json">Graph JSON body</h2><pre class="cb" data-lang-label="JSON"><code id="cag-json"></code></pre>'
+           '<h2 id="http">Graph HTTP request</h2><pre class="cb" data-lang-label="HTTP"><code id="cag-http"></code></pre></section>')
     how = ('<section class="ap-how"><h2 id="how">How to use it safely</h2><ol class="steps">'
            '<li><div>Create (or reuse) a group with your two cloud-only emergency access accounts and paste its object ID above. Every generated policy excludes it unless you untick the box.</div></li>'
            '<li><div>Run the PowerShell as at least a Conditional Access Administrator. <code>Connect-MgGraph</code> asks for <code>Policy.Read.All</code> and <code>Policy.ReadWrite.ConditionalAccess</code>, the least-privileged pair the create API documents.</div></li>'

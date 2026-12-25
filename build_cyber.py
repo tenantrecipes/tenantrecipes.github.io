@@ -274,8 +274,16 @@ def build(page, R, esc, step_html, signup, fmt_date, E, SITE_NAME):
         m = BL.recipe_matches(e, R, 3)
         return (f'<section class="nx" aria-labelledby="rr-h"><h2 id="rr-h">Related tenant recipes</h2><ul>{BL.related_list_html(rel, m, esc)}</ul></section>' if m else "")
 
+    import build_ux as UX
+    _cy_by_area = {}
+    for _cx in ents:
+        _cy_by_area.setdefault(_cx["area"], []).append(_cx)
     for e in ents:
-        def body(rel, e=e):
+        _area_list = _cy_by_area[e["area"]]
+        _ci = _area_list.index(e)
+        _c_prev = _area_list[_ci - 1] if _ci > 0 else None
+        _c_next = _area_list[_ci + 1] if _ci + 1 < len(_area_list) else None
+        def body(rel, e=e, _c_prev=_c_prev, _c_next=_c_next):
             at, _ = AREA[e["area"]]
             src = "".join(f'<li><a href="{E(s["url"])}">{esc(s["title"])}</a>'
                           + (f' <span class="fine">(checked {s["checked"]})</span>' if s.get("checked") else "") + '</li>' for s in e["sources"])
@@ -311,12 +319,15 @@ def build(page, R, esc, step_html, signup, fmt_date, E, SITE_NAME):
             return (T.page_hero(rel, T.crumbs_dark(rel, path, [("Home", rel + "index.html"), ("Security", rel + "security/index.html"), (at, rel + f'security/{e["area"]}.html'), (kind, None)]),
                                 f'{T.icon("shield")}{kind} · {esc(at)}', esc(e["title"]), "", chips, kind="cyber")
                     + '<main class="wrap pg"><div class="pg-grid"><article class="doc">'
-                    + T.verify_card(rel, e, "official sources") + disclaimer()
+                    + disclaimer()
                     + f'<h2 id="what">{"What it is" if isv else "Why it matters"}</h2><p>{esc(e["summary"])}</p>{facts}'
-                    f'<h2 id="todo" class="h-ic">{T.icon("list")}{"What to do" if isv else "Steps"}</h2><ol class="steps">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["steps"]) + '</ol>'
+                    f'<h2 id="todo" class="h-ic">{T.icon("list")}{"What to do" if isv else "Steps"}</h2><ol class="steps" data-step-check="security:{e["id"]}">' + "".join(f'<li><div>{step_html(s)}</div></li>' for s in e["steps"]) + '</ol>'
                     + (f'<section id="pitfalls" class="co co-warn"><p class="co-h">{T.icon("alert")}Pitfalls</p><ul>' + "".join(f'<li>{step_html(p)}</li>' for p in e["pitfalls"]) + '</ul></section>' if e["pitfalls"] else "")
                     + _rel_recipes(rel, e)
-                    + T.trust_bottom(rel, path, e["title"], e, "Verified against (vendor &amp; official sources)") + '</article>'
+                    + T.article_end(T.verify_card(rel, e, "official sources"))
+                    + T.trust_bottom(rel, path, e["title"], e, "Verified against (vendor &amp; official sources)")
+                    + UX.prev_next_nav((_c_prev["title"], f'{rel}security/{_c_prev["id"]}.html', at) if _c_prev else None, (_c_next["title"], f'{rel}security/{_c_next["id"]}.html', at) if _c_next else None, f'More in {at}')
+                    + '</article>'
                     + T.side_nav(rel, toc, rel_items, f'More in {at}')
                     + '</div>' + signup(rel, "security-" + e["id"]) + '</main>')
         pages.append(page(f'security/{e["id"]}.html', f'{e["title"]} | {SITE_NAME}', e["summary"], body, "article"))

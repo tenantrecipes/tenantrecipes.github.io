@@ -70,3 +70,10 @@ card's accent colour in the top-right corner. The logo tile uses `#0b2a6b → #1
 - To change the card design: edit `tools/make_page_og.py` and bump `OG_AUTO_VERSION` in `build_ux.py`, then build; every card is re-rendered.
 - Social previews are cached by LinkedIn and X. After changing an image, refresh it in the LinkedIn Post Inspector
   (https://www.linkedin.com/post-inspector/).
+
+## Article layout: facts and verification at the end
+Article pages (news, security, tools, recipes, guides, quick guide) open with the content itself. The page facts
+(category / published / effective / primary source for news, the dates bar for recipes and guides) and the
+Verification card are rendered together at the end of the article by build_trust.article_end(), just before
+version history and the "Verified against" sources list. New page builders should call T.article_end(...) the
+same way instead of putting verify_card under the title.

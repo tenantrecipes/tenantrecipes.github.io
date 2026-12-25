@@ -29,7 +29,7 @@ NAV_PRIMARY = [("Recipes", "index.html#library"), ("Guides", "guides/index.html"
                ("Security", "security/index.html"), ("Tools", "tools/index.html"), ("Code", "code/index.html"),
                ("Policies", "policies/index.html")]
 NAV_TRUST = [("About", "about.html"), ("Contact", "contact/index.html")]
-NAV_MENU_EXTRA = [("Links", "links/index.html"), ("What's new", "changelog/index.html"),
+NAV_MENU_EXTRA = [("Saved", "saved.html"), ("Roadmap &amp; deadlines", "roadmap/index.html"), ("Recipes overview", "recipes/index.html"), ("Links", "links/index.html"), ("What's new", "changelog/index.html"),
                   ("Status", "status/index.html"), ("Newsletter", "newsletter.html")]
 
 
@@ -62,11 +62,14 @@ def nav(rel):
     The menu panel sits in normal flow under the nav (no fixed positioning, no backdrop-filter ancestor: iOS Safari hit-testing); assets/ui.js toggles it."""
     links = _nav_anchors(rel, NAV_PRIMARY + NAV_TRUST)
     menu = _nav_menu(rel)
-    return (f'<header class="sh" id="top" tabindex="-1"><nav aria-label="Main">'
+    return (f'<a class="skip-link" href="#main-content">Skip to main content</a><header class="sh" id="top" tabindex="-1"><nav aria-label="Main">'
             f'<a class="logo" href="{rel}index.html" aria-label="Tenant Recipes, home"><img class="logo-m" src="{rel}assets/mark-64.png" srcset="{rel}assets/mark-128.png 2x" alt="" width="32" height="32">'
             f'<span class="logo-w">Tenant <b>Recipes</b></span></a>'
             f'<div class="nv"><div class="nv-l">{links}</div>'
-            f'<a class="nv-sb" href="{rel}search/index.html" data-sx-open aria-label="Search" title="Search (press /)">{icon("search")}<span class="nv-sbl">Search</span><kbd>/</kbd></a>'
+            f'<a class="nv-sb" href="{rel}search/index.html" data-sx-open aria-label="Search" title="Search (press / or Ctrl+K)">{icon("search")}<span class="nv-sbl">Search</span><kbd data-sx-kbd>Ctrl K</kbd></a>'
+            f'<a class="nv-saved" href="{rel}saved.html" data-bm-nav aria-label="Saved articles" title="Saved articles">{icon("bookmark")}<span class="nv-bm-n" data-bm-count hidden>0</span></a>'
+            f'<button type="button" class="nv-th" data-theme-toggle aria-label="Theme: System" title="Switch theme (System / Dark / Light)">{icon("monitor", "ic th-i th-sys")}{icon("sun", "ic th-i th-sun")}{icon("moon", "ic th-i th-moon")}</button>'
+            f'<button type="button" class="nv-xm" data-xmas-toggle aria-pressed="false" aria-label="Christmas theme" title="Christmas theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l4 5h-2.2l3.4 4.5h-2.4l3.7 5H5.5l3.7-5H6.8l3.4-4.5H8z"/><path d="M12 17v4.5"/><path class="xm-off" d="M4 4l16 16"/></svg></button>'
             f'<a class="nv-cta" href="{rel}newsletter.html">Newsletter</a>'
             f'<button type="button" class="nv-mb" aria-expanded="false" aria-controls="nv-menu" aria-label="Menu">'
             f'<svg class="ic ic-o" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
@@ -162,7 +165,7 @@ def footer_cta(rel):
 
 
 def footer(rel, guide_slug, path="", title="", updated=None):
-    col = lambda h, links: (f'<div><h4>{h}</h4><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in links) + '</ul></div>')
+    col = lambda h, links: (f'<div><p class="footer-heading">{h}</p><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in links) + '</ul></div>')
     rep = report_url(path, title or C.SITE_NAME, rel) if path else form_url(rel, topic="error")
     bar = (f'<div class="sf-pg"><span>{icon("clock")}Last updated <time datetime="{updated}">{fmt(updated)}</time></span>'
            f'<a href="{rel}methodology.html">{icon("shield")}Methodology: how we verify</a>'
@@ -689,6 +692,12 @@ _P = {  # inline SVG icon paths (24x24, stroke icons)
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "search": '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.4-6 8-6s6.8 1.8 8 6"/>',
+    "copy": '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',
+    "bookmark": '<path d="M6 4h12a1 1 0 011 1v16l-7-4-7 4V5a1 1 0 011-1z"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+    "moon": '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>',
+    "monitor": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
 }
 
 
@@ -709,6 +718,45 @@ def page_hero(rel, crumb_html, kicker, title_html, lead_html="", chips="", kind=
 
 def chip(ic, text):
     return f'<li>{icon(ic)}<span>{text}</span></li>'
+
+
+def helpful_vote():
+    """Article helpfulness widget ('Was this page helpful?') placed at the top of .art-end.
+    No public vote counts (reduces brigading incentive). Interactive behaviour lives in assets/helpful-vote.js."""
+    ep = (getattr(C, "FEEDBACK_ENDPOINT", "") or "").strip().rstrip("/")
+    up = ('<svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" '
+          'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+          '<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4'
+          'a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>')
+    dn = ('<svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" '
+          'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+          '<path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20'
+          'a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>')
+    ep_attr = f' data-feedback-endpoint="{esc(ep)}"' if ep else ""
+    return (f'<div class="hv" data-hv{ep_attr}>'
+            '<div class="hv-row">'
+            '<p class="hv-q" id="hv-q">Was this page helpful?</p>'
+            '<div class="hv-btns" role="group" aria-labelledby="hv-q">'
+            f'<button type="button" class="hv-btn hv-yes" data-hv-vote="up" aria-pressed="false">{up}<span>Yes</span></button>'
+            f'<button type="button" class="hv-btn hv-no" data-hv-vote="down" aria-pressed="false">{dn}<span>No</span></button>'
+            '</div>'
+            '<p class="hv-msg" data-hv-msg role="status" aria-live="polite"></p>'
+            '</div>'
+            '<div class="hv-follow" data-hv-follow hidden>'
+            '<p class="hv-fq" id="hv-fq">What could be improved?</p>'
+            '<div class="hv-chips" role="group" aria-labelledby="hv-fq">'
+            '<button type="button" class="hv-chip" data-hv-reason="outdated" aria-pressed="false">Outdated</button>'
+            '<button type="button" class="hv-chip" data-hv-reason="missing-steps" aria-pressed="false">Missing steps</button>'
+            '<button type="button" class="hv-chip" data-hv-reason="unclear" aria-pressed="false">Unclear</button>'
+            '</div>'
+            '</div>'
+            '</div>')
+
+
+def article_end(inner):
+    """Helpful vote widget, page facts (dates, category, primary source) and the verification card, placed at the end
+    of the article body, just before version history / sources, so the article opens with the content itself."""
+    return f'<section class="art-end" aria-label="About this page">{helpful_vote()}{inner}</section>' if inner else ""
 
 
 def verify_card(rel, item, noun="Microsoft sources"):

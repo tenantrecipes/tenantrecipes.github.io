@@ -26,6 +26,7 @@ HR or the manager opens the leaver ticket as early as possible, with the last wo
 - [ ] Revoke all sign-in sessions and refresh tokens (in the admin center or with Revoke-MgUserSignInSession).
 - [ ] Remove or disable the user's registered MFA methods, passkeys and Temporary Access Passes.
 - [ ] Disable or remove VPN, remote access and any accounts outside Entra single sign-on.
+- [ ] End sessions inside critical applications as well: an access token that is already issued can work for about an hour, and an application's own session is controlled by that application, not by Entra ID.
 
 Microsoft Learn: [Revoke user access in an emergency in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access); [Revoke-MgUserSignInSession](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users.actions/revoke-mgusersigninsession); [Manage authentication methods for Microsoft Entra MFA](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userdevicesettings)
 
@@ -34,6 +35,7 @@ Microsoft Learn: [Revoke user access in an emergency in Microsoft Entra ID](http
 - [ ] With the manager's or HR's written approval, convert the mailbox to a shared mailbox and give access to the agreed person; or set up forwarding or an auto-reply for a limited period.
 - [ ] Before removing the licence, check the shared mailbox is under the size limit for unlicensed shared mailboxes or keep a licence.
 - [ ] Transfer or give access to OneDrive content; the manager gets access by default when the user is deleted, but files are removed after the retention period.
+- [ ] If the leaver has no manager set in Microsoft Entra ID, name a secondary OneDrive owner before the account is deleted, so that someone gets access.
 - [ ] Make sure legal holds or retention policies are in place before deleting anything.
 
 Microsoft Learn: [Convert a user mailbox to a shared mailbox](https://learn.microsoft.com/en-us/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox); [OneDrive retention and deletion](https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion); [Remove a former employee (Microsoft 365 admin)](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee)

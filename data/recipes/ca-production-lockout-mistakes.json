@@ -4,7 +4,7 @@
  "last_verified": "2026-10-31",
  "verified_by": "Tenant Recipes editor",
  "created": "2026-10-31",
- "updated": "2026-10-31",
+ "updated": "2026-12-24",
  "screenshots": [],
  "id": "ca-production-lockout-mistakes",
  "order": 95,
@@ -20,13 +20,15 @@
   "Mistake 6, forgetting non-interactive accounts. Exclude service accounts such as the Microsoft Entra Connect Sync account from user-scoped policies. User-scoped policies don't apply to service principals anyway; target those with Conditional Access for workload identities, and move scripts to managed identities.",
   "Mistake 7, a country block without the right exclusions. If you block by location, build a named location of allowed countries or regions, set it as the exclusion of the block policy, and exclude the emergency access group as well.",
   "Mistake 8, no protection on the policies themselves. Turn on protected actions so that creating, changing or deleting a Conditional Access policy needs a fresh strong authentication, and treat Conditional Access Administrator as a privileged role in PIM.",
-  "Mistake 9, deleting a policy to roll back. Set the policy to Off or back to Report-only instead. A deleted policy or named location can still be restored within the 30-day soft-delete period, but turning it off is faster to reverse."
+  "Mistake 9, deleting a policy to roll back. Set the policy to Off or back to Report-only instead. A deleted policy or named location can still be restored within the 30-day soft-delete period, but turning it off is faster to reverse.",
+  "Mistake 10, missing a Microsoft-managed policy. Microsoft creates some policies in Report-only and turns them on by schedule. The policy Block high-risk service principals (MC1602078) is due to turn on in the week of 21 January 2027. Filter the policy list on Created by Microsoft, review the Report-only results, and set each policy to On or Off yourself."
  ],
  "pitfalls": [
   "The tenant limit is 240 Conditional Access policies in any state, report-only and off included. Consolidate by app group and use groups, roles and application filters instead of long GUID lists.",
   "Creating Conditional Access policies means you can't enable security defaults. Plan the switch so there is no gap.",
   "A simulated run (policy impact, What If) doesn't replace a real test with a test user. Do both.",
-  "Contingency policies should be created Off and named so they stand out, for example with an ENABLE IN EMERGENCY prefix and a sequence number, so they can be switched on in order during an outage."
+  "Contingency policies should be created Off and named so they stand out, for example with an ENABLE IN EMERGENCY prefix and a sequence number, so they can be switched on in order during an outage.",
+  "Exclusions in your own policies don't apply to a Microsoft-managed policy. Add emergency access accounts or service principals to that policy's own exclusions."
  ],
  "done_when": [
   "Every enforced policy excludes the emergency access group, and the export of all policies proves it.",
@@ -44,6 +46,21 @@
    "title": "Manage emergency access accounts in Microsoft Entra ID",
    "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
    "checked": "2026-10-31"
+  },
+  {
+   "title": "Microsoft-managed Conditional Access policies",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies",
+   "checked": "2026-12-24"
+  },
+  {
+   "title": "Conditional Access for workload identities",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity",
+   "checked": "2026-12-24"
+  },
+  {
+   "title": "Message Center MC1602078: Block high-risk service principals",
+   "url": "https://mc.merill.net/message/MC1602078",
+   "checked": "2026-12-24"
   }
  ],
  "markers": {
@@ -73,6 +90,11 @@
    "symptom": "Directory synchronisation or a scripted job starts failing after a policy rollout.",
    "cause": "The service account is in scope of a user-scoped policy.",
    "fix": "Exclude the account from the policy, and plan the move to a managed identity or a workload identity policy."
+  },
+  {
+   "symptom": "An application or pipeline gets no token and its service principal sign-in shows 'Access has been blocked due to Conditional Access policies.'",
+   "cause": "A workload identity policy applied, for example because Entra ID Protection rates the service principal as high risk.",
+   "fix": "Investigate the risk under ID Protection > Risky workload identities before you exclude anything. If a credential may have leaked, replace it, and exclude the service principal only for a limited time with a named owner."
   }
  ],
  "rollback": [

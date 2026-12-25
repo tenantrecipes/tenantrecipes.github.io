@@ -466,12 +466,14 @@
   "steps": [
    "Create the policy with state 'Report-only'.",
    "Wait 1–2 weeks and review the policy impact view (no Log Analytics needed) or the Conditional Access insights and reporting workbook.",
+   "For policies that target service principals, use the Report-only tab under Service principal sign-ins instead. Policy impact covers interactive user sign-ins only.",
    "Use the What If tool for edge cases (guests, service accounts).",
    "Switch to On during a maintenance window."
   ],
   "pitfalls": [
    "The insights and reporting workbook needs sign-in logs streamed to a Log Analytics workspace.",
-   "Report-only policies that require a compliant device can prompt users on macOS, iOS and Android to pick a device certificate — exclude those platforms from report-only device compliance policies."
+   "Report-only policies that require a compliant device can prompt users on macOS, iOS and Android to pick a device certificate — exclude those platforms from report-only device compliance policies.",
+   "Microsoft-managed policies can leave report-only without you: if nobody sets the state, Microsoft turns them on according to the schedule sent to your tenant."
   ],
   "done_when": [
    "The policy has run in Report-only for at least 1–2 weeks and you have reviewed its impact.",
@@ -482,25 +484,59 @@
    {
     "title": "Conditional Access report-only mode",
     "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only",
-    "checked": "2026-10-30"
+    "checked": "2026-12-24"
    },
    {
     "title": "Conditional Access insights and reporting workbook",
     "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting",
     "checked": "2026-10-30"
+   },
+   {
+    "title": "Microsoft-managed Conditional Access policies",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies",
+    "checked": "2026-12-24"
+   },
+   {
+    "title": "Conditional Access for workload identities",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity",
+    "checked": "2026-12-24"
    }
   ],
-  "last_verified": "2026-10-30",
+  "last_verified": "2026-12-24",
   "verified_by": "Pascal",
   "created": "2026-10-12",
-  "updated": "2026-10-30",
+  "updated": "2026-12-24",
   "screenshots": [],
   "markers": {
-   "steps": "official"
+   "steps": "official",
+   "troubleshooting": "practical",
+   "rollback": "practical"
   },
   "related": [
    "ca-production-lockout-mistakes",
    "ca-break-glass"
+  ],
+  "troubleshooting": [
+   {
+    "symptom": "The Report-only tab shows 'Report-only: Not applied' for every sign-in.",
+    "cause": "Not all policy conditions were met, for example because the user is excluded or the sign-in came from a trusted location.",
+    "fix": "Check assignments, target resources and conditions against one sign-in that you expected to match, then repeat the check with What If."
+   },
+   {
+    "symptom": "The Report-only tab shows 'Report-only: User action required'.",
+    "cause": "The conditions matched, but the user would have to do something, such as complete MFA or accept terms of use.",
+    "fix": "Count these users as people who will be prompted after the switch, not as failures, and confirm that they have registered a method first."
+   },
+   {
+    "symptom": "The policy impact view shows nothing for an automation account.",
+    "cause": "The view covers interactive sign-ins only.",
+    "fix": "Review the service principal or non-interactive sign-in logs, or query them in Log Analytics."
+   }
+  ],
+  "rollback": [
+   "Set the policy back to Report-only. It keeps logging results without enforcing anything.",
+   "If report-only itself causes device certificate prompts on macOS, iOS or Android, exclude those platforms or set the policy to Off.",
+   "Repeat a test sign-in and confirm in the sign-in log that the policy shows a Report-only result, or no longer applies."
   ]
  },
  {
@@ -582,7 +618,7 @@
   "last_verified": "2026-10-31",
   "verified_by": "Tenant Recipes editor",
   "created": "2026-10-31",
-  "updated": "2026-10-31",
+  "updated": "2026-12-24",
   "screenshots": [],
   "id": "ca-production-lockout-mistakes",
   "order": 95,
@@ -598,13 +634,15 @@
    "Mistake 6, forgetting non-interactive accounts. Exclude service accounts such as the Microsoft Entra Connect Sync account from user-scoped policies. User-scoped policies don't apply to service principals anyway; target those with Conditional Access for workload identities, and move scripts to managed identities.",
    "Mistake 7, a country block without the right exclusions. If you block by location, build a named location of allowed countries or regions, set it as the exclusion of the block policy, and exclude the emergency access group as well.",
    "Mistake 8, no protection on the policies themselves. Turn on protected actions so that creating, changing or deleting a Conditional Access policy needs a fresh strong authentication, and treat Conditional Access Administrator as a privileged role in PIM.",
-   "Mistake 9, deleting a policy to roll back. Set the policy to Off or back to Report-only instead. A deleted policy or named location can still be restored within the 30-day soft-delete period, but turning it off is faster to reverse."
+   "Mistake 9, deleting a policy to roll back. Set the policy to Off or back to Report-only instead. A deleted policy or named location can still be restored within the 30-day soft-delete period, but turning it off is faster to reverse.",
+   "Mistake 10, missing a Microsoft-managed policy. Microsoft creates some policies in Report-only and turns them on by schedule. The policy Block high-risk service principals (MC1602078) is due to turn on in the week of 21 January 2027. Filter the policy list on Created by Microsoft, review the Report-only results, and set each policy to On or Off yourself."
   ],
   "pitfalls": [
    "The tenant limit is 240 Conditional Access policies in any state, report-only and off included. Consolidate by app group and use groups, roles and application filters instead of long GUID lists.",
    "Creating Conditional Access policies means you can't enable security defaults. Plan the switch so there is no gap.",
    "A simulated run (policy impact, What If) doesn't replace a real test with a test user. Do both.",
-   "Contingency policies should be created Off and named so they stand out, for example with an ENABLE IN EMERGENCY prefix and a sequence number, so they can be switched on in order during an outage."
+   "Contingency policies should be created Off and named so they stand out, for example with an ENABLE IN EMERGENCY prefix and a sequence number, so they can be switched on in order during an outage.",
+   "Exclusions in your own policies don't apply to a Microsoft-managed policy. Add emergency access accounts or service principals to that policy's own exclusions."
   ],
   "done_when": [
    "Every enforced policy excludes the emergency access group, and the export of all policies proves it.",
@@ -622,6 +660,21 @@
     "title": "Manage emergency access accounts in Microsoft Entra ID",
     "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
     "checked": "2026-10-31"
+   },
+   {
+    "title": "Microsoft-managed Conditional Access policies",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies",
+    "checked": "2026-12-24"
+   },
+   {
+    "title": "Conditional Access for workload identities",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity",
+    "checked": "2026-12-24"
+   },
+   {
+    "title": "Message Center MC1602078: Block high-risk service principals",
+    "url": "https://mc.merill.net/message/MC1602078",
+    "checked": "2026-12-24"
    }
   ],
   "markers": {
@@ -651,6 +704,11 @@
     "symptom": "Directory synchronisation or a scripted job starts failing after a policy rollout.",
     "cause": "The service account is in scope of a user-scoped policy.",
     "fix": "Exclude the account from the policy, and plan the move to a managed identity or a workload identity policy."
+   },
+   {
+    "symptom": "An application or pipeline gets no token and its service principal sign-in shows 'Access has been blocked due to Conditional Access policies.'",
+    "cause": "A workload identity policy applied, for example because Entra ID Protection rates the service principal as high risk.",
+    "fix": "Investigate the risk under ID Protection > Risky workload identities before you exclude anything. If a credential may have leaked, replace it, and exclude the service principal only for a limited time with a named owner."
    }
   ],
   "rollback": [
@@ -3613,10 +3671,10 @@
     "checked": "2026-10-30"
    }
   ],
-  "last_verified": "2026-10-30",
+  "last_verified": "2026-12-21",
   "verified_by": "Pascal",
   "created": "2026-10-12",
-  "updated": "2026-10-30",
+  "updated": "2026-12-21",
   "screenshots": [],
   "markers": {
    "steps": "official"
@@ -3624,6 +3682,22 @@
   "related": [
    "agents-restrict-blueprint-creation",
    "copilot-studio-dlp"
+  ],
+  "troubleshooting": [
+   {
+    "symptom": "Custom declarative or Copilot Studio agents do not appear under Agents > All agents > Registry.",
+    "cause": "Agents still in personal development, unpublished Copilot Studio drafts, or apps sideloaded via the Microsoft 365 Agents Toolkit may appear only under Integrated apps or inside Power Platform environments.",
+    "fix": "Cross-check Settings > Integrated apps and the Power Platform admin center (Copilot Studio environments) alongside the M365 admin center Agents registry."
+   },
+   {
+    "symptom": "An admin cannot approve requests or block agents in the Agents section.",
+    "cause": "The account lacks the AI Administrator (or Global Administrator) role, or PIM activation has expired.",
+    "fix": "Verify an active AI Administrator role assignment in Entra ID / PIM and refresh the Microsoft 365 admin center session."
+   }
+  ],
+  "rollback": [
+   "To restore an agent that was mistakenly blocked, open Microsoft 365 admin center > Agents > All agents > Registry, select the agent and change its status back to Allowed for the intended security group.",
+   "If an ownerless agent was deleted rather than blocked, recreate or republish it from its source Copilot Studio environment or Teams app package."
   ]
  },
  {
@@ -3665,14 +3739,30 @@
     "checked": "2026-10-30"
    }
   ],
-  "last_verified": "2026-10-30",
+  "last_verified": "2026-12-21",
   "verified_by": "Pascal",
   "created": "2026-10-12",
-  "updated": "2026-10-30",
+  "updated": "2026-12-21",
   "screenshots": [],
   "markers": {
    "steps": "official"
-  }
+  },
+  "troubleshooting": [
+   {
+    "symptom": "A user can still install or use an agent even after blocking it in Teams admin center.",
+    "cause": "The agent is deployed via Microsoft 365 admin center > Settings > Integrated apps or available through Microsoft 365 Copilot rather than Teams-only app management.",
+    "fix": "Check both Integrated apps (Deployed apps and Available apps) and Teams admin center > Manage apps, and verify whether the app's enterprise application in Entra ID still allows user assignment."
+   },
+   {
+    "symptom": "Users see an 'Approval required' prompt but requests never appear for admins.",
+    "cause": "The Entra ID admin consent workflow is disabled or has no assigned reviewers.",
+    "fix": "In Entra ID > Enterprise applications > Consent and permissions > Admin consent settings, enable the workflow and assign active reviewers (role or group)."
+   }
+  ],
+  "rollback": [
+   "In Microsoft 365 admin center > Settings > Integrated apps, re-assign a blocked app or agent to the affected pilot group rather than reopening org-wide self-service.",
+   "In Entra ID > Enterprise applications > Consent and permissions, revert User consent settings only if a critical line-of-business onboarding is blocked, and scope any exception with a permission classification instead of allowing unrestricted user consent."
+  ]
  },
  {
   "id": "agents-restrict-blueprint-creation",
@@ -3680,11 +3770,11 @@
   "tier": "recipe",
   "order": 305,
   "category": "Agents & Copilot Studio governance",
-  "title": "Decide who can create agents in Entra before default users get the right on 4 November 2026",
-  "problem": "From 4 November 2026 (rollout through late November), users without any Entra role can create agent identity blueprints, and the agents built from them, unless you set 'Users can create agent blueprints' to No.",
+  "title": "Restrict who can create agent identity blueprints in Entra ID",
+  "problem": "Following Microsoft's November 2026 rollout (MC1506733, starting 4 November 2026), default users without an Entra role can create agent identity blueprints — and agents built from them — unless 'Users can create agent blueprints' is set to No.",
   "steps": [
    "Sign in to the Entra admin center as at least a Cloud Application Administrator.",
-   "Entra ID > Users > User settings > Default user role permissions: set 'Users can create agent blueprints' to No and save. You can do this now; it takes effect when the rollout reaches your tenant.",
+   "Entra ID > Users > User settings > Default user role permissions: confirm 'Users can create agent blueprints' is set to No and save.",
    "Give named builders the Agent ID Developer role, which lets them create blueprints and blueprint principals. Reserve Agent ID Administrator for people who must add a secret or certificate to a blueprint.",
    "Review 'Users can register applications' at the same time. The new setting is independent of it.",
    "Review blueprint owners regularly: owners can create agent identities from their blueprint without an Agent ID role."
@@ -3692,7 +3782,7 @@
   "pitfalls": [
    "The toggle doesn't change or remove existing blueprints, or change who can create agent identities from existing blueprints.",
    "It doesn't block an app or an agent from creating identities, so review which apps hold Graph permissions for that.",
-   "The label may read slightly differently in the portal while the feature rolls out. It is under Default user role permissions.",
+   "The toggle label may vary slightly across portal updates; look under Default user role permissions.",
    "It doesn't change the requirements in Microsoft Foundry or Security Copilot, such as licenses and Azure subscriptions."
   ],
   "done_when": [
@@ -3719,7 +3809,7 @@
   "last_verified": "2026-10-30",
   "verified_by": "Pascal",
   "created": "2026-10-30",
-  "updated": "2026-10-30",
+  "updated": "2026-12-21",
   "screenshots": [],
   "markers": {
    "steps": "official"

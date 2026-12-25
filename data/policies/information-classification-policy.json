@@ -87,14 +87,18 @@
   }
  ],
  "status": "published",
- "last_verified": "2026-11-22",
+ "last_verified": "2026-12-21",
  "created": "2026-10-30",
- "updated": "2026-11-22",
+ "updated": "2026-12-21",
  "order": 50,
  "history": [
   {
    "date": "2026-11-22",
    "note": "Reviewed. Added handling rules for meeting recordings/transcripts (Teams 'who can record and transcribe' policy, roadmap 579860) and for AI assistants inheriting user access."
+  },
+  {
+   "date": "2026-12-21",
+   "note": "Reviewed classification levels and framework mappings; confirmed current."
   }
  ]
 }
