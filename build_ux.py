@@ -1,7 +1,7 @@
 """Findability & sharing layer (2026-10-30): tags, Start-here cards, recipe toolbars (copy / checklist download),
 Done-when, related recipes, back-to-guide links, mid-page newsletter CTA, quick guide and sample newsletter pages,
 Open Graph image selection. Everything is computed from the site data at build time."""
-import re, json, datetime
+import re, json, datetime, sys
 from html import escape as E
 import site_config as C
 import build_trust as T
@@ -713,7 +713,7 @@ def og_image(path, RID):
 import hashlib as _hl, json as _json, pathlib as _pl, re as _re
 _OG_GENERIC = _re.compile(r"^(og-image\.png|og/(cat-[a-z-]+|security|guides)\.png)$")
 _OG_DIR = _pl.Path(__file__).resolve().parent / "assets" / "og" / "p"
-OG_AUTO_VERSION = "1"   # bump to regenerate every auto card after a template change
+OG_AUTO_VERSION = "3-faktakort"   # bump to regenerate every auto card after a template change
 OG_AUTO = {}            # path -> spec, filled during the build, written to .cache/og-pages.json
 _OG_SECTIONS = {  # first path segment -> (label for a page, label for the section index, accent colour)
     "guides": ("Guide", "Guides", "#1f7bff"), "tools": ("Tool", "Tools", "#0f7a4f"), "code": ("Code", "Code Library", "#7a4dff"),
@@ -731,6 +731,14 @@ def og_auto_hash(spec):
     parts = [OG_AUTO_VERSION, spec["kicker"], spec["title"], spec["accent"]]
     if spec.get("theme"):
         parts.append(spec["theme"])
+    # Faktakort facts (tools/og_facts.py) from the source data, so a changed date, CVE or fact redraws the card.
+    # dist is not read here: it may not exist yet while pages are written, and the hash must be stable.
+    try:
+        sys.path.insert(0, str(_pl.Path(__file__).resolve().parent / "tools"))
+        import og_facts as _ogf
+        parts.append(_ogf.fingerprint(spec["path"], None))
+    except Exception:
+        pass
     return _hl.sha256(_json.dumps(parts).encode()).hexdigest()[:16]
 
 
