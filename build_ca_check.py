@@ -12,7 +12,7 @@ import build_report_common as RC
 
 PATH = "tools/conditional-access-check/index.html"
 PUBLISHED = "2026-12-21"
-VERIFIED = "2026-12-21"
+VERIFIED = "2026-12-25"
 TITLE = "Conditional Access policy check"
 LEAD = ("Paste or upload exported Microsoft Entra Conditional Access policy JSON to check break-glass exclusions, "
         "lockout risks and baseline coverage — including legacy auth, phishing-resistant MFA and device code flow. "
