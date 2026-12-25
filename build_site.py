@@ -384,7 +384,7 @@ def ad_slot(name):
 def signup(rel, source, heading=True):
     """Buttondown embed form. The username comes ONLY from site_config.BUTTONDOWN_USERNAME."""
     u = E(C.BUTTONDOWN_USERNAME)
-    h = ('<h2>The Tenant Recipes Weekly Brief</h2><p>Every Tuesday: 3 Microsoft changes you should know, 2 security updates worth '
+    h = ('<h2>The Tenant Recipes Weekly Brief</h2><p>Every Thursday: 3 Microsoft changes you should know, 2 security updates worth '
          'investigating, 1 configuration tip and 1 thing to review in your tenant. 5 minutes, no fluff.</p>') if heading else ""
     guard = (' onsubmit="alert(\'Newsletter signup is not live yet: set BUTTONDOWN_USERNAME in site_config.py.\');return false"'
              if BD_PLACEHOLDER else "")
@@ -773,7 +773,7 @@ def build():
                       "A free 5-minute weekly brief for Microsoft 365 admins: 3 Microsoft changes, 2 security updates, 1 configuration tip and 1 thing to review in your tenant.",
                       lambda rel: (
         T.page_hero(rel, T.crumbs_dark(rel, "newsletter.html", [("Home", rel + "index.html"), ("Newsletter", None)]), "Newsletter",
-                    "The Tenant Recipes Weekly Brief", "One short email every Tuesday (CET) for people who run Microsoft 365 tenants. "
+                    "The Tenant Recipes Weekly Brief", "One short email every Thursday (CET) for people who run Microsoft 365 tenants. "
                     "Same four sections every week, so you can scan it in five minutes.", kind="page")
         + '<main class="wrap pg"><article class="prose doc"><ul>'
         '<li><strong>3 Microsoft changes you should know</strong>: what changes, from when, and what to do.</li>'
