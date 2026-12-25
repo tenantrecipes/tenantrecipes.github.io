@@ -1375,6 +1375,26 @@ background:linear-gradient(120deg,#ffe3f1 0%,#fff1d6 45%,#dff8ff 100%);box-shado
   body.tr-pdf-page{page:trpdf}
 }
 @page trpdf{size:A4;margin:14mm 14mm 16mm;@bottom-left{content:"Tenant Recipes · tenantrecipes.com";font:8pt Inter,system-ui,sans-serif;color:#5d667c}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Inter,system-ui,sans-serif;color:#5d667c}@top-right{content:""}}
+
+/* ===== Conditional Access policy check (/tools/conditional-access-check/, 2026-12-21) ===== */
+.ca-export{margin:14px 0 18px}
+.ca-form label{display:block;font-weight:650;color:var(--ink);margin:0 0 6px}
+.ca-ta{width:100%;box-sizing:border-box;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);color:var(--ink);resize:vertical;min-height:170px}
+.ca-ta:focus{outline:2px solid var(--brand);outline-offset:1px}
+.ca-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 14px}
+.ca-field input[type=text],.ca-field input[type=file]{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);color:var(--ink);font:inherit}
+.ca-tbl-wrap{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+.ca-tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.ca-tbl th,.ca-tbl td{padding:8px 10px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.ca-tbl th{font-weight:700;background:var(--bg);color:var(--ink)}
+.ca-st{display:inline-block;font:700 .72rem var(--font);text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.ca-st-on{background:var(--ok-bg);color:var(--ok)}
+.ca-st-ro{background:var(--warn-bg);color:var(--warn)}
+.ca-st-off{background:var(--line-2);color:var(--ink-2)}
+@media (max-width:680px){.ca-row{grid-template-columns:1fr}}
+@media print{body.tr-pdf-page #ca-form,body.tr-pdf-page .ca-export{display:none!important}}
+
+#ca-out .mdc-sum h2{word-break:normal;overflow-wrap:break-word}
 .art-end{margin:36px 0 8px;padding-top:22px;border-top:1px solid #e6e8ef}.art-end>.vc{margin:16px 0 0}.art-end>.cy-facts{margin:0}.art-end>:first-child{margin-top:0}
 
 /* ===== Helpful vote widget ("Was this page helpful?") inside .art-end ===== */

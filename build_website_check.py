@@ -59,7 +59,8 @@ def body(rel, fmt_date, preview=False):
         "<li>Certificate expiry, issuer, TLS versions and cipher suites cannot be read from a Worker or a browser, so they are not graded. A dedicated TLS tester covers them.</li>"
         "<li>If the site sits behind a CDN or bot filter, the answer to a data-centre request can differ from what visitors get.</li></ul>"
         '<p>Related: the <a href="' + rel + 'tools/security-check/">domain email and Microsoft 365 check</a> (SPF, DKIM, DMARC, DNS) and the '
-        '<a href="' + rel + 'tools/m365-self-assessment/">Microsoft 365 security self-assessment</a>, and the <a href="' + rel + 'ai/readiness-check/">Enterprise AI readiness check</a>. Background: <a href="' + rel + 'guides/secure-your-website.html">Secure your website</a>.</p></section>'
+        '<a href="' + rel + 'tools/m365-self-assessment/">Microsoft 365 security self-assessment</a>, the '
+        '<a href="' + rel + 'tools/conditional-access-check/">Conditional Access policy check</a>, and the <a href="' + rel + 'ai/readiness-check/">Enterprise AI readiness check</a>. Background: <a href="' + rel + 'guides/secure-your-website.html">Secure your website</a>.</p></section>'
     )
     attrs = f' data-rel="{rel}" data-endpoint="{E(RC.ENDPOINT)}" data-sitekey="{E(RC.SITEKEY)}"' + (' data-email="1"' if RC.EMAIL_ON else "")
     return (

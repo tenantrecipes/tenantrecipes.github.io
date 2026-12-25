@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-25",
+  "time": "09:57",
+  "kind": "site",
+  "type": "Tool",
+  "title": "Conditional Access policy check",
+  "blurb": "Paste or upload exported Entra ID Conditional Access policy JSON to check break-glass exclusions, lockout risks and baseline coverage. Runs in your browser: nothing is sent.",
+  "url": "tools/conditional-access-check/",
+  "text": "Conditional Access policy check JSON break-glass emergency access lockout legacy authentication phishing-resistant MFA device code flow baseline"
+ },
+ {
   "date": "2026-12-24",
   "time": "21:30",
   "kind": "site",

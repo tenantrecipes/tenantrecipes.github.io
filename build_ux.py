@@ -507,6 +507,7 @@ FREE_CHECKS = [
 
 # Homepage: browser-only admin tools added 24 Dec 2026 (path, short name). Shown as compact links under the free checks.
 ADMIN_TOOLS = [
+    ("tools/conditional-access-check/", "Conditional Access policy check"),
     ("tools/config-generator.html", "Configuration Generator &amp; CA Policy Builder"),
     ("tools/security-checker.html", "Security Configuration Checker"),
     ("tools/graph-permissions.html", "Graph Permission Explorer"),

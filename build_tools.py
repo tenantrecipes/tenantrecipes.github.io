@@ -105,6 +105,9 @@ INTERACTIVE = [
     ("tools/m365-self-assessment/", "Microsoft 365", "Microsoft 365 security self-assessment",
      "31 yes/no/not-sure questions on identity, devices, email, data and Copilot, and logging: a score per area "
      "and a prioritised action list with guide links.", "Start the assessment", True),
+    ("tools/conditional-access-check/", "Entra ID", "Conditional Access policy check",
+     "Paste or upload Entra ID Conditional Access JSON to check break-glass exclusions, lockout risks and baseline coverage in your browser.",
+     "Check CA policies", True),
     ("ai/readiness-check/", "AI &amp; Copilot", "Enterprise AI readiness check",
      "Interactive, in-browser governance checklist from your answers on tools, data, identity, DLP and approval. "
      "Nothing is sent to us.", "Start the check", True),
