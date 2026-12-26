@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-26",
+  "time": "05:08",
+  "kind": "site",
+  "type": "Site",
+  "title": "New homepage: light editorial news front",
+  "blurb": "The homepage now opens with a light news front: a CISA KEV alert strip, search and the Weekly Brief, the latest story with its Faktakort preview, and a Latest & must-read feed of news, security, tools and recipes.",
+  "url": "index.html",
+  "text": "New homepage top: light editorial news front with a slim CISA KEV alert strip and Microsoft cloud status, search across recipes, guides, CVEs, news and tools, a link to the Weekly Brief (every Thursday), quick links with counts per section, the latest story with its Faktakort preview image, and a Latest & must-read feed with recent news, a CISA KEV entry, a free tool and a recipe or guide. Works in light and dark mode."
+ },
+ {
   "date": "2026-12-25",
   "time": "09:57",
   "kind": "site",
