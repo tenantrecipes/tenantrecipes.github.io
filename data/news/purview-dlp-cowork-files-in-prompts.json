@@ -1,0 +1,49 @@
+{
+ "id": "purview-dlp-cowork-files-in-prompts",
+ "status": "published",
+ "title": "Purview DLP will check files in Copilot Cowork prompts",
+ "date": "2026-12-26",
+ "category": "Purview",
+ "summary": "MC1606436 (25 December 2026) announces that Microsoft Purview Data Loss Prevention policies for Microsoft Copilot Cowork will also evaluate files that users upload, reference or attach in prompts, including files sent to web search. Admins can block files that contain selected sensitive information types, files with specific sensitivity labels, and files that are not labeled. Public preview rolls out from mid-January to early February 2027, and general availability worldwide rolls out in early March 2027.",
+ "why": "Today, DLP for Microsoft Cowork evaluates only the text that users type into a prompt, not the files they upload. With this update, rules for the Processing prompts activity can evaluate files in the prompt, so sensitive files no longer slip past a Cowork DLP policy just because they were attached rather than pasted. The update also changes how existing sensitivity label policies apply to files in prompts, so tenants that block labeled files need to update their policies to avoid a gap in protection.",
+ "todo": [
+  "Review your existing Copilot and Cowork DLP policies that use sensitivity labels.",
+  "If you block labeled files uploaded or referenced in a Cowork prompt, add a sensitivity label condition with the same labels to a rule for the Processing prompts activity when the update reaches your tenant, and turn that rule on directly so there is no gap in protection.",
+  "Create separate rules for sensitive information types and for sensitivity labels; the two conditions cannot be combined in the same rule. Choose Block, or Block web search only.",
+  "Test new sensitive information type and unlabeled-file rules in simulation mode with a pilot group first, because they can match many files.",
+  "Check licensing: sensitivity label, unlabeled and file conditions require Microsoft 365 E5. Tell your helpdesk that Copilot may decline to use some files in prompts."
+ ],
+ "effective_note": "Public preview from mid-January 2027, expected to complete by early February 2027; general availability worldwide in early March 2027.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1606436",
+  "url": "https://mc.merill.net/message/MC1606436"
+ },
+ "related": [
+  {
+   "title": "Ignite 2026: Purview DLP to block Copilot on unlabeled files",
+   "url": "news/ignite-2026-purview-dlp-copilot-unlabeled-files.html"
+  },
+  {
+   "title": "Recipe: Purview DLP for the Copilot location",
+   "url": "recipes/purview-dlp-copilot-location.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1606436: Microsoft Purview Data Loss Prevention - Protect sensitive files in Cowork prompts and web search (25 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1606436",
+   "checked": "2026-12-26"
+  },
+  {
+   "title": "Microsoft 365 Roadmap 580459: Purview DLP - Protect sensitive files in Cowork prompts and web search",
+   "url": "https://mc.merill.net/message/RM580459",
+   "checked": "2026-12-26"
+  },
+  {
+   "title": "Microsoft Learn: Microsoft Purview DLP for Microsoft 365 Copilot and Cowork",
+   "url": "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about",
+   "checked": "2026-12-26"
+  }
+ ],
+ "last_verified": "2026-12-26"
+}
