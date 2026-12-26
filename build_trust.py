@@ -2,7 +2,7 @@
 About / Methodology / Changelog / Search pages, the site-wide search index and the Atom feed.
 Everything shown is computed from data (recipes, cyber entries, guides, data/changelog.json) at build time."""
 import json, re, datetime, pathlib, subprocess
-from html import escape as E
+from html import escape as E, unescape as U
 from urllib.parse import quote
 import site_config as C
 import build_markers as MK
@@ -29,7 +29,7 @@ NAV_PRIMARY = [("Recipes", "index.html#library"), ("Guides", "guides/index.html"
                ("Security", "security/index.html"), ("Tools", "tools/index.html"), ("Code", "code/index.html"),
                ("Policies", "policies/index.html")]
 NAV_TRUST = [("About", "about.html"), ("Contact", "contact/index.html")]
-NAV_MENU_EXTRA = [("Saved", "saved.html"), ("Roadmap &amp; deadlines", "roadmap/index.html"), ("Recipes overview", "recipes/index.html"), ("Links", "links/index.html"), ("What's new", "changelog/index.html"),
+NAV_MENU_EXTRA = [("Saved", "saved.html"), ("Roadmap & deadlines", "roadmap/index.html"), ("Recipes overview", "recipes/index.html"), ("Links", "links/index.html"), ("What's new", "changelog/index.html"),
                   ("Status", "status/index.html"), ("Newsletter", "newsletter.html")]
 
 
@@ -193,7 +193,9 @@ def footer(rel, guide_slug, path="", title="", updated=None):
 
 # ---------------------------------------------------------------- per-page trust pieces
 def crumbs(rel, path, items):
-    """items: list of (label, href-or-None). Renders visible breadcrumbs + schema.org BreadcrumbList."""
+    """items: list of (label, href-or-None). Renders visible breadcrumbs + schema.org BreadcrumbList.
+    Labels may be plain text ("A & B") or already HTML-escaped ("A &amp; B"); both render as "A &amp; B" (never "A &amp;amp; B")."""
+    items = [(U(str(t)), h) for t, h in items]
     vis = " / ".join(f'<a href="{h}">{esc(t)}</a>' if h else f'<span aria-current="page">{esc(t)}</span>' for t, h in items)
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": []}
     for i, (t, h) in enumerate(items, 1):

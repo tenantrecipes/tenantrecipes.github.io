@@ -22,7 +22,7 @@ and injects inline style attributes, which the site CSP (style-src 'self' + hash
 would block. assets/diagram.js adds the click-to-explore behaviour.
 """
 import json
-from html import escape as E
+from html import escape as E, unescape as U
 
 VERIFIED = "2026-12-24"
 
@@ -369,7 +369,7 @@ def _sources(path):
 
 def _hero(T, rel, path, kicker, title, lead):
     crumbs = [("Home", rel + "index.html"), ("Tools", rel + "tools/index.html"), (title, None)]
-    return T.page_hero(rel, T.crumbs_dark(rel, path, crumbs), T.icon("shield") + kicker, esc(title), lead, kind="page")
+    return T.page_hero(rel, T.crumbs_dark(rel, path, crumbs), T.icon("shield") + kicker, esc(U(title)), lead, kind="page")  # title may already be HTML-escaped: never double-escape
 
 
 def _others(rel, here):
