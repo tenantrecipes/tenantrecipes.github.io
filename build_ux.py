@@ -444,18 +444,193 @@ def home_front(rel, R, guides, quick, CYL, tools, pols, last_verified):
          else f'<a class="hm-tile hm-tile-st" href="{href}"><strong>Status</strong><span>{label}</span></a>')
         for href, n, label in tiles)
     _ = last_verified
+    # Light editorial news front replaces the old status bar + Latest news / Latest guides panels.
+    # The section-count tiles moved into the front as quick-jump pills, so hm-dest is not repeated below.
     return (
-        f'<section class="hm" aria-labelledby="hx-title">'
-        f'<h1 id="hx-title" class="sr">Tenant Recipes</h1>'
-        f'<div class="st-bar"><div class="st-bar-in">{BST.pill(rel)}</div></div>'
-        f'<div class="wrap hm-body"><div class="hm-in">'
-        f'{NW.latest_panel(rel, esc, T.fmt, CYL, 5)}'
-        f'{latest_guides_panel(rel, guides, 5)}'
-        f'</div></div></section>'
-        + home_whats_new("") + free_checks("") + new_guides("", guides)
-        + f'<div class="wrap hm-dest hm-dest-below" role="navigation" aria-label="Site sections">{dest}</div>'
+        home_editorial(rel, R, guides, quick, CYL, tools, pols)
++ home_whats_new("") + free_checks("") + new_guides("", guides)
     )
 
+
+
+# ---------------------------------------------------------------- homepage: light editorial news front (draft 2026-12-26)
+# Combines the bright, welcoming light look (proposal A) with the editorial news-front layout (v2 proposal 1).
+# Everything shown is read from the site data at build time: news (data/news), KEV entries (data/cyber),
+# changelog (data/changelog.json), guides and recipes. Nothing is hard-coded.
+
+def _ed_og(url):
+    """Path of the Faktakort OG card for a site URL, or None if the card does not exist."""
+    import pathlib
+    p = url.split("#")[0]
+    if p.endswith("/"):
+        p += "index.html"
+    if not p.endswith(".html"):
+        return None
+    slug = p[:-5].replace("/", "--")
+    root = pathlib.Path(__file__).resolve().parent
+    return "assets/og/p/" + slug + ".jpg" if (root / "assets" / "og" / "p" / (slug + ".jpg")).exists() else None
+
+
+def _ed_short(s, n=190):
+    s = " ".join(str(s or "").split())
+    if len(s) <= n:
+        return s
+    cut = s[:n].rsplit(" ", 1)[0].rstrip(",;:.")
+    return cut + "\u2026"
+
+
+def _ed_items(CYL, R, guides):
+    """Return (lead, feed[4], alert) dicts with keys url, title, summary, date, label, kind, date_label."""
+    import build_news as NW
+    import build_tiers as TR
+    import build_trust as TT
+    allt = NW.items(CYL)
+    ms = {v["id"] for v in CYL if "Microsoft" in (v.get("vendor") or "")}
+    track = [e for e in allt if e["kind"] == "news" or e["id"] in ms]
+
+    def from_news(e):
+        if e["kind"] == "vuln":
+            lab = "Security \u00b7 CISA KEV" if e.get("kev") else "Security"
+            dl = ("Added to CISA KEV " if e.get("kev") else "Published ") + T.fmt(e["date"])
+            kind = "kev"
+        else:
+            lab = "News \u00b7 " + e["category"]
+            dl = T.fmt(e["date"])
+            kind = "news"
+        return {"url": e["u"], "title": e["title"], "summary": e.get("summary") or "", "date": e["date"],
+                "label": lab, "kind": kind, "date_label": dl}
+
+    lead = from_news(track[0]) if track else None
+    used = {lead["url"]} if lead else set()
+
+    # Latest exploited vulnerability (CISA KEV first), for the alert strip and the security slot in the feed.
+    kev = [e for e in allt if e["kind"] == "vuln"]
+    kev.sort(key=lambda e: (bool(e.get("kev")), e["date"]), reverse=True)
+    alert = from_news(kev[0]) if kev else None
+
+    feed = []
+    nxt = next((e for e in track[1:] if e["u"] not in used), None)
+    if nxt:
+        feed.append(from_news(nxt)); used.add(nxt["u"])
+    # Prefer a KEV entry that is not already the alert-strip headline, so the strip and the feed do not repeat.
+    k = next((e for e in kev if e["u"] not in used and (not alert or e["u"] != alert["url"])), None)         or next((e for e in kev if e["u"] not in used), None)
+    if k:
+        feed.append(from_news(k)); used.add(k["u"])
+
+    tool = None
+    for x in TT._changelog_sorted():
+        u = x.get("url") or ""
+        if (x.get("type") or "").lower() in ("tool", "tools") and u.startswith("tools/") and u not in ("tools/index.html",) and u not in used:
+            tool = {"url": u, "title": TT._wn_title(x), "summary": TT._wn_blurb(x), "date": x["date"],
+                    "label": "Free tool", "kind": "tool", "date_label": T.fmt(x["date"])}
+            break
+    if tool:
+        feed.append(tool); used.add(tool["url"])
+
+    cands = []
+    if guides:
+        g = sorted(guides, key=lambda g: (g.PUBLISHED, g.SLUG), reverse=True)[0]
+        cands.append({"url": "guides/" + g.SLUG + ".html", "title": g.TITLE, "summary": g.DESC, "date": g.PUBLISHED,
+                      "label": TR.label(TR.guide_tier(g)), "kind": "guide", "date_label": T.fmt(g.PUBLISHED)})
+    if R:
+        r = sorted(R, key=lambda r: (r.get("updated") or r.get("created") or "", r["id"]), reverse=True)[0]
+        d = r.get("updated") or r.get("created") or ""
+        cands.append({"url": "recipes/" + r["id"] + ".html", "title": r["title"], "summary": r.get("problem") or "",
+                      "date": d, "label": "Recipe \u00b7 " + r["category"], "kind": "recipe",
+                      "date_label": ("Updated " if r.get("updated") else "") + T.fmt(d) if d else ""})
+    cands = [c for c in cands if c["url"] not in used]
+    cands.sort(key=lambda c: c["date"], reverse=True)
+    if cands:
+        feed.append(cands[0]); used.add(cands[0]["url"])
+
+    # Fill up to 4 from the Microsoft news track if a slot was empty.
+    for e in track:
+        if len(feed) >= 4:
+            break
+        if e["u"] not in used:
+            feed.append(from_news(e)); used.add(e["u"])
+    return lead, feed[:4], alert
+
+
+def home_editorial(rel, R, guides, quick, CYL, tools, pols):
+    import pathlib
+    import build_news as NW
+    import build_status as BST
+    import build_aihub as AIH
+    lead, feed, alert = _ed_items(CYL, R, guides)
+    arrow = ('<svg class="ef-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false">'
+             '<path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5"/></svg>')
+
+    strip = ""
+    if alert:
+        kev_tag = "CISA KEV" if alert["label"].endswith("KEV") else "Security alert"
+        strip = (f'<a class="ef-alert-a" href="{rel}{esc(alert["url"])}"><span class="ef-alert-k">'
+                 f'<svg class="ef-bolt" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M11 2L4 11h5l-1 7 7-9h-5z"/></svg>'
+                 f'{kev_tag}</span><span class="ef-alert-t">{esc(alert["title"])}</span>'
+                 f'<span class="ef-alert-d">{esc(alert["date_label"])}</span>{arrow}</a>')
+    top = (f'<div class="ef-strip"><div class="ef-w ef-strip-in">{strip}'
+           f'<span class="ef-status">{BST.pill(rel)}</span></div></div>')
+
+    lead_html = ""
+    if lead:
+        img = _ed_og(lead["url"])
+        pic = (f'<a class="ef-lead-img" href="{rel}{esc(lead["url"])}" tabindex="-1" aria-hidden="true">'
+               f'<img src="{rel}{img}" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></a>') if img else ""
+        lead_html = (f'<article class="ef-lead">{pic}<div class="ef-lead-b">'
+                     f'<p class="ef-meta"><span class="ef-tag ef-k-{lead["kind"]}">{esc(lead["label"])}</span>'
+                     f'<time datetime="{esc(lead["date"])}">{esc(lead["date_label"])}</time></p>'
+                     f'<h2 id="ef-lead-h" class="ef-lead-h"><a href="{rel}{esc(lead["url"])}">{esc(lead["title"])}</a></h2>'
+                     f'<p class="ef-lead-d">{esc(_ed_short(lead["summary"], 230))}</p>'
+                     f'<a class="ef-more" href="{rel}{esc(lead["url"])}">Read the full story {arrow}</a>'
+                     f'</div></article>')
+
+    lis = ""
+    for f in feed:
+        img = _ed_og(f["url"])
+        th = (f'<span class="ef-thumb"><img src="{rel}{img}" alt="" width="1200" height="630" decoding="async"></span>') if img else '<span class="ef-thumb"></span>'
+        tm = f'<time datetime="{esc(f["date"])}">{esc(f["date_label"])}</time>' if f["date"] else ""
+        lis += (f'<li><a class="ef-fi" href="{rel}{esc(f["url"])}">{th}<span class="ef-ft">'
+                f'<span class="ef-meta"><span class="ef-tag ef-k-{f["kind"]}">{esc(f["label"])}</span>{tm}</span>'
+                f'<b>{esc(f["title"])}</b></span></a></li>')
+    n_news = len(NW.items(CYL))
+    rail = (f'<aside class="ef-rail" aria-labelledby="ef-rail-h"><div class="ef-rail-sh">'
+            f'<h2 id="ef-rail-h">Latest &amp; must-read</h2><a href="{rel}news/index.html">All {n_news} news &amp; retirements {arrow}</a></div>'
+            f'<ol class="ef-feed">{lis}</ol></aside>')
+
+    n_guides = len(guides) + (1 if quick is not None else 0)
+    n_expl = sum(1 for e in CYL if e["type"] == "vulnerability" and e.get("exploited"))
+    n_code = len(list((pathlib.Path(__file__).resolve().parent / "data" / "code").glob("*.json")))
+    pills = [
+        (f"{rel}#library", len(R), "Recipes"),
+        (f"{rel}guides/index.html", n_guides, "Guides"),
+        (f"{rel}news/index.html", n_news, "News &amp; retirements"),
+        (f"{rel}security/index.html#watch", n_expl, "Vulnerability watch"),
+        (f"{rel}tools/index.html", len(tools), "Security tools"),
+        (f"{rel}policies/index.html", len(pols), "Policy templates"),
+        (f"{rel}code/index.html", n_code, "Code library"),
+        (f"{rel}ai/index.html", len(AIH.TRACKS), "AI reading paths"),
+    ]
+    pill_html = "".join(f'<li><a class="ef-pill" href="{h}"><b>{n}</b> {lab}</a></li>' for h, n, lab in pills)
+    bar = (f'<div class="ef-w ef-bar">'
+           f'<form class="ef-search fd-s" action="{rel}search/index.html" method="get" role="search">{T.icon("search")}'
+           f'<label class="sr" for="ef-q">Search all recipes, guides, vulnerabilities, news and tools</label>'
+           f'<input id="ef-q" name="q" type="search" placeholder="Search recipes, guides, CVEs, news and tools\u2026" autocomplete="off" data-sx>'
+           f'<button class="btn p" type="submit">Search</button></form>'
+           f'<a class="ef-nl" href="{rel}newsletter.html"><span class="ef-nl-i" aria-hidden="true">'
+           f'<svg viewBox="0 0 20 20" focusable="false"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3 6l7 5 7-5"/></svg></span>'
+           f'<span class="ef-nl-t"><b>Weekly Brief</b><span>Free \u00b7 Every Thursday</span></span>'
+           f'<span class="ef-nl-go">Subscribe {arrow}</span></a>'
+           f'</div>'
+           f'<nav class="ef-w ef-pills" aria-label="Site sections"><ul>{pill_html}</ul></nav>')
+
+    return (f'<section class="ef" aria-labelledby="ef-lead-h">'
+            f'<h1 class="sr">Tenant Recipes: practical Microsoft 365 fixes, ready to use</h1>'
+            f'<div class="ef-bg" aria-hidden="true"></div>'
+            f'{top}'
+            f'<div class="ef-w ef-intro"><p class="ef-eyebrow"><span class="ef-dot" aria-hidden="true"></span>Fact-checked for Microsoft 365 admins</p></div>'
+            f'{bar}'
+            f'<div class="ef-w ef-grid">{lead_html}{rail}</div>'
+            f'</section>')
 
 
 # ---------------------------------------------------------------- homepage: "New on Tenant Recipes" (draft 2026-12-24)
@@ -564,7 +739,7 @@ def new_guides(rel, guides):
         f'<li><a href="{rel}guides/{g.SLUG}.html" title="{esc(g.TITLE)}">{esc(g.SHORT)}</a></li>' for g in items)
     n = len(items)
     label = f'{n} guide{"s" if n != 1 else ""} published {T.fmt(newest)}'
-    return (f'<section class="wrap ng" id="new-guides" aria-labelledby="ng-h">'
+    return (f'<section class="wrap ng" id="new-guides" aria-labelledby="ng-h"><span id="latest-guides" class="ef-anchor" aria-hidden="true"></span>'
             f'<div class="nw-sh-row"><div><h2 id="ng-h">New guides</h2>'
             f'<p class="ng-sub"><time datetime="{newest}">{label}</time></p></div>'
             f'<a href="{rel}guides/index.html">All guides →</a></div>'
