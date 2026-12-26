@@ -1,4 +1,5 @@
-"""Every page needs a unique <title>, a unique meta description (<=160 chars), og/twitter tags and an og:image file that exists."""
+"""Every page needs a unique <title>, a unique meta description (<=160 chars), og/twitter tags and an og:image file that exists.
+Also fails if visible HTML contains a double-escaped entity such as &amp;amp; (script/style/code/pre excluded)."""
 import re, sys, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -35,9 +36,23 @@ for f in sorted(DIST.rglob("*.html")):
     # every content page should have its own OG image (DESIGN.md); generic images only mean a card was not rendered yet
     if img and p not in ("index.html", "search.html", "changelog.html") and re.search(r"/assets/(og-image\.png|og/(cat-[a-z-]+|security|guides)\.png)$", img.group(1)):
         warns.append(f"{p}: generic og:image (run python3 build.py on a machine with Chrome + Pillow and commit assets/og/p/)")
+# double-escaped entities in visible HTML (e.g. "Roadmap &amp;amp; deadlines" shows as "Roadmap &amp; deadlines").
+# <script>, <style>, <code> and <pre> are skipped: code samples may legitimately show a literal "&amp;amp;".
+DOUBLE_ESC = re.compile(r"&amp;(?:amp|lt|gt|quot|apos|nbsp|#\d+|#x[0-9a-fA-F]+);", re.I)
+SKIP_BLOCKS = re.compile(r"<(script|style|code|pre)\b[^>]*>.*?</\1\s*>|<!--.*?-->", re.I | re.S)
+double_pages = 0
+for f in sorted(DIST.rglob("*.html")):
+    h = SKIP_BLOCKS.sub(" ", f.read_text())
+    hits = DOUBLE_ESC.findall(h)
+    if hits:
+        double_pages += 1
+        for m in DOUBLE_ESC.finditer(h):
+            ctx = re.sub(r"\s+", " ", h[max(0, m.start() - 50):m.end() + 30])
+            errs.append(f"{f.relative_to(DIST)}: double-escaped entity {m.group(0)} in visible HTML: ...{ctx}...")
 errs += [f"duplicate title on {v}" for k, v in titles.items() if len(v) > 1]
 errs += [f"duplicate description on {v}" for k, v in descs.items() if len(v) > 1]
 print(f"Checked meta on {sum(len(v) for v in titles.values())} pages: {len(errs)} problems")
+print(f"Checked visible HTML for double-escaped entities (&amp;amp; etc.): {double_pages} pages with problems")
 for e in errs:
     print("  META", e)
 if warns:
