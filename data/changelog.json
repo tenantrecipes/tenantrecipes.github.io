@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-26",
+  "time": "20:16",
+  "kind": "site",
+  "type": "Site",
+  "title": "Weekly Brief signup on the check tools",
+  "blurb": "The Conditional Access check, domain & DNS security check, website security check and Microsoft 365 self-assessment now show a Weekly Brief signup beside Download as PDF, replacing the disabled \"Email me the PDF\" form. The PDF box also works in dark mode.",
+  "url": "tools/conditional-access-check/",
+  "text": "Weekly Brief signup newsletter check tools Conditional Access check security check website security check Microsoft 365 self-assessment Download as PDF dark mode"
+ },
+ {
+  "date": "2026-12-26",
   "time": "05:08",
   "kind": "site",
   "type": "Site",
