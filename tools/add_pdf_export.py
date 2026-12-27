@@ -14,6 +14,7 @@ restores the old disabled form on the tools."""
 import hashlib, html, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import site_config as C
+import newsletter as NL
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = pathlib.Path(os.environ["TR_DIST"]).resolve() if os.environ.get("TR_DIST") else ROOT / "dist"
@@ -58,14 +59,8 @@ def signup_block(rel, source):
         '<h3 id="tr-pdf-nl-h">Keep your tenant up to date</h3>'
         '<p class="fine">Get the Tenant Recipes Weekly Brief: Microsoft 365 changes, security updates and one tip to try in your tenant, '
         'once a week. Subscribing is optional. You can always download or print your results as a PDF with “Download as PDF”.</p>'
-        f'<form class="bd-form tr-pdf-nl-f" action="https://buttondown.com/api/emails/embed-subscribe/{E(BD_USER)}" method="post" target="_blank" aria-labelledby="tr-pdf-nl-h">'
-        f'<label class="sr" for="tr-pdf-nl-email">Email address</label>'
-        '<input id="tr-pdf-nl-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com">'
-        '<input type="hidden" name="embed" value="1">'
-        f'<input type="hidden" name="metadata__source" value="{E(source)}">'
-        '<button class="btn p" type="submit">Subscribe</button></form>'
-        f'<p class="fine">Free. Unsubscribe anytime. See the <a href="{rel}privacy.html">privacy policy</a> and '
-        f'<a href="{rel}newsletter-sample.html">a sample issue</a>.</p>'
+        + NL.render_newsletter_form(source, field_id="tr-pdf-nl-email", variant="pdf", labelledby="tr-pdf-nl-h")
+        + NL.privacy_note(rel, sample=True) +
         '</div>')
 
 def mail_block(rel, kind):

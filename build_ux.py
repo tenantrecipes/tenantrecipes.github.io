@@ -4,6 +4,7 @@ Open Graph image selection. Everything is computed from the site data at build t
 import re, json, datetime, sys
 from html import escape as E
 import site_config as C
+import newsletter as NL
 import build_trust as T
 
 SITE = C.SITE_URL.rstrip("/")
@@ -346,15 +347,10 @@ def screenshots(r, rel):
 
 # ---------------------------------------------------------------- newsletter CTA
 def news_mid(rel, source):
-    u = esc(C.BUTTONDOWN_USERNAME)
     return (f'<aside class="nm" aria-label="Newsletter"><div class="nm-t"><p class="nm-h">Get changes like this in your inbox</p>'
             f'<p>The Tenant Recipes Weekly Brief: 3 Microsoft changes, 2 security updates, 1 configuration tip and 1 thing to review in your tenant. 5 minutes, no fluff. '
             f'<a href="{rel}newsletter-sample.html">See a sample issue</a>.</p></div>'
-            f'<form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/{u}" method="post" target="_blank">'
-            f'<label class="sr" for="nm-{source}">Email address</label>'
-            f'<input id="nm-{source}" type="email" name="email" required autocomplete="email" placeholder="you@company.com">'
-            f'<input type="hidden" name="embed" value="1"><input type="hidden" name="metadata__source" value="mid-{esc(source)}">'
-            f'<button class="btn p" type="submit">Subscribe</button></form></aside>')
+            + NL.render_newsletter_form("mid-" + source, field_id="nm-" + source) + '</aside>')
 
 
 # ---------------------------------------------------------------- homepage finder + Start here

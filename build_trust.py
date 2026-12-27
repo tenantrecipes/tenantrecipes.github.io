@@ -5,6 +5,7 @@ import json, re, datetime, pathlib, subprocess
 from html import escape as E, unescape as U
 from urllib.parse import quote
 import site_config as C
+import newsletter as NL
 import build_markers as MK
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -150,15 +151,10 @@ def ad_slot(name):
 def footer_cta(rel):
     """Discreet footer box: Weekly Brief signup (existing Buttondown form) + 'Sponsor Tenant Recipes' -> contact page.
     DRAFT 2026-11-18, not yet approved. No prices or numbers."""
-    u = esc(C.BUTTONDOWN_USERNAME)
     return ('<div class="sf-cta" role="region" aria-label="Weekly Brief and sponsorship">'
             '<div class="sf-cta-nl"><p><strong>Weekly Brief</strong> · Microsoft 365 changes, security updates and one tip to try in your tenant. '
             f'Free, once a week. <a href="{rel}newsletter-sample.html">See a sample</a>.</p>'
-            f'<form class="bd-form sf-cta-f" action="https://buttondown.com/api/emails/embed-subscribe/{u}" method="post" target="_blank">'
-            '<label class="sr" for="bd-email-sf">Email address</label>'
-            '<input id="bd-email-sf" type="email" name="email" required autocomplete="email" placeholder="you@company.com">'
-            '<input type="hidden" name="embed" value="1"><input type="hidden" name="metadata__source" value="footer">'
-            '<button class="sf-cta-b" type="submit">Subscribe</button></form></div>'
+            + NL.render_newsletter_form("footer", field_id="bd-email-sf", variant="footer") + '</div>'
             '<div class="sf-cta-sp"><p><strong>Sponsor Tenant Recipes</strong> · Want to support independent, fact-checked content for Microsoft 365 admins? '
             'Sponsorships are clearly labelled and never include subscriber data.</p>'
             f'<a class="sf-cta-l" href="{rel}contact/index.html">Sponsor Tenant Recipes →</a></div></div>')
