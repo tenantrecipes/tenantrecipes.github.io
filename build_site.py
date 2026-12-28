@@ -55,8 +55,10 @@ import macos_filevault_firewall_compliance_intune as GMACSEC
 import apple_software_updates_ddm_intune as GAPPUPD
 import intune_app_protection_byod as GMAMBYOD
 import entra_id_protection_risk_policies as GIDPRISK
+import defender_asr_rules_intune as GASR
+import stop_sharepoint_oversharing_copilot as GSPOVER
 import quick_copilot_license_checks as Q
-GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS, GDNSSEC, GPIM, GMDO, GCONSENT, GAUDIT, GCOMPL, GSYNC, GGUEST, GDLP, GMDEONB, GOUTSPAM, GMACADE, GMACPSSO, GMACSEC, GAPPUPD, GMAMBYOD, GIDPRISK]
+GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS, GDNSSEC, GPIM, GMDO, GCONSENT, GAUDIT, GCOMPL, GSYNC, GGUEST, GDLP, GMDEONB, GOUTSPAM, GMACADE, GMACPSSO, GMACSEC, GAPPUPD, GMAMBYOD, GIDPRISK, GASR, GSPOVER]
 import build_cyber as CY
 import build_trust as T
 import build_ux as UX
