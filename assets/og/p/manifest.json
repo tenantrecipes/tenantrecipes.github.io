@@ -515,6 +515,7 @@
  "security--zyxel-gs1900-cgi-overflow-cve-2026-7273": "0e22f083808339e6",
  "status--index": "d6ca4b9d75dcb63d",
  "tools--aadinternals": "049cda0e2e619738",
+ "tools--ai-tool-risk-triage--index": "fdfc28d3109bec41",
  "tools--amass": "79ed0f561e0c789b",
  "tools--azure-devops-service-connection-trust-review": "f9f8efbb931f1b72",
  "tools--azure-naming": "d82c966e932026fa",

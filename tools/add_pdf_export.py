@@ -25,7 +25,7 @@ if MODE not in ("soon", "on", "off"):
 ENDPOINT = (getattr(C, "REPORT_ENDPOINT", "") or "").strip().rstrip("/")
 TOOLS = ["tools/security-check/index.html", "tools/website-security-check/index.html",
          "tools/m365-self-assessment/index.html", "tools/conditional-access-check/index.html",
-         "tools/copilot-readiness-check/index.html", "tools/mail-dns-checker.html"]
+         "tools/copilot-readiness-check/index.html", "tools/ai-tool-risk-triage/index.html", "tools/mail-dns-checker.html"]
 E = html.escape
 TOOL_SIGNUP = bool(getattr(C, "TOOL_SIGNUP_ENABLED", True))
 BD_USER = (getattr(C, "BUTTONDOWN_USERNAME", "") or "").strip()

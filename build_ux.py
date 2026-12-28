@@ -1524,6 +1524,7 @@ def enhance_page_html(html_str, path, og_type="website"):
                 "tools/website-security-check/index.html",
                 "tools/m365-self-assessment/index.html",
                 "tools/copilot-readiness-check/index.html",
+                "tools/ai-tool-risk-triage/index.html",
             )))
         or path == "ai/readiness-check/index.html"
     )
