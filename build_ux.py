@@ -444,6 +444,7 @@ def home_front(rel, R, guides, quick, CYL, tools, pols, last_verified):
     # The section-count tiles moved into the front as quick-jump pills, so hm-dest is not repeated below.
     return (
         home_editorial(rel, R, guides, quick, CYL, tools, pols)
++ AIH.home_promo(rel)  # Enterprise AI spotlight right after the news front (draft 2026-12-28)
 + home_whats_new("") + free_checks("") + new_guides("", guides)
     )
 

@@ -2396,3 +2396,45 @@ header.sh .logo{min-height:44px}
 @media (pointer:coarse){
 .car-dot::after{inset:-14px -7px}
 }
+/* ---- AI spotlight: nav "AI" pill, menu + footer AI links, homepage Enterprise AI section (draft 2026-12-28) ---- */
+.nv-l>a.nv-ai,.nv-md a.nv-ai{display:inline-flex;align-items:center;gap:6px}
+.nv-l>a.nv-ai{color:#4a2bb0;background:#f1ecff;border:1px solid #d9ccff;padding:4px 6px 4px 11px}
+.nv-l>a.nv-ai:hover{background:#e6dcff;color:#3b1f96}
+.nv-badge-ai{color:#4a2bb0;background:#fff;border-color:#d9ccff}
+.nv-md a.nv-ai{color:#4a2bb0;background:#f1ecff;border:1px solid #d9ccff}
+.nv-md a.nv-ai:hover,.nv-md a.nv-ai:focus-visible{background:#e6dcff;color:#3b1f96}
+header.sh .nv-md a.nv-ai-sub{padding-left:28px;font-size:.94rem}
+footer.sf a.sf-ai{color:#fff;font-weight:700}
+footer.sf a.sf-ai::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#b69bff;margin-right:7px;vertical-align:middle}
+.ai-spot{padding-top:26px}
+.ai-spot-in{display:block;padding:24px 26px}
+.ai-spot-hd{display:flex;gap:18px 32px;align-items:center;justify-content:space-between}
+.ai-spot h2{font-size:1.55rem;line-height:1.2;color:var(--brand-ink)}
+.ai-spot-b{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.ai-spot .ai-spot-g{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ai-spot-n{padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
+.ai-spot-nh{margin:0 0 8px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5b34c9}
+.ai-spot-n ul{list-style:none;margin:0;padding:0}
+.ai-spot-n li+li{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-2)}
+.ai-spot-n li a{display:block;text-decoration:none;color:var(--brand-ink);font-weight:600;font-size:.92rem;line-height:1.35}
+.ai-spot-n li a:hover span{text-decoration:underline}
+.ai-spot-n time{display:block;font-size:.76rem;font-weight:600;color:var(--ink-3)}
+.ai-spot .ai-spot-nf{margin:12px 0 0;font-size:.86rem}
+.ai-spot-nf a{font-weight:600}
+@media (max-width:900px){.ai-spot-b{grid-template-columns:1fr}}
+@media (max-width:760px){.ai-spot-in{padding:18px}.ai-spot-hd{flex-direction:column;align-items:flex-start}.ai-spot h2{font-size:1.3rem}.ai-spot .ai-spot-g{grid-template-columns:1fr}}
+html[data-theme="dark"] .nv-l>a.nv-ai,html[data-theme="dark"] .nv-md a.nv-ai{color:#d9ccff;background:#241c47;border-color:#4b3d86}
+html[data-theme="dark"] .nv-l>a.nv-ai:hover,html[data-theme="dark"] .nv-md a.nv-ai:hover{background:#2f2559;color:#fff}
+html[data-theme="dark"] .nv-badge-ai{color:#e4d9ff;background:#332763;border-color:#5a4a99}
+html[data-theme="dark"] .ai-promo-in{border-color:#3d3268;background:linear-gradient(135deg,#1a1633,#121a30)}
+html[data-theme="dark"] .ai-spot h2{color:var(--ink)}
+html[data-theme="dark"] .ai-kind{background:#2a2150;color:#d3c4ff}
+html[data-theme="dark"] .ai-spot-nh{color:#c4b2ff}
+html[data-theme="dark"] .ai-spot-n li a{color:#cfe0ff}
+html[data-theme="dark"] .ai-gap{background:#171a30}
+/* Desktop bar 1101-1365 px: the added AI item must not push the bar past the viewport (main already overflows below ~1240). */
+@media (min-width:1101px) and (max-width:1365px){.nv-l>a,.nv>a{padding-left:7px;padding-right:7px}.nv-l{gap:2px}.nv-l>a.nv-ai{padding-left:9px;padding-right:5px}}
+
+/* Menu panel: outrank "header.sh .nv-md a" so the AI entry keeps its accent colour in light mode. */
+header.sh .nv-md a.nv-ai,header.sh .nv-md a.nv-ai:hover,header.sh .nv-md a.nv-ai:focus-visible{color:#4a2bb0}
+html[data-theme="dark"] header.sh .nv-md a.nv-ai{color:#d9ccff}

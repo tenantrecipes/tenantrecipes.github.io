@@ -27,7 +27,7 @@ def fmt(iso):
 # ---------------------------------------------------------------- header / footer
 # Desktop bar: primary sections, then About and Contact. Links, What's new and Status
 # stay in the overflow menu (and the footer) so the bar still fits a typical laptop.
-NAV_PRIMARY = [("Recipes", "index.html#library"), ("Guides", "guides/index.html"), ("News", "news/index.html"),
+NAV_PRIMARY = [("AI", "ai/index.html"), ("Recipes", "index.html#library"), ("Guides", "guides/index.html"), ("News", "news/index.html"),
                ("Security", "security/index.html"), ("Tools", "tools/index.html"), ("Code", "code/index.html"),
                ("Policies", "policies/index.html")]
 NAV_TRUST = [("About", "about.html"), ("Contact", "contact/index.html")]
@@ -44,17 +44,28 @@ NAV_CHECKS = [  # interactive checks that run on this site; listed in the menu p
 ]
 
 
-def _nav_anchors(rel, items):
-    # "Tools" gets a small badge so the interactive checks are easy to spot (draft 2026-12-14)
-    return "".join(f'<a href="{rel}{u}"' + (' class="nv-tools"' if u == "tools/index.html" else '') + f'>{esc(t)}'
-                   + ('<span class="nv-badge" aria-hidden="true">Checks</span>' if u == "tools/index.html" else '')
-                   + '</a>' for t, u in items)
+def _nav_anchors(rel, items, ai_group=False):
+    """"Tools" gets a small badge so the interactive checks are easy to spot (draft 2026-12-14).
+    "AI" (Enterprise AI hub) comes first with a subtle accent pill (draft 2026-12-28); in the menu panel
+    (ai_group=True) it is followed by a link to the AI readiness check."""
+    out = []
+    for t, u in items:
+        if u == "tools/index.html":
+            out.append(f'<a href="{rel}{u}" class="nv-tools">{esc(t)}<span class="nv-badge" aria-hidden="true">Checks</span></a>')
+        elif u == "ai/index.html":
+            out.append(f'<a href="{rel}{u}" class="nv-ai" title="Enterprise AI hub">{esc(t)}<span class="nv-badge nv-badge-ai" aria-hidden="true">Hub</span></a>')
+            if ai_group:
+                out.append(f'<a class="nv-sub nv-ai-sub" href="{rel}ai/readiness-check/">AI readiness check</a>')
+        else:
+            out.append(f'<a href="{rel}{u}">{esc(t)}</a>')
+    return "".join(out)
 
 
 def _nav_menu(rel):
-    """Menu panel: sections, then the interactive checks grouped under Tools, then the extra and trust links."""
+    """Menu panel: sections (AI first, with the AI readiness check under it), then the interactive checks
+    grouped under Tools, then the extra and trust links."""
     checks = "".join(f'<a class="nv-sub" href="{rel}{u}">{t}</a>' for t, u in NAV_CHECKS)
-    return (_nav_anchors(rel, NAV_PRIMARY)
+    return (_nav_anchors(rel, NAV_PRIMARY, ai_group=True)
             + f'<section class="nv-grp" aria-label="Interactive checks"><p class="nv-grp-h">Interactive checks</p>{checks}</section>'
             + _nav_anchors(rel, NAV_MENU_EXTRA + NAV_TRUST))
 
@@ -162,7 +173,7 @@ def footer_cta(rel):
 
 
 def footer(rel, guide_slug, path="", title="", updated=None):
-    col = lambda h, links: (f'<div><p class="footer-heading">{h}</p><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in links) + '</ul></div>')
+    col = lambda h, links: (f'<div><p class="footer-heading">{h}</p><ul>' + "".join(f'<li><a href="{u}"' + (' class="sf-ai"' if len(l) > 2 else '') + f'>{t}</a></li>' for l in links for t, u in [l[:2]]) + '</ul></div>')
     rep = report_url(path, title or C.SITE_NAME, rel) if path else form_url(rel, topic="error")
     bar = (f'<div class="sf-pg"><span>{icon("clock")}Last updated <time datetime="{updated}">{fmt(updated)}</time></span>'
            f'<a href="{rel}methodology.html">{icon("shield")}Methodology: how we verify</a>'
@@ -173,10 +184,11 @@ def footer(rel, guide_slug, path="", title="", updated=None):
             f'<div class="sf-brand"><img src="{rel}assets/logo-dark.svg" alt="Tenant Recipes" width="140" height="32" loading="lazy" decoding="async">'
             '<p>Fact-checked AI &amp; security recipes for Microsoft 365 admins. An independent project — not affiliated with Microsoft or any vendor.</p>'
             f'<p class="sf-ed">{EDITOR}</p></div>'
-            + col("Content", [("Recipes", f"{rel}index.html#library"), ("Guides", f"{rel}guides/index.html"),
+            + col("Content", [("Enterprise AI hub", f"{rel}ai/index.html", "ai"), ("AI readiness check", f"{rel}ai/readiness-check/", "ai"), ("AI link department", f"{rel}links/ai/index.html", "ai"),
+                              ("Recipes", f"{rel}index.html#library"), ("Guides", f"{rel}guides/index.html"),
                               ("Secure Copilot rollout", f"{rel}guides/{guide_slug}.html"), ("Windows 11 CIS hardening", f"{rel}guides/windows-11-cis-hardening.html"), ("Cloud hardening + adversary emulation", f"{rel}guides/cloud-hardening-adversary-emulation.html"), ("Azure Arc onboarding at scale", f"{rel}guides/azure-arc-onboarding-enterprise-scale.html"), ("Azure Update Manager at scale", f"{rel}guides/azure-update-manager-enterprise-patching.html"), ("Admin By Request: just-in-time admin", f"{rel}guides/admin-by-request-endpoint-privilege.html"),
                               ("Entra Private Access: replace VPN", f"{rel}guides/entra-private-access-vpn-replacement.html"), ("AD CS hardening (Tier 0)", f"{rel}guides/adcs-hardening-tier0.html"), ("Admin By Request: Intune Win32 packaging", f"{rel}guides/admin-by-request-intune-win32-packaging.html"), ("News &amp; retirements", f"{rel}news/index.html"), ("Microsoft cloud status", f"{rel}status/index.html"), ("Security &amp; vulnerability watch", f"{rel}security/index.html"), ("Security tools &amp; testing", f"{rel}tools/index.html"), ("Policy templates", f"{rel}policies/index.html"), ("Quick guide: 5 Copilot license checks", f"{rel}guides/copilot-license-checks.html"),
-                              ("Code Library", f"{rel}code/index.html"), ("Enterprise AI hub", f"{rel}ai/index.html"), ("IT link hub", f"{rel}links/index.html"), ("AI link department", f"{rel}links/ai/index.html"), ("Search", f"{rel}search/index.html")])
+                              ("Code Library", f"{rel}code/index.html"), ("IT link hub", f"{rel}links/index.html"), ("Search", f"{rel}search/index.html")])
             + col("Trust", [("About", f"{rel}about.html"), ("Methodology", f"{rel}methodology.html"), ("Editor", f"{rel}author/index.html"), ("What's new (changelog)", f"{rel}changelog/index.html"),
                             ("Contact &amp; corrections", f"{rel}contact/index.html"), ("Report an issue", form_url(rel, topic="error"))])
             + col("Stay updated", [("Newsletter", f"{rel}newsletter.html"), ("Sample issue", f"{rel}newsletter-sample.html"), (f"X (@{C.X_HANDLE})", f"https://x.com/{C.X_HANDLE}"), ("Atom / RSS feed", f"{rel}feed.xml"),
