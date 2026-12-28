@@ -41,7 +41,7 @@ CLUSTERS = {
     "intune": {
         "label": "Intune & Windows endpoints",
         "tools": [M365],
-        "pages": [g("intune-windows-compliance-require-compliant-device"), g("intune-app-protection-policies-byod"), r("intune-compliance-baseline"), r("intune-devices-stay-noncompliant"),
+        "pages": [g("intune-windows-compliance-require-compliant-device"), g("intune-app-protection-policies-byod"), g("defender-asr-rules-intune-audit-to-block"), r("intune-compliance-baseline"), r("intune-devices-stay-noncompliant"),
                   g("windows-laps-intune"), g("windows-11-cis-hardening"), r("ca-compliant-device-ai"),
                   r("autopilot-device-preparation-entra-join"), r("autopilot-register-hash-corporate-identifiers"), r("autopilot-troubleshoot-enrollment"),
                   g("macos-ade-enrollment-intune"), g("macos-filevault-firewall-compliance-intune"), g("apple-software-updates-ddm-intune"),
@@ -53,7 +53,7 @@ CLUSTERS = {
     "copilot": {
         "label": "Copilot & Purview",
         "tools": [M365],
-        "pages": [g("secure-copilot-rollout"), r("copilot-readiness-checklist"), g("copilot-license-checks"),
+        "pages": [g("secure-copilot-rollout"), g("stop-sharepoint-teams-oversharing-copilot"), r("copilot-readiness-checklist"), g("copilot-license-checks"),
                   r("purview-oversharing-assessment"), g("purview-dlp-exchange-teams-simulation-to-block"), r("purview-sensitivity-labels-copilot"),
                   r("purview-dlp-copilot-location"), r("sharepoint-restricted-content-discovery"), r("purview-audit-copilot"), r("purview-retention-copilot"),
                   r("copilot-pilot-group-licensing"), r("copilot-assign-license-graph"), r("copilot-web-grounding-control"), r("copilot-adoption-hub"),
@@ -75,7 +75,7 @@ CLUSTERS = {
     "defender": {
         "label": "Defender & threat protection",
         "tools": [M365],
-        "pages": [g("defender-endpoint-onboarding-intune-edr"), g("defender-office-365-preset-policies-safe-links-attachments"),
+        "pages": [g("defender-endpoint-onboarding-intune-edr"), g("defender-asr-rules-intune-audit-to-block"), g("defender-office-365-preset-policies-safe-links-attachments"),
                   r("defender-teams-zap-qr-phishing"), r("mdi-rce-custom-detection-replacement"), g("microsoft-365-audit-log-incident-ready"),
                   r("mdo-recipient-conditions-or-audit"), r("ntlm-signing-phase2-readiness"), g("purple-team-hybrid-identity"),
                   g("pivot-lateral-movement-segmented"), g("adcs-hardening-tier0"), g("cloud-hardening-adversary-emulation"),
@@ -112,7 +112,7 @@ _set("intune", *[g(x) for x in ("intune-windows-compliance-require-compliant-dev
                       "autopilot-register-hash-corporate-identifiers", "autopilot-troubleshoot-enrollment", "intune-windows-autopatch",
                       "intune-win32-install-test-windows-sandbox", "intune-deploy-m365-apps-channel", "intune-windows-remote-lock-preview",
                       "intune-app-protection-copilot", "intune-edge-policies-ai", "intune-copilot-key-windows", "windows-refs-removable-media-audit")])
-_set("copilot", *[g(x) for x in ("secure-copilot-rollout", "copilot-license-checks", "purview-dlp-exchange-teams-simulation-to-block",
+_set("copilot", *[g(x) for x in ("secure-copilot-rollout", "stop-sharepoint-teams-oversharing-copilot", "copilot-license-checks", "purview-dlp-exchange-teams-simulation-to-block",
                                  "enterprise-ai-governance", "enterprise-ai-service-approval")],
      *[r(x) for x in ("copilot-readiness-checklist", "purview-oversharing-assessment", "purview-sensitivity-labels-copilot", "purview-dlp-copilot-location",
                       "sharepoint-restricted-content-discovery", "purview-audit-copilot", "purview-retention-copilot", "copilot-pilot-group-licensing",
@@ -124,7 +124,7 @@ _set("mail", MAIL, SEC, WEB, *[g(x) for x in ("m365-email-authentication-spf-dki
                                               "exchange-online-mta-sts-tls-rpt-bimi", "microsoft-365-dns-records-autodiscover-intune-teams",
                                               "secure-your-website", "smtp-auth-basic-retirement", "exchange-online-outbound-spam-auto-forwarding")],
      r("exchange-ews-cross-tenant-sharing-inventory"))
-_set("defender", g("defender-endpoint-onboarding-intune-edr"), g("defender-office-365-preset-policies-safe-links-attachments"),
+_set("defender", g("defender-endpoint-onboarding-intune-edr"), g("defender-asr-rules-intune-audit-to-block"), g("defender-office-365-preset-policies-safe-links-attachments"),
      g("microsoft-365-audit-log-incident-ready"), g("purple-team-hybrid-identity"), g("pivot-lateral-movement-segmented"),
      g("external-attack-surface-osint"), r("defender-teams-zap-qr-phishing"), r("mdi-rce-custom-detection-replacement"),
      r("mdo-recipient-conditions-or-audit"))
