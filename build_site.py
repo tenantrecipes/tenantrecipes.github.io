@@ -570,7 +570,7 @@ def guide_page(g, prev_g=None, next_g=None):
             f'<dl class="hx-stats"><div><dt>Phases</dt><dd>{len(g.PHASES)}</dd></div><div><dt>Steps</dt><dd>{nsteps}</dd></div>'
             f'<div><dt>Linked recipes</dt><dd>{nrec}</dd></div><div><dt>{SL}</dt><dd>{nsrc}</dd></div></dl>'
             f'<ol class="gd-strip">{strip}</ol></div></section>'
-            f'<div class="wrap gd-grid"><aside class="gd-toc" aria-label="Table of contents"><p>On this page</p><ol>{toc}'
+            f'<main class="wrap gd-grid" id="main-content"><aside class="gd-toc" aria-label="Table of contents"><p>On this page</p><ol>{toc}'
             f'<li><a href="#checklist">Printable checklist</a></li><li><a href="#related">Related guides</a></li></ol></aside>'
             f'<div class="gd-body">{T.author_box(rel)}{notice}<div class="gd-intro">{intro}<p class="meta">{esc(g.NAMING)} {esc(getattr(g, "TIME_NOTE", "Time estimates are our planning figures for a mid-size tenant, not Microsoft numbers."))}</p></div>'
             f'{HI.guide_sources(g)}{problem}'
@@ -592,7 +592,7 @@ def guide_page(g, prev_g=None, next_g=None):
             f'<a href="{rel}methodology.html">How we verify</a> · <a href="{rel}changelog/index.html">Changelog</a></p>'
             f'<div class="vs-f"><p>Spotted something wrong or outdated?</p>{T.report_link(f"guides/{g.SLUG}.html", g.TITLE, "rp btn", rel)}</div></section>'
             + UX.prev_next_nav((prev_g.SHORT, f"{rel}guides/{prev_g.SLUG}.html", TR.label(TR.guide_tier(prev_g))) if prev_g else None, (next_g.SHORT, f"{rel}guides/{next_g.SLUG}.html", TR.label(TR.guide_tier(next_g))) if next_g else None, "Adjacent guides")
-            + f'{signup(rel, "guide-" + g.SLUG)}</div></div>'
+            + f'{signup(rel, "guide-" + g.SLUG)}</div></main>'
             '<script>(function(){var b=document.querySelectorAll(".gd-ck input"),n=document.getElementById("ck-n");'
             'function u(){var c=0;b.forEach(function(x){if(x.checked)c++});n.textContent=c+" of "+b.length+" done"}'
             'b.forEach(function(x){try{x.checked=localStorage.getItem(x.dataset.k)==="1"}catch(e){}x.addEventListener("change",function(){try{localStorage.setItem(x.dataset.k,x.checked?"1":"0")}catch(e){}u()})});u();'

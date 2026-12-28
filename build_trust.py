@@ -134,7 +134,7 @@ def whats_new_bar(rel):
                 f'<span class="wn-k wn-{k}">{esc(ty)}</span><b>{esc(_wn_title(x))}</b><span class="wn-d">{esc(_wn_blurb(x))}</span></a></li>')
     cnt = f"{n_week} update{'s' if n_week != 1 else ''} this week" if n_week else f"Latest {len(items)}"
     return (f'<div class="wn" id="wn"><div class="wn-in">'
-            f'<a class="wn-h" href="{rel}changelog/index.html">{icon("clock")}<span>What\'s new</span></a>'
+            f'<a class="wn-h" href="{rel}changelog/index.html" aria-label="What&#39;s new">{icon("clock")}<span>What\'s new</span></a>'
             f'<ol class="wn-l" id="wn-l" aria-label="Latest updates (times in Stockholm time)">{lis}'
             f'<li class="wn-all"><a href="{rel}changelog/index.html">All updates and the full changelog →</a></li></ol>'
             f'<button type="button" class="wn-x" aria-expanded="false" aria-controls="wn-l" hidden><span class="wn-c">{esc(cnt)}</span><span class="wn-cs">{n_week or len(items)} new</span>'
