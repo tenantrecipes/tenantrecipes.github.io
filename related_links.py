@@ -11,13 +11,14 @@ ROOT = pathlib.Path(__file__).resolve().parent
 DIST = pathlib.Path(os.environ["TR_DIST"]).resolve() if os.environ.get("TR_DIST") else ROOT / "dist"
 E = html.escape
 
-CA, SEC, WEB, M365, MAIL = ("tools/conditional-access-check/", "tools/security-check/", "tools/website-security-check/",
-                            "tools/m365-self-assessment/", "tools/mail-dns-checker.html")
+CA, SEC, WEB, M365, COP, MAIL = ("tools/conditional-access-check/", "tools/security-check/", "tools/website-security-check/",
+                                 "tools/m365-self-assessment/", "tools/copilot-readiness-check/", "tools/mail-dns-checker.html")
 TOOL_TITLES = {
     CA: "Conditional Access policy check",
     SEC: "Domain & Microsoft 365 security check",
     WEB: "Website security headers & TLS check",
     M365: "Microsoft 365 security self-assessment",
+    COP: "Copilot & M365 oversharing readiness check",
     MAIL: "Mail DNS checker",
 }
 
@@ -52,7 +53,7 @@ CLUSTERS = {
     },
     "copilot": {
         "label": "Copilot & Purview",
-        "tools": [M365],
+        "tools": [COP, M365],
         "pages": [g("secure-copilot-rollout"), r("copilot-readiness-checklist"), g("copilot-license-checks"),
                   r("purview-oversharing-assessment"), g("purview-dlp-exchange-teams-simulation-to-block"), r("purview-sensitivity-labels-copilot"),
                   r("purview-dlp-copilot-location"), r("sharepoint-restricted-content-discovery"), r("purview-audit-copilot"), r("purview-retention-copilot"),
@@ -97,6 +98,7 @@ def _set(cluster, *paths):
     for p in paths:
         PRIMARY[p] = cluster
 
+_set("copilot", COP)
 _set("ca", CA, g("conditional-access-baseline-report-only-to-enforced"), g("entra-phishing-resistant-mfa-passkeys"),
      g("entra-id-protection-risk-policies"), g("entra-pim-admin-roles-just-in-time"), g("entra-guest-access-cross-tenant-settings"), g("entra-app-consent-governance"),
      g("entra-private-access-vpn-replacement"), g("mdca-session-control-unmanaged-devices"), g("entra-connect-sync-hardening"),
@@ -133,7 +135,7 @@ _set("infra", *[g(x) for x in ("azure-arc-onboarding-enterprise-scale", "azure-u
                                "azure-devops-hardening-key-eater", "patch-azure-devops-server-25h2", "adcs-hardening-tier0")],
      r("ntlm-signing-phase2-readiness"))
 
-TOOLS = [CA, SEC, WEB, M365, MAIL]
+TOOLS = [CA, SEC, WEB, M365, COP, MAIL]
 # The self-assessment spans every Microsoft 365 topic: show one strong guide per cluster instead of one cluster only.
 WEB_PAGES = {g("secure-your-website"), g("external-attack-surface-osint")}
 

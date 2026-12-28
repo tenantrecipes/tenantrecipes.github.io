@@ -108,6 +108,9 @@ INTERACTIVE = [
     ("tools/conditional-access-check/", "Entra ID", "Conditional Access policy check",
      "Paste or upload Entra ID Conditional Access JSON to check break-glass exclusions, lockout risks and baseline coverage in your browser.",
      "Check CA policies", True),
+    ("tools/copilot-readiness-check/", "Copilot &amp; Purview", "Copilot &amp; M365 oversharing readiness check",
+     "24 practical questions on SharePoint/Teams oversharing, Purview sensitivity labels and DLP, Entra Conditional Access, and Copilot governance — with prioritised actions and PDF export.",
+     "Run readiness check", True),
     ("ai/readiness-check/", "AI &amp; Copilot", "Enterprise AI readiness check",
      "Interactive, in-browser governance checklist from your answers on tools, data, identity, DLP and approval. "
      "Nothing is sent to us.", "Start the check", True),

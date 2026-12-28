@@ -1,0 +1,524 @@
+{
+ "version": "1.0",
+ "published": "2026-12-28",
+ "weighting": {
+  "scale": "1 = good practice, 2 = important, 3 = high impact / fix before broad rollout",
+  "note": "Yes earns full weight, No earns 0, Not sure earns 0 and shows up in your action list starting with where to verify the setting in your tenant."
+ },
+ "areas": [
+  {
+   "id": "oversharing",
+   "title": "1. SharePoint & Teams oversharing"
+  },
+  {
+   "id": "purview",
+   "title": "2. Microsoft Purview sensitivity labels & DLP"
+  },
+  {
+   "id": "identity",
+   "title": "3. Entra ID & Conditional Access for Copilot"
+  },
+  {
+   "id": "governance",
+   "title": "4. Licensing, pilot group & governance"
+  }
+ ],
+ "questions": [
+  {
+   "id": "cr1",
+   "area": "oversharing",
+   "w": 3,
+   "q": "Have you run SharePoint Data Access Governance (DAG) reports to find sites shared with 'Everyone except external users' (EEEU) or broad company-wide links?",
+   "why": "Copilot respects existing Microsoft 365 permissions, which means it surfaces files that users already had silent access to through forgotten EEEU grants or wide sharing links.",
+   "fix": "Run the SharePoint Data Access Governance reports for sharing links and EEEU exposure, export the top exposed sites, and assign site owners to remediate them before expanding licenses.",
+   "how": "SharePoint admin center > Reports > Data access governance (requires SharePoint Advanced Management, included with Microsoft 365 Copilot licenses).",
+   "links": [
+    {
+     "t": "Recipe: Purview oversharing assessment",
+     "u": "recipes/purview-oversharing-assessment.html"
+    },
+    {
+     "t": "Microsoft Learn: Data access governance reports for SharePoint",
+     "u": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports"
+    }
+   ]
+  },
+  {
+   "id": "cr2",
+   "area": "oversharing",
+   "w": 3,
+   "q": "Have you removed or restricted 'Everyone except external users' (EEEU) and broad organization-wide sharing links on sensitive SharePoint sites and Teams?",
+   "why": "Legacy intranet, HR, finance, or project sites with EEEU or broad edit/view links are the fastest way for Copilot to surface confidential files to unintended employees.",
+   "fix": "Replace EEEU with scoped Entra ID security groups or Microsoft 365 Groups on sensitive sites, and clean up stale 'People in your organization' sharing links.",
+   "how": "SharePoint admin center > Active sites > select site > Permissions; or audit with SharePoint Data Access Governance reports.",
+   "links": [
+    {
+     "t": "Guide: Secure Microsoft 365 Copilot rollout",
+     "u": "guides/secure-copilot-rollout.html"
+    },
+    {
+     "t": "Microsoft Learn: Oversharing blueprint for Microsoft 365 Copilot",
+     "u": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing"
+    }
+   ]
+  },
+  {
+   "id": "cr3",
+   "area": "oversharing",
+   "w": 2,
+   "q": "Is Restricted Content Discovery (RCD) or Restricted SharePoint Search (RSS) configured as an interim guardrail for high-risk or unreviewed sites?",
+   "why": "Cleaning up years of SharePoint permissions takes time; RCD lets you exclude specific sensitive sites from Copilot and org-wide search without breaking direct links for authorized users.",
+   "fix": "Enable Restricted Content Discovery on sensitive sites while permissions are being cleaned up, or use Restricted SharePoint Search as a temporary allow-list while remediating broad oversharing.",
+   "how": "SharePoint admin center > Active sites > select site > Settings > Restricted content discovery (or Settings > Restricted SharePoint Search).",
+   "links": [
+    {
+     "t": "Recipe: SharePoint Restricted Content Discovery",
+     "u": "recipes/sharepoint-restricted-content-discovery.html"
+    },
+    {
+     "t": "Microsoft Learn: Restrict content discovery of SharePoint sites",
+     "u": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"
+    },
+    {
+     "t": "Microsoft Learn: Restricted SharePoint Search",
+     "u": "https://learn.microsoft.com/en-us/sharepoint/restricted-sharepoint-search"
+    }
+   ]
+  },
+  {
+   "id": "cr4",
+   "area": "oversharing",
+   "w": 2,
+   "q": "Are SharePoint and OneDrive external sharing defaults limited to least privilege (no anonymous 'Anyone' links by default, expiration on guest links, and domain restrictions where appropriate)?",
+   "why": "Permissive default sharing links create ongoing oversharing drift even after an initial pre-Copilot cleanup.",
+   "fix": "Change the default link type to 'Specific people' (or 'People with existing access'), restrict 'Anyone' links at tenant or site level, and require expiration on guest access where appropriate.",
+   "how": "SharePoint admin center > Policies > Sharing > File and folder links & External sharing.",
+   "links": [
+    {
+     "t": "Guide: Entra guest access & cross-tenant settings",
+     "u": "guides/entra-guest-access-cross-tenant-settings.html"
+    },
+    {
+     "t": "Microsoft Learn: Manage sharing settings in SharePoint",
+     "u": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off"
+    }
+   ]
+  },
+  {
+   "id": "cr5",
+   "area": "oversharing",
+   "w": 2,
+   "q": "Do site owners run recurring Site Access Reviews (or ownership attestations) for high-business-impact SharePoint sites and Teams?",
+   "why": "One-off permission cleanups decay within months as projects end and staff change roles.",
+   "fix": "Initiate Site Access Reviews from Data Access Governance reports so site owners regularly attest and remove unnecessary access on sensitive sites.",
+   "how": "SharePoint admin center > Reports > Data access governance > Initiate site access review.",
+   "links": [
+    {
+     "t": "Recipe: Copilot readiness checklist",
+     "u": "recipes/copilot-readiness-checklist.html"
+    },
+    {
+     "t": "Microsoft Learn: Site access review for DAG reports",
+     "u": "https://learn.microsoft.com/en-us/sharepoint/site-access-review"
+    }
+   ]
+  },
+  {
+   "id": "cr6",
+   "area": "oversharing",
+   "w": 1,
+   "q": "Are inactive or ownerless SharePoint sites and Teams identified and archived or locked down before broad Copilot rollout?",
+   "why": "Ownerless sites keep stale permissions forever and often hold outdated HR, legal, or financial drafts that Copilot can still cite as current answers.",
+   "fix": "Use SharePoint site lifecycle management policies (inactive site policies and site ownership policies) to assign owners, set sites read-only, or archive stale sites.",
+   "how": "SharePoint admin center > Policies > Site lifecycle management.",
+   "links": [
+    {
+     "t": "Guide: Secure Microsoft 365 Copilot rollout",
+     "u": "guides/secure-copilot-rollout.html"
+    },
+    {
+     "t": "Microsoft Learn: SharePoint Advanced Management overview",
+     "u": "https://learn.microsoft.com/en-us/sharepoint/advanced-management"
+    }
+   ]
+  },
+  {
+   "id": "cr7",
+   "area": "purview",
+   "w": 3,
+   "q": "Are Microsoft Purview sensitivity labels published and enabled for SharePoint, OneDrive, and Office files (including encryption permissions that Copilot enforces)?",
+   "why": "Copilot honors sensitivity label inheritance and will not return content from encrypted files unless the user has the EXTRACT usage right.",
+   "fix": "Design a clear 3-to-4 tier sensitivity label taxonomy, enable sensitivity labels for SharePoint and OneDrive, and apply encryption without EXTRACT for restricted audiences where needed.",
+   "how": "Microsoft Purview portal > Information Protection > Sensitivity labels & Label policies.",
+   "links": [
+    {
+     "t": "Recipe: Purview sensitivity labels for Copilot",
+     "u": "recipes/purview-sensitivity-labels-copilot.html"
+    },
+    {
+     "t": "Microsoft Learn: Learn about sensitivity labels",
+     "u": "https://learn.microsoft.com/en-us/purview/sensitivity-labels"
+    }
+   ]
+  },
+  {
+   "id": "cr8",
+   "area": "purview",
+   "w": 2,
+   "q": "Are default sensitivity labels configured on sensitive SharePoint document libraries (and container labels on Teams/SharePoint sites)?",
+   "why": "Manual labeling alone leaves most documents unlabeled; library default labels classify newly uploaded and edited files automatically.",
+   "fix": "Configure default sensitivity labels on high-risk SharePoint libraries (HR, Finance, Legal, Executive) and publish container labels to enforce privacy and external-sharing rules.",
+   "how": "SharePoint library > Settings > Library settings > Default sensitivity labels (requires appropriate Purview licensing).",
+   "links": [
+    {
+     "t": "Recipe: Purview sensitivity labels for Copilot",
+     "u": "recipes/purview-sensitivity-labels-copilot.html"
+    },
+    {
+     "t": "Microsoft Learn: Configure a default sensitivity label for a SharePoint document library",
+     "u": "https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-default-label"
+    }
+   ]
+  },
+  {
+   "id": "cr9",
+   "area": "purview",
+   "w": 3,
+   "q": "Have you configured Microsoft Purview Data Loss Prevention (DLP) policies for the Microsoft 365 Copilot location?",
+   "why": "DLP for Microsoft 365 Copilot lets you prevent files carrying specific sensitivity labels or sensitive info types from being processed by Copilot responses.",
+   "fix": "Create a Purview DLP policy targeting the Microsoft 365 Copilot location in simulation mode first, validate matches, and enforce blocks for your highest-sensitivity labels.",
+   "how": "Microsoft Purview portal > Data Loss Prevention > Policies > Microsoft 365 Copilot location.",
+   "links": [
+    {
+     "t": "Recipe: Purview DLP for the Copilot location",
+     "u": "recipes/purview-dlp-copilot-location.html"
+    },
+    {
+     "t": "Guide: Purview DLP from simulation to block",
+     "u": "guides/purview-dlp-exchange-teams-simulation-to-block.html"
+    },
+    {
+     "t": "Microsoft Learn: Learn about the Microsoft 365 Copilot DLP policy location",
+     "u": "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about"
+    }
+   ]
+  },
+  {
+   "id": "cr10",
+   "area": "purview",
+   "w": 2,
+   "q": "Are Microsoft Purview DSPM for AI (Data Security Posture Management for AI) assessments and activity explorer enabled?",
+   "why": "DSPM for AI highlights oversharing risks on top SharePoint sites, tracks sensitive data in AI interactions, and surfaces one-click policy recommendations.",
+   "fix": "Open DSPM for AI in the Microsoft Purview portal, run the default data risk assessments on SharePoint sites, and review weekly activity explorer trends.",
+   "how": "Microsoft Purview portal > DSPM for AI > Data assessments & Activity explorer.",
+   "links": [
+    {
+     "t": "Recipe: Purview oversharing assessment",
+     "u": "recipes/purview-oversharing-assessment.html"
+    },
+    {
+     "t": "Microsoft Learn: Microsoft Purview data security and compliance protections for AI",
+     "u": "https://learn.microsoft.com/en-us/purview/ai-microsoft-purview"
+    }
+   ]
+  },
+  {
+   "id": "cr11",
+   "area": "purview",
+   "w": 2,
+   "q": "Is Microsoft Purview unified audit logging capturing Copilot interactions, and are retention policies set for Copilot prompts and responses?",
+   "why": "Without audit logs and defined retention, incident responders cannot reconstruct what Copilot accessed or meet legal hold and data-minimization rules.",
+   "fix": "Verify unified audit logging is on, test searching CopilotInteraction events, and configure a Purview retention policy covering Microsoft 365 Copilot interactions.",
+   "how": "Microsoft Purview portal > Audit (Activity: Interacted with Copilot) and Data Lifecycle Management > Retention policies.",
+   "links": [
+    {
+     "t": "Recipe: Purview audit logging for Copilot",
+     "u": "recipes/purview-audit-copilot.html"
+    },
+    {
+     "t": "Recipe: Purview retention for Copilot",
+     "u": "recipes/purview-retention-copilot.html"
+    },
+    {
+     "t": "Microsoft Learn: Audit logs for Copilot and AI apps",
+     "u": "https://learn.microsoft.com/en-us/purview/audit-copilot"
+    }
+   ]
+  },
+  {
+   "id": "cr12",
+   "area": "purview",
+   "w": 1,
+   "q": "Have you reviewed and intentionally configured Copilot web grounding (public web search) for your users?",
+   "why": "Web grounding improves answers with public information, but regulated teams often need to document or scope when prompts can generate Bing search queries.",
+   "fix": "Decide whether web grounding should be enabled org-wide or scoped via Microsoft 365 cloud policy / admin controls, and document the decision in your AI acceptable-use policy.",
+   "how": "Microsoft 365 admin center > Copilot > Settings > Data access > Web search (or Cloud Policy service for Microsoft 365).",
+   "links": [
+    {
+     "t": "Recipe: Control Copilot web grounding",
+     "u": "recipes/copilot-web-grounding-control.html"
+    },
+    {
+     "t": "Microsoft Learn: Manage public web access for Microsoft 365 Copilot",
+     "u": "https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access"
+    }
+   ]
+  },
+  {
+   "id": "cr13",
+   "area": "identity",
+   "w": 3,
+   "q": "Do all Copilot-licensed users have enforced Conditional Access requiring MFA (phishing-resistant MFA for admins) and blocking legacy authentication?",
+   "why": "A compromised account with a Copilot license can query and summarize years of accessible mail, chats, and SharePoint files in seconds.",
+   "fix": "Enforce Conditional Access requiring MFA for all users (and phishing-resistant authentication strength for privileged roles) and block legacy authentication protocols.",
+   "how": "Entra admin center > Protection > Conditional Access > Policies (verify State = On, not Report-only).",
+   "links": [
+    {
+     "t": "Recipe: Require MFA for Copilot via Conditional Access",
+     "u": "recipes/ca-require-mfa-copilot.html"
+    },
+    {
+     "t": "Guide: Conditional Access baseline, report-only to enforced",
+     "u": "guides/conditional-access-baseline-report-only-to-enforced.html"
+    },
+    {
+     "t": "Microsoft Learn: What is Conditional Access?",
+     "u": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+    }
+   ]
+  },
+  {
+   "id": "cr14",
+   "area": "identity",
+   "w": 3,
+   "q": "Are unmanaged or non-compliant devices restricted from downloading or exfiltrating Copilot-accessible data via device compliance or session controls?",
+   "why": "If users can sign into Microsoft 365 Copilot from unmanaged personal devices without session controls, AI-summarized sensitive data can be downloaded locally without endpoint protection.",
+   "fix": "Require compliant or hybrid-joined devices for full access, or enforce SharePoint App Enforced Restrictions / Defender for Cloud Apps Conditional Access App Control on unmanaged browsers.",
+   "how": "Entra admin center > Protection > Conditional Access > Grant (Require compliant device) and Session (Use app enforced restrictions / Conditional Access App Control).",
+   "links": [
+    {
+     "t": "Recipe: Require compliant device for AI & Copilot",
+     "u": "recipes/ca-compliant-device-ai.html"
+    },
+    {
+     "t": "Guide: MDCA session control for unmanaged devices",
+     "u": "guides/mdca-session-control-unmanaged-devices.html"
+    },
+    {
+     "t": "Microsoft Learn: Protect apps with Conditional Access App Control",
+     "u": "https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-intro-aad"
+    }
+   ]
+  },
+  {
+   "id": "cr15",
+   "area": "identity",
+   "w": 2,
+   "q": "Are Entra ID Protection user-risk and sign-in-risk Conditional Access policies enforced for Copilot users?",
+   "why": "Risk-based Conditional Access automatically challenges anomalous sign-ins and blocks leaked credentials before an attacker can mine tenant data through Copilot.",
+   "fix": "Deploy separate user-risk and sign-in-risk Conditional Access policies in report-only mode, verify false-positive rates, and switch both to On (requires Entra ID P2).",
+   "how": "Entra admin center > Protection > Conditional Access > Policies (Conditions > User risk / Sign-in risk).",
+   "links": [
+    {
+     "t": "Guide: Entra ID Protection user risk & sign-in risk policies",
+     "u": "guides/entra-id-protection-risk-policies.html"
+    },
+    {
+     "t": "Recipe: Risk-based Conditional Access for AI",
+     "u": "recipes/ca-risk-based-ai.html"
+    }
+   ]
+  },
+  {
+   "id": "cr16",
+   "area": "identity",
+   "w": 2,
+   "q": "Are sign-in frequency and session lifetime controls scoped appropriately for privileged users or unmanaged browser sessions?",
+   "why": "Long-lived persistent browser sessions on shared or unmanaged devices increase the window for session hijacking against Microsoft 365 and Copilot.",
+   "fix": "Configure non-persistent browser sessions on unmanaged devices and shorter sign-in frequency for privileged roles without breaking normal managed-device workflows.",
+   "how": "Entra admin center > Protection > Conditional Access > Session > Sign-in frequency & Persistent browser session.",
+   "links": [
+    {
+     "t": "Recipe: Sign-in frequency for AI & Copilot",
+     "u": "recipes/ca-sign-in-frequency-ai.html"
+    },
+    {
+     "t": "Microsoft Learn: Configure authentication session management",
+     "u": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime"
+    }
+   ]
+  },
+  {
+   "id": "cr17",
+   "area": "identity",
+   "w": 2,
+   "q": "Are mobile BYOD users accessing Copilot and Microsoft 365 apps protected by Intune App Protection Policies (MAM)?",
+   "why": "Without MAM policies, Copilot summaries and work files opened in mobile Microsoft 365 apps can be copied or saved straight into personal apps and cloud drives.",
+   "fix": "Assign iOS and Android Intune App Protection Policies to Copilot users to restrict cut/copy/paste, block Save As to unmanaged storage, and require an app PIN/biometric.",
+   "how": "Intune admin center > Apps > Protection > App protection policies.",
+   "links": [
+    {
+     "t": "Guide: Intune App Protection Policies (MAM) for BYOD",
+     "u": "guides/intune-app-protection-policies-byod.html"
+    },
+    {
+     "t": "Recipe: Intune App Protection for Copilot",
+     "u": "recipes/intune-app-protection-copilot.html"
+    }
+   ]
+  },
+  {
+   "id": "cr18",
+   "area": "identity",
+   "w": 3,
+   "q": "Are at least two cloud-only break-glass emergency access accounts excluded from all Conditional Access policies (including Copilot policies) and tested?",
+   "why": "Tightening Conditional Access ahead of a Copilot rollout can accidentally lock out administrators if emergency accounts are missing or misconfigured.",
+   "fix": "Maintain two cloud-only break-glass accounts with phishing-resistant credentials, exclude them from every Conditional Access policy, and monitor their sign-ins.",
+   "how": "Entra admin center > Protection > Conditional Access > check Exclusions on every enabled policy (or test your JSON with the Conditional Access policy check).",
+   "links": [
+    {
+     "t": "Recipe: Conditional Access break-glass accounts",
+     "u": "recipes/ca-break-glass.html"
+    },
+    {
+     "t": "Tool: Conditional Access policy check",
+     "u": "tools/conditional-access-check/"
+    },
+    {
+     "t": "Microsoft Learn: Manage emergency access accounts in Microsoft Entra ID",
+     "u": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"
+    }
+   ]
+  },
+  {
+   "id": "cr19",
+   "area": "governance",
+   "w": 2,
+   "q": "Have you verified prerequisite base licenses, Microsoft 365 Apps update channel requirements, and available SharePoint Advanced Management (SAM) capabilities?",
+   "why": "Missing prerequisite base licenses or outdated Office channels cause confusing Copilot feature gaps, and admins often overlook that SAM capabilities are included with Microsoft 365 Copilot.",
+   "fix": "Audit base licenses and Microsoft 365 Apps channels (Current Channel or Monthly Enterprise Channel) for target users, and activate SharePoint Advanced Management features.",
+   "how": "Microsoft 365 admin center > Billing > Licenses; Microsoft 365 Apps admin center > Inventory; SharePoint admin center > Reports > Data access governance.",
+   "links": [
+    {
+     "t": "Guide: Quick Copilot license checks",
+     "u": "guides/copilot-license-checks.html"
+    },
+    {
+     "t": "Microsoft Learn: Microsoft 365 Copilot requirements",
+     "u": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-requirements"
+    },
+    {
+     "t": "Microsoft Learn: SharePoint Advanced Management overview",
+     "u": "https://learn.microsoft.com/en-us/sharepoint/advanced-management"
+    }
+   ]
+  },
+  {
+   "id": "cr20",
+   "area": "governance",
+   "w": 2,
+   "q": "Are Copilot licenses assigned via a dedicated Entra ID security group (starting with a bounded pilot cohort) rather than ad-hoc direct assignments?",
+   "why": "Group-based licensing makes it easy to align Conditional Access, Purview DLP, Intune MAM, and pilot communications with the exact set of licensed users.",
+   "fix": "Create a dedicated Entra ID security group for the Copilot pilot, assign licenses via group-based licensing, and target pilot policies to the same group.",
+   "how": "Entra admin center > Billing > Licenses > All products > Microsoft 365 Copilot > Licensed groups.",
+   "links": [
+    {
+     "t": "Recipe: Copilot pilot group licensing",
+     "u": "recipes/copilot-pilot-group-licensing.html"
+    },
+    {
+     "t": "Recipe: Assign Copilot licenses via Microsoft Graph",
+     "u": "recipes/copilot-assign-license-graph.html"
+    },
+    {
+     "t": "Microsoft Learn: Set up Microsoft 365 Copilot",
+     "u": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-setup"
+    }
+   ]
+  },
+  {
+   "id": "cr21",
+   "area": "governance",
+   "w": 2,
+   "q": "Is Copilot Control System management configured in the Microsoft 365 admin center (delegated AI Administrator role, agent inventory, and integrated apps approval)?",
+   "why": "Uncontrolled agents and third-party plugins can expand data access beyond standard Microsoft 365 boundaries if nobody owns approvals and inventory.",
+   "fix": "Assign the least-privilege AI Administrator role where appropriate, review the agent inventory in the Microsoft 365 admin center, and require admin approval for integrated apps and agents.",
+   "how": "Microsoft 365 admin center > Copilot > Overview / Agents & connectors / Settings.",
+   "links": [
+    {
+     "t": "Recipe: Agents inventory in M365 admin center",
+     "u": "recipes/agents-inventory-admin-center.html"
+    },
+    {
+     "t": "Recipe: Manage integrated apps for agents",
+     "u": "recipes/agents-integrated-apps.html"
+    },
+    {
+     "t": "Microsoft Learn: Manage Microsoft 365 Copilot (Copilot Control System)",
+     "u": "https://learn.microsoft.com/en-us/copilot/manage"
+    }
+   ]
+  },
+  {
+   "id": "cr22",
+   "area": "governance",
+   "w": 2,
+   "q": "Have you defined governance boundaries for Copilot Studio agents and connectors (environment strategy, Power Platform DLP, and maker permissions)?",
+   "why": "Even when SharePoint is locked down, unmanaged Copilot Studio makers in the default environment can connect business data to unapproved external connectors.",
+   "fix": "Apply Power Platform DLP policies separating business and non-business connectors, restrict who can create agents in the default environment, and require review before publishing org-wide agents.",
+   "how": "Power Platform admin center > Policies > Data policies & Environments.",
+   "links": [
+    {
+     "t": "Recipe: Copilot Studio DLP",
+     "u": "recipes/copilot-studio-dlp.html"
+    },
+    {
+     "t": "Recipe: Copilot Studio environment strategy",
+     "u": "recipes/copilot-studio-environment-strategy.html"
+    },
+    {
+     "t": "Guide: Enterprise AI governance",
+     "u": "guides/enterprise-ai-governance.html"
+    }
+   ]
+  },
+  {
+   "id": "cr23",
+   "area": "governance",
+   "w": 1,
+   "q": "Are Teams meeting transcription and recording policies aligned with what Copilot in Teams should summarize?",
+   "why": "Copilot in Teams meetings depends on transcription settings (or Copilot-without-transcription policy choices), and sensitive HR/board meetings may need stricter rules.",
+   "fix": "Review Teams meeting policies for transcription and Copilot availability, apply sensitivity labels to confidential meetings, and brief organizers on expected behavior.",
+   "how": "Teams admin center > Meetings > Meeting policies > Recording & transcription.",
+   "links": [
+    {
+     "t": "Recipe: Copilot Teams meeting transcription",
+     "u": "recipes/copilot-teams-meeting-transcription.html"
+    }
+   ]
+  },
+  {
+   "id": "cr24",
+   "area": "governance",
+   "w": 1,
+   "q": "Are Microsoft 365 Copilot usage reports and license utilization reviewed regularly to reclaim unused seats and guide training?",
+   "why": "Copilot licenses are a recurring cost; tracking active usage per app surfaces both unused seats and teams that need enablement.",
+   "fix": "Schedule a monthly review of the Microsoft 365 Copilot usage report (or Graph usage endpoints) and reclaim inactive licenses after a defined grace period.",
+   "how": "Microsoft 365 admin center > Reports > Usage > Microsoft 365 Copilot (and Viva Insights / Copilot Analytics).",
+   "links": [
+    {
+     "t": "Recipe: Copilot usage report",
+     "u": "recipes/copilot-usage-report.html"
+    },
+    {
+     "t": "Recipe: Copilot adoption hub",
+     "u": "recipes/copilot-adoption-hub.html"
+    },
+    {
+     "t": "Microsoft Learn: Microsoft 365 Copilot usage report",
+     "u": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"
+    }
+   ]
+  }
+ ]
+}
