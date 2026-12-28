@@ -679,6 +679,7 @@ FREE_CHECKS = [
 # Homepage: browser-only admin tools added 24 Dec 2026 (path, short name). Shown as compact links under the free checks.
 ADMIN_TOOLS = [
     ("tools/conditional-access-check/", "Conditional Access policy check"),
+    ("tools/copilot-readiness-check/", "Copilot &amp; M365 oversharing readiness check"),
     ("tools/config-generator.html", "Configuration Generator &amp; CA Policy Builder"),
     ("tools/security-checker.html", "Security Configuration Checker"),
     ("tools/graph-permissions.html", "Graph Permission Explorer"),
@@ -1521,6 +1522,7 @@ def enhance_page_html(html_str, path, og_type="website"):
                 "tools/security-check/index.html",
                 "tools/website-security-check/index.html",
                 "tools/m365-self-assessment/index.html",
+                "tools/copilot-readiness-check/index.html",
             )))
         or path == "ai/readiness-check/index.html"
     )
