@@ -255,6 +255,179 @@ def insert(page, text, block):
     return text[:i] + block + text[i:] if i >= 0 else None
 
 
+
+# ------------------------------------------------------------------ Hub pages: shared "Start here" + topic-cluster filter
+# One component for /guides/, /recipes/ and /tools/ (draft/hub-cluster-filters, 2026-12-28).
+# Adds a curated "Start here" row and cluster chips (All + the clusters that have items on that page, with counts).
+# Filtering runs in assets/ui.js (one generic handler, no inline script); styles are shared classes in assets/style.css.
+HUB_LABELS = {
+    "copilot": "Copilot, AI &amp; Purview",
+    "ca": "Entra &amp; Conditional Access",
+    "intune": "Intune &amp; Devices",
+    "defender": "Defender &amp; Security",
+    "mail": "Exchange, Mail &amp; Web",
+    "infra": "Servers &amp; Hybrid",
+}
+HUB_ORDER = ["copilot", "ca", "intune", "defender", "mail", "infra"]
+
+# Curated entry points per overview page: (target, short title, why start here).
+HUB_START = {
+    "guides/index.html": ("New to the guides? Start with these", [
+        (g("conditional-access-baseline-report-only-to-enforced"), "Conditional Access baseline", "Build a safe baseline: report-only first, then enforce."),
+        (g("intune-app-protection-policies-byod"), "Intune app protection for BYOD", "Protect work data in apps on personal devices, without enrolment."),
+        (g("secure-copilot-rollout"), "Secure Copilot rollout", "Fix oversharing, labels and DLP before Copilot goes wide."),
+        (g("enterprise-ai-governance"), "Enterprise AI governance", "Approve, govern and monitor AI tools across the organisation."),
+    ]),
+    "recipes/index.html": ("New to the recipes? Start with these", [
+        (r("ca-break-glass"), "Break-glass accounts", "The safety net for every Conditional Access change."),
+        (r("ca-report-only-first"), "Report-only first", "Test Conditional Access policies before you enforce them."),
+        (r("purview-oversharing-assessment"), "Oversharing assessment", "Find overshared content before a Copilot rollout."),
+        (r("intune-compliance-baseline"), "Intune compliance baseline", "Define device compliance before you require it."),
+    ]),
+    "tools/index.html": ("New to the tools? Start with these", [
+        (M365, "Microsoft 365 self-assessment", "Score identity, devices, email, data, Copilot and logging."),
+        (CA, "Conditional Access policy check", "Check break-glass exclusions and baseline coverage in your browser."),
+        ("ai/readiness-check/", "Enterprise AI readiness check", "Governance checklist for AI tools, data, identity and approval."),
+        (SEC, "Domain &amp; Microsoft 365 security check", "Graded report on a domain's public email and DNS records."),
+    ]),
+}
+HUB_NOUN = {"guides/index.html": "items", "recipes/index.html": "recipes", "tools/index.html": "tools"}
+
+# Recipe category cards on /guides/ (they link to the home page library) -> clusters of the recipes in that category.
+GUIDE_RECIPE_CATS = {
+    "Copilot rollout &amp; governance": "copilot",
+    "Conditional Access for AI": "ca",
+    "Intune &amp; devices for AI": "intune",
+    "Purview, DLP &amp; data security for Copilot": "copilot",
+    "Identity &amp; threat protection": "ca defender mail infra",
+    "Agents &amp; Copilot Studio governance": "copilot ca",
+    "Licensing &amp; reporting": "copilot",
+    "Admin prompt templates": "copilot",
+}
+
+# Tools on /tools/: explicit cluster per tool where the catalogue category is mixed, otherwise by category.
+TOOL_CLUSTERS = {
+    "tools/security-check/": "mail", "tools/website-security-check/": "mail", "tools/m365-self-assessment/": "ca",
+    "tools/conditional-access-check/": "ca", "ai/readiness-check/": "copilot", "tools/copilot-readiness-check/": "copilot", "tools/mail-dns-checker.html": "mail",
+    "tools/config-generator.html": "ca", "tools/security-checker.html": "ca", "tools/graph-permissions.html": "ca",
+    "tools/azure-naming.html": "infra", "tools/json-diff.html": "ca intune", "tools/license-calculator.html": "copilot",
+    "tools/json-formatter.html": "ca intune", "tools/jwt-decoder.html": "ca", "tools/powershell-builder.html": "ca intune",
+    "tools/orca.html": "mail", "tools/pnp-onedrive-overquota-report.html": "copilot", "tools/ksj-sharepoint-permissions-report.html": "copilot",
+    "tools/garak.html": "copilot", "tools/sandbox-mcp.html": "copilot", "tools/reset-exchangeaspnetkeys.html": "mail",
+    "tools/azure-devops-service-connection-trust-review.html": "infra", "tools/enterprise-ai-approved-inventory.html": "copilot",
+    "tools/intune-max-os-version-audit.html": "intune", "tools/iis-forms-auth-url-authz-inventory.html": "infra",
+    "tools/copilot-cowork-agent-egress-review.html": "copilot", "tools/purview-agent-role-assignment-check.html": "copilot",
+    "tools/sharepoint-content-editor-linked-file-check.html": "copilot", "tools/windows-telnet-client-inventory.html": "infra",
+}
+TOOL_CAT_CLUSTERS = {
+    "domain-email": "mail", "external-exposure": "defender", "m365-entra": "ca", "active-directory": "infra",
+    "vulnerability-scanning": "defender", "web-apps": "mail", "client-hardening": "intune", "leaks-threat-intel": "defender",
+    "credential-access": "defender", "lateral-movement": "defender", "cloud-assessment": "defender", "pivoting": "defender",
+    "detection-dfir": "defender", "methods": "defender",
+}
+
+
+def _hub_target(page, href):
+    return key(norm(urllib.parse.urljoin("/" + page, html.unescape(href))))
+
+
+def _tag(open_tag, clusters, item_key):
+    return open_tag[:-1] + ' data-hub-item data-hub-clusters="' + (clusters or "") + '" data-hub-key="' + E(html.unescape(item_key), quote=True) + '">'
+
+
+def _hub_guides(text):
+    text = re.sub(r'<a class="card card-lg" href="([^"/]+\.html)">',
+                  lambda m: _tag(m.group(0), cluster_of("guides/" + m.group(1)), "guides/" + m.group(1)), text)
+
+    def cat(m):
+        name = m.group(2)
+        if name not in GUIDE_RECIPE_CATS:
+            sys.exit("hub filters: unmapped recipe category on guides hub: " + name)
+        return _tag(m.group(1), GUIDE_RECIPE_CATS[name], "cat/" + name) + m.group(0)[len(m.group(1)):]
+    return re.sub(r'(<a class="card" href="\.\./index\.html\#library"><div class="tag">Recipe[^<]*</div><h3>)([^<]+)</h3>', cat, text)
+
+
+def _hub_recipes(text):
+    def art(m):
+        h = re.search(r'href="([^"]+recipes/[^"]+\.html)"', m.group(0))
+        t = _hub_target("recipes/index.html", h.group(1))
+        return _tag(m.group(1), cluster_of(t), t) + m.group(0)[len(m.group(1)):]
+    text = re.sub(r'(<article class="card p4-rc">).*?</article>', art, text, flags=re.S)
+
+    def li(m):
+        t = _hub_target("recipes/index.html", m.group(3))
+        return _tag("<li>", cluster_of(t), t) + m.group(0)[4:]
+    return re.sub(r'(<li>)(<a href="(\.\./recipes/[^"]+\.html)">)', li, text)
+
+
+def _tool_clusters(target, cat):
+    if target in TOOL_CLUSTERS:
+        return TOOL_CLUSTERS[target]
+    if cat in TOOL_CAT_CLUSTERS:
+        return TOOL_CAT_CLUSTERS[cat]
+    sys.exit("hub filters: unmapped tool on tools hub: %s (%s)" % (target, cat))
+
+
+def _hub_tools(text):
+    def art(m):
+        h = re.search(r'href="([^"]+)"', m.group(0))
+        t = _hub_target("tools/index.html", h.group(1))
+        return _tag(m.group(1), _tool_clusters(t, None), t) + m.group(0)[len(m.group(1)):]
+    text = re.sub(r'(<article class="card fc-card">).*?</article>', art, text, flags=re.S)
+
+    def card(m):
+        t = _hub_target("tools/index.html", m.group(2))
+        return _tag(m.group(0), _tool_clusters(t, m.group(1)), t)
+    return re.sub(r'<a class="card tl-card" data-cat="([^"]+)" href="([^"]+)">', card, text)
+
+
+def hub_component(page, items):
+    rel = "../"
+    title, picks = HUB_START[page]
+    missing = [p for p, _, _ in picks if not (DIST / p).exists()]
+    if missing:
+        sys.exit("hub filters: missing Start here targets: " + ", ".join(missing))
+    lis = "".join(
+        '<li><a href="' + rel + p + '"><span class="hub-n" aria-hidden="true">' + str(i) + '</span><span class="hub-t"><strong>' + t + '</strong>'
+        '<span class="hub-d">' + d + '</span></span></a></li>' for i, (p, t, d) in enumerate(picks, 1))
+    start = ('<section class="hub-start" id="start-here" aria-labelledby="hub-start-h"><p class="hub-k">Start here</p>'
+             '<h2 id="hub-start-h">' + title + '</h2><ol class="hub-start-l">' + lis + '</ol></section>')
+    counts = {}
+    for k, cl in items.items():
+        for c in cl.split():
+            counts[c] = counts.get(c, 0) + 1
+    noun = HUB_NOUN[page]
+    chips = ('<button type="button" class="chip on" data-hub-topic="all" aria-pressed="true">All <span>' + str(len(items)) + '</span></button>'
+             + "".join('<button type="button" class="chip" data-hub-topic="' + c + '" aria-pressed="false">' + HUB_LABELS[c] + ' <span>' + str(counts[c]) + '</span></button>'
+                       for c in HUB_ORDER if counts.get(c)))
+    filt = ('<div class="hub-filter" data-hub-filter data-hub-noun="' + noun + '"><p class="hub-k" id="hub-filter-h">Filter by topic</p>'
+            '<div class="chips hub-chips" role="group" aria-labelledby="hub-filter-h">' + chips + '</div>'
+            '<p class="hub-count fine" data-hub-count aria-live="polite">Showing all ' + str(len(items)) + ' ' + noun + '</p></div>')
+    return start + filt, counts
+
+
+def hub_pages():
+    done = []
+    for page, tagger in (("guides/index.html", _hub_guides), ("recipes/index.html", _hub_recipes), ("tools/index.html", _hub_tools)):
+        f = DIST / page
+        text = f.read_text()
+        if "data-hub-filter" in text:
+            continue
+        text = tagger(text)
+        items = {}
+        for cl, k in re.findall(r'data-hub-clusters="([^"]*)" data-hub-key="([^"]+)"', text):
+            items[k] = cl
+        block, counts = hub_component(page, items)
+        m = re.search(r"<main[^>]*>", text)
+        if not m:
+            sys.exit("hub filters: no <main> in " + page)
+        text = text[:m.end()] + block + text[m.end():]
+        f.write_text(text)
+        done.append("%s: %d items, %d tagged (%s)" % (page, len(items), text.count("data-hub-item"),
+                    ", ".join("%s=%d" % (c, counts[c]) for c in HUB_ORDER if counts.get(c))))
+    print("hub filters: " + "; ".join(done) if done else "hub filters: already added")
+
+
 def main():
     missing = [p for c in CLUSTERS.values() for p in c["pages"] + c["tools"] if not (DIST / p).exists()]
     if missing:
@@ -279,6 +452,7 @@ def main():
             sys.exit(f"related_links: no insertion point in {page}")
         f.write_text(new)
         added += 1
+    hub_pages()
     if unmapped:
         sys.exit("related_links: pages without a topic cluster: " + ", ".join(unmapped))
     print(f"related_links: section added to {added} pages, {skipped} already done" + (f", fewer than {MIN_LINKS} links on: {', '.join(thin)}" if thin else ""))
