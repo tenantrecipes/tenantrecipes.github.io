@@ -6,6 +6,7 @@ from html import escape as E
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import site_config as C
+import newsletter as NL
 sys.path.insert(0, str(ROOT / "data" / "guides"))
 import secure_copilot_rollout as G1
 import windows_11_cis_hardening as G2
@@ -386,22 +387,14 @@ def ad_slot(name):
 
 def signup(rel, source, heading=True):
     """Buttondown embed form. The username comes ONLY from site_config.BUTTONDOWN_USERNAME."""
-    u = E(C.BUTTONDOWN_USERNAME)
     h = ('<h2>The Tenant Recipes Weekly Brief</h2><p>Every Thursday: 3 Microsoft changes you should know, 2 security updates worth '
          'investigating, 1 configuration tip and 1 thing to review in your tenant. 5 minutes, no fluff.</p>') if heading else ""
-    guard = (' onsubmit="alert(\'Newsletter signup is not live yet: set BUTTONDOWN_USERNAME in site_config.py.\');return false"'
-             if BD_PLACEHOLDER else "")
     note = ('<p class="todo">Not live yet: set BUTTONDOWN_USERNAME in site_config.py and rebuild.</p>'
             if BD_PLACEHOLDER else "")
     return (f'<section class="news" id="newsletter">{h}'
             f'<!-- Buttondown embed form. Username is set in site_config.py (BUTTONDOWN_USERNAME), nowhere else. -->'
-            f'<form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/{u}" method="post" target="_blank"{guard}>'
-            f'<label class="sr" for="bd-email-{source}">Email address</label>'
-            f'<input id="bd-email-{source}" type="email" name="email" required autocomplete="email" placeholder="you@company.com"> '
-            f'<input type="hidden" name="embed" value="1">'
-            f'<input type="hidden" name="metadata__source" value="{E(source)}">'
-            f'<button class="btn p" type="submit">Subscribe</button></form>'
-            f'<p class="fine">Free. Unsubscribe anytime. See the <a href="{rel}privacy.html">privacy policy</a>.</p>{note}</section>')
+            + NL.render_newsletter_form(source, field_id="bd-email-" + source, guard=True)
+            + NL.privacy_note(rel) + f'{note}</section>')
 
 
 # DRAFT privacy text for the "Email me this report" feature. Shown only while REPORT_EMAIL_ENABLED is True (site_config.py) and visibly marked as a draft.

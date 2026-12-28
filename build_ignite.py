@@ -52,6 +52,7 @@ OFFICIAL_SESSIONS = "https://ignite.microsoft.com/en-US/sessions"
 BOOK_OF_NEWS = "https://news.microsoft.com/events/ignite/2026/book-of-news/"
 
 import site_config as C
+import newsletter as NL
 
 AREAS = [
     ("copilot", "Copilot & agents", "Copilot, agents, plugins and Copilot Studio."),
@@ -336,19 +337,13 @@ def home_banner(rel, fmt_date, today=None) -> str:
 
 def _subscribe_box(rel) -> str:
     """Buttondown signup in Ignite style (approved by the site owner 2026-11-16 21:24, "Ok på allt")."""
-    u = E(C.BUTTONDOWN_USERNAME)
     return (
         '<section class="ig-sub-box" id="ignite-subscribe" aria-labelledby="ig-sub-h">'
         '<div class="ig-sub-txt"><p class="ig-sub-kick">Weekly Brief</p>'
         '<h2 id="ig-sub-h">Get the Weekly Brief in your inbox</h2>'
         '<p>A short weekly email for people who run Microsoft 365 tenants: important changes, security updates, and one thing to review. Free, no fluff.</p></div>'
-        f'<form class="bd-form ig-sub-form" action="https://buttondown.com/api/emails/embed-subscribe/{u}" method="post" target="_blank">'
-        '<label class="sr" for="bd-email-ignite">Email address</label>'
-        '<input id="bd-email-ignite" type="email" name="email" required autocomplete="email" placeholder="you@company.com"> '
-        '<input type="hidden" name="embed" value="1">'
-        '<input type="hidden" name="metadata__source" value="ignite-hub">'
-        '<button class="btn ig-btn" type="submit">Subscribe</button></form>'
-        f'<p class="fine ig-sub-fine">Free. Unsubscribe anytime. See the <a href="{rel}privacy.html">privacy policy</a>.</p>'
+        + NL.render_newsletter_form("ignite-hub", field_id="bd-email-ignite", variant="ignite")
+        + NL.privacy_note(rel, extra_class="ig-sub-fine") +
         '</section>'
     )
 

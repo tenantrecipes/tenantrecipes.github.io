@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-28",
+  "time": "07:01",
+  "kind": "site",
+  "type": "Site",
+  "title": "One shared Weekly Brief signup across the site",
+  "blurb": "The Weekly Brief signup form is now built from one shared component on every page: the page boxes, the box in the middle of guides, the footer, the Ignite hub and the check tools. The signup works as before, and each placement keeps its own source tag.",
+  "url": "newsletter.html",
+  "text": "Weekly Brief signup newsletter form shared component footer guides check tools Ignite hub"
+ },
+ {
   "date": "2026-12-26",
   "time": "20:16",
   "kind": "site",
