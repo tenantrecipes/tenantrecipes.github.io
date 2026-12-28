@@ -167,7 +167,7 @@ def page_dates(path):
     return DATES.get(path, (None, None))
 
 
-def json_ld(path, title, desc, og_type):
+def json_ld(path, title, desc, og_type, og=None):
     """Schema.org JSON-LD via the shared seo.py module (KISS: one place for all pages)."""
     if not SITE:
         return ""
@@ -178,7 +178,9 @@ def json_ld(path, title, desc, og_type):
         site_name=C.SITE_NAME,
         url=canon(path),
         author_url=canon("author/index.html"),
-        image_url=f"{SITE}/assets/{UX.og_for(path, RID, title)[0]}",
+        # Use the og:image head() already chose: calling og_for() again would register redirect stubs
+        # ("Changelog moved"/"Search moved") under changelog/ and search/ and make their cards stale.
+        image_url=f"{SITE}/assets/{og or UX.og_image(path, RID)[0]}",
         published=pub,
         modified=mod,
     )
@@ -225,7 +227,7 @@ def head(title, desc, rel, path, og_type="website", og_auto=True):
         tags += [f'<meta property="og:url" content="{url}">', f'<link rel="canonical" href="{url}">']
     if _preview:
         tags.append('<meta name="robots" content="noindex, nofollow">')
-    tags.append(json_ld(path, title, desc, og_type))
+    tags.append(json_ld(path, title, desc, og_type, og))
     tags.append(f'<link rel="alternate" type="application/atom+xml" title="{esc(C.SITE_NAME)}" href="{rel}feed.xml">')
     tags.append(f'<script src="{rel}assets/theme-init.js"></script>')
     tags.append(f'<link rel="stylesheet" href="{rel}assets/style.css">')

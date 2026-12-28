@@ -30,7 +30,7 @@ CLUSTERS = {
         "label": "Conditional Access & Entra ID",
         "tools": [CA, M365],
         "pages": [g("conditional-access-baseline-report-only-to-enforced"), r("ca-report-only-first"), r("ca-break-glass"),
-                  r("ca-block-legacy-auth"), r("ca-production-lockout-mistakes"), g("entra-phishing-resistant-mfa-passkeys"),
+                  r("ca-block-legacy-auth"), r("ca-production-lockout-mistakes"), g("entra-phishing-resistant-mfa-passkeys"), g("entra-id-protection-risk-policies"),
                   r("ca-require-mfa-copilot"), r("ca-risk-based-ai"), r("ca-compliant-device-ai"), r("ca-sign-in-frequency-ai"),
                   r("ca-managed-risk-remediation-policy"), r("entra-sms-voice-retirement-passkeys"),
                   g("entra-pim-admin-roles-just-in-time"), r("pim-least-privilege-daily-ops"), g("entra-guest-access-cross-tenant-settings"),
@@ -41,7 +41,7 @@ CLUSTERS = {
     "intune": {
         "label": "Intune & Windows endpoints",
         "tools": [M365],
-        "pages": [g("intune-windows-compliance-require-compliant-device"), r("intune-compliance-baseline"), r("intune-devices-stay-noncompliant"),
+        "pages": [g("intune-windows-compliance-require-compliant-device"), g("intune-app-protection-policies-byod"), r("intune-compliance-baseline"), r("intune-devices-stay-noncompliant"),
                   g("windows-laps-intune"), g("windows-11-cis-hardening"), r("ca-compliant-device-ai"),
                   r("autopilot-device-preparation-entra-join"), r("autopilot-register-hash-corporate-identifiers"), r("autopilot-troubleshoot-enrollment"),
                   g("macos-ade-enrollment-intune"), g("macos-filevault-firewall-compliance-intune"), g("apple-software-updates-ddm-intune"),
@@ -98,14 +98,14 @@ def _set(cluster, *paths):
         PRIMARY[p] = cluster
 
 _set("ca", CA, g("conditional-access-baseline-report-only-to-enforced"), g("entra-phishing-resistant-mfa-passkeys"),
-     g("entra-pim-admin-roles-just-in-time"), g("entra-guest-access-cross-tenant-settings"), g("entra-app-consent-governance"),
+     g("entra-id-protection-risk-policies"), g("entra-pim-admin-roles-just-in-time"), g("entra-guest-access-cross-tenant-settings"), g("entra-app-consent-governance"),
      g("entra-private-access-vpn-replacement"), g("mdca-session-control-unmanaged-devices"), g("entra-connect-sync-hardening"),
      g("cloud-hardening-adversary-emulation"), g("macos-platform-sso-entra-intune"),
      *[r(x) for x in ("ca-report-only-first", "ca-break-glass", "ca-block-legacy-auth", "ca-production-lockout-mistakes", "ca-require-mfa-copilot",
                       "ca-risk-based-ai", "ca-compliant-device-ai", "ca-sign-in-frequency-ai", "ca-managed-risk-remediation-policy",
                       "entra-sms-voice-retirement-passkeys", "pim-least-privilege-daily-ops", "entra-user-consent-restrict",
                       "zero-trust-assessment-readonly", "sharepoint-otp-retirement-b2b")])
-_set("intune", *[g(x) for x in ("intune-windows-compliance-require-compliant-device", "windows-laps-intune", "windows-11-cis-hardening",
+_set("intune", *[g(x) for x in ("intune-windows-compliance-require-compliant-device", "intune-app-protection-policies-byod", "windows-laps-intune", "windows-11-cis-hardening",
                                 "macos-ade-enrollment-intune", "macos-filevault-firewall-compliance-intune", "apple-software-updates-ddm-intune",
                                 "admin-by-request-endpoint-privilege", "admin-by-request-intune-win32-packaging")],
      *[r(x) for x in ("intune-compliance-baseline", "intune-devices-stay-noncompliant", "autopilot-device-preparation-entra-join",

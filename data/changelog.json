@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-28",
+  "time": "10:05",
+  "kind": "site",
+  "type": "Site",
+  "title": "Two new guides, better internal links, structured data and dark mode",
+  "blurb": "Two new in-depth guides: Intune App Protection Policies (MAM) for BYOD, and Microsoft Entra ID Protection user risk and sign-in risk policies. Central guides were reviewed for freshness, guides, recipes and check tools now link to each other through a shared Related tools & guides section, structured data (schema.org) covers every page, and dark mode, contrast and mobile touch targets were improved.",
+  "url": "guides/intune-app-protection-policies-byod.html",
+  "text": "Two new guides: Intune App Protection Policies (MAM) for BYOD and Microsoft Entra ID Protection risk policies; freshness review of central guides; shared Related tools & guides section; structured data on every page; dark mode, contrast and mobile touch target improvements"
+ },
+ {
+  "date": "2026-12-28",
   "time": "07:01",
   "kind": "site",
   "type": "Site",
