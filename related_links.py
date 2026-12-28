@@ -306,7 +306,7 @@ GUIDE_RECIPE_CATS = {
 # Tools on /tools/: explicit cluster per tool where the catalogue category is mixed, otherwise by category.
 TOOL_CLUSTERS = {
     "tools/security-check/": "mail", "tools/website-security-check/": "mail", "tools/m365-self-assessment/": "ca",
-    "tools/conditional-access-check/": "ca", "ai/readiness-check/": "copilot", "tools/mail-dns-checker.html": "mail",
+    "tools/conditional-access-check/": "ca", "ai/readiness-check/": "copilot", "tools/copilot-readiness-check/": "copilot", "tools/mail-dns-checker.html": "mail",
     "tools/config-generator.html": "ca", "tools/security-checker.html": "ca", "tools/graph-permissions.html": "ca",
     "tools/azure-naming.html": "infra", "tools/json-diff.html": "ca intune", "tools/license-calculator.html": "copilot",
     "tools/json-formatter.html": "ca intune", "tools/jwt-decoder.html": "ca", "tools/powershell-builder.html": "ca intune",
