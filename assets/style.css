@@ -2396,7 +2396,6 @@ header.sh .logo{min-height:44px}
 @media (pointer:coarse){
 .car-dot::after{inset:-14px -7px}
 }
-<<<<<<< HEAD
 
 /* Hub pages: shared "Start here" row + topic-cluster filter (draft/hub-cluster-filters) */
 [data-hub-hide]{display:none!important}
@@ -2463,4 +2462,3 @@ html[data-theme="dark"] .ai-gap{background:#171a30}
 /* Menu panel: outrank "header.sh .nv-md a" so the AI entry keeps its accent colour in light mode. */
 header.sh .nv-md a.nv-ai,header.sh .nv-md a.nv-ai:hover,header.sh .nv-md a.nv-ai:focus-visible{color:#4a2bb0}
 html[data-theme="dark"] header.sh .nv-md a.nv-ai{color:#d9ccff}
->>>>>>> main
