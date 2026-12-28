@@ -440,3 +440,67 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* Hub pages (/guides/, /recipes/, /tools/): shared topic-cluster filter (draft/hub-cluster-filters).
+   Chips carry data-hub-topic; items carry data-hub-clusters. Supports ?topic= and #topic= for shared views.
+   Uses data-hub-hide (not [hidden]) so the older level/category filters on the same page keep working alongside. */
+(function () {
+  var box = document.querySelector("[data-hub-filter]");
+  if (!box) return;
+  var chips = Array.prototype.slice.call(box.querySelectorAll("button[data-hub-topic]"));
+  var items = Array.prototype.slice.call(document.querySelectorAll("[data-hub-item]"));
+  var count = box.querySelector("[data-hub-count]");
+  var noun = box.getAttribute("data-hub-noun") || "items";
+  var groups = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  function valid(t) { return chips.some(function (c) { return c.getAttribute("data-hub-topic") === t; }); }
+  function fromUrl() {
+    var q = new URLSearchParams(location.search).get("topic");
+    var h = /^#topic=([a-z0-9-]+)$/.exec(location.hash);
+    var t = q || (h && h[1]) || "all";
+    return valid(t) ? t : "all";
+  }
+  function label(t) {
+    var c = chips.filter(function (x) { return x.getAttribute("data-hub-topic") === t; })[0];
+    return c ? c.firstChild.textContent.trim() : t;
+  }
+  function apply(t) {
+    chips.forEach(function (c) {
+      var on = c.getAttribute("data-hub-topic") === t;
+      c.classList.toggle("on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var keys = {};
+    items.forEach(function (el) {
+      var cl = (el.getAttribute("data-hub-clusters") || "").split(/\s+/);
+      var show = t === "all" || cl.indexOf(t) >= 0;
+      if (show) el.removeAttribute("data-hub-hide"); else el.setAttribute("data-hub-hide", "");
+      if (show) keys[el.getAttribute("data-hub-key")] = 1;
+    });
+    groups.forEach(function (s) {
+      var own = s.querySelectorAll("[data-hub-item]");
+      if (!own.length) return;
+      var any = Array.prototype.some.call(own, function (el) { return !el.hasAttribute("data-hub-hide"); });
+      if (any) s.removeAttribute("data-hub-hide"); else s.setAttribute("data-hub-hide", "");
+    });
+    var n = Object.keys(keys).length;
+    if (count) count.textContent = t === "all" ? "Showing all " + n + " " + noun : "Showing " + n + " " + noun + " in " + label(t);
+  }
+  function setUrl(t) {
+    try {
+      var u = new URL(location.href);
+      if (t === "all") u.searchParams.delete("topic"); else u.searchParams.set("topic", t);
+      if (/^#topic=/.test(u.hash)) u.hash = "";
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  box.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-hub-topic]");
+    if (!b) return;
+    var t = b.getAttribute("data-hub-topic");
+    apply(t);
+    setUrl(t);
+  });
+  window.addEventListener("popstate", function () { apply(fromUrl()); });
+  window.addEventListener("hashchange", function () { if (/^#topic=/.test(location.hash)) apply(fromUrl()); });
+  apply(fromUrl());
+})();
