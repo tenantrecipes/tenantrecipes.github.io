@@ -6,6 +6,7 @@ from html import escape as E, unescape as U
 from urllib.parse import quote
 import site_config as C
 import newsletter as NL
+import seo as SEO
 import build_markers as MK
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -202,7 +203,7 @@ def crumbs(rel, path, items):
             el["item"] = SITE + "/" + a
         ld["itemListElement"].append(el)
     return (f'<div class="crumb" role="navigation" aria-label="Breadcrumb">{vis}</div>'
-            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+            + SEO.jsonld_script(ld))
 
 
 def _abs(path, href):

@@ -4,9 +4,7 @@ Runs 100% in the browser (assets/ca-check.js + assets/report-ui.js): no network 
 Checks exported Microsoft Entra Conditional Access policy JSON for emergency access (break-glass) exclusions,
 lockout hazards, and coverage against Microsoft's baseline controls.
 """
-import json
 from html import escape as E
-import site_config as C
 import build_trust as T
 import build_report_common as RC
 
@@ -20,25 +18,6 @@ LEAD = ("Paste or upload exported Microsoft Entra Conditional Access policy JSON
 DESC = ("Review Microsoft Entra Conditional Access policy JSON in your browser: break-glass exclusions, "
         "lockout risks, and baseline gap checks. Nothing is sent.")
 
-
-def _webapp_ld():
-    site = C.SITE_URL.rstrip("/")
-    if not site:
-        return ""
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": TITLE,
-        "url": f"{site}/tools/conditional-access-check/",
-        "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Any",
-        "browserRequirements": "Requires JavaScript",
-        "isAccessibleForFree": True,
-        "description": DESC,
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "publisher": {"@type": "Organization", "name": C.SITE_NAME, "url": site + "/"},
-    }
-    return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", r"<\/") + "</script>"
 
 
 def body(rel, fmt_date, preview=False):
@@ -109,7 +88,6 @@ def body(rel, fmt_date, preview=False):
             kind="page",
         )
         + '<main class="wrap pg"><article class="doc ap sc-page">'
-        + _webapp_ld()
         + RC.banner(preview)
         + '<p class="fine">Static JSON review for Microsoft Entra Conditional Access policies. Last verified ' + fmt_date(VERIFIED) + ".</p>"
         + privacy + how_export + form + methodology

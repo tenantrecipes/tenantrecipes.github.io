@@ -1,11 +1,15 @@
-"""Every page needs a unique <title>, a unique meta description (<=160 chars), og/twitter tags and an og:image file that exists.
+"""Every page needs a unique <title> (30-65 chars on indexable pages), a unique meta description (50-160 chars),
+og/twitter tags, an existing og:image, exactly one <h1>, and valid schema.org JSON-LD.
 Also fails if visible HTML contains a double-escaped entity such as &amp;amp; (script/style/code/pre excluded)."""
-import re, sys, pathlib, html
+import html, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import site_config as C
 DIST, SITE = ROOT / "dist", C.SITE_URL.rstrip("/")
+LD_RE = re.compile(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
+H1_RE = re.compile(r"<h1\b[^>]*>.*?</h1>", re.I | re.S)
 titles, descs, errs, warns = {}, {}, [], []
+ld_blocks_total = 0
 for f in sorted(DIST.rglob("*.html")):
     if f.name == "404.html":
         continue
@@ -14,7 +18,8 @@ for f in sorted(DIST.rglob("*.html")):
     d = re.search(r'<meta name="description" content="([^"]*)"', h)
     if not t or not d:
         errs.append(f"{p}: missing title or description"); continue
-    titles.setdefault(t.group(1), []).append(p)
+    tt = html.unescape(t.group(1).strip())
+    titles.setdefault(tt, []).append(p)
     dd = html.unescape(d.group(1))
     descs.setdefault(dd, []).append(p)
     if not 50 <= len(dd) <= 160:
@@ -26,10 +31,35 @@ for f in sorted(DIST.rglob("*.html")):
     if SITE and (not can or not can.group(1).startswith(SITE) or can.group(1).endswith("index.html")):
         errs.append(f"{p}: canonical missing, not absolute on SITE_URL, or ends in index.html")
     rob = re.search(r'<meta name="robots" content="([^"]*)">', h)
-    if rob and "noindex" in rob.group(1) and p not in ("search.html", "changelog.html", "404.html"):
+    is_noindex = bool(rob and "noindex" in rob.group(1))
+    if is_noindex and p not in ("search.html", "changelog.html", "404.html"):
         errs.append(f"{p}: unexpected noindex")
     if not rob or "noai" not in rob.group(1) or "noimageai" not in rob.group(1):
         errs.append(f"{p}: robots meta missing noai/noimageai")
+    if not is_noindex:
+        if not 25 <= len(tt) <= 65:
+            errs.append(f"{p}: title length {len(tt)} (want 25-65): {tt}")
+        h1_count = len(H1_RE.findall(h))
+        if h1_count != 1:
+            errs.append(f"{p}: expected 1 <h1>, found {h1_count}")
+    # JSON-LD validation: every block must be valid JSON with @context and @type; every indexable page needs a primary entity
+    ld_blocks = LD_RE.findall(h)
+    primary_types = []
+    for raw in ld_blocks:
+        ld_blocks_total += 1
+        try:
+            obj = json.loads(raw)
+        except Exception as exc:
+            errs.append(f"{p}: invalid JSON-LD: {exc}")
+            continue
+        if not isinstance(obj, dict) or "@context" not in obj or "@type" not in obj:
+            errs.append(f"{p}: JSON-LD missing @context or @type")
+            continue
+        tp = obj.get("@type")
+        if tp and tp != "BreadcrumbList":
+            primary_types.append(tp)
+    if SITE and not is_noindex and not primary_types:
+        errs.append(f"{p}: missing primary schema.org JSON-LD entity (only BreadcrumbList or none)")
     img = re.search(r'property="og:image" content="([^"]+)"', h)
     if img and SITE and img.group(1).startswith(SITE) and not (DIST / img.group(1)[len(SITE) + 1:]).exists():
         errs.append(f"{p}: og:image not found: {img.group(1)}")
@@ -51,7 +81,7 @@ for f in sorted(DIST.rglob("*.html")):
             errs.append(f"{f.relative_to(DIST)}: double-escaped entity {m.group(0)} in visible HTML: ...{ctx}...")
 errs += [f"duplicate title on {v}" for k, v in titles.items() if len(v) > 1]
 errs += [f"duplicate description on {v}" for k, v in descs.items() if len(v) > 1]
-print(f"Checked meta on {sum(len(v) for v in titles.values())} pages: {len(errs)} problems")
+print(f"Checked meta on {sum(len(v) for v in titles.values())} pages ({ld_blocks_total} JSON-LD blocks): {len(errs)} problems")
 print(f"Checked visible HTML for double-escaped entities (&amp;amp; etc.): {double_pages} pages with problems")
 for e in errs:
     print("  META", e)
