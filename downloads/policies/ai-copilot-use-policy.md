@@ -31,6 +31,7 @@ It covers chat assistants, AI features in business apps, coding assistants and a
 - AI features that read content from outside the conversation, such as Copilot reading open tabs in a built-in browser or connectors to other systems, are reviewed by IT and security before they are enabled, and the decision is recorded in the AI service register.
 - AI tools that answer questions about workforce or HR data (org structure, roles, skills) are enabled only after review by HR and the data protection officer, and are never used to monitor, evaluate, rank or make decisions about individual employees.
 - AI features that build and run code or apps against company data (for example Microsoft Copilot Code) are enabled only for the groups listed in {{APPROVED_AI_TOOLS}}. IT records where that code runs (cloud sandbox or local session) and whether local sessions may reach organisational data, and apps built this way are reviewed like any other business app before they are shared beyond their creator.
+- Federated connectors that let an AI assistant read and change data in another business system as the signed-in user (for example the Salesforce connector in Microsoft 365 Copilot) are approved by IT, security and the owner of that system before they are published. They start with a named pilot group, and write, delete and administrative actions are reviewed in the other system's audit trail before the audience is widened.
 
 ## 4. What you may not put into AI tools
 

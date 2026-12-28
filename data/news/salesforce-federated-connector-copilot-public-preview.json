@@ -1,0 +1,40 @@
+{
+ "id": "salesforce-federated-connector-copilot-public-preview",
+ "status": "published",
+ "title": "Salesforce in Copilot (Copilotforce) is in public preview",
+ "date": "2026-12-28",
+ "category": "Copilot/AI",
+ "summary": "MC1603749 (published 23 December 2026) says Salesforce in Microsoft Copilot, also called Copilotforce, is available in public preview, with general availability targeted for 30 January 2027. It is a federated connector: Copilot reads and updates live Salesforce data through the Salesforce hosted MCP server (beta), and no indexed copy of Salesforce data is created. Nothing changes until an administrator configures and publishes the connector, and each user signs in with their own Salesforce account. Microsoft Learn lists what the server can do beyond sales work: create, update and delete records, create, deactivate or freeze users, assign permission sets, and read, write and deploy Apex triggers.",
+ "why": "Because every action runs as the signed-in Salesforce user, the connector cannot give anyone more Salesforce access than they already have, but it does give Copilot a write path into the CRM, including administrative and development operations. Updates ask the user to confirm first. The audience you pick when you create the connector decides who gets that path.",
+ "todo": [
+  "Decide with the Salesforce owner whether to pilot the preview at all before general availability.",
+  "If you pilot it, publish the connector to a small named group, not the whole organisation.",
+  "Check which Salesforce users hold the Salesforce in Microsoft Copilot User permission set, and whether any of them are Salesforce administrators.",
+  "Review the Salesforce audit trail for connector actions during the pilot, and agree who approves widening the audience.",
+  "Review the public preview terms and data-handling information before deployment, as Microsoft recommends."
+ ],
+ "effective_note": "Public preview available now; general availability targeted for 30 January 2027, subject to change.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1603749",
+  "url": "https://mc.merill.net/message/MC1603749"
+ },
+ "related": [
+  {
+   "title": "Method: Review the Salesforce connector before publishing it in Copilot",
+   "url": "tools/salesforce-copilot-connector-review.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1603749: [Copilotforce] Salesforce Plugin in Microsoft Copilot (public preview) (23 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1603749",
+   "checked": "2026-12-28"
+  },
+  {
+   "title": "Microsoft Learn: Salesforce connector (preview) - Copilotforce",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+   "checked": "2026-12-28"
+  }
+ ],
+ "last_verified": "2026-12-28"
+}

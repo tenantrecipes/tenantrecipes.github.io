@@ -24,29 +24,69 @@
   {
    "title": "Configure data policies for agents (Copilot Studio)",
    "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention",
-   "checked": "2026-10-30"
+   "checked": "2026-12-28"
   },
   {
    "title": "Data policies (Power Platform)",
    "url": "https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention",
-   "checked": "2026-10-30"
+   "checked": "2026-12-28"
   },
   {
    "title": "Create a data policy",
    "url": "https://learn.microsoft.com/en-us/power-platform/admin/create-dlp-policy",
-   "checked": "2026-10-30"
+   "checked": "2026-12-28"
+  },
+  {
+   "title": "Troubleshoot data policy enforcement for Copilot Studio",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-dlp-troubleshooting",
+   "checked": "2026-12-28"
   }
  ],
- "last_verified": "2026-10-30",
+ "last_verified": "2026-12-28",
  "verified_by": "Pascal",
  "created": "2026-10-12",
- "updated": "2026-10-30",
+ "updated": "2026-12-28",
  "screenshots": [],
  "markers": {
-  "steps": "official"
+  "steps": "official",
+  "troubleshooting": "official",
+  "rollback": "practical"
  },
  "related": [
   "purview-dlp-copilot-location",
   "copilot-studio-environment-strategy"
+ ],
+ "troubleshooting": [
+  {
+   "symptom": "Publishing fails with 'Due to a recent data policy change, some issues are preventing your agent from working correctly', or the message says the agent needs at least one channel configured.",
+   "cause": "A data policy blocks a connector or channel the agent uses. If every channel is blocked, the agent cannot be published.",
+   "fix": "On the Channels page, open the error details and download the workbook. The DLP violations sheet names the policy and the blocked connector, and the Blocked channels sheet lists blocked channels. Adjust the policy or the agent with the admin who owns the policy."
+  },
+  {
+   "symptom": "Users of a published agent see 'Error code: DataLossPreventionViolation'.",
+   "cause": "The published agent violates a data policy, for example after a policy change.",
+   "fix": "Check the published agent status and the downloadable violation report, then align the data policy with the production agent or change the agent. Agents can no longer be exempted from enforcement."
+  },
+  {
+   "symptom": "A connector you never classified is blocked.",
+   "cause": "Connectors introduced after 2019, such as 'Chat without Microsoft Entra ID authentication in Copilot Studio' or Direct Line channels, are likely to land in the default Non-business group, which many organisations block.",
+   "fix": "Check which data group the connector is in and the default group of the policy before you change anything else."
+  },
+  {
+   "symptom": "A policy change does not seem to apply yet.",
+   "cause": "Policy changes cascade to environments and resources check for them periodically.",
+   "fix": "Microsoft says enforcement is usually within an hour and can take up to 24 hours in extreme cases. Wait, then check the agent again."
+  }
+ ],
+ "rollback": [
+  "Edit the data policy in Power Platform admin center > Security > Data and privacy > Data policy, and move the connector back to the group it was in before, or remove the environment from the policy if the policy should not apply there.",
+  "Allow time for enforcement to update (usually within an hour, up to 24 hours), then open the agent in Copilot Studio and confirm that the violation is gone and the Publish button is available again.",
+  "Record why the restriction was relaxed and when it will be reviewed again."
+ ],
+ "history": [
+  {
+   "date": "2026-12-28",
+   "note": "Added troubleshooting for data policy violations and a rollback for a policy that blocks a production agent."
+  }
  ]
 }

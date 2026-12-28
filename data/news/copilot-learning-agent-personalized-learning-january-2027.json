@@ -1,0 +1,37 @@
+{
+ "id": "copilot-learning-agent-personalized-learning-january-2027",
+ "status": "published",
+ "title": "Copilot Learning Agent personalization moves to January",
+ "date": "2026-12-28",
+ "category": "Copilot/AI",
+ "summary": "MC1556094 and MC1556093 (both updated 23 December 2026) move general availability of personalized Learning Agent experiences from mid-December 2026 to mid-January 2027. Learning Agent will tailor learning prompts and recommendations to a user's role and work context, including Teams chats, emails and meeting transcripts, and will send personalized upskilling notifications in Teams. Personalized learning needs the organisation's Enhanced personalization setting and the user's own Chat history and Work Insights toggle. The Teams notifications follow the existing Copilot Academy notification setting in Viva Learning.",
+ "why": "The feature uses work content such as chats, mail and transcripts to personalise learning, so privacy and works council questions belong to HR and the data protection officer before it reaches users. The delay gives you until mid-January to settle those settings.",
+ "todo": [
+  "Check the Enhanced personalization setting for your organisation and decide whether it should stay on.",
+  "Check the Copilot Academy notification setting in Viva Learning if you do not want upskilling notifications in Teams.",
+  "Tell HR and the data protection officer that personalization draws on Teams chats, emails and meeting transcripts, and record the decision."
+ ],
+ "effective_note": "General availability worldwide from mid-January 2027 (previously mid-December 2026), expected to complete by mid-January 2027.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1556094",
+  "url": "https://mc.merill.net/message/MC1556094"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1556094: Microsoft 365 Copilot: Learning Agent introduces personalized learning experiences (updated 23 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1556094",
+   "checked": "2026-12-28"
+  },
+  {
+   "title": "Message Center MC1556093: Microsoft 365 Copilot: Learning Agent introduces personalized upskilling notifications in Teams (updated 23 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1556093",
+   "checked": "2026-12-28"
+  },
+  {
+   "title": "Microsoft Learn: enhancedPersonalizationSetting resource type (Graph beta)",
+   "url": "https://learn.microsoft.com/graph/api/resources/enhancedpersonalizationsetting?view=graph-rest-beta",
+   "checked": "2026-12-28"
+  }
+ ],
+ "last_verified": "2026-12-28"
+}

@@ -55,6 +55,7 @@ The inventory records bundled components that carry their own security fixes, su
 - Patch compliance is reported monthly to {{OWNER}}, including overdue items and exceptions.
 - A fix counts as deployed only when the patched code is actually running: services and daemons are restarted (or the host rebooted) after a package update, and the running version is checked, not just the installed package.
 - For vulnerabilities known to be exploited, the system owner also checks for signs of compromise (unexpected accounts, keys, tokens or configuration changes) before closing the ticket, and rotates credentials that may have been exposed.
+- When the vendor of an exploited product says that stored credentials may have been exposed (for example mainframe credentials stored in a terminal emulator session), those credentials are changed even after the fix is installed, and the change is recorded before the ticket is closed.
 
 ## 7. Exceptions
 

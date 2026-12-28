@@ -1,0 +1,33 @@
+{
+ "id": "copilot-legal-plugins-word-cowork-legal-agent-retired",
+ "status": "published",
+ "title": "Copilot legal plugins in Word and Cowork, Legal Agent retires",
+ "date": "2026-12-28",
+ "category": "Copilot/AI",
+ "summary": "MC1509799 (updated 23 December 2026) moves the end of general availability for the legal plugins in Microsoft 365 Copilot from mid-December 2026 to mid-January 2027. The plugins give legal professionals skills to summarise, draft, review and redline legal documents in Word desktop and Cowork, and can use Microsoft 365 work context and supported third-party legal sources. The Word plugin is on by default for Microsoft 365 Copilot commercial users; in Cowork users add the plugin themselves. Microsoft also says the Legal Agent is being retired and that existing Legal Agent users will lose access to it.",
+ "why": "Legal teams that adopted the Legal Agent need to move to the plugins, and organisations that do not want legal skills in Copilot have to turn them off explicitly, because the Word plugin is enabled by default. The two plugins are controlled in different admin portals.",
+ "todo": [
+  "Ask the legal team whether it uses the Legal Agent, and plan the move to the legal plugins in Word and Cowork before access ends.",
+  "If legal plugins are wanted: confirm Copilot licences for legal users and tell Cowork users to add the plugin.",
+  "If they are not wanted: turn off the policy 'Legal Skills in M365 Copilot in Word' in the Microsoft 365 Apps admin center, and turn off 'Legal for Cowork' on the Agent Tools page in the Microsoft 365 admin center.",
+  "Record the decision in your AI service inventory."
+ ],
+ "effective_note": "General availability worldwide began mid-October 2026 and is expected to complete by mid-January 2027 (previously mid-December 2026).",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1509799",
+  "url": "https://mc.merill.net/message/MC1509799"
+ },
+ "sources": [
+  {
+   "title": "Message Center MC1509799: Microsoft 365 Copilot: Legal plugins in Word and Cowork (updated 23 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1509799",
+   "checked": "2026-12-28"
+  },
+  {
+   "title": "Microsoft Learn: Manage Copilot for legal",
+   "url": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal?view=o365-worldwide",
+   "checked": "2026-12-28"
+  }
+ ],
+ "last_verified": "2026-12-28"
+}

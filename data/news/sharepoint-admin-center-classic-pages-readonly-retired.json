@@ -1,0 +1,39 @@
+{
+ "id": "sharepoint-admin-center-classic-pages-readonly-retired",
+ "status": "published",
+ "title": "SharePoint admin center classic pages go read-only or retire",
+ "date": "2026-12-28",
+ "category": "Retirements",
+ "summary": "MC1605702 (published 24 December 2026, updated 25 December) says that classic pages in the tenant admin site of the SharePoint admin center will no longer accept edits. Depending on the page, it either becomes read-only or is retired. The change rolls out to worldwide, GCC, GCC High and DoD tenants from late December 2026 and is expected to finish by late February 2027, with an act-by date of 28 February 2027. In-app banners on each classic page say which outcome applies; Microsoft calls the banner the authoritative indicator for that page.",
+ "why": "This is separate from the classic publishing and classic page changes that start on 1 March 2027: it hits the admin site itself, and it starts now. Scripts, bookmarks and runbooks that open classic admin pages such as appprincipals.aspx, htmlfieldsecurity.aspx or termstoremanager.aspx to change settings can stop working during the rollout, and a retired page disappears completely.",
+ "todo": [
+  "Open the classic pages in the tenant admin site that your team uses and note the banner on each one: becoming read-only, or being retired.",
+  "For pages marked as retired, find the equivalent in the modern SharePoint admin center and confirm that the task can be done there.",
+  "Search admin runbooks, helpdesk articles, bookmarks and automation for classic tenant admin URLs (for example appprincipals.aspx, htmlfieldsecurity.aspx, termstoremanager.aspx) and update them before late February 2027.",
+  "Keep read-only pages only as reference; do not build new procedures on them."
+ ],
+ "effective_note": "Rollout from late December 2026, expected to complete by late February 2027 (worldwide, GCC, GCC High, DoD). Act by 28 February 2027.",
+ "primary": {
+  "title": "Microsoft 365 Message Center: MC1605702",
+  "url": "https://mc.merill.net/message/MC1605702"
+ },
+ "related": [
+  {
+   "title": "SharePoint blocks classic publishing sites from 1 March 2027",
+   "url": "news/sharepoint-classic-publishing-blocked-march-2027.html"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Message Center MC1605702: Upcoming changes to classic pages in the Tenant Admin (TA) site collection of SharePoint admin center (SPAC) (24 Dec 2026, updated 25 Dec 2026)",
+   "url": "https://mc.merill.net/message/MC1605702",
+   "checked": "2026-12-28"
+  },
+  {
+   "title": "Microsoft Learn: Prepare for transitioning classic pages in SharePoint admin center",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/spo-tenant-admin-readonly",
+   "checked": "2026-12-28"
+  }
+ ],
+ "last_verified": "2026-12-28"
+}

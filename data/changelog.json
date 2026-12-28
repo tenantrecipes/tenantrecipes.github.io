@@ -1,6 +1,36 @@
 [
  {
   "date": "2026-12-28",
+  "time": "21:45",
+  "kind": "site",
+  "type": "News",
+  "title": "SharePoint admin center classic pages, Salesforce in Copilot preview, legal plugins",
+  "blurb": "Classic pages in the SharePoint admin center tenant admin site become read-only or retire by late February 2027 (MC1605702); Salesforce in Copilot is in public preview (MC1603749); legal plugins timeline and Legal Agent retirement (MC1509799); Learning Agent personalization moves to mid-January (MC1556094).",
+  "url": "news/index.html",
+  "text": "MC1605702 MC1603749 MC1509799 MC1556094 MC1556093"
+ },
+ {
+  "date": "2026-12-28",
+  "time": "21:45",
+  "kind": "site",
+  "type": "Security",
+  "title": "KEV 28 Dec: Rocket TE Web, SonicWall SMA 1000, Movable Type CVE-2026-139968",
+  "blurb": "New entry for Rocket Terminal Emulator Web CVE-2026-155261. SonicWall SMA 1000 and Movable Type CVE-2026-139968 updated with their KEV listing.",
+  "url": "security/index.html",
+  "text": "CVE-2026-155261 CVE-2026-152654 CVE-2026-139968"
+ },
+ {
+  "date": "2026-12-28",
+  "time": "21:45",
+  "kind": "site",
+  "type": "Tools",
+  "title": "Review the Salesforce connector before publishing it in Copilot",
+  "blurb": "New method page for piloting the Salesforce federated connector in Microsoft 365 Copilot. Troubleshooting and rollback added to the Copilot Studio data policy recipe and the agent blueprint recipe.",
+  "url": "tools/salesforce-copilot-connector-review.html",
+  "text": "Salesforce connector Copilotforce review method Copilot Studio data policy troubleshooting rollback agent blueprints"
+ },
+ {
+  "date": "2026-12-28",
   "time": "10:55",
   "kind": "site",
   "type": "Site",

@@ -1,0 +1,50 @@
+{
+ "id": "salesforce-copilot-connector-review",
+ "status": "published",
+ "kind": "method",
+ "name": "Review the Salesforce connector before publishing it in Copilot",
+ "category": "Methods",
+ "what": "A short review for the Salesforce federated connector in Microsoft 365 Copilot (Copilotforce, public preview since December 2026). It checks who gets the connector, which Salesforce users can use it, and what those users are allowed to change in Salesforce, before the connector is published beyond a pilot group.",
+ "when": "Before you create or publish the Salesforce connector in Microsoft 365 admin center > Copilot > Connectors, and again before you widen its audience or before general availability (targeted for 30 January 2027). Documentation-verified against MC1603749 and Microsoft Learn; not lab-tested.",
+ "cost": "free",
+ "cost_note": "Microsoft 365 admin center, Salesforce Setup and the Salesforce audit trail you already have.",
+ "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+ "example": [
+  "Record the decision: owner on the Microsoft 365 side, owner on the Salesforce side, pilot group, and the date you will review the pilot.",
+  "On the Salesforce side, check who has the Salesforce in Microsoft Copilot User permission set (Salesforce Go > Salesforce in Microsoft Copilot (Beta) > Manage User Access) and flag Salesforce administrators and users who can deploy Apex or manage users.",
+  "In Microsoft 365 admin center > Copilot > Connectors, create the Salesforce connector with the audience set to the pilot group, not the whole organisation.",
+  "Have a pilot user ask a read-only question, for example a pipeline review, and confirm that Copilot returns only records that user can see in Salesforce.",
+  "Have a pilot user request a change and confirm that the confirmation prompt appears before anything is written to Salesforce.",
+  "Review the Salesforce audit trail for actions during the pilot; Salesforce attributes connector actions to the signed-in user.",
+  "Widen the audience only after both owners have signed off, and repeat the audit trail review after the change."
+ ],
+ "pitfalls": [
+  "The connector runs as the signed-in Salesforce user, so it cannot grant more access than that user has. The risk is what those users can already do, including administrative and development operations listed by Microsoft Learn, done through a chat prompt.",
+  "It is not the Salesforce CRM synced connector, which indexes content for search. Reviewing one does not cover the other.",
+  "The Salesforce hosted MCP server is in beta and discovers operations at runtime, so the list of possible actions can grow as Salesforce adds capabilities.",
+  "Microsoft Learn recommends testing configuration changes in a sandbox or developer organisation before production.",
+  "Steps follow Microsoft's documentation; we have not run them in a lab for this page."
+ ],
+ "sources": [
+  {
+   "title": "Microsoft Learn: Salesforce connector (preview) - Copilotforce",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+   "checked": "2026-12-28"
+  },
+  {
+   "title": "Message Center MC1603749: [Copilotforce] Salesforce Plugin in Microsoft Copilot (public preview)",
+   "url": "https://mc.merill.net/message/MC1603749",
+   "checked": "2026-12-28"
+  }
+ ],
+ "related": [
+  {
+   "title": "Salesforce in Copilot (Copilotforce) is in public preview",
+   "url": "news/salesforce-federated-connector-copilot-public-preview.html"
+  }
+ ],
+ "last_verified": "2026-12-28",
+ "created": "2026-12-28",
+ "updated": "2026-12-28",
+ "order": 420
+}
