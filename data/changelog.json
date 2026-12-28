@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-28",
+  "time": "10:55",
+  "kind": "site",
+  "type": "Site",
+  "title": "Start here and topic filters on the guides, recipes and tools pages",
+  "blurb": "The guides, recipes and tools overview pages now share a Start here row with four suggested entry points, plus a Filter by topic row that narrows the list to one topic cluster: Copilot, AI & Purview, Entra & Conditional Access, Intune & Devices, Defender & Security, Exchange, Mail & Web, or Servers & Hybrid. Each topic can be linked directly, for example /guides/?topic=copilot, and the existing level and category filters keep working.",
+  "text": "Start here row topic cluster filter guides recipes tools overview pages Copilot AI Purview Entra Conditional Access Intune Devices Defender Security Exchange Mail Servers Hybrid",
+  "url": "guides/"
+ },
+ {
+  "date": "2026-12-28",
   "time": "10:45",
   "kind": "site",
   "type": "Site",
