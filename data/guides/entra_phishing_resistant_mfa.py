@@ -6,7 +6,11 @@ Text in backticks renders as <code>. 'rec' = recipe ids, 'tools' = /tools/ ids, 
 SLUG = "entra-phishing-resistant-mfa-passkeys"
 TIER = "technical"
 PUBLISHED = "2026-12-14"  # draft date; set real publish date on approval
-VERIFIED = "2026-12-14"
+VERIFIED = "2026-12-28"
+UPDATED = "2026-12-28"
+HISTORY = [
+    ("2026-12-28", "Updated redirected FIDO2/passkey Microsoft Learn URL to how-to-authentication-passkeys-fido2 and re-verified all 14 source links."),
+]
 TITLE = "Phishing-resistant MFA in Entra ID: passkeys, Windows Hello and the Authentication methods policy"
 SHORT = "Phishing-resistant MFA and passkeys"
 DESC = ("Move users from SMS, voice and push to phishing-resistant sign-in before Microsoft-provided SMS and voice retire on 1 February 2027 (1 July 2027 for Global Administrators and external users): "
@@ -22,7 +26,7 @@ TIME_NOTE = ("Time estimates are our planning figures for a mid-size tenant, not
 CTA_FIRST = "Start with the current state →"
 
 NOTICE = {"title": "What is not verified",
-          "text": ("Nothing on this page has been lab-tested by Tenant Recipes; dates, defaults and settings were checked against the linked Microsoft Learn pages on 14 December 2026. "
+          "text": ("Nothing on this page has been lab-tested by Tenant Recipes; dates, defaults and settings were checked against the linked Microsoft Learn pages on 28 December 2026. "
                    "One point is uncertain: Learn's authentication strengths page lists the built-in Phishing-resistant MFA strength as Windows Hello for Business or platform credential, FIDO2 security key, and multifactor certificate-based authentication. "
                    "It does not spell out on that page how synced passkeys and passkeys in Microsoft Authenticator map to that list. Check the strength's method list in your own tenant before you enforce it for users who rely on them (step 4.1). "
                    "The SMS and voice retirement dates come from Microsoft's retirement page and can change; re-check them before you plan around them.")}
@@ -47,7 +51,7 @@ L = {
     "amp_mig": ("Migrate MFA and SSPR policy settings to the Authentication methods policy", MA + "how-to-authentication-methods-manage"),
     "smsret": ("Passkeys by default and retirement of Microsoft-provided SMS and voice authentication", MA + "concept-sms-voice-retirement"),
     "deploy": ("Deploy phishing-resistant passwordless authentication (personas, device versions, bootstrapping)", MA + "how-to-deploy-phishing-resistant-passwordless-authentication"),
-    "passkey": ("Enable passkeys (FIDO2) in Microsoft Entra ID (passkey profiles, attestation, AAGUID)", MA + "how-to-enable-passkey-fido2"),
+    "passkey": ("Enable passkeys (FIDO2) in Microsoft Entra ID (passkey profiles, attestation, AAGUID)", MA + "how-to-authentication-passkeys-fido2"),
     "pk_auth": ("Enable passkeys in Microsoft Authenticator (cross-device, attestation)", MA + "how-to-enable-authenticator-passkey"),
     "tap": ("Configure Temporary Access Pass (defaults, guests)", MA + "howto-authentication-temporary-access-pass"),
     "campaign": ("Run a registration campaign to set up a passkey or Microsoft Authenticator", MA + "how-to-mfa-registration-campaign"),

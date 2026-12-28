@@ -4,8 +4,8 @@ Documentation verified against linked primaries on 2026-11-06; not lab-tested or
 SLUG = "enterprise-ai-governance"
 TIER = "pillar"
 PUBLISHED = "2026-11-06"
-VERIFIED = "2026-11-06"
-UPDATED = "2026-11-11"
+VERIFIED = "2026-12-28"
+UPDATED = "2026-12-28"
 TITLE = "Enterprise AI governance for Copilot and every enterprise LLM"
 SHORT = "Enterprise AI governance"
 DESC = ("A multi-vendor enterprise AI governance programme: approved inventory, shadow AI discovery, "
@@ -39,6 +39,7 @@ NOTICE = {
              "AI Act high-risk classification and NIS2 entity status are organisation-specific legal determinations."),
 }
 HISTORY = [
+    ("2026-12-28", "Updated 2 redirected Copilot Microsoft Learn URLs to /copilot/plan/ and updated Grok Business link to grok.com; re-verified all 30 source links."),
     ("2026-11-06",
      "Published eight-phase enterprise AI governance pillar covering Copilot and third-party enterprise LLMs; "
      "documentation verified only."),
@@ -71,9 +72,9 @@ L = {
     "secure_genai": ("Microsoft Learn: Secure generative AI with Microsoft Entra",
                      "https://learn.microsoft.com/en-us/entra/architecture/secure-generative-ai"),
     "copilot_sec": ("Microsoft Learn: Security for Microsoft Copilot",
-                    "https://learn.microsoft.com/en-us/microsoft-365/copilot/security-microsoft-copilot"),
+                    "https://learn.microsoft.com/en-us/copilot/plan/security-microsoft-copilot"),
     "found": ("Microsoft Learn: Configure a secure and governed foundation for Microsoft Copilot",
-              "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-e5-guide"),
+              "https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance"),
     "dlp_copilot": ("Microsoft Learn: Purview DLP for Microsoft 365 Copilot",
                     "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about"),
     "audit_ai": ("Microsoft Learn: Audit logs for Copilot and AI applications",
@@ -99,7 +100,7 @@ L = {
     "xai_faq": ("xAI / SpaceXSI: Enterprise FAQs",
                 "https://x.ai/legal/faq-enterprise"),
     "xai_news": ("xAI: Introducing Grok Business and Grok Enterprise",
-                 "https://x.ai/news/grok-business"),
+                 "https://grok.com/news/grok-business"),
     "aiact_summary": ("EUR-Lex summary: Rules for trustworthy artificial intelligence in the EU (AI Act)",
                       "https://eur-lex.europa.eu/EN/legal-content/summary/rules-for-trustworthy-artificial-intelligence-in-the-eu.html"),
     "aiact_art26": ("AI Act Service Desk: Article 26 — obligations of deployers of high-risk AI systems",

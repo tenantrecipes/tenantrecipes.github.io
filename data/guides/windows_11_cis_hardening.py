@@ -11,7 +11,11 @@ SHORT = "The Windows 11 CIS hardening guide"
 DESC = ("A phased, fact-checked playbook for Windows 11 hardening: CIS Level 1 vs Level 2, how CIS relates to Microsoft security baselines, "
         "Intune vs Group Policy vs LGPO, pilot rings, the controls that matter (Credential Guard, LSA protection, ASR, BitLocker, SMB signing, "
         "legacy protocols, logging), exceptions, compliance scanning and keeping up with new benchmark versions.")
-VERIFIED = "2026-10-30"
+VERIFIED = "2026-12-28"
+UPDATED = "2026-12-28"
+HISTORY = [
+    ("2026-12-28", "Updated 4 redirected Intune Microsoft Learn URLs to /intune/device-security/ and /intune/device-configuration/ paths, replaced archived account-lockout-threshold link with current account-lockout-policy doc, and re-verified all 41 source links."),
+]
 BADGE = "fact-checked against cisecurity.org and Microsoft Learn"
 SRC_LABEL = "Official sources"
 TIME_NOTE = "Time estimates are our planning figures for a mid-size Windows fleet, not CIS or Microsoft numbers."
@@ -42,11 +46,11 @@ L = {  # every source opened and checked on VERIFIED
  # Microsoft baselines and tooling
  "sct": ("Microsoft Security Compliance Toolkit guide", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10"),
  "msbase": ("Security baselines guide (Windows)", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines"),
- "intbase": ("Learn about Intune security baselines for Windows devices", "https://learn.microsoft.com/en-us/intune/intune-service/protect/security-baselines"),
- "intmon": ("Monitor security baselines deployed by Microsoft Intune", "https://learn.microsoft.com/en-us/intune/intune-service/protect/security-baselines-monitor"),
- "catalog": ("Create a policy using settings catalog in Microsoft Intune", "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog"),
+ "intbase": ("Learn about Intune security baselines for Windows devices", "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview"),
+ "intmon": ("Monitor security baselines deployed by Microsoft Intune", "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/monitor-baselines"),
+ "catalog": ("Create a policy using settings catalog in Microsoft Intune", "https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/"),
  # Credentials
- "lockout": ("Account lockout threshold (security policy setting)", "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/account-lockout-threshold"),
+ "lockout": ("Account lockout threshold (security policy setting)", "https://learn.microsoft.com/en-us/windows/security/identity-protection/account-lockout-policy"),
  "cg": ("Credential Guard overview", "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/"),
  "cgcfg": ("Configure Credential Guard", "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure"),
  "lsa": ("Configure added LSA protection", "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection"),
@@ -61,7 +65,7 @@ L = {  # every source opened and checked on VERIFIED
  "edgess": ("Edge policy: PreventSmartScreenPromptOverride", "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/preventsmartscreenpromptoverride"),
  "langmode": ("about_Language_Modes (PowerShell)", "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes"),
  # Data protection
- "bl": ("Encrypt Windows devices with BitLocker using Intune", "https://learn.microsoft.com/en-us/intune/intune-service/protect/encrypt-devices"),
+ "bl": ("Encrypt Windows devices with BitLocker using Intune", "https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows"),
  "devctl": ("Device control in Microsoft Defender for Endpoint", "https://learn.microsoft.com/en-us/defender-endpoint/device-control-overview"),
  # Network & legacy
  "fw": ("Windows Firewall overview", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/"),

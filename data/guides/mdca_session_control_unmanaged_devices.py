@@ -9,8 +9,8 @@ Revised 2026-11-11: user-facing messages described in text from Microsoft Learn 
 SLUG = "mdca-session-control-unmanaged-devices"
 TIER = "technical"
 PUBLISHED = "2026-11-10"
-VERIFIED = "2026-11-10"
-UPDATED = "2026-11-12"
+VERIFIED = "2026-12-28"
+UPDATED = "2026-12-28"
 TITLE = "MDCA session control: OneDrive on unmanaged devices"
 SHORT = "OneDrive on unmanaged devices"
 DESC = (
@@ -76,6 +76,7 @@ NOTICE = {
 }
 
 HISTORY = [
+    ("2026-12-28", "Updated redirected Intune App Protection Policies Microsoft Learn URL to the new /intune/app-management/protection/ path and re-verified all 22 source links."),
     ("2026-11-11", "Rewrote user-facing message descriptions; no screenshots. The monitored-access notice and the download-blocked message are now described in text from Microsoft Learn only, with the documented wording quoted and sourced; undocumented wording stays under 'What is not verified'."),
     ("2026-11-10", "Draft technical guide: reproduce the monitored-session notice and blocked-download message for OneDrive on unmanaged devices with Defender for Cloud Apps; documentation verified, not lab-tested."),
 ]
@@ -172,7 +173,7 @@ L = {
     ),
     "intune_app": (
         "Microsoft Learn: App protection policies overview (Intune)",
-        "https://learn.microsoft.com/en-us/intune/intune-service/apps/app-protection-policy",
+        "https://learn.microsoft.com/en-us/intune/app-management/protection/overview",
     ),
 }
 

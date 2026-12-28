@@ -10,8 +10,8 @@ SHORT = "The secure Copilot rollout guide"
 DESC = ("A phased, fact-checked checklist for Microsoft 365 admins: licensing, admin roles and Conditional Access, "
         "a deep oversharing clean-up (EEEU, sharing links, broken inheritance, ownerless sites, public teams, guests), "
         "sensitivity labels and DLP for Copilot, devices, agents, pilot, audit and adoption.")
-VERIFIED = "2026-10-30"
-UPDATED = "2026-11-06"
+VERIFIED = "2026-12-28"
+UPDATED = "2026-12-28"
 HISTORY = [("2026-11-06", "Linked the new enterprise AI governance pillar for multi-vendor LLM controls; Copilot-specific phases unchanged.")]
 
 INTRO = [
@@ -27,9 +27,9 @@ NAMING = ("Naming: Microsoft 365 Copilot is now called Microsoft Copilot, and Mi
           "Some admin center labels and Microsoft Learn pages still use the old names.")
 
 L = {  # Microsoft Learn sources used below (all opened and checked on VERIFIED)
- "req": ("Microsoft Copilot requirements", "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-requirements"),
- "setup": ("Microsoft Copilot adoption and onboarding guide for IT admins", "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-setup"),
- "found": ("Configure a secure and governed foundation for Microsoft Copilot", "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-e5-guide"),
+ "req": ("Microsoft Copilot requirements", "https://learn.microsoft.com/en-us/copilot/plan/microsoft-copilot-requirements"),
+ "setup": ("Microsoft Copilot adoption and onboarding guide for IT admins", "https://learn.microsoft.com/en-us/copilot/adopt/enablement-resources"),
+ "found": ("Configure a secure and governed foundation for Microsoft Copilot", "https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance"),
  "samreq": ("Prerequisites for SharePoint Advanced Management", "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites"),
  "cma": ("Content Management Assessment (SharePoint Advanced Management)", "https://learn.microsoft.com/en-us/sharepoint/content-management-assessment"),
  "dag": ("Data access governance reports for SharePoint sites", "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports"),
@@ -43,7 +43,7 @@ L = {  # Microsoft Learn sources used below (all opened and checked on VERIFIED)
  "rac": ("Restrict SharePoint site access with Microsoft 365 groups and Entra security groups", "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control"),
  "rss": ("Restricted SharePoint Search (retiring)", "https://learn.microsoft.com/en-us/sharepoint/restricted-sharepoint-search"),
  "contlabels": ("Use sensitivity labels to protect collaborative workspaces (groups and sites)", "https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites"),
- "groups": ("Manage who can create Microsoft 365 Groups", "https://learn.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups"),
+ "groups": ("Manage who can create Microsoft 365 Groups", "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management"),
  "extcollab": ("Configure external collaboration settings", "https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure"),
  "guestar": ("Manage guest access with access reviews", "https://learn.microsoft.com/en-us/entra/id-governance/manage-guest-access-with-access-reviews"),
  "pim": ("What is Privileged Identity Management?", "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"),
@@ -57,7 +57,7 @@ L = {  # Microsoft Learn sources used below (all opened and checked on VERIFIED)
  "ro": ("Conditional Access report-only mode", "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only"),
  "consent": ("Configure how users consent to applications", "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent"),
  "sms": ("Passkeys by default and retirement of Microsoft-provided SMS and voice", "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement"),
- "websearch": ("Manage web search in Microsoft Copilot and Copilot Chat", "https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access"),
+ "websearch": ("Manage web search in Microsoft Copilot and Copilot Chat", "https://learn.microsoft.com/en-us/copilot/plan/manage-public-web-access"),
  "grouplic": ("Assign or unassign licenses to a group in the Microsoft 365 admin center", "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses"),
  "usage": ("Microsoft Copilot usage report", "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"),
  "retention": ("Learn about retention for Copilot & AI apps", "https://learn.microsoft.com/en-us/purview/retention-policies-copilot"),

@@ -6,7 +6,11 @@ Text in backticks renders as <code>. 'rec' = recipe ids, 'tools' = /tools/ ids, 
 SLUG = "conditional-access-baseline-report-only-to-enforced"
 TIER = "technical"
 PUBLISHED = "2026-12-14"  # draft date; set real publish date on approval
-VERIFIED = "2026-12-14"
+VERIFIED = "2026-12-28"
+UPDATED = "2026-12-28"
+HISTORY = [
+    ("2026-12-28", "Updated mobile app protection step to reflect the 30 June 2026 read-only retirement of 'Require approved client app' in favour of 'Require app protection policy', and added Microsoft Learn migration source."),
+]
 TITLE = "Conditional Access baseline: from report-only to enforced without locking yourself out"
 SHORT = "Conditional Access baseline"
 DESC = ("A staged Conditional Access baseline for Microsoft Entra ID, following Microsoft's own three-phase plan: emergency access accounts and exclusions first, "
@@ -23,7 +27,7 @@ TIME_NOTE = ("The week numbers in phases 2 to 4 are Microsoft's own suggested ti
 CTA_FIRST = "Start with emergency access →"
 
 NOTICE = {"title": "What is not verified",
-          "text": ("Nothing on this page has been lab-tested by Tenant Recipes; policy names, licence requirements and portal paths were checked against the linked Microsoft Learn pages on 14 December 2026. "
+          "text": ("Nothing on this page has been lab-tested by Tenant Recipes; policy names, licence requirements and portal paths were checked against the linked Microsoft Learn pages on 28 December 2026. "
                    "Microsoft's plan names policies by intent (for example 'Authentication transfer is blocked'); the exact template names in your admin center may differ, and some views (policy impact) are in preview. "
                    "Steps marked Practical insight are our recommendations, not Microsoft guidance. "
                    "Microsoft renames portal menus often; the paths are the ones Learn showed on the date above.")}
@@ -59,6 +63,7 @@ L = {
     "admin_prmfa": ("Require phishing-resistant MFA for administrators", ML + "entra/identity/conditional-access/policy-admin-phish-resistant-mfa"),
     "secdef": ("Security defaults in Microsoft Entra ID", ML + "entra/fundamentals/security-defaults"),
     "getca": ("Get-MgIdentityConditionalAccessPolicy (Policy.Read.All)", ML + "powershell/module/microsoft.graph.identity.signins/get-mgidentityconditionalaccesspolicy?view=graph-powershell-1.0"),
+    "mig_app": ("Migrate approved client app to application protection policy in Conditional Access", ML + "entra/identity/conditional-access/migrate-approved-client-app"),
 }
 
 PHASES = [
@@ -126,8 +131,8 @@ Get-MgIdentityConditionalAccessPolicy -All |
             "Exclude the sync account, not 'all service accounts'. Replace service accounts used in scripts with managed identities, as Learn recommends."],
     "rec": ["ca-require-mfa-copilot"], "src": S("mfa_all", "plan"), "marker": "official"},
    {"t": "App protection on mobile and MFA for device registration",
-    "check": "Mobile access requires approved client apps or an app protection policy, and joining or registering a device requires MFA through the user action",
-    "do": ["Microsoft's phase 2 adds 'Require approved client apps or app protection policy' for mobile users and 'Require multifactor authentication for device join and device registration using user action' for all users, both Entra ID P1.",
+    "check": "Mobile access requires an Intune app protection policy (not the retired approved client app grant), and joining or registering a device requires MFA through the user action",
+    "do": ["Microsoft's phase 2 protects mobile access with 'Require app protection policy' and adds 'Require multifactor authentication for device join and device registration using user action' for all users, both Entra ID P1. Note: the older 'Require approved client app' grant moved to read-only on 30 June 2026 — for new policies, use 'Require app protection policy' only.",
            "Deploy the Intune app protection policies first, then the Conditional Access policy in report-only, so users on unmanaged phones are not blocked before their apps are protected."],
     "pit": ["Learn warns that report-only policies that check device compliance can still prompt Mac, iOS and Android users for a device certificate. Exclude those platforms from report-only compliance policies.",
             "Learn warns that when you use the Register or join devices user action, the device setting Require Multifactor Authentication to register or join devices with Microsoft Entra must be set to No, otherwise the policy is not properly enforced."],
