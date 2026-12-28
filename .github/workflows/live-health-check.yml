@@ -1,0 +1,23 @@
+# Draft: checks the live site after the GitHub Pages deploy has finished.
+# Runs when the "Deploy to GitHub Pages" workflow completes successfully, and can be started by hand.
+# Note: a workflow_run workflow only runs from the version on the default branch (main).
+name: Live health check
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-check:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.11"
+      - name: Check live site
+        run: python3 tools/check_live.py --attempts 6 --delay 20
