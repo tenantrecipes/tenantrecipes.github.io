@@ -6,7 +6,11 @@ Text in backticks renders as <code>. 'rec' = recipe ids, 'tools' = /tools/ ids, 
 SLUG = "intune-windows-compliance-require-compliant-device"
 TIER = "technical"
 PUBLISHED = "2026-12-14"  # draft date; set real publish date on approval
-VERIFIED = "2026-12-14"
+VERIFIED = "2026-12-28"
+UPDATED = "2026-12-28"
+HISTORY = [
+    ("2026-12-28", "Updated 5 redirected Intune Microsoft Learn URLs from /intune/intune-service/protect/ to the new /intune/device-security/ structure."),
+]
 TITLE = "Intune compliance for Windows: build a policy that means something, then require compliant devices"
 SHORT = "Intune Windows compliance + CA"
 DESC = ("Fix the tenant-wide compliance settings first (devices without a policy are compliant by default), build a Windows compliance policy around BitLocker, Secure Boot, "
@@ -21,7 +25,7 @@ TIME_NOTE = ("Time estimates are our planning figures, not Microsoft numbers. Al
 CTA_FIRST = "Start with the tenant settings →"
 
 NOTICE = {"title": "What is not verified",
-          "text": ("Nothing on this page has been lab-tested by Tenant Recipes; procedures were checked against the linked Microsoft Learn pages on 14 December 2026. "
+          "text": ("Nothing on this page has been lab-tested by Tenant Recipes; procedures were checked against the linked Microsoft Learn pages on 28 December 2026. "
                    "Which settings to require, the minimum OS build you choose, the grace period length and the Defender for Endpoint risk level are our suggestions; Microsoft documents the options but not one right set. "
                    "Defender for Endpoint risk-based compliance requires Defender for Endpoint licensing and onboarding, which we only summarise. "
                    "Platforms other than Windows (iOS, Android, macOS) need their own compliance policies before a tenant-wide Conditional Access policy is enforced; they are not covered here.")}
@@ -40,13 +44,13 @@ def S(*keys):
 
 
 ML = "https://learn.microsoft.com/en-us/"
-IP = ML + "intune/intune-service/protect/"
+IP = ML + "intune/device-security/"
 L = {
-    "gs": ("Device compliance policies in Microsoft Intune (overview and tenant-wide settings)", IP + "device-compliance-get-started"),
-    "win": ("Windows compliance settings in Microsoft Intune", IP + "compliance-policy-create-windows"),
-    "act": ("Configure actions for noncompliant devices in Intune", IP + "actions-for-noncompliance"),
-    "mon": ("Monitor results of your Intune device compliance policies", IP + "compliance-policy-monitor"),
-    "mde": ("Configure Microsoft Defender for Endpoint in Intune", IP + "advanced-threat-protection-configure"),
+    "gs": ("Device compliance policies in Microsoft Intune (overview and tenant-wide settings)", IP + "compliance/overview"),
+    "win": ("Windows compliance settings in Microsoft Intune", IP + "compliance/ref-windows-settings"),
+    "act": ("Configure actions for noncompliant devices in Intune", IP + "compliance/configure-noncompliance-actions"),
+    "mon": ("Monitor results of your Intune device compliance policies", IP + "compliance/monitor-policy"),
+    "mde": ("Configure Microsoft Defender for Endpoint in Intune", IP + "microsoft-defender/configure-integration"),
     "ca": ("Require compliant devices with Conditional Access", ML + "entra/identity/conditional-access/policy-all-users-device-compliance"),
 }
 

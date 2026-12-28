@@ -53,8 +53,10 @@ import macos_ade_enrollment_intune as GMACADE
 import macos_platform_sso_entra_intune as GMACPSSO
 import macos_filevault_firewall_compliance_intune as GMACSEC
 import apple_software_updates_ddm_intune as GAPPUPD
+import intune_app_protection_byod as GMAMBYOD
+import entra_id_protection_risk_policies as GIDPRISK
 import quick_copilot_license_checks as Q
-GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS, GDNSSEC, GPIM, GMDO, GCONSENT, GAUDIT, GCOMPL, GSYNC, GGUEST, GDLP, GMDEONB, GOUTSPAM, GMACADE, GMACPSSO, GMACSEC, GAPPUPD]
+GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS, GDNSSEC, GPIM, GMDO, GCONSENT, GAUDIT, GCOMPL, GSYNC, GGUEST, GDLP, GMDEONB, GOUTSPAM, GMACADE, GMACPSSO, GMACSEC, GAPPUPD, GMAMBYOD, GIDPRISK]
 import build_cyber as CY
 import build_trust as T
 import build_ux as UX
@@ -517,7 +519,8 @@ def guide_page(g, prev_g=None, next_g=None):
                 recs = ("".join(f'<a class="gd-chip" href="{rel}recipes/{rid}.html">{esc(RID[rid]["title"])}</a>' for rid in st["rec"])
                         + "".join(f'<a class="gd-chip" href="{rel}security/{sid}.html">{esc(SEC[sid]["title"])}</a>' for sid in st.get("sec", []))
                         + "".join(f'<a class="gd-chip" href="{rel}tools/{tid}.html">{esc(TOOLS[tid]["name"])}</a>' for tid in st.get("tools", []))
-                        + "".join(f'<a class="gd-chip" href="{rel}guides/{gs}.html">Guide: {esc(GS[gs].SHORT)}</a>' for gs in st.get("guides", [])))
+                        + "".join(f'<a class="gd-chip" href="{rel}guides/{gs}.html">Guide: {esc(GS[gs].SHORT)}</a>' for gs in st.get("guides", []))
+                        + "".join(f'<a class="gd-chip" href="{rel}{href}">Tool: {esc(lab)}</a>' for lab, href in st.get("apps", [])))
                 srcs = "".join(f'<li><a href="{E(u)}">{esc(t)}</a></li>' for t, u in st["src"])
                 steps += (f'<div class="gd-step" id="{pid}-s{j}"><h3><span>{i}.{j}</span> {esc(st["t"])}{MK.badge(rel, st.get("marker"), st.get("tested"), fmt_date)}</h3>'
                           f'<p class="gd-done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8"/></svg><span>Done when: {_txt(st["check"])}</span></p>'

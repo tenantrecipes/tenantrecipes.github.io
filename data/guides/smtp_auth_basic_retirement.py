@@ -5,14 +5,14 @@ Documentation checked against linked primary sources on 2026-11-09; not lab-test
 SLUG = "smtp-auth-basic-retirement"
 TIER = "technical"
 PUBLISHED = "2026-11-09"  # draft date; set real publish date on approval
-VERIFIED = "2026-11-09"
-UPDATED = "2026-11-09"
+VERIFIED = "2026-12-28"
+UPDATED = "2026-12-28"
 TITLE = "SMTP AUTH Basic authentication retirement in Exchange Online"
 SHORT = "SMTP AUTH Basic retirement"
 DESC = (
     "What Microsoft is retiring for Client Submission (SMTP AUTH) Basic authentication, "
     "how to find every sender still using it, and which alternatives to use before the "
-    "default disable at end of December 2026 — OAuth SMTP AUTH, Graph sendMail, connector "
+    "default disable rollout (late January to mid-March 2027) — OAuth SMTP AUTH, Graph sendMail, connector "
     "relay, Direct Send caveats, High Volume Email, and third-party relay. Documentation "
     "verified; not lab-tested."
 )
@@ -62,6 +62,7 @@ NOTICE = {
 }
 
 HISTORY = [
+    ("2026-12-28", "Aligned meta description with the late January–mid-March 2027 rollout timeline, updated redirected Exchange Team blog URL, and refreshed verification date."),
     ("2026-12-24", "Timeline updated from the Exchange Team reminder of 16 December 2026 and MC1603745: rollout from late January to mid-March 2027, self-service exemption for up to 50 mailboxes until 31 March 2027. Added exemption steps and troubleshooting."),
     ("2026-11-09", "Published technical guide: SMTP AUTH Basic retirement timeline, inventory, alternatives and checklist; documentation verified, not lab-tested."),
 ]
@@ -74,7 +75,7 @@ def S(*keys):
 L = {
     "exo_timeline": (
         "Exchange Team: Updated SMTP AUTH Basic Authentication Deprecation Timeline (27 Jan 2026)",
-        "https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835",
+        "https://techcommunity.microsoft.com/blog/exchange/exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835",
     ),
     "exo_reminder": (
         "Exchange Team: Reminder: SMTP AUTH Basic Authentication Will Be Disabled by Default Soon (16 Dec 2026)",

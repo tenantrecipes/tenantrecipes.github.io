@@ -17,8 +17,11 @@ DESC = ("An expert, end-to-end playbook for replacing traditional VPN with Micro
         "Quick Access versus per-app Enterprise applications, the Windows Global Secure Access client via Intune, "
         "Conditional Access that requires compliant devices, Intune compliance, pilot and VPN retirement, "
         "monitoring, troubleshooting and rollback.")
-UPDATED = "2026-11-03"
-VERIFIED = "2026-11-03"
+UPDATED = "2026-12-28"
+HISTORY = [
+    ("2026-12-28", "Updated 6 redirected Microsoft Learn URLs (Global Secure Access quickstart and 5 reorganized Intune app/compliance docs) and re-verified all 52 source links."),
+]
+VERIFIED = "2026-12-28"
 BADGE = "fact-checked against Microsoft Learn"
 SRC_LABEL = "Official sources"
 TIME_NOTE = ("Time estimates are our planning figures for a mid-size tenant (roughly 500–5,000 Windows endpoints and a handful of private networks), not Microsoft numbers. "
@@ -50,7 +53,7 @@ L = {
     "pa_concept": ("Learn about Microsoft Entra Private Access", "https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access"),
     "zt": ("Zero Trust overview (Microsoft)", "https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview"),
     "app_proxy": ("What is Microsoft Entra application proxy?", "https://learn.microsoft.com/en-us/entra/identity/app-proxy/overview-what-is-app-proxy"),
-    "get_started": ("Quickstart: Global Secure Access in the Microsoft Entra admin center", "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-get-started-with-global-secure-access"),
+    "get_started": ("Quickstart: Global Secure Access in the Microsoft Entra admin center", "https://learn.microsoft.com/en-us/entra/global-secure-access/quickstart-access-admin-center"),
     "gsa_offer": ("Microsoft Entra blog: Global Secure Access — Private Access and Internet Access in one offering (2 Nov 2026)", "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/global-secure-access-private-access-and-internet-access-in-one-offering/4569098"),
     "limits": ("Known limitations for Global Secure Access", "https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations"),
     # Connectors
@@ -77,8 +80,8 @@ L = {
     "client_health": ("Troubleshoot the Windows client: Health check", "https://learn.microsoft.com/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check"),
     "client_adv": ("Troubleshoot the Windows client: Advanced diagnostics", "https://learn.microsoft.com/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-advanced-diagnostics"),
     "client_hist": ("Windows client release history", "https://learn.microsoft.com/en-us/entra/global-secure-access/reference-windows-client-release-history"),
-    "win32": ("Win32 app management in Microsoft Intune", "https://learn.microsoft.com/en-us/intune/intune-service/apps/apps-win32-app-management"),
-    "win32_prep": ("Prepare a Win32 app for upload (Content Prep Tool)", "https://learn.microsoft.com/en-us/intune/intune-service/apps/apps-win32-prepare"),
+    "win32": ("Win32 app management in Microsoft Intune", "https://learn.microsoft.com/en-us/intune/app-management/deployment/win32"),
+    "win32_prep": ("Prepare a Win32 app for upload (Content Prep Tool)", "https://learn.microsoft.com/en-us/intune/app-management/deployment/create-win32-package"),
     # Conditional Access / compliance
     "ca_pa": ("Apply Conditional Access policies to Private Access apps", "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-target-resource-private-access-apps"),
     "uca": ("Universal Conditional Access through Global Secure Access", "https://learn.microsoft.com/en-us/entra/global-secure-access/concept-universal-conditional-access"),
@@ -92,9 +95,9 @@ L = {
     "app_filter": ("Filter for applications in Conditional Access", "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-filter-for-applications"),
     "roles": ("Microsoft Entra built-in roles", "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"),
     # Intune compliance
-    "comp_start": ("Device compliance policies in Microsoft Intune", "https://learn.microsoft.com/en-us/intune/intune-service/protect/device-compliance-get-started"),
-    "comp_win": ("Create a compliance policy for Windows devices", "https://learn.microsoft.com/en-us/intune/intune-service/protect/compliance-policy-create-windows"),
-    "ca_intune": ("Common ways to use Conditional Access with Intune", "https://learn.microsoft.com/en-us/intune/intune-service/protect/conditional-access-intune-common-ways-use"),
+    "comp_start": ("Device compliance policies in Microsoft Intune", "https://learn.microsoft.com/en-us/intune/device-security/compliance/overview"),
+    "comp_win": ("Create a compliance policy for Windows devices", "https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-windows-settings"),
+    "ca_intune": ("Common ways to use Conditional Access with Intune", "https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/scenarios"),
     # Monitoring
     "logs_concept": ("Global Secure Access logs and monitoring", "https://learn.microsoft.com/en-us/entra/global-secure-access/concept-global-secure-access-logs-monitoring"),
     "traffic_logs": ("Global Secure Access network traffic logs", "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-view-traffic-logs"),
