@@ -2324,3 +2324,59 @@ html[data-theme="dark"] .fc-pill:hover{border-color:var(--brand)}
 html[data-theme="dark"] .tr-pdf-in{background:var(--surface);border-color:var(--line)}
 html[data-theme="dark"] .tr-pdf .tr-pdf-nl-k{background:#16264a;color:#bcd3ff;border-color:#2c4477}
 html[data-theme="dark"] .tr-pdf-nl-f input[type=email]{background:#0c1324;color:var(--ink);border-color:var(--line)}
+
+/* ===== Performance, mobile and WCAG pass (2026-12-28): shared contrast, focus and touch-target fixes ===== */
+/* Light mode: links and heading anchors reach 4.5:1 on tinted surfaces */
+a{color:#1a5fd0}
+.h-anc{color:#5d667c}
+/* Dark mode: surfaces that stayed light while text turned light (screen only; print stays light) */
+@media screen{
+html[data-theme="dark"] .tk-c,html[data-theme="dark"] .sh-c,html[data-theme="dark"] .pt-cd,html[data-theme="dark"] .gd-toc,
+html[data-theme="dark"] .gd-intro,html[data-theme="dark"] .gd-phase,html[data-theme="dark"] .gd-check,html[data-theme="dark"] .vs,
+html[data-theme="dark"] .shr-end,html[data-theme="dark"] .cl-box,html[data-theme="dark"] .co-rb{background:var(--surface);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .t2-in{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .ng-list a{background:#16213a;border-color:#2a3b61;color:#dbe8ff}
+html[data-theme="dark"] .ng-list a:hover{background:#1c2b4a;border-color:var(--brand)}
+html[data-theme="dark"] .meta{background:#16213a;color:var(--ink-2)}
+html[data-theme="dark"] .gd-pit{background:#2a1f0b}
+html[data-theme="dark"] .gd-pit h4{color:#fbbf4c}
+html[data-theme="dark"] .gd-done{background:#0d2b1f;color:#b9f3d6}
+html[data-theme="dark"] .gd-time{background:#1a2540;color:#dbe8ff}
+html[data-theme="dark"] .co-ts{background:#1d1733;border-color:#3a2f63}
+html[data-theme="dark"] .co-ts .co-h{color:#c4b5fd}
+html[data-theme="dark"] .co-rb .co-h{color:var(--ink-2)}
+html[data-theme="dark"] .vs-f p{color:var(--ink-2)}
+html[data-theme="dark"] .pd b{color:var(--ink)}
+html[data-theme="dark"] a.tier.tier-pillar{color:#bcd3ff}
+html[data-theme="dark"] a.tier.tier-technical{color:#9ff0d8}
+html[data-theme="dark"] a.tier.tier-recipe{color:#ffd9a3}
+html[data-theme="dark"] .tier-pillar{background:#16294a;border-color:#2d4a80}
+html[data-theme="dark"] .tier-technical{background:#0d2b1f;border-color:#1f5a45}
+html[data-theme="dark"] .tier-recipe{background:#2a1f0b;border-color:#6b4b12}
+html[data-theme="dark"] span.tier.tier-pillar{color:#bcd3ff}
+html[data-theme="dark"] span.tier.tier-technical{color:#9ff0d8}
+html[data-theme="dark"] span.tier.tier-recipe{color:#ffd9a3}
+html[data-theme="dark"] .sec-k,html[data-theme="dark"] .gd-toc p,html[data-theme="dark"] .ed-h,html[data-theme="dark"] .ps-h{color:#b9a4ff!important}
+html[data-theme="dark"] .shr-b{background:#18233a}
+/* Dark mode: dark text colours that were meant for the previously white cards */
+html[data-theme="dark"] .gd-num,html[data-theme="dark"] .tk-3 .sh-k{color:#b9a4ff}
+html[data-theme="dark"] .gd-goal{color:var(--ink)}
+html[data-theme="dark"] .gd-step h4,html[data-theme="dark"] .gd-ck-h em{color:var(--ink-3)}
+html[data-theme="dark"] .gd-src summary,html[data-theme="dark"] .gd-ck b{color:#9bc3ff}
+html[data-theme="dark"] .gd-ck-h{color:#dbe8ff}
+html[data-theme="dark"] .tk-2 .sh-k,html[data-theme="dark"] .vs-d{color:#4ade9a}
+html[data-theme="dark"] .tk-4 .sh-k{color:#fbbf4c}
+html[data-theme="dark"] .pt-u i{color:#aab6dd}
+}
+/* Touch targets on phones and touch screens */
+@media (max-width:760px){
+header.sh .nv-sb,header.sh .nv-mb,header.sh .nv-saved,header.sh .nv-th{min-width:44px;min-height:44px;height:44px}
+header.sh .logo{min-height:44px}
+.wn-h,.wn-x{min-height:40px}
+.wn-h{min-width:40px}
+.shr-b{min-width:44px;min-height:44px}
+.bm-btn{min-height:40px}
+}
+@media (pointer:coarse){
+.car-dot::after{inset:-14px -7px}
+}

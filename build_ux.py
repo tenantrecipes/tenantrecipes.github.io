@@ -1470,6 +1470,8 @@ def enhance_page_html(html_str, path, og_type="website"):
                 html_str = html_str[:m_main.start()] + f'<main id="main-content"{attrs}>' + html_str[m_main.end():]
         elif '<div class="wrap gd-grid">' in html_str:
             html_str = html_str.replace('<div class="wrap gd-grid">', '<div class="wrap gd-grid" id="main-content">', 1)
+        elif '<main class="wrap gd-grid">' in html_str:
+            html_str = html_str.replace('<main class="wrap gd-grid">', '<main class="wrap gd-grid" id="main-content">', 1)
         else:
             m_hdr = re.search(r'</header>', html_str)
             if m_hdr:
@@ -1541,6 +1543,14 @@ def enhance_page_html(html_str, path, og_type="website"):
                 m_doc = re.search(r'(<article class="doc"[^>]*>)', html_str)
                 if m_doc:
                     html_str = html_str[:m_doc.end(1)] + f'<div class="doc-bm-row">{bm_btn}</div>' + html_str[m_doc.end(1):]
+
+    # Page hero sits between <header> and <main>: name it so it is a landmark (WCAG 1.3.1 / axe "region")
+    def _hero_region(m):
+        tag = m.group(0)
+        if 'role=' in tag or 'aria-label' in tag or 'aria-labelledby' in tag:
+            return tag
+        return tag[:-1] + ' role="region" aria-label="Page introduction">'
+    html_str = re.sub(r'<section class="(?:ph|gd-hero|ig-page-hero)(?=[ "])[^"]*"[^>]*>', _hero_region, html_str, count=1)
 
     return html_str
 
