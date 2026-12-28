@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-28",
+  "time": "10:45",
+  "kind": "site",
+  "type": "Site",
+  "title": "New Copilot oversharing readiness check, two new guides, and Enterprise AI up front",
+  "blurb": "A new client-side Copilot & M365 oversharing readiness check with 24 questions across SharePoint and Teams oversharing, Purview sensitivity labels and DLP, Entra ID Conditional Access, and Copilot governance. It gives a readiness score per area, a prioritised fix list with guide and Microsoft Learn links, and a downloadable PDF report, and everything runs in your browser. Two new in-depth guides: Microsoft Defender for Endpoint attack surface reduction (ASR) rules via Intune, from audit to block, and how to stop SharePoint and Teams oversharing before a Microsoft 365 Copilot rollout. The Enterprise AI section is now easier to find: AI comes first in the top and mobile menus, and a new Enterprise AI section for companies and decision-makers sits high on the homepage, with the AI hub, the AI readiness check, governance guides and the latest AI news.",
+  "text": "Copilot M365 oversharing readiness check tool SharePoint Teams Purview sensitivity labels DLP Entra Conditional Access governance PDF report new guides Defender for Endpoint ASR attack surface reduction rules Intune audit block stop oversharing Copilot rollout Enterprise AI menu homepage AI hub AI readiness check",
+  "url": "tools/copilot-readiness-check/"
+ },
+ {
+  "date": "2026-12-28",
   "time": "10:05",
   "kind": "site",
   "type": "Site",

@@ -55,8 +55,10 @@ import macos_filevault_firewall_compliance_intune as GMACSEC
 import apple_software_updates_ddm_intune as GAPPUPD
 import intune_app_protection_byod as GMAMBYOD
 import entra_id_protection_risk_policies as GIDPRISK
+import defender_asr_rules_intune as GASR
+import stop_sharepoint_oversharing_copilot as GSPOVER
 import quick_copilot_license_checks as Q
-GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS, GDNSSEC, GPIM, GMDO, GCONSENT, GAUDIT, GCOMPL, GSYNC, GGUEST, GDLP, GMDEONB, GOUTSPAM, GMACADE, GMACPSSO, GMACSEC, GAPPUPD, GMAMBYOD, GIDPRISK]
+GUIDES = [G1, G2, G3, G4, G5, GABR, GABRP, GPA, GADCS, GPTH, GEAS, GPLM, GADO, GAIG, GAIA, GWEB, GSMTP, GMDCA, GWAVES, GADSP, GADCN, GTWN, GWS25, GLAPS, GCAB, GMAIL, GPRMFA, GMTASTS, GM365DNS, GDNSSEC, GPIM, GMDO, GCONSENT, GAUDIT, GCOMPL, GSYNC, GGUEST, GDLP, GMDEONB, GOUTSPAM, GMACADE, GMACPSSO, GMACSEC, GAPPUPD, GMAMBYOD, GIDPRISK, GASR, GSPOVER]
 import build_cyber as CY
 import build_trust as T
 import build_ux as UX
@@ -80,6 +82,7 @@ import build_security_check as SC
 import build_website_check as WSC
 import build_m365_assessment as SAS
 import build_ca_check as CAC
+import build_copilot_readiness as COPR
 import build_ignite as IGN
 
 _preview = bool(os.environ.get("TR_PREVIEW"))
@@ -162,6 +165,8 @@ def page_dates(path):
         return SAS.PUBLISHED, SAS.VERIFIED
     if path == CAC.PATH:
         return CAC.PUBLISHED, CAC.VERIFIED
+    if path == COPR.PATH:
+        return COPR.PUBLISHED, COPR.VERIFIED
     if path == IGN.PATH:
         return IGN.BANNER_START.isoformat(), IGN.today_stockholm().isoformat()
     return DATES.get(path, (None, None))
@@ -657,7 +662,6 @@ def build():
         + IGN.home_banner(rel, fmt_date)
         + UX.carousel(rel, UX.featured(R, CY.load(), GUIDES, Q), len(R), max(r["last_verified"] for r in R if r.get("last_verified")),
                     CY.patch_tuesday_widget(rel, CY.load()), "", True)
-        + AIH.home_promo(rel)
         + UX.task_hubs(rel, R, GUIDES, Q, CY.load(), TL.load(), PL.load())
         + UX.finder(rel, R, GUIDES, Q, len(CY.load()))
         + hero(rel)[hero(rel).index('<section class="sec wrap" aria-labelledby="sec-title">'):]
@@ -781,6 +785,7 @@ def build():
     pages += WSC.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += SAS.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += CAC.build(page, fmt_date, C.SITE_NAME, preview=_preview)
+    pages += COPR.build(page, fmt_date, C.SITE_NAME, preview=_preview)
     pages += AP.build(page, esc, fmt_date, signup, C.SITE_NAME)
     pages += P3.build(page, fmt_date, signup, C.SITE_NAME)
     pages += P4.build(page, fmt_date, signup, C.SITE_NAME, R, NW, TODAY)
@@ -878,7 +883,7 @@ def build():
     (DIST / "data").mkdir()
     shutil.copy(ROOT / "data" / "recipes.js", DIST / "data" / "recipes.js")
     idx = BS.build_index(R, CY.load(), GUIDES, Q, CY.AREA, UX.tags_for, json.load(open(ROOT / "data" / "changelog.json")),
-                         TL.search_docs() + PL.search_docs() + NW.search_docs(CY.load()) + CODE.search_docs() + AP.search_docs() + P3.search_docs() + P4.search_docs() + LH.search_docs() + AIH.search_docs() + AIR.search_docs() + SC.search_docs() + WSC.search_docs() + SAS.search_docs() + CAC.search_docs() + IGN.search_docs())
+                         TL.search_docs() + PL.search_docs() + NW.search_docs(CY.load()) + CODE.search_docs() + AP.search_docs() + P3.search_docs() + P4.search_docs() + LH.search_docs() + AIH.search_docs() + AIR.search_docs() + SC.search_docs() + WSC.search_docs() + SAS.search_docs() + CAC.search_docs() + COPR.search_docs() + IGN.search_docs())
     (DIST / "search").mkdir(exist_ok=True)
     (DIST / "search" / "index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
     print(f"Search index: {len(idx['docs'])} docs, {len(idx['sug'])} suggestions, {len(idx['syn'])} synonym groups, {len(idx['q'])} questions")

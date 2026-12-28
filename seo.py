@@ -21,6 +21,7 @@ WEB_APPS = {
     "tools/security-check/index.html": "SecurityApplication",
     "tools/website-security-check/index.html": "SecurityApplication",
     "tools/m365-self-assessment/index.html": "SecurityApplication",
+    "tools/copilot-readiness-check/index.html": "SecurityApplication",
     "ai/readiness-check/index.html": "BusinessApplication",
     "tools/mail-dns-checker.html": "SecurityApplication",
     "tools/config-generator.html": "SecurityApplication",
