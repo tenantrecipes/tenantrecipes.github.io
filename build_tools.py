@@ -111,6 +111,10 @@ INTERACTIVE = [
     ("tools/copilot-readiness-check/", "Copilot &amp; Purview", "Copilot &amp; M365 oversharing readiness check",
      "24 practical questions on SharePoint/Teams oversharing, Purview sensitivity labels and DLP, Entra Conditional Access, and Copilot governance — with prioritised actions and PDF export.",
      "Run readiness check", True),
+    ("tools/ai-tool-risk-triage/", "AI &amp; Copilot", "AI Tool Risk Triage &amp; Approval Template",
+     "Three short steps on data, vendor and contract setup, and usage scope give a clear recommendation "
+     "(approve, approve with guardrails, or hold) plus a filled approval and decision record you can copy or save as PDF. "
+     "Vendor-neutral and 100% in your browser.", "Start the triage", True),
     ("ai/readiness-check/", "AI &amp; Copilot", "Enterprise AI readiness check",
      "Interactive, in-browser governance checklist from your answers on tools, data, identity, DLP and approval. "
      "Nothing is sent to us.", "Start the check", True),

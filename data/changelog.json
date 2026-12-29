@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-29",
+  "time": "11:02",
+  "kind": "site",
+  "type": "Tool",
+  "title": "New tool: AI Tool Risk Triage & Approval Template",
+  "blurb": "A free, vendor-neutral tool that helps IT and decision-makers assess a new AI tool in three steps: the data involved, the vendor and contract setup, and how the tool will be used. It recommends Approve, Approve with guardrails or Hold / Block, lists the top risk drivers and guardrails, and creates a filled-in approval and decision record you can copy or save as PDF. Everything runs in your browser.",
+  "url": "tools/ai-tool-risk-triage/",
+  "text": "New tool: AI Tool Risk Triage & Approval Template. Assess any AI tool in three steps and get a recommendation, risk drivers, guardrails and a filled-in approval and decision record that you can copy or save as PDF. Everything runs in your browser."
+ },
+ {
   "date": "2026-12-28",
   "time": "21:45",
   "kind": "site",

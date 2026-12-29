@@ -19,6 +19,7 @@ TOOL_TITLES = {
     WEB: "Website security headers & TLS check",
     M365: "Microsoft 365 security self-assessment",
     COP: "Copilot & M365 oversharing readiness check",
+    "tools/ai-tool-risk-triage/": "AI Tool Risk Triage & Approval Template",
     MAIL: "Mail DNS checker",
 }
 
@@ -53,7 +54,7 @@ CLUSTERS = {
     },
     "copilot": {
         "label": "Copilot & Purview",
-        "tools": [COP, M365],
+        "tools": [COP, "tools/ai-tool-risk-triage/", M365],
         "pages": [g("secure-copilot-rollout"), g("stop-sharepoint-teams-oversharing-copilot"), r("copilot-readiness-checklist"), g("copilot-license-checks"),
                   r("purview-oversharing-assessment"), g("purview-dlp-exchange-teams-simulation-to-block"), r("purview-sensitivity-labels-copilot"),
                   r("purview-dlp-copilot-location"), r("sharepoint-restricted-content-discovery"), r("purview-audit-copilot"), r("purview-retention-copilot"),
@@ -98,7 +99,7 @@ def _set(cluster, *paths):
     for p in paths:
         PRIMARY[p] = cluster
 
-_set("copilot", COP)
+_set("copilot", COP, "tools/ai-tool-risk-triage/")
 _set("ca", CA, g("conditional-access-baseline-report-only-to-enforced"), g("entra-phishing-resistant-mfa-passkeys"),
      g("entra-id-protection-risk-policies"), g("entra-pim-admin-roles-just-in-time"), g("entra-guest-access-cross-tenant-settings"), g("entra-app-consent-governance"),
      g("entra-private-access-vpn-replacement"), g("mdca-session-control-unmanaged-devices"), g("entra-connect-sync-hardening"),
@@ -135,7 +136,7 @@ _set("infra", *[g(x) for x in ("azure-arc-onboarding-enterprise-scale", "azure-u
                                "azure-devops-hardening-key-eater", "patch-azure-devops-server-25h2", "adcs-hardening-tier0")],
      r("ntlm-signing-phase2-readiness"))
 
-TOOLS = [CA, SEC, WEB, M365, COP, MAIL]
+TOOLS = [CA, SEC, WEB, M365, COP, "tools/ai-tool-risk-triage/", MAIL]
 # The self-assessment spans every Microsoft 365 topic: show one strong guide per cluster instead of one cluster only.
 WEB_PAGES = {g("secure-your-website"), g("external-attack-surface-osint")}
 
@@ -308,7 +309,7 @@ GUIDE_RECIPE_CATS = {
 # Tools on /tools/: explicit cluster per tool where the catalogue category is mixed, otherwise by category.
 TOOL_CLUSTERS = {
     "tools/security-check/": "mail", "tools/website-security-check/": "mail", "tools/m365-self-assessment/": "ca",
-    "tools/conditional-access-check/": "ca", "ai/readiness-check/": "copilot", "tools/copilot-readiness-check/": "copilot", "tools/mail-dns-checker.html": "mail",
+    "tools/conditional-access-check/": "ca", "ai/readiness-check/": "copilot", "tools/copilot-readiness-check/": "copilot", "tools/ai-tool-risk-triage/": "copilot", "tools/mail-dns-checker.html": "mail",
     "tools/config-generator.html": "ca", "tools/security-checker.html": "ca", "tools/graph-permissions.html": "ca",
     "tools/azure-naming.html": "infra", "tools/json-diff.html": "ca intune", "tools/license-calculator.html": "copilot",
     "tools/json-formatter.html": "ca intune", "tools/jwt-decoder.html": "ca", "tools/powershell-builder.html": "ca intune",
