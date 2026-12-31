@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-31",
+  "time": "12:25",
+  "kind": "site",
+  "type": "News",
+  "title": "Group exclusions for Intune PowerShell scripts",
+  "blurb": "In case you missed it: since Intune service release 2611 (week of 16 November 2026), Windows PowerShell scripts can be assigned to All Users or All Devices with group exclusions.",
+  "url": "news/intune-powershell-scripts-exclusions-all-groups.html",
+  "text": "Intune PowerShell scripts exclusions Windows All Users All Devices 2611"
+ },
+ {
   "date": "2026-12-29",
   "time": "11:02",
   "kind": "site",

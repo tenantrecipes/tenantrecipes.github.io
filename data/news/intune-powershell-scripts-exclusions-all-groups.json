@@ -1,0 +1,39 @@
+{
+ "id": "intune-powershell-scripts-exclusions-all-groups",
+ "status": "published",
+ "title": "Group exclusions for Intune PowerShell scripts",
+ "date": "2026-12-31",
+ "category": "Intune",
+ "summary": "In case you missed it: Intune PowerShell scripts on Windows support group exclusions and the built-in All Users and All Devices groups. Microsoft listed this in What's new in Microsoft Intune for the week of 16 November 2026 (service release 2611), saying it brings script assignments in line with other Intune workloads. Admins can target a script broadly and then exclude selected groups. The Windows PowerShell scripts article, last updated 13 November 2026, includes an Exclude Groups step and recommends the built-in groups instead of custom all-users or all-devices groups.",
+ "why": "Admins can use a broad built-in group and leave out selected users or devices. Because a script can run in the system context, it is worth checking the scope of a broad assignment before deploying it.",
+ "todo": [
+  "Pilot the script with a small group and check the Device status and User status reports before assigning it to All Users or All Devices.",
+  "If you use custom groups to target all users or all devices, consider switching to the built-in All Users or All Devices groups, which Microsoft highly recommends, and add exclusion groups as needed.",
+  "Keep included and excluded groups the same type (users with users, devices with devices). Microsoft's include and exclude guidance, linked from the scripts article, describes this for apps: Intune does not evaluate user-to-device group relationships, so excluding a device group from an assignment to All Users does not exclude those devices.",
+  "Check whether the script runs with the logged-on user's credentials (the default) or in the system context before widening its assignment.",
+  "If existing scripts target narrow groups and work as intended, leave those assignments as they are."
+ ],
+ "effective_note": "Listed in What's new for the week of 16 November 2026 (service release 2611). Intune service updates roll out gradually over several days to a week, and some features roll out over several weeks.",
+ "primary": {
+  "title": "What's new in Microsoft Intune: Week of November 16, 2026 (Service release 2611)",
+  "url": "https://learn.microsoft.com/en-us/intune/whats-new/#week-of-november-16-2026-service-release-2611"
+ },
+ "sources": [
+  {
+   "title": "Microsoft Learn: What's new in Microsoft Intune (2611, Group exclusions and built-in group targeting for PowerShell scripts on Windows)",
+   "url": "https://learn.microsoft.com/en-us/intune/whats-new/#week-of-november-16-2026-service-release-2611",
+   "checked": "2026-12-31"
+  },
+  {
+   "title": "Microsoft Learn: Use PowerShell scripts on Windows devices in Intune (updated 13 Nov 2026)",
+   "url": "https://learn.microsoft.com/en-us/intune/device-management/tools/run-powershell-scripts-windows",
+   "checked": "2026-12-31"
+  },
+  {
+   "title": "Microsoft Learn: Include and exclude group assignments in Microsoft Intune (app assignments)",
+   "url": "https://learn.microsoft.com/en-us/intune/app-management/deployment/configure-assignment-scope",
+   "checked": "2026-12-31"
+  }
+ ],
+ "last_verified": "2026-12-31"
+}

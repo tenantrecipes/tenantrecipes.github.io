@@ -98,7 +98,7 @@ L = {
     "claude_retention": ("Anthropic docs: API and data retention",
                          "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"),
     "xai_faq": ("xAI / SpaceXSI: Enterprise FAQs",
-                "https://x.ai/legal/faq-enterprise"),
+                "https://spacexsi.com/legal/faq-enterprise"),
     "xai_news": ("xAI: Introducing Grok Business and Grok Enterprise",
                  "https://grok.com/news/grok-business"),
     "aiact_summary": ("EUR-Lex summary: Rules for trustworthy artificial intelligence in the EU (AI Act)",
